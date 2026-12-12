@@ -1,0 +1,63 @@
+{
+  "run_utc": "2026-12-12T18:34:54+00:00",
+  "source": "STRATZ heroStats (latest week), positions from STRATZ",
+  "patch": "7.42",
+  "heroes": 128,
+  "heroes_failed": {},
+  "stratz_error": null,
+  "rows_published": {
+    "hero_pos": 640,
+    "item": 2687,
+    "skill": 1517,
+    "talent": 2992,
+    "matchup": 42850,
+    "ally": 41979,
+    "build": 374,
+    "neutral": 1695,
+    "rule_counters": 9348,
+    "item_vs_enemy": 32015,
+    "item_with_ally": 24248,
+    "talent_vs_draft": 12590,
+    "skill_vs_draft": 4899,
+    "skill_order": 252,
+    "picks": 740,
+    "final": 8894
+  },
+  "guide_matches_stored": 20290,
+  "guide_matches_new": 2,
+  "guide_heroes_failed": 0,
+  "neutral_tiers_known": 48,
+  "guide_matches_with_neutral": 11253,
+  "bracket_refreshed": "DIVINE_IMMORTAL",
+  "bracket_rows": {
+    "build": 290,
+    "skill": 1176,
+    "talent": 2320,
+    "matchup": 25831,
+    "ally": 21784
+  },
+  "stratz_talents_added": 1,
+  "talent_gaps": {
+    "Invoker 4": {
+      "tiers": [
+        25
+      ],
+      "unknown_ids": []
+    },
+    "Invoker 5": {
+      "tiers": [
+        25
+      ],
+      "unknown_ids": [
+        5075
+      ]
+    }
+  },
+  "boots_item_rows": 1335,
+  "boots_skipped_heroes": [],
+  "starting_skipped_heroes": [],
+  "builds_with_starting_items": 374,
+  "enchant_matches_stored": 736,
+  "enchant_matches_new": 60,
+  "matches_collected_utc": "2026-12-12T19:01:30Z"
+}
