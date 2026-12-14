@@ -21,6 +21,7 @@ import hero_files  # noqa: E402
 import match_details  # noqa: E402
 import run  # noqa: E402
 import sources  # noqa: E402
+import timings  # noqa: E402
 
 
 def main():
@@ -73,6 +74,9 @@ def main():
                       + enchant.rows(enchants, const, enchant.tier_starts(neutral_text)))
     for name, rows in zip(("talent_vs_draft", "skill_vs_draft", "skill_order"), draft.choice_rows(matches, const)):
         run.write_csv(os.path.join(out_dir, f"{name}.csv"), rows)
+    for name, rows in timings.tables(matches, details, const, state_dir).items():   # step 3: timing tables
+        if rows:
+            run.write_csv(os.path.join(out_dir, f"{name}.csv"), rows)
     hero_files.write(out_dir, run.BRACKETS)
 
     report_path = os.path.join(out_dir, "last_run.json")
