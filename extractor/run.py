@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import build  # noqa: E402
 import draft  # noqa: E402
 import enchant  # noqa: E402
+import knowledge  # noqa: E402
 import hero_files  # noqa: E402
 import rules  # noqa: E402
 import sources  # noqa: E402
@@ -297,6 +298,20 @@ def main():
     hero_files.write(out_dir, BRACKETS)
     with open(os.path.join(out_dir, "ability_icons.json"), "w", encoding="utf-8") as f:
         json.dump(const.ability_icons, f, separators=(",", ":"), sort_keys=True)
+    # Game knowledge from Valve's own files (heroes, abilities, items); a failure keeps the last file
+    knowledge_info = {}
+    try:
+        kb = knowledge.build(sources.get_text)
+        fails = knowledge.check(kb)
+        with open(os.path.join(out_dir, "knowledge.json"), "w", encoding="utf-8") as f:
+            json.dump(knowledge.compact(kb), f, separators=(",", ":"), sort_keys=True)
+        knowledge_info = {"knowledge_heroes": len(kb["heroes"]), "knowledge_abilities": len(kb["abilities"]),
+                          "knowledge_items": len(kb["items"]), "knowledge_check_failures": fails}
+        if fails:
+            print("  knowledge checks failed: " + "; ".join(fails))
+    except Exception as err:   # noqa: BLE001 - never lose the rest of the run for this
+        print(f"  knowledge skipped: {str(err)[:200]}")
+        knowledge_info = {"knowledge_error": str(err)[:200]}
 
     report = {
         "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -315,6 +330,7 @@ def main():
         "boots_skipped_heroes": sorted(set(BOOTS_SKIPPED)),
         "starting_skipped_heroes": sorted(set(STARTING_SKIPPED)),
         "builds_with_starting_items": sum(bool(r.get("starting_items")) for r in tables["build"]),
+        **knowledge_info,
     }
     with open(os.path.join(out_dir, "last_run.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
