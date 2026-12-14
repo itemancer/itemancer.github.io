@@ -1,0 +1,50 @@
+name: STRATZ schema probe (temporary)
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: List heroStats fields and a sample
+        env:
+          STRATZ_TOKEN: ${{ secrets.STRATZ_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import sys, json, gzip, subprocess
+          sys.path.insert(0, "extractor")
+          import sources, draft, match_details as M
+          def count(q):
+              try:
+                  hs = sources.stratz(q)["heroStats"]
+                  ms = [g.get("match") for v in hs.values() for gl in v or [] for g in gl.get("guides") or []]
+                  return len(ms), sum(1 for m in ms if m), json.dumps([m for m in ms if m][:1])[:400]
+              except Exception as e:
+                  return "error", str(e)[:300]
+          with_d = draft.guide_queries(26, [4])[0]
+          plain = with_d.replace(M.DETAIL_FIELDS + " ", "")
+          only_dur = with_d.replace(M.DETAIL_FIELDS, "durationSeconds")
+          for name, q in [("plain", plain), ("with_details", with_d), ("only_duration", only_dur)]:
+              print("SAMPLE", name, count(q))
+          subprocess.run(["git", "fetch", "-q", "--force", "origin", "data:refs/remotes/origin/data"], check=True)
+          raw = subprocess.run(["git", "show", "origin/data:state/guide_matches.json.gz"], capture_output=True, check=True).stdout
+          store = json.loads(gzip.decompress(raw))
+          newest = sorted(store, key=lambda k: -store[k]["t"])
+          for name, ids in [("newest", newest[:10]), ("day_old", newest[3000:3010]), ("week_old", newest[12000:12010])]:
+              try:
+                  r = sources.stratz(M.query(ids))
+                  print("SAMPLE alias", name, sum(1 for v in r.values() if v), json.dumps(list(r.values())[:1])[:300])
+              except Exception as e:
+                  print("SAMPLE alias error", name, str(e)[:300])
+          r = sources.stratz("{ m0: match(id: %s) { id durationSeconds } }" % newest[0])
+          print("SAMPLE alias dur-only newest", json.dumps(r)[:300])
+          PY
