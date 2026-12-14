@@ -14,6 +14,7 @@ import time
 sys.path.insert(0, os.path.dirname(__file__))
 
 import build  # noqa: E402
+import curves  # noqa: E402
 import draft  # noqa: E402
 import enchant  # noqa: E402
 import hero_files  # noqa: E402
@@ -76,6 +77,20 @@ def main():
 
     report_path = os.path.join(out_dir, "last_run.json")
     report = json.load(open(report_path, encoding="utf-8")) if os.path.exists(report_path) else {}
+    # Weekly: per-minute hero curves and lane results (about 60 requests). Kept in data/state,
+    # because the main run rebuilds data/out from scratch.
+    meta = curves.load_meta(state_dir)
+    if curves.due(meta.get("collected_utc")):
+        curve_rows, lane_rows, curve_failed = curves.collect(sorted({r["hero_id"] for r in hero_pos}), sources.stratz, time.sleep, wait)
+        if curve_rows:
+            run.write_csv(os.path.join(state_dir, "hero_curves.csv"), curve_rows)
+        if lane_rows:
+            run.write_csv(os.path.join(state_dir, "lane_outcome.csv"), lane_rows)
+        meta = {"curve_rows": len(curve_rows), "lane_rows": len(lane_rows), "failed": curve_failed,
+                "collected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) if curve_rows and lane_rows
+                else meta.get("collected_utc")}
+        curves.save_meta(meta, state_dir)
+    report.update({"curves_" + k: v for k, v in meta.items()})
     report.update({"enchant_matches_stored": len(enchants), "enchant_matches_new": enchant_new,
                    "guide_matches_stored": len(matches), "guide_matches_new": max(len(matches) - before, 0),
                    "guide_heroes_failed": failed, "match_details_stored": len(details),
