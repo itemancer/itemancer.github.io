@@ -81,5 +81,32 @@ class FactTests(unittest.TestCase):
         self.assertTrue(any(f.endswith("missing") for f in fails))
 
 
+class PatchNotesTests(unittest.TestCase):
+    TEXT = '''"patch"
+{
+	"DOTA_Patch_7_41_lion"		"old patch line"
+	"DOTA_Patch_7_42_General_Global_Mechanics_Title"		"Global Mechanics"
+	"DOTA_Patch_7_42_General_Global_Mechanics_2"		"Base hero Health increased from 120 to 200"
+	"DOTA_Patch_7_42_lion"		"Base Agility increased from 15 to 18"
+	"DOTA_Patch_7_42_lion_lion_finger_of_death"		"Damage decreased from 600/725/850 to 570/685/800"
+	"DOTA_Patch_7_42_lion_lion_finger_of_death_info"		"As a part of the comprehensive Spell Power Reduction"
+	"DOTA_Patch_7_42_lion_talent"		"Level 15 Talent replaced"
+	"DOTA_Patch_7_42a_item_skadi"		"All Attributes bonus decreased from +35 to +32"
+	"DOTA_Patch_7_42_npc_dota_neutral_radigull"		"Fuse Duration increased"
+}'''
+
+    def test_patch_notes(self):
+        pn = K.patch_notes(self.TEXT, "7.42", ["npc_dota_hero_lion"], ["item_skadi"])
+        self.assertEqual(pn["versions"], ["7.42", "7.42a"])
+        self.assertEqual([e["text"] for e in pn["general"]], ["Base hero Health increased from 120 to 200"])
+        lion = pn["heroes"]["npc_dota_hero_lion"]
+        self.assertEqual(lion["hero"][0]["text"], "Base Agility increased from 15 to 18")
+        fod = lion["abilities"]["lion_finger_of_death"][0]
+        self.assertEqual((fod["v"], fod["note"]), ("7.42", "As a part of the comprehensive Spell Power Reduction"))
+        self.assertEqual(len(lion["talents"]), 1)
+        self.assertEqual(pn["items"]["item_skadi"][0]["v"], "7.42a")
+        self.assertEqual(len(pn["other"]), 1)   # neutral creep change
+
+
 if __name__ == "__main__":
     unittest.main()

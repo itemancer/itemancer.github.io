@@ -21,6 +21,7 @@ HEROES_LIST = BASE + "scripts/npc/npc_heroes.txt"
 HERO_FILE = BASE + "scripts/npc/{}"
 ITEMS = BASE + "scripts/npc/items.txt"
 LOCALIZATION = BASE + "resource/localization/abilities_english.txt"
+PATCH_NOTES = BASE + "resource/localization/patchnotes/patchnotes_english.txt"
 
 
 # ---------------------------------------------------------------- KeyValues
@@ -172,11 +173,12 @@ _TAGS = re.compile(r"<[^>]+>|%[a-z_]+%%?%?")
 _DISPEL_TYPE = re.compile(r"dispel type:.*?(?:dispel|$)", re.S)
 
 
-def clean(description):
+def clean(description, lower=True):
     """Tooltip text without HTML tags, %value% placeholders and the "Dispel Type:" footnote
     (that line says whether *this* effect can be dispelled, not that it dispels)."""
-    d = _TAGS.sub(" ", (description or "").replace("\\n", " ").replace('\\"', '"')).lower()
-    return re.sub(r"\s+", " ", _DISPEL_TYPE.sub(" ", d)).strip()
+    d = _TAGS.sub(" ", (description or "").replace("\\n", " ").replace('\\"', '"'))
+    d = d.lower() if lower else d
+    return re.sub(r"\s+", " ", _DISPEL_TYPE.sub(" ", d) if lower else d).strip()
 
 
 def effects(description, values=None, dispellable_field=True):
@@ -322,6 +324,60 @@ def item_facts(items_text, loc):
     return out
 
 
+# ---------------------------------------------------------------- patch notes
+
+def patch_notes(text, version, hero_npcs, item_keys):
+    """Valve's patch notes for one patch and its letter updates (7.42, 7.42a, 7.42b...).
+
+    Keys look like DOTA_Patch_7_42_lion_lion_finger_of_death_2 -> version 7.42, hero
+    npc_dota_hero_lion, ability lion_finger_of_death. "_info" lines are notes on the line
+    before. Returns {"versions", "general", "heroes": {npc: {"hero", "talents", "abilities"}},
+    "items": {key: [...]}, "other": [...]} with each change as {"v", "text", "note"}."""
+    base = version.replace(".", "_")
+    tokens_ = kv_parse(text).get("patch", {})
+    short = sorted(((n[len("npc_dota_hero_"):], n) for n in hero_npcs), key=lambda x: -len(x[0]))
+    items = sorted(item_keys, key=len, reverse=True)
+    out = {"versions": [], "general": [], "heroes": {}, "items": {}, "other": []}
+    last = None
+    for key, raw in tokens_.items():
+        m = re.match(r"DOTA_Patch_(%s[a-z]?)_(.+)$" % re.escape(base), key, re.I)
+        if not m or not isinstance(raw, str):
+            continue
+        v, rest = m.group(1).replace("_", "."), m.group(2)
+        if v not in out["versions"]:
+            out["versions"].append(v)
+        txt = clean(raw, lower=False)
+        if rest.endswith("_info"):
+            if last is not None and txt:
+                last["note"] = txt
+            continue
+        if rest.endswith("_Title") or not txt or txt == "<br>":
+            continue
+        subject = re.sub(r"_\d+$", "", rest)
+        entry = {"v": v, "text": txt}
+        if subject.lower().startswith("general"):
+            out["general"].append(entry)
+        elif subject.startswith("item_"):
+            k = next((i for i in items if subject == i or subject.startswith(i + "_")), subject)
+            out["items"].setdefault(k, []).append(entry)
+        else:
+            hit = next(((s_, n) for s_, n in short if subject == s_ or subject.startswith(s_ + "_")), None)
+            if not hit:
+                out["other"].append(entry)
+            else:
+                s_, npc = hit
+                h = out["heroes"].setdefault(npc, {"hero": [], "talents": [], "abilities": {}})
+                tail = subject[len(s_) + 1:]
+                if not tail:
+                    h["hero"].append(entry)
+                elif tail.startswith("talent"):
+                    h["talents"].append(entry)
+                else:
+                    h["abilities"].setdefault(tail, []).append(entry)
+        last = entry
+    return out
+
+
 # Well-known interactions the parsed facts must agree with. If a patch changes one of
 # these for real, update it here; otherwise a failure means a parsing rule broke.
 # (ability or item key, effect that must be present or None, pierces BKB or None)
@@ -360,15 +416,19 @@ def compact(kb):
     """What the site needs: heroes, their own abilities (talents and hidden helpers
     left out) and items that can be bought or found as neutrals."""
     keep = {a for h in kb["heroes"].values() for a in h["abilities"]}
-    return {
+    out = {
         "heroes": kb["heroes"],
         "abilities": {k: v for k, v in kb["abilities"].items() if k in keep},
         "items": {k: v for k, v in kb["items"].items() if v["purchasable"] or v["neutral"]},
     }
+    if "patch" in kb:
+        out["patch"] = kb["patch"]
+    return out
 
 
-def build(get_text):
-    """Download and parse everything. get_text(url) -> str (sources.get_text)."""
+def build(get_text, patch=None):
+    """Download and parse everything. get_text(url) -> str (sources.get_text).
+    patch: the current patch ("7.42") to read patch notes for; None skips them."""
     loc = tokens(get_text(LOCALIZATION))
     heroes, abilities = {}, {}
     for f in hero_files(get_text(HEROES_LIST)):
@@ -376,4 +436,7 @@ def build(get_text):
         heroes.update(h)
         abilities.update(a)
     items = item_facts(get_text(ITEMS), loc)
-    return {"heroes": heroes, "abilities": abilities, "items": items}
+    kb = {"heroes": heroes, "abilities": abilities, "items": items}
+    if patch:
+        kb["patch"] = {"version": patch, **patch_notes(get_text(PATCH_NOTES), patch, heroes, items)}
+    return kb

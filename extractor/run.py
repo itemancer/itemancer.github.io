@@ -301,12 +301,14 @@ def main():
     # Game knowledge from Valve's own files (heroes, abilities, items); a failure keeps the last file
     knowledge_info = {}
     try:
-        kb = knowledge.build(sources.get_text)
+        kb = knowledge.build(sources.get_text, const.current_patch)
         fails = knowledge.check(kb)
         with open(os.path.join(out_dir, "knowledge.json"), "w", encoding="utf-8") as f:
             json.dump(knowledge.compact(kb), f, separators=(",", ":"), sort_keys=True)
         knowledge_info = {"knowledge_heroes": len(kb["heroes"]), "knowledge_abilities": len(kb["abilities"]),
-                          "knowledge_items": len(kb["items"]), "knowledge_check_failures": fails}
+                          "knowledge_items": len(kb["items"]), "knowledge_check_failures": fails,
+                          "patch_notes_versions": kb.get("patch", {}).get("versions", []),
+                          "patch_notes_unmatched": len(kb.get("patch", {}).get("other", []))}
         if fails:
             print("  knowledge checks failed: " + "; ".join(fails))
     except Exception as err:   # noqa: BLE001 - never lose the rest of the run for this
