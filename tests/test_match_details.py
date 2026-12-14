@@ -43,7 +43,7 @@ class MatchDetailsTests(unittest.TestCase):
         added, failed = M.collect(matches, details, stratz, lambda s: None, 0, requests=2)
         self.assertEqual(asked[0][0], 24)                 # newest first
         self.assertEqual((added, failed, len(details)), (19, 0, 20))
-        self.assertEqual(details["24"], {"x": 1})         # STRATZ had nothing: not asked again
+        self.assertEqual(details["24"], {"x": 2})         # STRATZ had nothing: not asked again
         self.assertEqual(len(M.missing(matches, details)), 5)
 
     def test_collect_stops_after_three_failures(self):
@@ -64,7 +64,7 @@ class MatchDetailsTests(unittest.TestCase):
 
     def test_save_load_prune(self):
         with tempfile.TemporaryDirectory() as d:
-            M.save({"1": {"d": 1}, "2": {"d": 2}}, d)
+            M.save({"1": {"d": 1}, "2": {"d": 2}, "3": {"x": 1}}, d)   # x = 1: old bug marker, dropped
             self.assertEqual(M.prune(M.load(d), {"2": {}}), {"2": {"d": 2}})
 
 

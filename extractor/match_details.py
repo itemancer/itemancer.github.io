@@ -12,7 +12,8 @@ Stored per match id in state/match_details.json.gz:
   l  lane results [top, mid, bottom], STRATZ words such as RADIANT_VICTORY, TIE, DIRE_STOMP
   pb picks and bans: [hero id, 1 = pick / 0 = ban, 1 = Radiant / 0 = Dire / None, pick order or None]
      (ranked bans come with no order or side)
-  x  1 when STRATZ returned nothing for the match (not asked again)
+  x  2 when STRATZ returned nothing for the match (not asked again). x = 1 markers came from a
+     bug on Dec 14 2026 and are dropped on load, so those matches are asked again.
 """
 import gzip
 import json
@@ -72,7 +73,7 @@ def collect(matches, details, stratz, sleep, wait, requests=REQUESTS_PER_RUN):
                 break
             continue
         for k in ids:
-            details[k] = got.get(k) or {"x": 1}
+            details[k] = got.get(k) or {"x": 2}
             added += k in got
     return added, failed
 
@@ -88,7 +89,7 @@ def load(state_dir):
     if not os.path.exists(path):
         return {}
     with gzip.open(path, "rt", encoding="utf-8") as f:
-        return json.load(f)
+        return {k: v for k, v in json.load(f).items() if v.get("x") != 1}
 
 
 def save(details, state_dir):
