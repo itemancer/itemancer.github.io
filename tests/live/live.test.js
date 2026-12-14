@@ -128,6 +128,15 @@ test('slots full: sell or backpack the cheapest held item; Shard and upgrades ne
   assert.equal(vm.runInContext('needsSlot', ctx)(full, T3, 'Aether Lens'), true);
 });
 
+test('slots full: never offers Aegis, Cheese, Refresher Shard, Moon Shard, Rapier or Gem for selling', () => {
+  const T2 = { ...T, itemByKey: { ...T.itemByKey, aegis: 'Aegis of the Immortal', cheese: 'Cheese', moon_shard: 'Moon Shard', gem: 'Gem of True Sight' },
+    itemCost: { 'Aegis of the Immortal': 0, Cheese: 0, 'Moon Shard': 4000, 'Gem of True Sight': 900, 'Magic Wand': 450, 'Glimmer Cape': 1950 } };
+  const room = vm.runInContext('makeRoom', ctx);
+  const full = { ...state, items: ['aegis', 'cheese', 'item_refresher_shard', 'moon_shard', 'gem', 'glimmer_cape'] };
+  assert.equal(room(full, T2, 'Lion', '4', 'Aether Lens').item, 'Glimmer Cape');    // the only sellable one
+  assert.equal(room({ ...full, items: ['aegis', 'cheese', 'item_refresher_shard', 'moon_shard', 'gem', 'rapier'] }, T2, 'Lion', '4', 'Aether Lens'), null);
+});
+
 test('talent: said one level early, best win rate, skipped once picked', () => {
   const rows = [{ hero: 'Lion', pos: '4', tier: '10', talent: 'A', games: '100', win_rate: '0.52' }, { hero: 'Lion', pos: '4', tier: '10', talent: 'B', games: '100', win_rate: '0.55' },
     { hero: 'Lion', pos: '4', tier: '15', talent: 'C', games: '0', win_rate: '' }, { hero: 'Lion', pos: '4', tier: '15', talent: 'D', games: '50', win_rate: '0.5' }];

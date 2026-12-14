@@ -95,6 +95,13 @@ function upgradesInto(T, from, to, seen = new Set()) {   // any depth: Blink -> 
   return false;
 }
 
+// Never offered for selling: Roshan drops (Aegis, Cheese, Refresher Shard can't be sold or are worth a life),
+// items meant to be eaten (Moon Shard, Shard, Blessing), and Divine Rapier / Gem (bought for one purpose, dropped on death).
+const NO_SELL = new Set(['Aegis of the Immortal', 'Cheese', 'Refresher Shard', 'Moon Shard', "Aghanim's Shard",
+  "Aghanim's Blessing", 'Divine Rapier', 'Gem of True Sight', 'Town Portal Scroll']);
+const NO_SELL_KEY = /(^|_)(aegis|cheese|refresher_shard|moon_shard|aghanims_shard|ultimate_scepter_2|rapier|gem|tpscroll)$/;
+function sellable(key, name) { return !NO_SELL.has(name) && !NO_SELL_KEY.test(String(key)); }
+
 // The main-slot item to sell or move to the backpack, or null while a slot is free.
 // held_share (final table): how often the item is still in the main slots at the end of the game.
 function makeRoom(s, T, hero, pos, coming) {
@@ -103,7 +110,7 @@ function makeRoom(s, T, hero, pos, coming) {
   const name = (key) => T.itemByKey[key] || key;
   const kept = new Map((T.finalRows || []).filter((r) => r.hero === hero && String(r.pos) === String(pos)).map((r) => [r.item, +r.held_share]));
   const cost = (n) => (T.itemCost && T.itemCost[n]) || 0;
-  const options = main.map(name).filter((n) => n !== coming && n !== 'Town Portal Scroll');
+  const options = main.filter((k) => sellable(k, name(k))).map(name).filter((n) => n !== coming);
   // Cheapest first (Wand, Bracer before Desolator); among equal cost, the one players keep least
   options.sort((a, b) => cost(a) - cost(b) || (kept.get(a) || 0) - (kept.get(b) || 0));
   const item = options[0];
@@ -223,4 +230,4 @@ function spokenTips(prev, a, said) {
   return out;
 }
 
-if (typeof module !== 'undefined') module.exports = { defaultPos, liveAdvice, nextItemText, showUntil, gsiConfigText, spokenTips, makeRoom, needsSlot, talentTip, neutralTip };
+if (typeof module !== 'undefined') module.exports = { defaultPos, liveAdvice, nextItemText, showUntil, gsiConfigText, spokenTips, makeRoom, needsSlot, sellable, talentTip, neutralTip };
