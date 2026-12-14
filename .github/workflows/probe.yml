@@ -1,0 +1,38 @@
+name: STRATZ schema probe (temporary)
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: List heroStats fields and a sample
+        env:
+          STRATZ_TOKEN: ${{ secrets.STRATZ_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import sys, json
+          sys.path.insert(0, "extractor")
+          import sources
+          d = sources.stratz('{ __type(name: "HeroStatsQuery") { fields { name args { name } } } }')
+          for f in d["__type"]["fields"]:
+              print("FIELD", f["name"], [a["name"] for a in f["args"]])
+          for t in ["HeroWinMinuteType", "HeroWinGameLengthType", "MatchType"]:
+              try:
+                  d = sources.stratz('{ __type(name: "%s") { fields { name } } }' % t)
+                  print("TYPE", t, [x["name"] for x in ((d.get("__type") or {}).get("fields") or []) if any(k in x["name"].lower() for k in ("time","minute","duration","length","win","match","count"))])
+              except Exception as e:
+                  print("TYPE", t, "error", e)
+          try:
+              d = sources.stratz('{ heroStats { winMinute(heroIds: [26], positionIds: [POSITION_4]) { heroId time winCount matchCount } } }')
+              print("SAMPLE", json.dumps(d)[:600])
+          except Exception as e:
+              print("SAMPLE error", e)
+          PY
