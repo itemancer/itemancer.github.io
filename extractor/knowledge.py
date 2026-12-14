@@ -13,6 +13,8 @@ field in those files, so it is read from Valve's own English tooltip with
 simple keyword rules (EFFECTS below). Those rules are checked in
 tests/test_knowledge.py against abilities whose effect is well known.
 """
+import json
+import os
 import re
 
 BASE = ("https://raw.githubusercontent.com/SteamDatabase/GameTracking-Dota2/master/"
@@ -22,6 +24,42 @@ HERO_FILE = BASE + "scripts/npc/{}"
 ITEMS = BASE + "scripts/npc/items.txt"
 LOCALIZATION = BASE + "resource/localization/abilities_english.txt"
 PATCH_NOTES = BASE + "resource/localization/patchnotes/patchnotes_english.txt"
+
+
+# Mechanics notes read from Liquipedia (CC-BY-SA, credited on the site): Spell Block, Dispel,
+# Debuff Immunity, Break, Evasion. Used where Valve's files cannot say it (which spells Linken's
+# really blocks). Update by hand when a patch changes these rules.
+MECHANICS_FILE = os.path.join(os.path.dirname(__file__), "data", "mechanics_liquipedia.json")
+
+
+def load_mechanics(path=MECHANICS_FILE):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except OSError:
+        return {}
+
+
+def _key(entry):
+    """"lion_voodoo (talent: area hex)" -> "lion_voodoo"."""
+    return entry.split(" ")[0]
+
+
+def linkens_blocks(f, mech):
+    """Does Linken's Sphere block this spell when cast on the holder? Rule from Liquipedia:
+    offensive unit-targeted spells are blocked; spells that can be cast on a unit OR the ground
+    (Earth Spike, Dragon Slave, Breathe Fire) are not; listed exceptions win."""
+    sb = (mech or {}).get("spell_block", {})
+    key = f["key"]
+    if key in {_key(k) for k in sb.get("not_blocked_unit_target", [])}:
+        return False
+    listed = {_key(k) for g in ("blocked_before_first_bounce", "blocked_per_target", "blocked_on_cast_projectiles")
+              for k in sb.get(g, [])}
+    if key in listed:
+        return True
+    if not f.get("targets_enemy_unit"):
+        return False
+    return "POINT" not in f.get("behavior", [])
 
 
 # ---------------------------------------------------------------- KeyValues
@@ -382,7 +420,7 @@ def patch_notes(text, version, hero_npcs, item_keys):
 # these for real, update it here; otherwise a failure means a parsing rule broke.
 # (ability or item key, effect that must be present or None, pierces BKB or None)
 KNOWN = [
-    ("lion_voodoo", "hex", False), ("lion_impale", "stun", False), ("sven_storm_bolt", "stun", False),
+    ("lion_voodoo", "hex", False), ("lion_impale", "stun", False),   # (Liquipedia: Earth Spike is not Linken-blocked since 7.37; see LINKENS_KNOWN) ("sven_storm_bolt", "stun", False),
     ("bane_fiends_grip", "hard_disable", True), ("faceless_void_chronosphere", "hard_disable", True),
     ("enigma_black_hole", "hard_disable", True), ("magnataur_reverse_polarity", "stun", True),
     ("axe_berserkers_call", "taunt", True), ("legion_commander_duel", "taunt", True),
@@ -397,9 +435,19 @@ KNOWN = [
 ]
 
 
+# (ability key, blocked by Linken's Sphere) from Liquipedia's Spell Block page
+LINKENS_KNOWN = [("lion_voodoo", True), ("lion_impale", False), ("lina_dragon_slave", False),
+                 ("lion_finger_of_death", True), ("doom_bringer_doom", True), ("sven_storm_bolt", True),
+                 ("faceless_void_chronosphere", False), ("axe_berserkers_call", False)]
+
+
 def check(kb):
     """Failures of KNOWN against a built knowledge base: list of plain-language strings."""
     fails = []
+    for key, blocked in LINKENS_KNOWN:
+        f = kb["abilities"].get(key)
+        if f and f.get("linkens") is not blocked:
+            fails.append(f"{f['name']}: expected Linken's blocks={blocked}, got {f.get('linkens')}")
     for key, eff, bkb in KNOWN:
         f = kb["abilities"].get(key) or kb["items"].get(key)
         if not f:
@@ -421,8 +469,9 @@ def compact(kb):
         "abilities": {k: v for k, v in kb["abilities"].items() if k in keep},
         "items": {k: v for k, v in kb["items"].items() if v["purchasable"] or v["neutral"]},
     }
-    if "patch" in kb:
-        out["patch"] = kb["patch"]
+    for k in ("patch", "mechanics"):
+        if k in kb:
+            out[k] = kb[k]
     return out
 
 
@@ -436,7 +485,10 @@ def build(get_text, patch=None):
         heroes.update(h)
         abilities.update(a)
     items = item_facts(get_text(ITEMS), loc)
-    kb = {"heroes": heroes, "abilities": abilities, "items": items}
+    mech = load_mechanics()
+    for f in abilities.values():
+        f["linkens"] = linkens_blocks(f, mech)
+    kb = {"heroes": heroes, "abilities": abilities, "items": items, "mechanics": mech}
     if patch:
         kb["patch"] = {"version": patch, **patch_notes(get_text(PATCH_NOTES), patch, heroes, items)}
     return kb

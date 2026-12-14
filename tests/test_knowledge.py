@@ -81,6 +81,23 @@ class FactTests(unittest.TestCase):
         self.assertTrue(any(f.endswith("missing") for f in fails))
 
 
+class LinkensTests(unittest.TestCase):
+    MECH = {"spell_block": {"not_blocked_unit_target": ["lion_impale"], "blocked_per_target": ["lion_finger_of_death"]}}
+
+    def test_rule_and_exceptions(self):
+        f = lambda key, behavior, enemy=True: {"key": key, "behavior": behavior, "targets_enemy_unit": enemy}  # noqa: E731
+        self.assertTrue(K.linkens_blocks(f("lion_voodoo", ["UNIT_TARGET"]), self.MECH))
+        self.assertFalse(K.linkens_blocks(f("lina_dragon_slave", ["UNIT_TARGET", "POINT"]), self.MECH))   # unit or ground
+        self.assertFalse(K.linkens_blocks(f("lion_impale", ["UNIT_TARGET"]), self.MECH))                   # listed exception
+        self.assertTrue(K.linkens_blocks(f("lion_finger_of_death", ["UNIT_TARGET", "AOE"]), self.MECH))
+        self.assertFalse(K.linkens_blocks(f("dazzle_shadow_wave", ["UNIT_TARGET"], enemy=False), self.MECH))
+
+    def test_mechanics_file_loads_with_credit(self):
+        m = K.load_mechanics()
+        self.assertIn("Liquipedia", m["_source"])
+        self.assertIn("lion_impale", m["spell_block"]["not_blocked_unit_target"])
+
+
 class PatchNotesTests(unittest.TestCase):
     TEXT = '''"patch"
 {

@@ -1,0 +1,210 @@
+{
+ "_source": "Liquipedia Dota 2 Wiki (CC-BY-SA 3.0), pages read 2026-12-14 for patch 7.42: Spell Block, Dispel, Debuff Immunity, Break, Evasion",
+ "spell_block": {
+  "rule": "Blocks offensive unit-targeted spells when the holder is the primary target. Mostly not area spells, not secondary targets, not attack modifiers, not allies' spells. Projectile spells are blocked on impact; hero-based projectiles (charges, tosses) on cast.",
+  "not_blocked_unit_target": [
+   "dragon_knight_breathe_fire",
+   "death_prophet_carrion_swarm",
+   "jakiro_dual_breath",
+   "lina_dragon_slave",
+   "lion_impale",
+   "magnataur_shockwave",
+   "tidehunter_gush",
+   "tiny_tree_throw",
+   "troll_warlord_whirling_axes_ranged",
+   "kez_kazurai_katana",
+   "spectre_spectral_dagger",
+   "item_spirit_vessel",
+   "item_urn_of_shadows"
+  ],
+  "not_blocked_note": "Spells that can be cast on a unit or on the ground (Breathe Fire, Dragon Slave, Earth Spike...) are not blocked. Neutral item abilities can't be blocked.",
+  "blocked_before_first_bounce": [
+   "batrider_flaming_lasso",
+   "dazzle_shadow_wave",
+   "grimstroke_soul_chain",
+   "juggernaut_omni_slash",
+   "lich_chain_frost",
+   "medusa_mystic_snake",
+   "furion_wrath_of_nature",
+   "rubick_fade_bolt",
+   "tinker_laser",
+   "vengefulspirit_magic_missile",
+   "warlock_fatal_bonds",
+   "winter_wyvern_splinter_blast",
+   "witch_doctor_paralyzing_cask",
+   "zuus_arc_lightning",
+   "hoodwink_acorn_shot"
+  ],
+  "blocked_per_target": [
+   "bane_brain_sap",
+   "dazzle_poison_touch",
+   "lion_finger_of_death",
+   "night_stalker_void",
+   "nyx_assassin_mind_flare",
+   "phantom_assassin_stifling_dagger",
+   "skywrath_mage_arcane_bolt",
+   "skywrath_mage_ancient_seal",
+   "visage_soul_assumption",
+   "zuus_lightning_bolt",
+   "item_gungir"
+  ],
+  "blocked_on_cast_projectiles": [
+   "huskar_life_break",
+   "marci_companion_run",
+   "meepo_megameepo_fling",
+   "necrolyte_death_seeker",
+   "spirit_breaker_charge_of_darkness",
+   "sven_storm_bolt",
+   "tiny_toss",
+   "tusk_snowball"
+  ],
+  "not_blocked_after_upgrade": [
+   "lion_voodoo (talent: area hex)",
+   "lich_sinister_gaze (scepter)",
+   "storm_spirit_electric_vortex (scepter)",
+   "queenofpain_shadow_strike (scepter)"
+  ],
+  "sources": [
+   "antimage_counterspell (reflect-type)",
+   "hoodwink_decoy",
+   "item_sphere",
+   "spirit_breaker_planar_pocket",
+   "roshan spell block",
+   "talent Spell Block"
+  ],
+  "tips": "Linken's only blocks one spell per cooldown, so heroes with several single-target spells (Lion, Bane) can pop it with a cheap spell first. Pairs well with BKB: forces the enemy to waste a targeted spell."
+ },
+ "dispel": {
+  "rule": "Basic dispel removes most stat-changing effects (slows, silences, damage changes) but NOT most hard disables (stuns, forced movement). Strong dispel removes all debuffs except death-only ones. Death removes most. Dispelling an ally removes only its debuffs; an enemy, only its buffs. Aura effects can't be dispelled.",
+  "basic_self_or_ally_items": [
+   "item_black_king_bar",
+   "item_guardian_greaves",
+   "item_lotus_orb",
+   "item_manta",
+   "item_satanic"
+  ],
+  "basic_any_unit_items": [
+   "item_cyclone",
+   "item_wind_waker"
+  ],
+  "basic_on_enemy_items": [
+   "item_nullifier",
+   "item_helm_of_the_dominator",
+   "item_helm_of_the_overlord"
+  ],
+  "strong_items": [
+   "item_aeon_disk"
+  ],
+  "strong_heroes": [
+   "abaddon_aphotic_shield",
+   "abaddon_borrowed_time",
+   "legion_commander_press_the_attack",
+   "oracle_false_promise",
+   "slark_dark_pact",
+   "tidehunter_kraken_shell",
+   "ursa_enrage",
+   "weaver_time_lapse",
+   "phoenix_supernova",
+   "juggernaut_blade_fury",
+   "dazzle_nothl_projection",
+   "shadow_shaman_fowl_play"
+  ],
+  "castable_while_stunned": [
+   "abaddon_borrowed_time",
+   "lone_druid_savage_roar (shard)",
+   "oracle_fortunes_end",
+   "ursa_enrage (scepter)",
+   "templar_assassin_refraction (shard)",
+   "troll_warlord_battle_trance (talent)"
+  ],
+  "broken_by_spell_immunity": [
+   "necrolyte_ghost_shroud",
+   "grimstroke_ink_creature",
+   "lion_mana_drain",
+   "shadow_shaman_shackles (vs enemy)",
+   "primal_beast_pulverize",
+   "pugna_life_drain (vs enemy)"
+  ],
+  "broken_by_distance": [
+   "huskar_life_break",
+   "legion_commander_duel",
+   "shadow_shaman_shackles (ally, scepter)"
+  ],
+  "broken_by_damage": [
+   "item_bottle",
+   "item_clarity",
+   "item_flask",
+   "item_urn_of_shadows",
+   "item_spirit_vessel",
+   "aegis regeneration",
+   "juggernaut bladeform"
+  ],
+  "axe_culling_blade": "Dispels Borrowed Time, Shallow Grave, False Promise and Battle Trance when the target is under the kill threshold."
+ },
+ "debuff_immunity": {
+  "rule": "Stops the effects of debuffs without removing them (unless the source also dispels). Blocks stun, sleep, silence, mute, break, disarm, blind, cyclone, hex, forced movement, fear, taunt, root, leash, ethereal, slows and stat reductions. Grants magic resistance, and 100% resistance to pure and reflected damage. Physical damage is unaffected. Spells that pierce immunity still apply their debuffs, but since 7.42 their magic damage is still reduced by the immunity's magic resistance. Prevents mana burn and drain unless the spell pierces. Does not stop True Sight or reveal.",
+  "sources_with_basic_dispel": [
+   "item_black_king_bar",
+   "elder_titan_astral_spirit (scepter)",
+   "huskar_life_break",
+   "juggernaut_blade_fury",
+   "life_stealer_rage",
+   "pangolier_gyroshell"
+  ],
+  "sources_without_dispel": [
+   "dawnbreaker_fire_wreath (shard)",
+   "chen_hand_of_god (scepter)",
+   "lion_mana_drain (shard)",
+   "omniknight_martyr/repel",
+   "pangolier_shield_crash/roll up",
+   "ringmaster talent"
+  ],
+  "counter_note": "Against BKB, prefer physical damage, abilities that pierce debuff immunity, and dispel-free control from ultimates that pierce."
+ },
+ "break": {
+  "rule": "Break disables hero passive abilities (procs, cooldowns, attack modifiers, auras' effects), NOT item passives or talents. Already-applied debuffs and existing stacks keep working. On-death passives (Reincarnation) are usually not disabled. Separate from silence (blocks ability casts) and mute (blocks item casts).",
+  "sources": [
+   "item_silver_edge",
+   "item_angels_demise (Khanda)",
+   "viper_viper_strike (pierces immunity)",
+   "hoodwink_decoy",
+   "hoodwink_sharpshooter",
+   "naga_siren_ensnare (scepter)",
+   "nyx_assassin_vendetta (shard)",
+   "phantom_assassin_fan_of_knives (scepter)",
+   "primal_beast_uproar (scepter)",
+   "shadow_demon_demonic_purge (scepter)",
+   "shadow_shaman_voodoo (talent)",
+   "doom_bringer_doom (talent)"
+  ],
+  "silence_vs_mute": "Silence blocks ability casts but not item casts; mute blocks item casts but not abilities; break blocks passives. Doom applies silence + mute."
+ },
+ "evasion": {
+  "rule": "Evasion makes attacks miss; sources stack diminishingly (Butterfly 30% + Blur stack multiplicatively). Blind (enemy debuff) stacks additively. True Strike negates all evasion and blind (not vs buildings). Accuracy is chance-based True Strike. Melee attacks miss 100% if the target is 350+ beyond range. Ranged attacks uphill miss 25%.",
+  "counters_true_strike_items": [
+   "item_monkey_king_bar (80% Pierce)",
+   "item_bloodthorn (Soul Rend: incoming accuracy on target)",
+   "item_silver_edge (Shadow Walk hit)",
+   "item_witch_blade",
+   "item_maelstrom / item_mjollnir (25% proc)"
+  ],
+  "evasion_sources": [
+   "item_butterfly",
+   "item_heavens_halberd",
+   "item_talisman_of_evasion",
+   "phantom_assassin_blur",
+   "windrunner_windrun (100%)",
+   "arc_warden_magnetic_field (100%)",
+   "naga_siren_eelskin",
+   "brewmaster storm stance"
+  ],
+  "blind_sources": [
+   "keeper_of_the_light_blinding_light",
+   "riki_smoke_screen",
+   "tinker_laser",
+   "broodmother_incapacitating_bite",
+   "troll_warlord_whirling_axes_melee",
+   "sand_king_sand_storm (facet)"
+  ]
+ }
+}
