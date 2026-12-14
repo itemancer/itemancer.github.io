@@ -102,3 +102,53 @@ def merge(role_rows, knowledge):
         m["rule_weight"] = max(m["rule_weight"], float(r["rule_weight"]))
         m["reason"] += [x for x in reasons if x not in m["reason"]]
     return [{**m, "reason": ", ".join(m["reason"])} for m in merged.values()]
+
+
+# Enemy items -> counter items, from each item's effects (Valve's text) and the Liquipedia lists.
+# Reasons are read as "<reason>: <enemy item>" on the page.
+ITEM_EFFECT_COUNTERS = {
+    "evasion": ("Evasion; true strike ignores it", ["monkey_king_bar", "bloodthorn"]),
+    "spell_immunity": ("Debuff immunity; physical damage and piercing stuns still land", ["abyssal_blade"]),
+    "block_spell": ("Blocks one spell; pop it with a cheap targeted item first", ["rod_of_atos", "orchid", "force_staff"]),
+    "spell_reflect": ("Reflects targeted spells; dispel it before casting", ["nullifier"]),
+    "physical_immunity": ("Ghost form; a dispel on them ends it", ["nullifier"]),
+    "lifesteal": ("Healing; Spirit Vessel or Skadi cuts it", ["spirit_vessel", "skadi"]),
+    "heal": ("Healing; Spirit Vessel or Skadi cuts it", ["spirit_vessel", "skadi"]),
+    "illusions": ("Illusions; area damage clears them", ["mjollnir", "shivas_guard"]),
+    "invisibility": ("Invisibility; detection reveals it", ["dust", "ward_sentry", "gem"]),
+}
+MIN_ENEMY_ITEM_COST = 1500   # the picker lists real threats, not components
+NOT_ENEMY_THREATS = {"spirit_vessel"}   # a counter item itself
+# Item text is stricter than ability text: "+health regen" stats are not healing, and items that
+# pierce evasion (Maelstrom, Mjollnir, MKB) mention it without giving it.
+ITEM_TEXT_CHECK = {
+    "heal": re.compile(r"\bheals?\b|\bhealing\b(?! reduction)|lifesteal|restores? (?:\w+ ){0,2}health"),
+    "lifesteal": re.compile(r"lifesteal"),
+}   # evasion: Butterfly's comes from its stats, with no text; only text that pierces evasion rules it out
+EVASION_PIERCING = re.compile(r"pierce|ignores evasion|cannot miss|true strike|accuracy")
+
+
+def item_counter_rows(kb, raw_items):
+    """enemy_item, item, weight, reason: one row per counter of each threatening enemy item."""
+    rows = []
+    for key, f in kb["items"].items():
+        short = key[5:] if key.startswith("item_") else key
+        if (short not in raw_items or short in NOT_ENEMY_THREATS or not f.get("purchasable")
+                or (f.get("cost") or 0) < MIN_ENEMY_ITEM_COST):
+            continue
+        text = (f.get("description") or "").lower()
+        name = raw_items[short].get("dname") or f.get("name") or short
+        seen = set()
+        for effect in f.get("effects") or []:
+            if effect not in ITEM_EFFECT_COUNTERS:
+                continue
+            if effect in ITEM_TEXT_CHECK and not ITEM_TEXT_CHECK[effect].search(text):
+                continue
+            if effect == "evasion" and EVASION_PIERCING.search(text):
+                continue
+            reason, counters_ = ITEM_EFFECT_COUNTERS[effect]
+            for c in counters_:
+                if c in raw_items and c != short and c not in seen:
+                    seen.add(c)
+                    rows.append({"enemy_item": name, "item": raw_items[c].get("dname") or c, "weight": 1.5, "reason": reason})
+    return sorted(rows, key=lambda r: (r["enemy_item"], r["item"]))

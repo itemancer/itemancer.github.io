@@ -19,12 +19,14 @@ function parseCSV(text) {
   return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
 }
 const pick = (s) => `${s.hero} (${s.pos})`;
-// Counter items for a draft: role rules for each enemy + 20 x positive counter_score from matches.
+// Counter items for a draft: rules for each enemy (abilities and roles) + items the enemies bought
+// (bought: item names, rules in T.itemRules) + 20 x positive counter_score from matches.
 // Returns the top 8 as [item, {pts, why: Map(reason -> Set(heroes)), data, conf: [row confidences]}]. Also used by the match review.
-function counterScores(hero, pos, allies, enemies, b, T = D) {   // T: tables with rules, vsEnemy, withAlly (the page's D by default)
+function counterScores(hero, pos, allies, enemies, b, T = D, bought = []) {   // T: tables with rules, vsEnemy, withAlly (the page's D by default)
   const score = new Map();
   const add = (item, pts, why) => { const s = score.get(item) || { pts: 0, why: new Map(), data: 0 }; s.pts += pts; if (why) { const [r, who] = why; (s.why.get(r) || s.why.set(r, new Set()).get(r)).add(who); } score.set(item, s); return s; };
   for (const e of enemies) for (const r of T.rules.get(pick(e)) || []) { const s = add(r.item, +r.rule_weight, null); for (const why of r.reason.split(/, (?=[A-Z])/)) (s.why.get(why) || s.why.set(why, new Set()).get(why)).add(e.hero); }
+  for (const n of bought) for (const r of (T.itemRules && T.itemRules.get(n)) || []) add(r.item, +r.weight, [r.reason, n]);
   if (b) for (const [list, table] of [[enemies, T.vsEnemy], [allies, T.withAlly]]) for (const s of list) {
     for (const r of table.get(`${hero}|${pos}|${pick(s)}`) || table.get(`${hero}|${pos}|${s.hero} (any)`) || []) {
       const v = +r.counter_score;

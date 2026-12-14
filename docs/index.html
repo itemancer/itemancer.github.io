@@ -142,6 +142,8 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 .dlg-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .dlg-top input{flex:1 1 220px;height:40px;border-radius:8px;border:1px solid var(--line2);background:#0f151b;color:var(--text);font:inherit;padding:0 12px}
 .chip{height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:#182028;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+.bought{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 10px}.bought select{height:30px;border-radius:8px;border:1px solid var(--line2);background:#182028;color:var(--text);font:inherit;font-size:12px;padding:0 6px}
+.bought .chip{height:28px;padding:0 8px;display:inline-flex;align-items:center;gap:4px}.bought .chip img{width:20px;height:15px;border-radius:2px}
 .chip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2);background:#3a2c14}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;overflow:auto;max-height:62vh}
 .hcell{border:1px solid var(--line2);background:#182028;border-radius:8px;padding:4px;cursor:pointer;color:var(--text);font:inherit;font-size:11px;display:flex;flex-direction:column;gap:4px;align-items:center}
@@ -244,8 +246,9 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
     </section>
     <section class="card">
       <h2>Counters for this draft<span class="pill cpill" id="confCounters" hidden></span></h2>
+      <div class="bought"><select id="boughtAdd" aria-label="Item an enemy bought"><option value="">+ Enemy bought…</option></select><span id="boughtChips"></span></div>
       <table><thead><tr><th>Item</th><th>Why</th><th style="text-align:right">Score</th></tr></thead><tbody id="counters"></tbody></table>
-      <p class="muted" style="font-size:12px;margin:10px 0 0">Score = enemy role rules + extra win rate seen with this item against these picks.</p>
+      <p class="muted" style="font-size:12px;margin:10px 0 0">Score = what the enemy heroes' abilities and roles call for + the enemy items you marked + extra win rate seen with this item against these picks.</p>
     </section>
   </div>
 
@@ -327,7 +330,7 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
   <div class="hgrid" id="pickGrid"></div>
 </dialog>
 
-<script src="shared.js?v=5"></script>
+<script src="shared.js?v=6"></script>
 <script>
 const DATA = 'https://raw.githubusercontent.com/itemancer/itemancer.github.io/data/out/';
 const CONST = 'https://raw.githubusercontent.com/odota/dotaconstants/master/build/';
@@ -584,8 +587,8 @@ function renderAll() {
   $('kDraftN').textContent = logit === null ? '' : `${known} of ${allies.length + enemies.length} pairings have data`;
 
   // Counters: role rules for each enemy + data from matches with these picks
-  const top = counterScores(hero, pos, allies, enemies, b);
-  { const rows = top.flatMap(([, s]) => s.conf || []); setConf('confCounters', top.length ? (rows.length ? weakest(rows) : 'Role rules') : null); }
+  const top = counterScores(hero, pos, allies, enemies, b, D, state.bought || []);
+  { const rows = top.flatMap(([, s]) => s.conf || []); setConf('confCounters', top.length ? (rows.length ? weakest(rows) : 'Game rules') : null); }
   $('counters').innerHTML = top.length ? top.map(([item, s]) => {
     const why = [...s.why].sort((a, b) => b[1].size - a[1].size).map(([r, who]) => `${r}: ${[...who].join(', ')}`);
     if (s.data > 0) why.push(`wins ${pct(s.data)} more often in these matchups`);
@@ -655,9 +658,12 @@ function renderAll() {
 
 async function load() {
   readHash();
-  const [heroPos, run, heroes, items, abilityIcons] = await Promise.all([
-    csv('hero_pos'), json(DATA + 'last_run.json'), json(CONST + 'heroes.json'), json(CONST + 'items.json'), json(DATA + 'ability_icons.json')
+  const [heroPos, run, heroes, items, abilityIcons, itemCounters] = await Promise.all([
+    csv('hero_pos'), json(DATA + 'last_run.json'), json(CONST + 'heroes.json'), json(CONST + 'items.json'), json(DATA + 'ability_icons.json'),
+    csv('item_counters').catch(() => [])
   ]);
+  D.itemRules = index(itemCounters, (r) => r.enemy_item);
+  $('boughtAdd').insertAdjacentHTML('beforeend', [...D.itemRules.keys()].sort().map((n) => `<option>${esc(n)}</option>`).join(''));
   D.abilityIcons = abilityIcons || {};
   D.heroNames = [...new Set(heroPos.map((r) => r.hero))].sort();
   D.posShare = {}; for (const r of heroPos) (D.posShare[r.hero] ??= {})[r.pos] = +r.position_share;
@@ -672,6 +678,18 @@ async function load() {
   renderSlots();
   if (state.rank) await setRank(state.rank); else await refresh();
 }
+// "Enemy bought": items the enemies have; their counters join the counters table (shared.js counterScores)
+function renderBought() {
+  $('boughtChips').innerHTML = (state.bought || []).map((n) => `<button class="chip" data-bought="${esc(n)}" title="Remove">${itemImg(n) ? `<img src="${itemImg(n)}" alt="">` : ''}${esc(n)} ✕</button>`).join('');
+}
+$('boughtAdd').addEventListener('change', (ev) => {
+  const n = ev.target.value; ev.target.value = '';
+  if (n && !(state.bought ||= []).includes(n)) { state.bought.push(n); renderBought(); refresh(); }
+});
+document.addEventListener('click', (ev) => {
+  const c = ev.target.closest('[data-bought]');
+  if (c) { state.bought = state.bought.filter((n) => n !== c.dataset.bought); renderBought(); refresh(); }
+});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 load().catch((e) => { $('status').textContent = 'Could not load the data. Refresh to try again. (' + e.message + ')'; });
 </script>

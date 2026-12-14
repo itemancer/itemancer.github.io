@@ -323,6 +323,10 @@ def main():
             merged = counters.merge(tables["rule_counters"], knowledge_counters)
             write_csv(os.path.join(out_dir, "rule_counters.csv"), merged)
             knowledge_info["knowledge_counter_rows"] = len(knowledge_counters)
+        item_counters = counters.item_counter_rows(kb, raw_constants["items"])   # the "Enemy bought" picker
+        if item_counters:
+            write_csv(os.path.join(out_dir, "item_counters.csv"), item_counters)
+            knowledge_info["item_counter_rows"] = len(item_counters)
     except Exception as err:   # noqa: BLE001 - never lose the rest of the run for this
         print(f"  knowledge skipped: {str(err)[:200]}")
         knowledge_info = {"knowledge_error": str(err)[:200]}

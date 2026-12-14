@@ -218,3 +218,14 @@ test('unparsed match: cheap items (maybe sold) and upgraded items are not called
   }
   assert.fail('no player in the unparsed match fits this test');
 });
+
+test('counters: items the enemies bought add their counters with the item as the reason', () => {
+  const S = require('../../docs/shared.js');
+  const T = { rules: new Map(), vsEnemy: new Map(), withAlly: new Map(),
+    itemRules: S.index([{ enemy_item: 'Butterfly', item: 'Monkey King Bar', weight: '1.5', reason: 'Evasion; true strike ignores it' }], (r) => r.enemy_item) };
+  const [[item, s]] = S.counterScores('Lion', '4', [], [], null, T, ['Butterfly']);
+  assert.equal(item, 'Monkey King Bar');
+  assert.equal(s.pts, 1.5);
+  assert.deepEqual([...s.why.get('Evasion; true strike ignores it')], ['Butterfly']);
+  assert.equal(S.counterScores('Lion', '4', [], [], null, T).length, 0);   // nothing marked: no rows
+});

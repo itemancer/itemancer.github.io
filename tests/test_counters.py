@@ -56,6 +56,29 @@ class CountersTests(unittest.TestCase):
         self.assertNotIn("Ghost", m)                                                   # only a replaced reason: dropped
 
 
+class ItemCountersTests(unittest.TestCase):
+    RAW = {k: {"dname": n} for k, n in [("butterfly", "Butterfly"), ("mjollnir", "Mjollnir"), ("monkey_king_bar", "Monkey King Bar"),
+                                         ("bloodthorn", "Bloodthorn"), ("heart", "Heart of Tarrasque"), ("satanic", "Satanic"),
+                                         ("spirit_vessel", "Spirit Vessel"), ("skadi", "Eye of Skadi"), ("branches", "Iron Branch")]}
+
+    def test_rules(self):
+        kb = {"items": {
+            "item_butterfly": {"purchasable": True, "cost": 5000, "effects": ["evasion"], "description": ""},
+            "item_mjollnir": {"purchasable": True, "cost": 5500, "effects": ["evasion"], "description": "chain lightning pierces evasion"},
+            "item_heart": {"purchasable": True, "cost": 5000, "effects": ["heal"], "description": "your health regeneration is increased"},
+            "item_satanic": {"purchasable": True, "cost": 5050, "effects": ["lifesteal", "heal"], "description": "lifesteal heals you"},
+            "item_spirit_vessel": {"purchasable": True, "cost": 2800, "effects": ["heal"], "description": "heals allies"},
+            "item_branches": {"purchasable": True, "cost": 50, "effects": ["heal"], "description": "heals"}}}
+        rows = C.item_counter_rows(kb, self.RAW)
+        by = {}
+        for r in rows:
+            by.setdefault(r["enemy_item"], []).append(r["item"])
+        self.assertEqual(by["Butterfly"], ["Bloodthorn", "Monkey King Bar"])   # stat evasion, no text
+        self.assertEqual(by["Satanic"], ["Eye of Skadi", "Spirit Vessel"])     # one row per counter
+        for name in ("Mjollnir", "Heart of Tarrasque", "Spirit Vessel", "Iron Branch"):
+            self.assertNotIn(name, by)                                         # pierces / regen stat / a counter / cheap
+
+
 class HealPatternTests(unittest.TestCase):
     def test_health_is_not_healing(self):
         rx = re.compile(K.EFFECTS["heal"])
