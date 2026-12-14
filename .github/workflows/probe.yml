@@ -1,0 +1,41 @@
+name: STRATZ schema probe (temporary)
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: List heroStats fields and a sample
+        env:
+          STRATZ_TOKEN: ${{ secrets.STRATZ_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import sys, json, gzip, subprocess
+          sys.path.insert(0, "extractor")
+          import sources
+          for t in ["MatchStatsPickBanType", "MatchLaneType"]:
+              try:
+                  d = sources.stratz('{ __type(name: "%s") { fields { name } enumValues { name } } }' % t)
+                  print("TYPE", t, json.dumps(d["__type"])[:600])
+              except Exception as e:
+                  print("TYPE error", t, str(e)[:200])
+          subprocess.run(["git", "fetch", "-q", "origin", "data"], check=True)
+          raw = subprocess.run(["git", "show", "origin/data:state/guide_matches.json.gz"], capture_output=True, check=True).stdout
+          ids = [int(k) for k in list(json.loads(gzip.decompress(raw)))[:10]]
+          q = '{ matches(ids: [%s]) { id durationSeconds firstBloodTime topLaneOutcome midLaneOutcome bottomLaneOutcome averageRank gameMode lobbyType pickBans { isPick heroId order isRadiant bannedHeroId playerIndex } } }' % ",".join(map(str, ids))
+          try:
+              ms = sources.stratz(q)["matches"]
+              print("SAMPLE", len(ms), json.dumps(ms[:2])[:1500])
+          except Exception as e:
+              print("SAMPLE error", str(e)[:500])
+          PY
