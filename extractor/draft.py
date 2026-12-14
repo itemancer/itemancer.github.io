@@ -23,10 +23,11 @@ import re
 from collections import defaultdict
 
 import build
+from match_details import DETAIL_FIELDS
 
 # matchPlayer = the guide hero's own player: its skill and talent order.
 GUIDE_FIELDS = ("guides { heroId matchPlayer { abilities { abilityId } } "
-                "match { id startDateTime players { heroId position isRadiant "
+                "match { id startDateTime " + DETAIL_FIELDS + " players { heroId position isRadiant "
                 "isVictory item0Id item1Id item2Id item3Id item4Id item5Id neutral0Id } } }")
 GUIDE_FIELDS_NO_NEUTRAL = GUIDE_FIELDS.replace(" neutral0Id", "")   # fallback if STRATZ refuses the field
 MIN_GAMES = 30            # games with the item in that pairing before a row is shown

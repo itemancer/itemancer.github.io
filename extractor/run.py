@@ -26,6 +26,7 @@ import build  # noqa: E402
 import draft  # noqa: E402
 import enchant  # noqa: E402
 import knowledge  # noqa: E402
+import match_details  # noqa: E402
 import hero_files  # noqa: E402
 import rules  # noqa: E402
 import sources  # noqa: E402
@@ -166,6 +167,7 @@ def main():
     state_dir = env("STATE_DIR", os.path.join("data", "state"))
     collect_guides = env("GUIDES", "1") != "0"
     matches = draft.load_matches(state_dir) if collect_guides else {}
+    details = match_details.load(state_dir) if collect_guides else {}
     stored_before, guide_failed = len(matches), 0
 
     print("Loading names (dotaconstants)...")
@@ -227,7 +229,9 @@ def main():
             for query, plain in zip(draft.guide_queries(hero, positions), draft.guide_queries(hero, positions, neutral=False)):
                 time.sleep(wait)
                 try:
-                    draft.merge(matches, draft.parse_guides(sources.stratz_or_fallback(query, plain)["heroStats"]))
+                    answer = sources.stratz_or_fallback(query, plain)["heroStats"]
+                    draft.merge(matches, draft.parse_guides(answer))
+                    match_details.from_guides(answer, details)
                 except RuntimeError as err:
                     guide_failed += 1
                     print(f"  guides for hero {hero} failed: {str(err)[:120]}")
@@ -252,6 +256,7 @@ def main():
     if collect_guides:
         matches = draft.prune(matches, int(time.time()), const.current_patch_start)
         draft.save_matches(matches, state_dir)
+        match_details.save(match_details.prune(details, matches), state_dir)   # backfill runs in collect_matches.py
         tables["item_vs_enemy"], tables["item_with_ally"] = draft.draft_rows(matches, const)
         tables["talent_vs_draft"], tables["skill_vs_draft"], tables["skill_order"] = draft.choice_rows(matches, const)
         tables["picks"] = draft.pick_list(matches, const)

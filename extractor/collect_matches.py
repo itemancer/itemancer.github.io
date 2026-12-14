@@ -17,6 +17,7 @@ import build  # noqa: E402
 import draft  # noqa: E402
 import enchant  # noqa: E402
 import hero_files  # noqa: E402
+import match_details  # noqa: E402
 import run  # noqa: E402
 import sources  # noqa: E402
 
@@ -30,6 +31,7 @@ def main():
     const = build.Constants(sources.load_constants())
     hero_pos = build.hero_pos_rows(sources.stratz(run.stats_query())["heroStats"]["stats"], const)
     matches = draft.load_matches(state_dir)
+    details = match_details.load(state_dir)
     before, failed = len(matches), 0
     for hero in sorted({r["hero_id"] for r in hero_pos}):
         positions = [r["pos"] for r in hero_pos if r["hero_id"] == hero
@@ -38,13 +40,20 @@ def main():
         for query, plain in queries:
             time.sleep(wait)
             try:
-                draft.merge(matches, draft.parse_guides(sources.stratz_or_fallback(query, plain)["heroStats"]))
+                answer = sources.stratz_or_fallback(query, plain)["heroStats"]
+                draft.merge(matches, draft.parse_guides(answer))
+                match_details.from_guides(answer, details)
             except RuntimeError as err:
                 failed += 1
                 print(f"  guides for hero {hero} failed: {str(err)[:120]}")
 
     matches = draft.prune(matches, int(time.time()), const.current_patch_start)
     draft.save_matches(matches, state_dir)
+    # Game length, lane results, pick/ban order for older matches (backfill, newest first)
+    details = match_details.prune(details, matches)
+    details_added, details_failed = match_details.collect(
+        matches, details, sources.stratz, time.sleep, wait, int(env("DETAIL_REQUESTS", match_details.REQUESTS_PER_RUN)))
+    match_details.save(details, state_dir)
     os.makedirs(out_dir, exist_ok=True)
     vs_enemy, with_ally = draft.draft_rows(matches, const)
     run.write_csv(os.path.join(out_dir, "item_vs_enemy.csv"), vs_enemy)
@@ -69,10 +78,13 @@ def main():
     report = json.load(open(report_path, encoding="utf-8")) if os.path.exists(report_path) else {}
     report.update({"enchant_matches_stored": len(enchants), "enchant_matches_new": enchant_new,
                    "guide_matches_stored": len(matches), "guide_matches_new": max(len(matches) - before, 0),
-                   "guide_heroes_failed": failed, "matches_collected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+                   "guide_heroes_failed": failed, "match_details_stored": len(details),
+                   "match_details_missing": len(match_details.missing(matches, details)),
+                   "match_details_added": details_added, "match_details_failed": details_failed, "matches_collected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
     with open(report_path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
-    print(json.dumps({k: report[k] for k in ("guide_matches_stored", "guide_matches_new", "guide_heroes_failed")}))
+    print(json.dumps({k: report[k] for k in ("guide_matches_stored", "guide_matches_new", "guide_heroes_failed",
+                                               "match_details_stored", "match_details_missing", "match_details_added")}))
 
 
 if __name__ == "__main__":
