@@ -1,0 +1,44 @@
+name: STRATZ schema probe (temporary)
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: List heroStats fields and a sample
+        env:
+          STRATZ_TOKEN: ${{ secrets.STRATZ_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import sys, json
+          sys.path.insert(0, "extractor")
+          import sources
+          d = sources.stratz('{ __type(name: "HeroStatsQuery") { fields { name args { name type { name kind ofType { name } } } type { name kind ofType { name ofType { name } } } } } }')
+          for f in d["__type"]["fields"]:
+              if "item" in f["name"].lower() or "purchase" in f["name"].lower():
+                  t = f["type"]; tn = t.get("name") or (t.get("ofType") or {}).get("name") or ((t.get("ofType") or {}).get("ofType") or {}).get("name")
+                  print("SAMPLE field", f["name"], tn, [a["name"] for a in f["args"]])
+                  try:
+                      fd = sources.stratz('{ __type(name: "%s") { fields { name } } }' % tn)
+                      print("SAMPLE type", tn, [x["name"] for x in fd["__type"]["fields"]])
+                  except Exception as e:
+                      print("SAMPLE type error", tn, str(e)[:150])
+          for q in ['{ heroStats { itemFullPurchase(heroId: 1, positionIds: [POSITION_1]) { itemId time matchCount winCount } } }',
+                    '{ heroStats { itemFullPurchase(heroId: 1) { itemId time matchCount winCount } } }']:
+              try:
+                  r = sources.stratz(q)["heroStats"]["itemFullPurchase"]
+                  bf = [x for x in r if x["itemId"] == 1]   # Blink? first rows of any item
+                  print("SAMPLE ifp", len(r), json.dumps(r[:12])[:900])
+              except Exception as e:
+                  print("SAMPLE ifp error", str(e)[:300])
+          PY
