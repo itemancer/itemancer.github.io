@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(__file__))
 
 import build  # noqa: E402
+import counters  # noqa: E402
 import draft  # noqa: E402
 import enchant  # noqa: E402
 import knowledge  # noqa: E402
@@ -316,6 +317,12 @@ def main():
                           "patch_notes_unmatched": len(kb.get("patch", {}).get("other", []))}
         if fails:
             print("  knowledge checks failed: " + "; ".join(fails))
+        # Counter items with specific reasons from the hero's real abilities, merged into the role rules
+        knowledge_counters = counters.knowledge_rows(kb, raw_constants["heroes"], raw_constants["items"])
+        if knowledge_counters:
+            merged = counters.merge(tables["rule_counters"], knowledge_counters)
+            write_csv(os.path.join(out_dir, "rule_counters.csv"), merged)
+            knowledge_info["knowledge_counter_rows"] = len(knowledge_counters)
     except Exception as err:   # noqa: BLE001 - never lose the rest of the run for this
         print(f"  knowledge skipped: {str(err)[:200]}")
         knowledge_info = {"knowledge_error": str(err)[:200]}

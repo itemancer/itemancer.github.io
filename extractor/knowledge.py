@@ -190,7 +190,7 @@ EFFECTS = {
     "spell_immunity": r"spell immun|debuff immun|magic immun|negative effects? from enemy spells has no effect|immune to (?:magic|spells|enemy spells)",
     "physical_immunity": r"immune to physical|\bethereal",
     "invisibility": r"\binvisib",
-    "heal": r"\bheal|restores? (?:\w+ ){0,2}health",
+    "heal": r"(?<!or )(?<!from )\bheal(?:s|ed|ing)?\b(?! reduction| the spire)|restores? (?:\w+ ){0,2}(?:health|life)|health regen(?:eration)?\b",   # "\bheal" alone matched "health"
     "lifesteal": r"lifesteal|life steal",
     "evasion": r"(?<!through )\bevasion|\bevade",
     "true_strike": r"true strike|cannot miss|can't miss|never miss|pierce through evasion",
