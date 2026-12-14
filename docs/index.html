@@ -277,24 +277,29 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
   <section id="liveView" class="view" hidden aria-label="Live game">
     <div class="card" id="lvPair">
       <h2>Live game from your PC</h2>
-      <p class="muted" style="margin:-6px 0 14px;font-size:13px">Connect once and your game shows here. Next items and spoken tips appear on <b>Draft builds</b>, updated every 15 seconds, for the whole game. Nothing to install.</p>
+      <p class="muted" style="margin:-6px 0 14px;font-size:13px">Connect once and your game shows here. Next items and spoken tips appear on <b>Draft builds</b>, updated every 15 seconds, for the whole game.</p>
       <p style="margin:0 0 8px;font-size:15px"><b>1. Set up Dota on your PC</b> <span class="muted" style="font-size:13px">once, about 2 minutes</span></p>
+      <p style="margin:0 0 6px;font-size:14px"><b>Windows:</b> get the free PC helper. It sets Dota up for you, with no files to copy.</p>
+      <a class="chip" href="https://apps.microsoft.com/detail/9NLFTQNZGB4B" target="_blank" rel="noopener" aria-pressed="true" style="display:inline-flex;align-items:center;text-decoration:none">Get the helper (Microsoft Store)</a>
+      <ol class="muted" style="font-size:13px;margin:10px 0 0;padding-left:20px">
+        <li>Start the helper. It shows your pairing code and a QR code.</li>
+        <li><b>Fully restart Dota:</b> exit the game completely (not just leave the match), then start it again.</li>
+        <li>Helper details on that PC: <a href="http://127.0.0.1:3713/" target="_blank" rel="noopener">status page</a> (pairing code, Dota check, Stop helper).</li>
+      </ol>
+      <details style="margin-top:12px"><summary style="cursor:pointer;font-size:14px">No helper? Set up by hand (Mac, Linux, or no install)</summary>
+      <p class="muted" style="margin:10px 0 8px;font-size:13px">Use the helper or this file, not both.</p>
       <button class="chip" id="lvCfgBtn" aria-pressed="true">Get the config file</button>
       <ol id="lvCfgSteps" class="muted" style="overflow-wrap:anywhere;font-size:13px;margin:10px 0 0;padding-left:20px">
         <li>Put the downloaded file <code>gamestate_integration_itemancer.cfg</code> in this folder: <b><code>...\steamapps\common\dota 2 beta\game\dota\cfg\gamestate_integration</code></b>. To open it: Steam → right-click Dota 2 → Manage → Browse local files → <code>game</code> → <code>dota</code> → <code>cfg</code>. Make the <code>gamestate_integration</code> folder if it is not there.</li>
         <li><b>Fully restart Dota:</b> exit the game completely (not just leave the match), then start it again. Dota reads the file only when it starts. <span id="lvCfgCodeLine" hidden>Your code is <b id="lvCfgCode"></b>: this page is already connected.</span></li>
         <li>Keep the file to yourself: it holds the key for your code. Getting a new file makes a new code.</li>
       </ol>
-      <p class="muted" style="margin:8px 0 0;font-size:13px">Nothing showing up? See the <a href="faq.html">FAQ</a>.</p>
-      <p style="margin:18px 0 8px;font-size:15px"><b>2. Connect your phone</b> <span class="muted" style="font-size:13px">or any other browser: open this site and type the code from step 1</span></p>
+      </details>
+      <p class="muted" style="margin:10px 0 0;font-size:13px">Nothing showing up? See the <a href="faq.html">FAQ</a>.</p>
+      <p style="margin:18px 0 8px;font-size:15px"><b>2. Connect your phone</b> <span class="muted" style="font-size:13px">or any other browser: open this site and type the code from the helper (or from the config file)</span></p>
       <form id="lvForm" class="rvform"><input id="lvCode" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="Pairing code, e.g. ABCD2345" aria-label="Pairing code"><button class="chip" aria-pressed="true">Connect</button></form>
       <div id="lvQrBox" hidden style="margin:12px 0 0"><p class="muted" style="margin:0 0 6px;font-size:13px">Or scan this with your phone camera to open it already connected:</p><div id="lvQr" style="background:#fff;padding:8px;display:inline-block;border-radius:6px"></div></div>
       <p id="lvMsg" class="muted" role="status" style="margin:10px 0 0;font-size:13px"></p>
-      <details style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)">
-        <summary style="cursor:pointer;font-size:14px">Prefer an app? Use the PC helper (Windows) instead</summary>
-        <p class="muted" style="margin:10px 0 0;font-size:13px">The helper sets Dota up for you and shows a pairing code and a QR code to scan with your phone. Use it instead of the config file, not both.</p>
-        <p class="muted" style="margin:8px 0 0;font-size:13px">Get the helper (Windows): <a href="https://apps.microsoft.com/detail/9NLFTQNZGB4B" target="_blank" rel="noopener">Microsoft Store</a> · run the helper, then fully restart Dota (exit the game completely and start it again). On the PC running it: <a href="http://127.0.0.1:3713/" target="_blank" rel="noopener">helper status page</a> (pairing code, Dota check, Stop helper).</p>
-      </details>
     </div>
     <div id="lvGame"></div>
   </section>

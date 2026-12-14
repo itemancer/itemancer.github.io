@@ -8,6 +8,14 @@
 
 <h2>Live game setup</h2>
 <details open><summary>My game does not show up on the Live tab</summary>
+<p><b>With the PC helper (Windows):</b></p>
+<ol>
+<li>Make sure the helper is running, then open its <a href="http://127.0.0.1:3713/">status page</a> on that PC. It should say it found Dota.</li>
+<li><b>Fully restart Dota:</b> exit the game completely, then start it again, and start a match or a bot game.</li>
+<li>Check the code on the Live tab matches the code the helper shows.</li>
+<li>Remove any <code>gamestate_integration_itemancer.cfg</code> file you added by hand: the helper's own file is enough.</li>
+</ol>
+<p><b>With the config file:</b></p>
 <ol>
 <li>Check the file is in the right folder: <b><code>...\steamapps\common\dota 2 beta\game\dota\cfg\gamestate_integration</code></b>. Its name must end in <code>.cfg</code>, not <code>.cfg.txt</code>.</li>
 <li><b>Fully restart Dota:</b> exit the game completely, then start it again. Leaving a match is not enough: Dota reads the file only when it starts.</li>
@@ -21,8 +29,8 @@
 <details><summary>Where is the Dota folder?</summary>
 <p>In Steam: right-click Dota 2 → Manage → Browse local files. That opens <code>dota 2 beta</code>; go to <code>game</code> → <code>dota</code> → <code>cfg</code>. Make the <code>gamestate_integration</code> folder if it is not there.</p>
 </details>
-<details><summary>Config file or PC helper: which one?</summary>
-<p>Use one, not both. The config file needs nothing installed. The Windows helper puts the file in place for you and shows a pairing code and a QR code on your PC. Get it from the <a href="https://apps.microsoft.com/detail/9NLFTQNZGB4B" target="_blank" rel="noopener">Microsoft Store</a>.</p>
+<details><summary>PC helper or config file: which one?</summary>
+<p>On Windows, use the helper from the <a href="https://apps.microsoft.com/detail/9NLFTQNZGB4B" target="_blank" rel="noopener">Microsoft Store</a>: it puts its own file in Dota's folder and shows a pairing code and a QR code, so there is nothing to copy. On Mac or Linux, or if you'd rather not install anything, use the config file from the Live tab. Use one, not both: with both, Dota sends every update twice, to two codes.</p>
 </details>
 <details><summary>Is this allowed? Can I get banned?</summary>
 <p>It uses Game State Integration, a feature Valve built into Dota for tools like this. Dota sends the data out by itself; nothing reads game memory or changes game files, and nothing clicks or types for you. The only change is the config file you add.</p>
