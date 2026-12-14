@@ -52,8 +52,9 @@ def parse(m):
 
 
 def missing(matches, details):
-    """Stored match ids without details, newest first."""
-    return sorted((k for k in matches if k not in details), key=lambda k: -matches[k].get("t", 0))
+    """Stored match ids without details, newest first, as text. draft.load_matches keys
+    matches by number; details are keyed by text (JSON keys), so compare as text."""
+    return [str(k) for k in sorted((k for k in matches if str(k) not in details), key=lambda k: -matches[k].get("t", 0))]
 
 
 def collect(matches, details, stratz, sleep, wait, requests=REQUESTS_PER_RUN):
@@ -61,7 +62,7 @@ def collect(matches, details, stratz, sleep, wait, requests=REQUESTS_PER_RUN):
     todo, added, failed = missing(matches, details), 0, 0
     for start in range(0, min(len(todo), requests * BATCH), BATCH):
         ids = todo[start:start + BATCH]
-        sleep(wait)
+        sleep(wait * 2)   # each request is 10 lookups: go slower than the guide requests
         try:
             got = {str(m["id"]): parse(m) for m in stratz(query(ids)).values() if m and m.get("id")}
         except RuntimeError as err:
@@ -77,8 +78,9 @@ def collect(matches, details, stratz, sleep, wait, requests=REQUESTS_PER_RUN):
 
 
 def prune(details, matches):
-    """Keep details only for matches that are still stored."""
-    return {k: v for k, v in details.items() if k in matches}
+    """Keep details only for matches that are still stored (ids compared as text)."""
+    kept = {str(k) for k in matches}
+    return {k: v for k, v in details.items() if k in kept}
 
 
 def load(state_dir):

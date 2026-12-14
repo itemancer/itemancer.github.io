@@ -52,6 +52,16 @@ class MatchDetailsTests(unittest.TestCase):
         added, failed = M.collect({str(i): {"t": i} for i in range(100)}, {}, stratz, lambda s: None, 0)
         self.assertEqual((added, failed), (0, 3))
 
+    def test_number_keys_like_the_real_store(self):
+        matches = {7: {"t": 2}, 8: {"t": 1}}            # draft.load_matches keys by number
+        details = {}
+        M.from_guides({"g4": [{"guides": [{"match": MATCH}]}]}, details)
+        details = M.prune(details, matches)
+        self.assertIn("7", details)                       # kept: was dropped before the fix
+        self.assertEqual(M.missing(matches, details), ["8"])
+        M.collect(matches, details, lambda q: {"m0": {**MATCH, "id": 8}}, lambda s: None, 0)
+        self.assertEqual(details["8"]["d"], 1809)         # found: was marked {"x": 1} before the fix
+
     def test_save_load_prune(self):
         with tempfile.TemporaryDirectory() as d:
             M.save({"1": {"d": 1}, "2": {"d": 2}}, d)
