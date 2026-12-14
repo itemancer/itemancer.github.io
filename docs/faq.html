@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ – Itemancer</title><link rel="icon" href="icon-192.png">
+<style>body{font:16px/1.55 system-ui,sans-serif;background:#0e1217;color:#e6e9ec;max-width:720px;margin:32px auto;padding:0 18px}h1{font-size:24px}h2{font-size:18px;margin-top:28px}a{color:#f2a541}code{background:#1b232c;padding:1px 5px;border-radius:4px}details{border-top:1px solid #26303a;padding:10px 0}summary{cursor:pointer;font-weight:600}details p,details ul,details ol{margin:8px 0 0}</style></head>
+<body>
+<p><a href="./">← Back to Itemancer</a></p>
+<h1>FAQ</h1>
+
+<h2>Live game setup</h2>
+<details open><summary>My game does not show up on the Live tab</summary>
+<ol>
+<li>Check the file is in the right folder: <b><code>...\steamapps\common\dota 2 beta\game\dota\cfg\gamestate_integration</code></b>. Its name must end in <code>.cfg</code>, not <code>.cfg.txt</code>.</li>
+<li><b>Fully restart Dota:</b> exit the game completely, then start it again. Leaving a match is not enough: Dota reads the file only when it starts.</li>
+<li>Start a match or a bot game. Dota sends data once you are in a game.</li>
+<li>Check the code on the Live tab matches the code you got with the file. Getting a new file makes a new code.</li>
+</ol>
+</details>
+<details><summary>Do I need a launch option such as -gamestateintegration?</summary>
+<p>No. The config file in the right folder is enough, once Dota has been fully restarted.</p>
+</details>
+<details><summary>Where is the Dota folder?</summary>
+<p>In Steam: right-click Dota 2 → Manage → Browse local files. That opens <code>dota 2 beta</code>; go to <code>game</code> → <code>dota</code> → <code>cfg</code>. Make the <code>gamestate_integration</code> folder if it is not there.</p>
+</details>
+<details><summary>Config file or PC helper: which one?</summary>
+<p>Use one, not both. The config file needs nothing installed. The Windows helper puts the file in place for you and shows a pairing code and a QR code on your PC. Get it from the <a href="https://apps.microsoft.com/detail/9NLFTQNZGB4B" target="_blank" rel="noopener">Microsoft Store</a>.</p>
+</details>
+<details><summary>Is this allowed? Can I get banned?</summary>
+<p>It uses Game State Integration, a feature Valve built into Dota for tools like this. Dota sends the data out by itself; nothing reads game memory or changes game files, and nothing clicks or types for you. The only change is the config file you add.</p>
+</details>
+<details><summary>How often does it update?</summary>
+<p>About every 15 seconds during a game. After 5 minutes with no update, the game is shown as over.</p>
+</details>
+<details><summary>Should I keep my config file private?</summary>
+<p>Yes. It holds the key for your pairing code. If you shared it, get a new file: that makes a new code and the old one stops getting your games.</p>
+</details>
+
+<h2>Builds and data</h2>
+<details><summary>Where do the builds come from?</summary>
+<p>Public match statistics from <a href="https://stratz.com" target="_blank" rel="noopener">STRATZ</a> for the current patch, refreshed every 6 hours. Recent full matches are added every 2 hours. Game rules come from Valve's own game files, and some mechanics notes from <a href="https://liquipedia.net/dota2/" target="_blank" rel="noopener">Liquipedia</a> (CC-BY-SA).</p>
+</details>
+<details><summary>What do the counter items and their reasons mean?</summary>
+<p>Each enemy's abilities point to items that answer them, for example "Hex: Linken's blocks it". Items you mark under "Enemy bought" add their own answers, for example Butterfly → Monkey King Bar. Where there are enough matches, the extra win rate seen with the item against those heroes is added.</p>
+</details>
+<details><summary>Why does a match review not load?</summary>
+<p>Match data comes from OpenDota, so the match must be public and OpenDota must have it. Very recent matches can take a few minutes to appear.</p>
+</details>
+
+<h2>Other</h2>
+<details><summary>Does it cost anything? Is there an account?</summary>
+<p>It is free, with no account, no ads and no analytics. See <a href="privacy.html">Privacy</a> for what is stored.</p>
+</details>
+<details><summary>I found a bug or have an idea</summary>
+<p>Open an issue at <a href="https://github.com/itemancer/itemancer.github.io/issues">github.com/itemancer/itemancer.github.io/issues</a>. Not affiliated with Valve.</p>
+</details>
+</body></html>

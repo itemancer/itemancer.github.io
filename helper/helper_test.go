@@ -252,7 +252,7 @@ func TestActionsNeedThePageToken(t *testing.T) {
 	}
 }
 
-func TestStatusPageShowsCodeAndLaunchOptionHint(t *testing.T) {
+func TestStatusPageShowsCodeAndRestartHint(t *testing.T) {
 	h, _, _ := testHelper(t)
 	get := func() string {
 		req := httptest.NewRequest(http.MethodGet, "/", nil)
@@ -262,8 +262,8 @@ func TestStatusPageShowsCodeAndLaunchOptionHint(t *testing.T) {
 		return w.Body.String()
 	}
 	first := get()
-	if !strings.Contains(first, "-gamestateintegration") {
-		t.Fatal("no launch option hint before any update")
+	if !strings.Contains(first, "Fully restart Dota") || strings.Contains(first, "-gamestateintegration") {
+		t.Fatal("no restart hint before any update, or the old launch option step is back")
 	}
 	if !strings.Contains(first, `href="`+siteURL+`" target="_blank"`) {
 		t.Fatal("no Open Itemancer link before pairing")

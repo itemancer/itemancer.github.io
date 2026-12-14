@@ -2,7 +2,7 @@ package main
 
 // Writes and removes Dota's GSI config file. Dota reads every
 // game/dota/cfg/gamestate_integration/gamestate_integration_*.cfg at start-up
-// (only with the -gamestateintegration launch option) and then sends updates
+// (once Dota has been fully restarted; no launch option needed) and then sends updates
 // to the "uri" in it.
 
 import (

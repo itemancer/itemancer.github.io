@@ -286,7 +286,7 @@ a.btn{display:inline-block;background:#3a2f12;color:#f2d38a;border:1px solid #6b
 {{else}}<p class="bad">{{.S.DotaErr}}</p><p class="muted">Set "dota_path" in {{.CfgFile}} to your "...\dota 2 beta\game\dota" folder, then restart the helper.</p>{{end}}</div>
 <div class="card"><h2>2. Game data</h2>
 {{if eq .S.LastGSI "never"}}<p class="bad">Nothing received from Dota yet.</p>
-<p>Add the launch option once: Steam → Library → right-click Dota 2 → Properties → General → Launch options → add <code>-gamestateintegration</code>. Then restart Dota.</p>
+<p><b>Fully restart Dota:</b> exit the game completely (not just the match), then start it again. Dota reads the config file only when it starts. Then start a match or a bot game.</p>
 {{else}}<p class="ok">Last update from Dota: {{.S.LastGSI}}</p><p>Phase: {{.S.Phase}} {{if .S.Hero}}· Hero: {{.S.Hero}}{{end}} {{if .S.MatchID}}· Match {{.S.MatchID}}{{end}}</p>{{end}}</div>
 <div class="card"><h2>3. Phone or this PC</h2>
 <p><a class="btn" href="{{.S.PCLink}}" target="_blank" rel="noopener">Open Itemancer in this browser</a>{{if .S.Code}} <span class="muted">opens the Live tab already paired</span>{{end}}</p>
@@ -295,7 +295,7 @@ a.btn{display:inline-block;background:#3a2f12;color:#f2d38a;border:1px solid #6b
 <p class="muted">Last sent to the phone: {{.S.LastSend}}{{if .S.SendErr}} · <span class="bad">{{.S.SendErr}}</span>{{end}}</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>try{new QRCode(document.getElementById('qr'),{text:{{.S.PhoneLink}},width:180,height:180})}catch(e){}</script>
-{{else}}<p class="muted">A pairing code appears after the first update from Dota (start Dota with the launch option).</p>{{end}}</div>
+{{else}}<p class="muted">A pairing code appears after the first update from Dota (fully restart Dota and start a game).</p>{{end}}</div>
 <div class="card"><h2>Options</h2>
 <form method="post" action="/action" style="display:inline"><input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="do" value="newcode"><button>New pairing code</button></form>
 <form method="post" action="/action" style="display:inline"><input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="do" value="remove"><button>Remove from Dota</button></form>
