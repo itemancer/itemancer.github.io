@@ -135,8 +135,8 @@ def game_value(data, name):
 # ---------------------------------------------------------------- crawl (once per major patch)
 # Read the 4 main categories (Heroes, Items, Mechanics, Patches), mark those pages seen, then read every
 # page they link to that was not seen: one level only (MAX_LEVEL), nothing deeper, no category filter. Resumable: progress is saved and
-# the next run carries on. Pages are stored in shards (data/state/liquipedia/pages_NN.json.gz) so no
-# file nears GitHub's 100 MB limit.
+# the next run carries on. Pages are stored in shards (pages_NN.json.gz) so no file nears GitHub's
+# 100 MB limit, on the repo's own "liquipedia" branch (liquipedia.yml), apart from the data branch.
 CRAWL_DIR = "liquipedia"
 MAX_LEVEL = 1          # links of the main pages only
 SHARD_PAGES = 3000
