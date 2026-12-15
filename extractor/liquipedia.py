@@ -133,8 +133,9 @@ def game_value(data, name):
 
 
 # ---------------------------------------------------------------- crawl (once per major patch)
-# Read the 4 categories, mark those pages seen, then follow every link level by level: a page is
-# read, and its links followed, only if it was not seen before. Resumable: progress is saved and
+# Read the 4 categories, mark those pages seen, then follow links level by level: a linked page is
+# kept, and its links followed, only if it was not seen before AND it belongs to one of the 4 main
+# categories or their sub-categories (no tournaments, players or cosmetics). Resumable: progress is saved and
 # the next run carries on. Pages are stored in shards (data/state/liquipedia/pages_NN.json.gz) so no
 # file nears GitHub's 100 MB limit.
 CRAWL_DIR = "liquipedia"
@@ -164,23 +165,54 @@ def links(text):
 
 
 def fetch_titles(titles, get, sleep):
-    """One request for up to 50 titles, redirects followed. Returns (pages {title: text}, seen titles)."""
-    sleep(WAIT)
-    data = get({"action": "query", "titles": "|".join(titles), "redirects": 1, "prop": "revisions",
-                "rvprop": "content", "rvslots": "main"})
-    q = data.get("query") or {}
-    seen = set(titles)
-    for k in ("normalized", "redirects"):
-        for r in q.get(k) or []:
-            seen.update([norm(r.get("from", "")), norm(r.get("to", ""))])
-    pages = {}
-    for p in q.get("pages") or []:
-        seen.add(p.get("title", ""))
-        rev = (p.get("revisions") or [{}])[0]
-        text = ((rev.get("slots") or {}).get("main") or {}).get("content") or rev.get("content")
-        if p.get("title") and text and p.get("ns", 0) == 0:
-            pages[p["title"]] = text
-    return pages, seen
+    """One request (more if categories continue) for up to 50 titles, redirects followed.
+    Returns (pages {title: (text, categories)}, seen titles)."""
+    params = {"action": "query", "titles": "|".join(titles), "redirects": 1, "prop": "revisions|categories",
+              "rvprop": "content", "rvslots": "main", "cllimit": "max", "clshow": "!hidden"}
+    seen, texts, cats, cont = set(titles), {}, {}, {}
+    for _ in range(10):
+        sleep(WAIT)
+        data = get({**params, **cont})
+        q = data.get("query") or {}
+        for k in ("normalized", "redirects"):
+            for r in q.get(k) or []:
+                seen.update([norm(r.get("from", "")), norm(r.get("to", ""))])
+        for p in q.get("pages") or []:
+            t = p.get("title", "")
+            seen.add(t)
+            if p.get("ns", 0) != 0:
+                continue
+            rev = (p.get("revisions") or [{}])[0]
+            text = ((rev.get("slots") or {}).get("main") or {}).get("content") or rev.get("content")
+            if text:
+                texts[t] = text
+            cats.setdefault(t, set()).update(c["title"].split(":", 1)[-1] for c in p.get("categories") or [])
+        cont = data.get("continue") or {}
+        if not cont:
+            break
+    return {t: (texts[t], cats.get(t, set())) for t in texts}, seen
+
+
+def allowed_categories(get, sleep, roots=CATEGORIES, limit=60):
+    """The 4 main categories and all their sub-categories (names without "Category:")."""
+    allowed, todo, n = set(roots), list(roots), 0
+    while todo and n < limit:
+        c = todo.pop()
+        cont = {}
+        while n < limit:
+            sleep(WAIT)
+            data = get({"action": "query", "list": "categorymembers", "cmtitle": f"Category:{c}",
+                        "cmtype": "subcat", "cmlimit": 500, **cont})
+            n += 1
+            for m in (data.get("query") or {}).get("categorymembers") or []:
+                name = m.get("title", "").split(":", 1)[-1]
+                if name and name not in allowed:
+                    allowed.add(name)
+                    todo.append(name)
+            cont = data.get("continue") or {}
+            if not cont:
+                break
+    return allowed
 
 
 def crawl_step(state, get, sleep, deadline, now=time.time):
@@ -199,8 +231,11 @@ def crawl_step(state, get, sleep, deadline, now=time.time):
         state["requests"] += 1
         state["seen"].update(seen)
         lvl = state["level"]
-        for t, text in pages.items():
-            if t in state["pages"]:
+        allowed = set(state.get("allowed") or [])
+        for t, (text, cats) in pages.items():
+            # Only pages in the 4 main categories (or their sub-categories) are kept and followed
+            if t in state["pages"] or (allowed and not cats & allowed):
+                state["skipped"] = state.get("skipped", 0) + (t not in state["pages"])
                 continue
             state["pages"][t] = {"category": "Linked", "text": text, "level": lvl}
             state["levels"][str(lvl)] = state["levels"].get(str(lvl), 0) + 1
@@ -213,8 +248,9 @@ def crawl_step(state, get, sleep, deadline, now=time.time):
     return state
 
 
-def start_crawl(category_data):
-    """Crawl state after the 4 categories: those pages are seen; level 1 = their links not seen."""
+def start_crawl(category_data, allowed=None):
+    """Crawl state after the 4 categories: those pages are seen; level 1 = their links not seen.
+    allowed: category names a linked page must be in to be kept and followed."""
     pages = {t: {**v, "level": 0} for t, v in category_data["pages"].items()}
     seen = set(pages)
     first = set()
@@ -223,6 +259,7 @@ def start_crawl(category_data):
     first -= seen
     seen |= first
     return {"seen": seen, "frontier": sorted(first), "level": 1, "pages": pages, "levels": {"0": len(pages)},
+            "allowed": sorted(allowed or []), "skipped": 0,
             "requests": category_data.get("requests", 0), "next": set(), "errors": list(category_data.get("errors") or [])}
 
 
@@ -238,10 +275,12 @@ def save_crawl(state, state_dir, patch):
             json.dump({t: state["pages"][t] for t in titles[n:n + SHARD_PAGES]}, f, separators=(",", ":"))
     meta = {"patch": patch, "done": state.get("done", False),
             "starting_gold": game_value({"pages": state["pages"]}, "starting gold"), "level": state["level"], "levels": state["levels"],
-            "pages": len(titles), "requests": state["requests"], "errors": state.get("errors", [])[-5:],
+            "pages": len(titles), "requests": state["requests"], "skipped": state.get("skipped", 0),
+            "allowed_categories": len(state.get("allowed") or []), "errors": state.get("errors", [])[-5:],
             "updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     with gzip.open(os.path.join(d, "progress.json.gz"), "wt", encoding="utf-8") as f:
-        json.dump({"seen": sorted(state["seen"]), "frontier": state["frontier"], "next": sorted(state.get("next") or [])}, f)
+        json.dump({"seen": sorted(state["seen"]), "frontier": state["frontier"], "next": sorted(state.get("next") or []),
+                   "allowed": state.get("allowed") or []}, f)
     with open(os.path.join(d, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)
     return meta
@@ -262,7 +301,8 @@ def load_crawl(state_dir):
             with gzip.open(os.path.join(d, f), "rt", encoding="utf-8") as g:
                 pages.update(json.load(g))
     state = {"seen": set(prog["seen"]), "frontier": prog["frontier"], "next": set(prog.get("next") or []),
-             "level": meta["level"], "pages": pages, "levels": meta["levels"], "requests": meta["requests"], "errors": []}
+             "level": meta["level"], "pages": pages, "levels": meta["levels"], "requests": meta["requests"], "errors": [],
+             "allowed": prog.get("allowed") or [], "skipped": meta.get("skipped", 0)}
     return meta, state
 
 

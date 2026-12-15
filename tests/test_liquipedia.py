@@ -110,5 +110,27 @@ class CrawlTests(unittest.TestCase):
             self.assertTrue(st2["done"])
             self.assertIn("Roshan Pit", st2["pages"])
 
+    def test_only_pages_in_the_main_categories_are_kept_and_followed(self):
+        wiki = {"Spell Block": ("[[The International 2026]] [[Roshan]]", ["Mechanics"]),
+                "The International 2026": ("[[Team Liquid]]", ["Tournaments"]),
+                "Roshan": ("[[Aegis of the Immortal]]", ["Neutral Creeps"]),
+                "Aegis of the Immortal": ("x", ["Items"])}
+
+        def get(params):
+            if params.get("list") == "categorymembers":
+                return {"query": {"categorymembers": [{"title": "Category:Neutral Creeps"}] if params["cmtitle"] == "Category:Mechanics" else []}}
+            ts = params["titles"].split("|")
+            self.calls.append(ts)
+            return {"query": {"pages": [{**page(t, wiki[t][0]), "categories": [{"title": "Category:" + c} for c in wiki[t][1]]}
+                                        if t in wiki else {"title": t, "missing": True} for t in ts]}}
+        allowed = L.allowed_categories(get, lambda s: None)
+        self.assertIn("Neutral Creeps", allowed)                                 # sub-category of Mechanics
+        cats = {"pages": {"Lion": {"category": "Heroes", "text": "[[Spell Block]]"}}}
+        st = L.crawl_step(L.start_crawl(cats, allowed), get, lambda s: None, time.time() + 60)
+        self.assertTrue(st["done"])
+        self.assertEqual(sorted(st["pages"]), ["Aegis of the Immortal", "Lion", "Roshan", "Spell Block"])
+        self.assertEqual(st["skipped"], 1)                                       # the tournament: read, dropped
+        self.assertNotIn("Team Liquid", [t for c in self.calls for t in c])     # and never followed
+
     def test_major(self):
         self.assertEqual([L.major("7.42a"), L.major("7.43"), L.major("")], ["7.42", "7.43", ""])
