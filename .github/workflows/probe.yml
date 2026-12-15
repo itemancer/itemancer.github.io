@@ -20,31 +20,20 @@ jobs:
           X: "1"
         run: |
           python3 - <<'PY'
-          import json, urllib.request, urllib.parse, time, collections
-          def get(u):
+          import json, urllib.request, urllib.parse, time
+          def q(sql):
+              u = "https://api.opendota.com/api/explorer?sql=" + urllib.parse.quote(sql)
               req = urllib.request.Request(u, headers={"User-Agent": "Itemancer/1.0 (https://itemancer.github.io)"})
-              with urllib.request.urlopen(req, timeout=90) as r:
-                  return json.load(r)
-          low, ranked, total, modes = None, 0, 0, collections.Counter()
-          for n in range(25):
-              rows = get("https://api.opendota.com/api/publicMatches" + (f"?less_than_match_id={low}" if low else ""))
-              low = min(r["match_id"] for r in rows); total += len(rows)
-              for r in rows:
-                  modes[(r["lobby_type"], r["game_mode"])] += 1
-                  ranked += r["lobby_type"] == 7 and r["game_mode"] == 22 and 0 not in r["radiant_team"]
-              time.sleep(1.2)
-          print("SAMPLE paging: ranked all-pick", ranked, "of", total, modes.most_common(6))
-          sql = ("SELECT count(*) n, min(start_time) a, max(start_time) b FROM public_matches "
-                 "WHERE lobby_type = 7 AND game_mode = 22 AND start_time > extract(epoch from now()) - 86400*3")
-          try:
-              r = get("https://api.opendota.com/api/explorer?sql=" + urllib.parse.quote(sql))
-              print("SAMPLE explorer", json.dumps(r.get("rows"))[:300], r.get("err"))
-          except Exception as e:
-              print("SAMPLE explorer error", str(e)[:300])
-          sql2 = "SELECT column_name, table_name FROM information_schema.columns WHERE table_name IN ('public_matches','public_player_matches')"
-          try:
-              r = get("https://api.opendota.com/api/explorer?sql=" + urllib.parse.quote(sql2))
-              print("SAMPLE schema", [(x["table_name"], x["column_name"]) for x in r.get("rows") or []][:40], r.get("err"))
-          except Exception as e:
-              print("SAMPLE schema error", str(e)[:300])
+              try:
+                  with urllib.request.urlopen(req, timeout=120) as r:
+                      d = json.load(r)
+                  return d.get("rows"), d.get("err"), d.get("rowCount")
+              except urllib.error.HTTPError as e:
+                  return None, e.read().decode()[:300], None
+          for sql in ["SELECT match_id, radiant_win, duration, avg_rank_tier, radiant_team, dire_team FROM public_matches WHERE lobby_type = 7 AND game_mode = 22 AND start_time > 1795392000 LIMIT 3",
+                      "SELECT count(*) FROM public_matches WHERE lobby_type = 7 AND game_mode = 22 AND start_time > 1795392000",
+                      "SELECT count(*) FROM public_matches WHERE start_time > 1795392000"]:
+              rows, err, n = q(sql)
+              print("SAMPLE", sql[:60], "|", json.dumps(rows)[:500] if rows else None, "|", err, n)
+              time.sleep(2)
           PY
