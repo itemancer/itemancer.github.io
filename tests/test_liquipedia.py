@@ -65,3 +65,50 @@ class LiquipediaTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CrawlTests(unittest.TestCase):
+    WIKI = {"Spell Block": "Linken's [[Roshan]] and [[Spell Block|again]] [[File:x.png]] [[Category:Mechanics]] [[de:Zauber]]",
+            "Roshan": "drops [[Aegis of the Immortal]] {{Main|Roshan Pit}}",
+            "Aegis of the Immortal": "see [[Roshan]]", "Roshan Pit": "deep [[Lion]]"}
+
+    def get(self, params):
+        self.calls.append(params["titles"].split("|"))
+        return {"query": {"pages": [page(t, self.WIKI[t]) if t in self.WIKI else {"title": t, "missing": True}
+                                    for t in params["titles"].split("|")]}}
+
+    def setUp(self):
+        self.calls = []
+
+    def test_links_filter(self):
+        self.assertEqual(L.links(self.WIKI["Spell Block"]), {"Roshan", "Spell Block"})
+        self.assertEqual(L.links("{{Main|Roshan_Pit}} [[talent]]"), {"Roshan Pit", "Talent"})
+
+    def test_seen_after_categories_then_levels(self):
+        cats = {"pages": {"Lion": {"category": "Heroes", "text": "[[Spell Block]] [[Lion]] [[Blink Dagger]]"},
+                          "Blink Dagger": {"category": "Items", "text": "[[Spell Block]]"}}, "requests": 2}
+        st = L.start_crawl(cats)
+        self.assertEqual(st["frontier"], ["Spell Block"])                     # category pages are already seen
+        st = L.crawl_step(st, self.get, lambda s: None, time.time() + 60)
+        self.assertTrue(st["done"])
+        self.assertEqual(st["pages"]["Spell Block"]["level"], 1)
+        self.assertEqual(st["pages"]["Roshan"]["level"], 2)
+        self.assertEqual({st["pages"]["Aegis of the Immortal"]["level"], st["pages"]["Roshan Pit"]["level"]}, {3})
+        flat = [t for c in self.calls for t in c]
+        self.assertEqual(len(flat), len(set(flat)))                           # every page read once
+        self.assertNotIn("Lion", flat)                                        # seen in a category: never read again
+
+    def test_resume_after_deadline(self):
+        cats = {"pages": {"Lion": {"category": "Heroes", "text": "[[Spell Block]]"}}}
+        st = L.crawl_step(L.start_crawl(cats), self.get, lambda s: None, deadline=0)   # out of time at once
+        self.assertFalse(st["done"])
+        with tempfile.TemporaryDirectory() as d:
+            L.save_crawl(st, d, "7.42")
+            meta, st2 = L.load_crawl(d)
+            self.assertEqual((meta["patch"], meta["done"]), ("7.42", False))
+            st2 = L.crawl_step(st2, self.get, lambda s: None, time.time() + 60)
+            self.assertTrue(st2["done"])
+            self.assertIn("Roshan Pit", st2["pages"])
+
+    def test_major(self):
+        self.assertEqual([L.major("7.42a"), L.major("7.43"), L.major("")], ["7.42", "7.43", ""])

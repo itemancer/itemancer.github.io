@@ -1,0 +1,79 @@
+name: Read Liquipedia
+
+# Once per major patch (7.42, 7.43, ...): read Liquipedia's hero, item, mechanics and patch pages,
+# then every linked page not seen before, through its official API (1 request per 2.5 s).
+# Daily check: does nothing unless the major patch changed or the last crawl ran out of time.
+# The crawl runs outside the data lock (hours); only the save takes it, like the other data runs.
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Start over even if this patch is already read"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: liquipedia
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    outputs:
+      changed: ${{ steps.run.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Restore data branch
+        run: |
+          git clone --depth 1 --branch data "https://github.com/${{ github.repository }}.git" data
+          rm -rf data/.git
+      - name: Read Liquipedia (resumes; stops after 300 min and saves)
+        id: run
+        env:
+          FORCE: ${{ inputs.force && '1' || '0' }}
+        run: python extractor/liquipedia_run.py
+      - name: Keep the result for the save step
+        if: steps.run.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: liquipedia
+          path: data/state/liquipedia
+          retention-days: 2
+
+  save:
+    needs: crawl
+    if: needs.crawl.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: extract               # same lock as the other data runs: never two writes at once
+      cancel-in-progress: false
+    steps:
+      - name: Restore data branch
+        run: |
+          git clone --depth 1 --branch data "https://github.com/${{ github.repository }}.git" data
+          rm -rf data/.git data/state/liquipedia data/state/liquipedia.json.gz
+      - uses: actions/download-artifact@v4
+        with:
+          name: liquipedia
+          path: data/state/liquipedia
+      - name: Publish data branch (single commit, no history growth)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd data
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Liquipedia update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" data

@@ -15,7 +15,6 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 import build  # noqa: E402
 import curves  # noqa: E402
-import liquipedia  # noqa: E402
 import draft  # noqa: E402
 import enchant  # noqa: E402
 import hero_files  # noqa: E402
@@ -96,14 +95,7 @@ def main():
                 else meta.get("collected_utc")}
         curves.save_meta(meta, state_dir)
     report.update({"curves_" + k: v for k, v in meta.items()})
-    # Weekly: Liquipedia heroes, items, mechanics and patches through its official API (CC-BY-SA)
-    if liquipedia.due(state_dir):
-        lp = liquipedia.collect()
-        if lp["pages"]:
-            liquipedia.save(lp, state_dir)   # keep last week's copy if this run got nothing
-        report.update({"liquipedia_pages": len(lp["pages"]), "liquipedia_requests": lp["requests"],
-                       "liquipedia_errors": lp["errors"],
-                       "liquipedia_starting_gold": liquipedia.game_value(lp, "starting gold")})   # build.STARTING_GOLD should match
+    # Liquipedia is read once per major patch by .github/workflows/liquipedia.yml (liquipedia_run.py)
     report.update({"enchant_matches_stored": len(enchants), "enchant_matches_new": enchant_new,
                    "guide_matches_stored": len(matches), "guide_matches_new": max(len(matches) - before, 0),
                    "guide_heroes_failed": failed, "match_details_stored": len(details),
