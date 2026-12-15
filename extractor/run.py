@@ -24,6 +24,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 import build  # noqa: E402
 import counters  # noqa: E402
+import liquipedia  # noqa: E402
+import liquipedia_kb  # noqa: E402
 import draft  # noqa: E402
 import enchant  # noqa: E402
 import knowledge  # noqa: E402
@@ -159,6 +161,24 @@ def write_csv(path, rows, fieldnames=None):
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
+
+
+def add_liquipedia(kb, raw_constants, patch):
+    """Liquipedia facts (liquipedia branch, checked out by extract.yml) into the knowledge base:
+    interaction flags, mechanic tags, this patch's hero changes. Missing pages: nothing changes."""
+    try:
+        pages = liquipedia_kb.load_pages(os.environ.get("LIQUIPEDIA_DIR", "liquipedia"))
+        if not pages:
+            return {"liquipedia_pages": 0}
+        lp = liquipedia_kb.build(pages, liquipedia.major(patch))
+        names = {h["localized_name"]: h["name"] for h in raw_constants["heroes"].values()}
+        rep = liquipedia_kb.merge_into(kb, lp, names)
+        return {"liquipedia_pages": len(pages), "liquipedia_abilities_matched": rep["abilities_matched"],
+                "liquipedia_items_matched": rep["items_matched"], "liquipedia_disagree_count": rep["disagree_count"],
+                "liquipedia_disagree": rep["disagree"][:15], "liquipedia_unmatched": len(rep["unmatched"]),
+                "liquipedia_patch_heroes": sum(1 for h in kb["heroes"].values() if h.get("patch_change"))}
+    except Exception as err:   # Liquipedia must never stop the build
+        return {"liquipedia_error": str(err)[:200]}
 
 
 def main():
@@ -312,11 +332,12 @@ def main():
     knowledge_info = {}
     try:
         kb = knowledge.build(sources.get_text, const.current_patch)
+        lp_info = add_liquipedia(kb, raw_constants, const.current_patch)   # before checks and counters
         fails = knowledge.check(kb)
         with open(os.path.join(out_dir, "knowledge.json"), "w", encoding="utf-8") as f:
             json.dump(knowledge.compact(kb), f, separators=(",", ":"), sort_keys=True)
         knowledge_info = {"knowledge_heroes": len(kb["heroes"]), "knowledge_abilities": len(kb["abilities"]),
-                          "knowledge_items": len(kb["items"]), "knowledge_check_failures": fails,
+                          "knowledge_items": len(kb["items"]), "knowledge_check_failures": fails, **lp_info,
                           "patch_notes_versions": kb.get("patch", {}).get("versions", []),
                           "patch_notes_unmatched": len(kb.get("patch", {}).get("other", []))}
         if fails:

@@ -64,6 +64,8 @@ jobs:
         run: |
           if git ls-remote --exit-code --heads origin data > /dev/null; then
             git clone --depth 1 --branch data "https://github.com/${{ github.repository }}.git" data
+            # Liquipedia pages (own branch, read once per major patch) for the knowledge layer; optional
+            git clone -q --depth 1 --branch liquipedia "https://github.com/${{ github.repository }}.git" liquipedia || true
             rm -rf data/.git data/out
           else
             mkdir -p data
