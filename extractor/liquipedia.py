@@ -23,6 +23,8 @@ USER_AGENT = "Itemancer/1.0 (https://itemancer.github.io; https://github.com/ite
 WAIT = 2.5                      # seconds between requests (terms: at most 1 per 2 s)
 REFRESH_DAYS = 7
 CATEGORIES = ["Heroes", "Items", "Mechanics", "Patches"]
+TITLES = ["Template:G"]          # game values pages use, e.g. {{G|starting gold}}
+VERSION = 2                      # raise when CATEGORIES or TITLES change, to refresh before the week is up
 FILE = "liquipedia.json.gz"
 MAX_REQUESTS = 80               # safety stop for one run
 
@@ -56,7 +58,22 @@ def category_pages(category, get, sleep):
     return pages, n
 
 
-def collect(get=_get, sleep=time.sleep, categories=CATEGORIES):
+def title_pages(titles, get, sleep):
+    """{title: wikitext} for named pages (up to 50 per request)."""
+    pages, n = {}, 0
+    for i in range(0, len(titles), 50):
+        sleep(WAIT)
+        data = get({"action": "query", "titles": "|".join(titles[i:i + 50]), "prop": "revisions", "rvprop": "content", "rvslots": "main"})
+        n += 1
+        for p in (data.get("query") or {}).get("pages") or []:
+            rev = (p.get("revisions") or [{}])[0]
+            text = ((rev.get("slots") or {}).get("main") or {}).get("content") or rev.get("content")
+            if p.get("title") and text:
+                pages[p["title"]] = text
+    return pages, n
+
+
+def collect(get=_get, sleep=time.sleep, categories=CATEGORIES, titles=TITLES):
     """{"fetched", "requests", "pages": {title: {"category", "text"}}, "errors"}."""
     out, errors, requests = {}, [], 0
     for c in categories:
@@ -68,11 +85,22 @@ def collect(get=_get, sleep=time.sleep, categories=CATEGORIES):
         requests += n
         for title, text in pages.items():
             out.setdefault(title, {"category": c, "text": text})
-    return {"fetched": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "requests": requests, "pages": out, "errors": errors}
+    if titles:
+        try:
+            pages, n = title_pages(titles, get, sleep)
+            requests += n
+            for title, text in pages.items():
+                out.setdefault(title, {"category": "Named", "text": text})
+        except Exception as err:
+            errors.append(f"titles: {str(err)[:150]}")
+    return {"fetched": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "version": VERSION, "requests": requests,
+            "pages": out, "errors": errors}
 
 
 def due(state_dir, now=None):
     meta = load(state_dir, meta_only=True)
+    if meta.get("version", 1) < VERSION:
+        return True
     try:
         last = time.mktime(time.strptime(meta.get("fetched", ""), "%Y-%m-%dT%H:%M:%SZ")) - time.timezone
     except ValueError:
@@ -93,3 +121,11 @@ def save(data, state_dir):
     os.makedirs(state_dir, exist_ok=True)
     with gzip.open(os.path.join(state_dir, FILE), "wt", encoding="utf-8") as f:
         json.dump(data, f, separators=(",", ":"))
+
+
+def game_value(data, name):
+    """A game value from Template:G (the {{G|<name>}} values pages use), as text, or None."""
+    text = ((data.get("pages") or {}).get("Template:G") or {}).get("text") or ""
+    import re
+    m = re.search(r"\|\s*" + re.escape(name) + r"\s*=\s*([^|\n}]+)", text, re.I)
+    return m.group(1).strip() if m else None

@@ -102,7 +102,8 @@ def main():
         if lp["pages"]:
             liquipedia.save(lp, state_dir)   # keep last week's copy if this run got nothing
         report.update({"liquipedia_pages": len(lp["pages"]), "liquipedia_requests": lp["requests"],
-                       "liquipedia_errors": lp["errors"]})
+                       "liquipedia_errors": lp["errors"],
+                       "liquipedia_starting_gold": liquipedia.game_value(lp, "starting gold")})   # build.STARTING_GOLD should match
     report.update({"enchant_matches_stored": len(enchants), "enchant_matches_new": enchant_new,
                    "guide_matches_stored": len(matches), "guide_matches_new": max(len(matches) - before, 0),
                    "guide_heroes_failed": failed, "match_details_stored": len(details),
