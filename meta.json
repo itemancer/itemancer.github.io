@@ -1,0 +1,16 @@
+{
+  "patch": "7.42",
+  "done": true,
+  "starting_gold": null,
+  "level": 1,
+  "levels": {
+    "0": 2007,
+    "1": 2569
+  },
+  "pages": 4576,
+  "requests": 116,
+  "skipped": 0,
+  "allowed_categories": 0,
+  "errors": [],
+  "updated": "2026-12-15T06:23:34Z"
+}
