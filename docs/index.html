@@ -235,7 +235,7 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
     <div class="card kpi"><div class="k" id="kWrLabel">Win rate</div><div class="v" id="kWr">–</div><div class="n" id="kWrN"></div></div>
     <div class="card kpi"><div class="k">Draft win chance</div><div class="v" id="kDraft">–</div><div class="n" id="kDraftN"></div></div>
     <div class="card kpi"><div class="k">Plays this position</div><div class="v" id="kPos">–</div><div class="n" id="kPosN"></div></div>
-    <div class="card kpi"><div class="k">Best early item</div><div class="v" id="kEarly" style="font-size:22px">–</div><div class="n" id="kEarlyN">highest win-rate lift by 25 min</div></div>
+    <div class="card kpi"><div class="k">Best mid-game item</div><div class="v" id="kEarly" style="font-size:22px">–</div><div class="n" id="kEarlyN">1st or 2nd big item (2,500+ gold), highest win-rate lift</div></div>
   </section>
 
   <div class="row2">
@@ -531,7 +531,7 @@ function renderAll() {
   $('kPosN').textContent = b ? `of ${hero} games` : '';
   $('kEarly').textContent = b ? (b.best_early_item || '–') : '–';
   { const l = b && b.best_early_item ? D.itemLift.get(`${hero}|${pos}|${b.best_early_item}`) : undefined;
-    $('kEarlyN').innerHTML = l === undefined ? 'highest win-rate lift by 25 min' : `<span class="${l >= 0 ? 'up' : 'down'}">${signed(l)}</span> win rate when bought by 25 min`; }
+    $('kEarlyN').innerHTML = l === undefined ? '1st or 2nd big item (2,500+ gold), highest win-rate lift' : `<span class="${l >= 0 ? 'up' : 'down'}">${signed(l)}</span> win rate · 1st or 2nd big item (2,500+ gold)`; }
 
   // Small item chips: starting items, situational items, later items (Aghanim's first)
   const mini = (name, extra = '') => { const m = name.match(/^(.*?)(?: x(\d+))?$/), n = m[1], img = itemImg(n);

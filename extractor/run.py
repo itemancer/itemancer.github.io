@@ -132,7 +132,8 @@ def bracket_tables(bracket, heroes, const, wait):
             t["skill"] += skills
             t["talent"] += talents
             t["build"].append(build.build_summary_row(b, items, skills, talents, const.current_patch,
-                                                  starting=build.starting_items(data.get(f"s{pos}") or [], sb[0] if sb else 0, const)))
+                                                  starting=build.starting_items(data.get(f"s{pos}") or [], sb[0] if sb else 0, const),
+                                                  item_cost=const.item_cost))
         g, w = totals[hero]
         for mu in data.get("mu") or []:
             vs, with_ = build.matchup_rows(hero, mu, w / g, const)
@@ -225,7 +226,8 @@ def main():
                              - {a for a in const.talent_tier if const.tier_of(hero, a)} - {0, 730, None})
                 talent_gaps[f"{const.hero_name.get(hero, hero)} {pos}"] = {"tiers": thin, "unknown_ids": ids[:12]}
             tables["build"].append(build.build_summary_row(b, items, skills, talents, const.current_patch,
-                                                  starting=build.starting_items(data.get(f"s{pos}") or [], sb[0] if sb else 0, const)))
+                                                  starting=build.starting_items(data.get(f"s{pos}") or [], sb[0] if sb else 0, const),
+                                                  item_cost=const.item_cost))
         if collect_guides:
             # Recent matches with all 10 players' positions and items (max 10 per position)
             for query, plain in zip(draft.guide_queries(hero, positions), draft.guide_queries(hero, positions, neutral=False)):
