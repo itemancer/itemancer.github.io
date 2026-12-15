@@ -133,12 +133,12 @@ def game_value(data, name):
 
 
 # ---------------------------------------------------------------- crawl (once per major patch)
-# Read the 4 categories, mark those pages seen, then follow links level by level: a linked page is
-# kept, and its links followed, only if it was not seen before AND it belongs to one of the 4 main
-# categories or their sub-categories (no tournaments, players or cosmetics). Resumable: progress is saved and
+# Read the 4 main categories (Heroes, Items, Mechanics, Patches), mark those pages seen, then read every
+# page they link to that was not seen: one level only (MAX_LEVEL), nothing deeper, no category filter. Resumable: progress is saved and
 # the next run carries on. Pages are stored in shards (data/state/liquipedia/pages_NN.json.gz) so no
 # file nears GitHub's 100 MB limit.
 CRAWL_DIR = "liquipedia"
+MAX_LEVEL = 1          # links of the main pages only
 SHARD_PAGES = 3000
 SKIP_NS = {"file", "image", "media", "category", "template", "help", "liquipedia", "user", "user talk", "talk",
            "special", "wikipedia", "w", "mw", "module", "property", "data", "commons", "wiktionary"}
@@ -240,15 +240,17 @@ def crawl_step(state, get, sleep, deadline, now=time.time):
             state["pages"][t] = {"category": "Linked", "text": text, "level": lvl}
             state["levels"][str(lvl)] = state["levels"].get(str(lvl), 0) + 1
             state.setdefault("next", set()).update(links(text) - state["seen"])
-        if not state["frontier"] and state.get("next"):       # this level done: the next one starts
+        if not state["frontier"] and state.get("next") and state["level"] < state.get("max_level", MAX_LEVEL):
             state["next"] -= state["seen"]
             state["frontier"], state["next"], state["level"] = sorted(state["next"]), set(), lvl + 1
             state["seen"].update(state["frontier"])            # queued pages count as seen
+    if not state["frontier"] and state["level"] >= state.get("max_level", MAX_LEVEL):
+        state["next"] = set()                                  # no deeper than max_level
     state["done"] = not state["frontier"] and not state.get("next")
     return state
 
 
-def start_crawl(category_data, allowed=None):
+def start_crawl(category_data, allowed=None, max_level=MAX_LEVEL):
     """Crawl state after the 4 categories: those pages are seen; level 1 = their links not seen.
     allowed: category names a linked page must be in to be kept and followed."""
     pages = {t: {**v, "level": 0} for t, v in category_data["pages"].items()}
@@ -259,7 +261,7 @@ def start_crawl(category_data, allowed=None):
     first -= seen
     seen |= first
     return {"seen": seen, "frontier": sorted(first), "level": 1, "pages": pages, "levels": {"0": len(pages)},
-            "allowed": sorted(allowed or []), "skipped": 0,
+            "allowed": sorted(allowed or []), "skipped": 0, "max_level": max_level,
             "requests": category_data.get("requests", 0), "next": set(), "errors": list(category_data.get("errors") or [])}
 
 

@@ -87,7 +87,7 @@ class CrawlTests(unittest.TestCase):
     def test_seen_after_categories_then_levels(self):
         cats = {"pages": {"Lion": {"category": "Heroes", "text": "[[Spell Block]] [[Lion]] [[Blink Dagger]]"},
                           "Blink Dagger": {"category": "Items", "text": "[[Spell Block]]"}}, "requests": 2}
-        st = L.start_crawl(cats)
+        st = L.start_crawl(cats, max_level=9)
         self.assertEqual(st["frontier"], ["Spell Block"])                     # category pages are already seen
         st = L.crawl_step(st, self.get, lambda s: None, time.time() + 60)
         self.assertTrue(st["done"])
@@ -100,11 +100,12 @@ class CrawlTests(unittest.TestCase):
 
     def test_resume_after_deadline(self):
         cats = {"pages": {"Lion": {"category": "Heroes", "text": "[[Spell Block]]"}}}
-        st = L.crawl_step(L.start_crawl(cats), self.get, lambda s: None, deadline=0)   # out of time at once
+        st = L.crawl_step(L.start_crawl(cats, max_level=9), self.get, lambda s: None, deadline=0)   # out of time at once
         self.assertFalse(st["done"])
         with tempfile.TemporaryDirectory() as d:
             L.save_crawl(st, d, "7.42")
             meta, st2 = L.load_crawl(d)
+            st2["max_level"] = 9
             self.assertEqual((meta["patch"], meta["done"]), ("7.42", False))
             st2 = L.crawl_step(st2, self.get, lambda s: None, time.time() + 60)
             self.assertTrue(st2["done"])
@@ -126,11 +127,20 @@ class CrawlTests(unittest.TestCase):
         allowed = L.allowed_categories(get, lambda s: None)
         self.assertIn("Neutral Creeps", allowed)                                 # sub-category of Mechanics
         cats = {"pages": {"Lion": {"category": "Heroes", "text": "[[Spell Block]]"}}}
-        st = L.crawl_step(L.start_crawl(cats, allowed), get, lambda s: None, time.time() + 60)
+        st = L.crawl_step(L.start_crawl(cats, allowed, max_level=9), get, lambda s: None, time.time() + 60)
         self.assertTrue(st["done"])
         self.assertEqual(sorted(st["pages"]), ["Aegis of the Immortal", "Lion", "Roshan", "Spell Block"])
         self.assertEqual(st["skipped"], 1)                                       # the tournament: read, dropped
         self.assertNotIn("Team Liquid", [t for c in self.calls for t in c])     # and never followed
+
+    def test_default_is_one_level_from_the_main_pages(self):
+        cats = {"pages": {"Lion": {"category": "Heroes", "text": "[[Spell Block]] [[Lion]]"},
+                          "Dispel": {"category": "Mechanics", "text": "[[Roshan]]"}}}
+        st = L.crawl_step(L.start_crawl(cats), self.get, lambda s: None, time.time() + 60)
+        self.assertTrue(st["done"])
+        self.assertEqual(sorted(st["pages"]), ["Dispel", "Lion", "Roshan", "Spell Block"])   # level 1, no filter
+        self.assertNotIn("Aegis of the Immortal", st["pages"])                                 # level 2: not read
+        self.assertEqual(max(p["level"] for p in st["pages"].values()), 1)
 
     def test_major(self):
         self.assertEqual([L.major("7.42a"), L.major("7.43"), L.major("")], ["7.42", "7.43", ""])
