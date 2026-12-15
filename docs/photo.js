@@ -244,7 +244,7 @@
     const row = (f, i) => `<div class="prow${f.sure ? '' : ' unsure'}">
       <img src="${thumb(img, f.box)}" alt="">
       <button type="button" class="phero" data-i="${i}" data-hero="${esc(f.hero)}" aria-label="Hero ${i + 1}: ${esc(f.hero)}, tap to change"><img src="${esc(heroImg(f.hero))}" alt=""><span>${esc(f.hero)}</span></button>
-      <select data-i="${i}" data-f="pos" aria-label="Position">${['1', '2', '3', '4', '5'].map((p) => `<option${p === pos[i < 5 ? 0 : 1][i % 5] ? ' selected' : ''}>${p}</option>`).join('')}</select>
+      <select data-i="${i}" data-f="pos" data-was="${pos[i < 5 ? 0 : 1][i % 5] || ''}" aria-label="Position">${['1', '2', '3', '4', '5'].map((p) => `<option${p === pos[i < 5 ? 0 : 1][i % 5] ? ' selected' : ''}>${p}</option>`).join('')}</select>
       <label class="me"><input type="radio" name="photoMe" value="${i}"${i === meGuess ? ' checked' : ''}> Me</label>
       ${f.sure ? '' : '<span class="chk">check</span>'}
     </div>`;
@@ -322,6 +322,15 @@
     b.querySelector('span').textContent = name;
     const row = b.closest('.prow'); row.classList.remove('unsure'); row.querySelector('.chk')?.remove();
   }
+  // Positions stay 1-5 unique per team: the teammate who had the chosen position takes the old one
+  dlg.addEventListener('change', (ev) => {
+    const sel = ev.target.closest('select[data-f="pos"]');
+    if (!sel) return;
+    const team = +sel.dataset.i < 5 ? 0 : 1;
+    const mate = [...dlg.querySelectorAll('select[data-f="pos"]')].find((x) => x !== sel && (+x.dataset.i < 5 ? 0 : 1) === team && x.value === sel.value);
+    if (mate) { mate.value = sel.dataset.was; mate.dataset.was = mate.value; }
+    sel.dataset.was = sel.value;
+  });
   dlg.addEventListener('click', (ev) => {
     const b = ev.target.closest('.phero');
     if (!b) return;

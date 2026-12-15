@@ -383,15 +383,31 @@ function renderSlots() {
   $('ours').innerHTML = slotHTML('you', 0, state.you, true) + state.allies.map((s, i) => slotHTML('ally', i, s)).join('');
   $('theirs').innerHTML = state.enemies.map((s, i) => slotHTML('enemy', i, s)).join('');
 }
+// Positions stay 1-5 unique per team: choosing a position a teammate has gives them your old one (a swap),
+// and a newly picked hero takes its most played position that is still free.
+const teamOf = (slot) => (state.enemies.includes(slot) ? state.enemies : [state.you, ...state.allies]);
+function setPos(slot, to) {
+  const from = slot.pos, mate = to ? teamOf(slot).find((x) => x !== slot && x.pos === to) : null;
+  slot.pos = to;
+  if (mate) mate.pos = from || '';
+}
+function freePos(slot, hero) {
+  const taken = new Set(teamOf(slot).filter((x) => x !== slot && x.pos).map((x) => x.pos));
+  const share = D.posShare[hero] || {};
+  return ['1', '2', '3', '4', '5'].filter((p) => !taken.has(p)).sort((a, b) => (share[b] || 0) - (share[a] || 0))[0] || D.mainPos[hero] || '';
+}
 document.addEventListener('change', (ev) => {
   const t = ev.target; if (!t.dataset.side) return;
   const slot = t.dataset.side === 'you' ? state.you : (t.dataset.side === 'ally' ? state.allies : state.enemies)[+t.dataset.i];
   let v = t.value;
-  if (t.dataset.f === 'hero') {
-    v = D.heroNames.find((n) => n.toLowerCase() === v.trim().toLowerCase()) || '';
-    if (v && !slot.pos) slot.pos = D.mainPos[v] || '';
+  if (t.dataset.f === 'pos') setPos(slot, v);
+  else {
+    if (t.dataset.f === 'hero') {
+      v = D.heroNames.find((n) => n.toLowerCase() === v.trim().toLowerCase()) || '';
+      if (v && !slot.pos) slot.pos = freePos(slot, v);
+    }
+    slot[t.dataset.f] = v;
   }
-  slot[t.dataset.f] = v;
   writeHash(); renderSlots(); refresh();
 });
 
@@ -420,7 +436,7 @@ document.addEventListener('click', (ev) => {
   if (open) { pickTarget = open.dataset.pick; $('pickSearch').value = ''; renderPicker(); $('picker').showModal(); $('pickSearch').focus(); return; }
   const cell = ev.target.closest('.hcell');
   if (cell && !cell.disabled && pickCb) { const cb = pickCb; $('picker').close(); cb(cell.dataset.hero); return; }
-  if (cell && !cell.disabled) { const slot = slotOf(pickTarget); slot.hero = cell.dataset.hero; slot.pos = D.mainPos[slot.hero] || slot.pos || ''; $('picker').close(); writeHash(); renderSlots(); refresh(); return; }
+  if (cell && !cell.disabled) { const slot = slotOf(pickTarget); slot.hero = cell.dataset.hero; if (!slot.pos) slot.pos = freePos(slot, slot.hero); $('picker').close(); writeHash(); renderSlots(); refresh(); return; }
   const chip = ev.target.closest('.chip[data-attr]');
   if (chip) { pickAttr = chip.dataset.attr; document.querySelectorAll('.chip[data-attr]').forEach((c) => c.setAttribute('aria-pressed', c === chip)); renderPicker(); return; }
   if (ev.target.id === 'pickClear') { const slot = slotOf(pickTarget); slot.hero = ''; slot.pos = ''; $('picker').close(); writeHash(); renderSlots(); refresh(); }
@@ -706,7 +722,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 load().catch((e) => { $('status').textContent = 'Could not load the data. Refresh to try again. (' + e.message + ')'; });
 </script>
 <script src="photo-bar.js?v=1"></script>
-<script src="photo.js?v=5"></script>
+<script src="photo.js?v=6"></script>
 <script src="review-core.js?v=7"></script>
 <script src="review.js?v=12"></script>
 <script src="live-core.js?v=12"></script>
