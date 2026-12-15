@@ -20,19 +20,31 @@ jobs:
           X: "1"
         run: |
           python3 - <<'PY'
-          import json, urllib.request, time, collections
+          import json, urllib.request, urllib.parse, time, collections
           def get(u):
               req = urllib.request.Request(u, headers={"User-Agent": "Itemancer/1.0 (https://itemancer.github.io)"})
-              with urllib.request.urlopen(req, timeout=60) as r:
-                  return json.load(r), dict(r.headers)
-          rows, h = get("https://api.opendota.com/api/publicMatches")
-          print("SAMPLE count", len(rows), "keys", sorted(rows[0].keys()) if rows else None)
-          print("SAMPLE row", json.dumps(rows[0])[:600])
-          print("SAMPLE limits", {k: v for k, v in h.items() if "rate" in k.lower() or "limit" in k.lower()})
-          print("SAMPLE lobby/mode", collections.Counter((r.get("lobby_type"), r.get("game_mode")) for r in rows).most_common(5))
-          print("SAMPLE ranks", sorted(r.get("avg_rank_tier") or 0 for r in rows)[::10])
-          time.sleep(1.5)
-          low = min(r["match_id"] for r in rows)
-          rows2, _ = get(f"https://api.opendota.com/api/publicMatches?less_than_match_id={low}")
-          print("SAMPLE paging", len(rows2), min(r["start_time"] for r in rows2), max(r["start_time"] for r in rows2))
+              with urllib.request.urlopen(req, timeout=90) as r:
+                  return json.load(r)
+          low, ranked, total, modes = None, 0, 0, collections.Counter()
+          for n in range(25):
+              rows = get("https://api.opendota.com/api/publicMatches" + (f"?less_than_match_id={low}" if low else ""))
+              low = min(r["match_id"] for r in rows); total += len(rows)
+              for r in rows:
+                  modes[(r["lobby_type"], r["game_mode"])] += 1
+                  ranked += r["lobby_type"] == 7 and r["game_mode"] == 22 and 0 not in r["radiant_team"]
+              time.sleep(1.2)
+          print("SAMPLE paging: ranked all-pick", ranked, "of", total, modes.most_common(6))
+          sql = ("SELECT count(*) n, min(start_time) a, max(start_time) b FROM public_matches "
+                 "WHERE lobby_type = 7 AND game_mode = 22 AND start_time > extract(epoch from now()) - 86400*3")
+          try:
+              r = get("https://api.opendota.com/api/explorer?sql=" + urllib.parse.quote(sql))
+              print("SAMPLE explorer", json.dumps(r.get("rows"))[:300], r.get("err"))
+          except Exception as e:
+              print("SAMPLE explorer error", str(e)[:300])
+          sql2 = "SELECT column_name, table_name FROM information_schema.columns WHERE table_name IN ('public_matches','public_player_matches')"
+          try:
+              r = get("https://api.opendota.com/api/explorer?sql=" + urllib.parse.quote(sql2))
+              print("SAMPLE schema", [(x["table_name"], x["column_name"]) for x in r.get("rows") or []][:40], r.get("err"))
+          except Exception as e:
+              print("SAMPLE schema error", str(e)[:300])
           PY
