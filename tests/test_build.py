@@ -155,6 +155,13 @@ class BuildTests(unittest.TestCase):
                 {"itemId": 42, "instance": 0, "matchCount": 100}]                     # 10%: not shown
         self.assertEqual(build.starting_items(rows, 1000, const), "Tango, Iron Branch x2, Quelling Blade")
         self.assertEqual(build.starting_items(rows, 0, const), "")
+        # 600 gold at the start: 290 + Circlet x2 (310) = 600, so Slippers (140) is left out
+        raw["item_ids"].update({"20": "circlet", "14": "slippers"})
+        raw["items"].update({"circlet": {"dname": "Circlet", "cost": 155}, "slippers": {"dname": "Slippers of Agility", "cost": 140}})
+        const = build.Constants(raw)
+        more = rows + [{"itemId": 20, "instance": 0, "matchCount": 580}, {"itemId": 20, "instance": 1, "matchCount": 950},
+                       {"itemId": 14, "instance": 0, "matchCount": 500}]
+        self.assertEqual(build.starting_items(more, 1000, const), "Tango, Iron Branch x2, Quelling Blade, Circlet x2")
         row = build.build_summary_row(self.hero_pos[0], [], [], [], starting="Tango")
         self.assertEqual(row["starting_items"], "Tango")
 

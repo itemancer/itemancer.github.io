@@ -23,6 +23,7 @@ BUILD_ITEM_COLUMNS = 10   # item_1 .. item_10 in build.csv, in buy order
 CONFIDENCE_RANK = {"Low": 0, "Medium": 1, "High": 2}
 
 
+STARTING_GOLD = 600   # every hero's gold at the start (7.42)
 BIG_ITEM_COST = 2500
 MID_GAME = (10, 30)
 MIN_BIG_PICK_RATE = 0.10   # a real part of the build, not a rare pick
@@ -489,7 +490,20 @@ def starting_items(rows, base_games, const):
         if r.get("instance", 0) == 0:
             first[item] += g / base_games
     shown = sorted((i for i in first if first[i] >= STARTING_MIN_SHARE), key=lambda i: -first[i])
-    return ", ".join(const.item_name[i] + (f" x{round(copies[i])}" if round(copies[i]) > 1 else "") for i in shown)
+    # Every hero starts with STARTING_GOLD: add items by popularity, with fewer copies (or none) when
+    # the next one would go over budget, so the list is one you can actually buy at 0:00.
+    cost = getattr(const, "item_cost", {}) or {}
+    left, out = STARTING_GOLD, []
+    for i in shown:
+        n = max(1, round(copies[i]))
+        price = cost.get(i, 0)
+        while n and price * n > left:
+            n -= 1
+        if not n:
+            continue
+        left -= price * n
+        out.append(const.item_name[i] + (f" x{n}" if n > 1 else ""))
+    return ", ".join(out)
 
 
 def main_boots_row(items):
