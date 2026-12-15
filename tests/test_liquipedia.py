@@ -142,5 +142,10 @@ class CrawlTests(unittest.TestCase):
         self.assertNotIn("Aegis of the Immortal", st["pages"])                                 # level 2: not read
         self.assertEqual(max(p["level"] for p in st["pages"].values()), 1)
 
+    def test_starting_gold_from_the_changelog(self):
+        pages = {"Gold/Changelogs": {"text": "==7.09==\n* Reduced starting gold from 625 to 600.\n==6.79==\n* Starting gold increased from 603 to 625."}}
+        self.assertEqual(L.starting_gold(pages), 600)
+        self.assertIsNone(L.starting_gold({}))
+
     def test_major(self):
         self.assertEqual([L.major("7.42a"), L.major("7.43"), L.major("")], ["7.42", "7.43", ""])

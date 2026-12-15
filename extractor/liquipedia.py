@@ -276,7 +276,7 @@ def save_crawl(state, state_dir, patch):
         with gzip.open(os.path.join(d, f"pages_{n // SHARD_PAGES:02d}.json.gz"), "wt", encoding="utf-8") as f:
             json.dump({t: state["pages"][t] for t in titles[n:n + SHARD_PAGES]}, f, separators=(",", ":"))
     meta = {"patch": patch, "done": state.get("done", False),
-            "starting_gold": game_value({"pages": state["pages"]}, "starting gold"), "level": state["level"], "levels": state["levels"],
+            "starting_gold": starting_gold(state["pages"]), "level": state["level"], "levels": state["levels"],
             "pages": len(titles), "requests": state["requests"], "skipped": state.get("skipped", 0),
             "allowed_categories": len(state.get("allowed") or []), "errors": state.get("errors", [])[-5:],
             "updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
@@ -312,3 +312,11 @@ def major(patch):
     """'7.42a' -> '7.42'."""
     m = re.match(r"\d+\.\d+", str(patch or ""))
     return m.group(0) if m else ""
+
+
+def starting_gold(pages):
+    """Starting gold from Liquipedia's gold changelog (newest change first, e.g. 7.09 "Reduced starting
+    gold from 625 to 600"), as an int, or None. build.STARTING_GOLD should match."""
+    text = ((pages.get("Gold/Changelogs") or {}).get("text")) or ""
+    m = re.search(r"starting gold[^\n]*?\bto (\d{3,4})", text, re.I)
+    return int(m.group(1)) if m else None
