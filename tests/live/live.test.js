@@ -186,3 +186,17 @@ test('spoken tips: next item once, due once, done with timing, nothing outside a
   assert.deepEqual(spokenTips(a2, a3, said), ['Glimmer Cape is getting late.']);
   assert.deepEqual(spokenTips(null, adv('strategy', a1.core), new Set()), []);   // not in a game
 });
+
+test('spoken tips follow the card: its build row (rank), its order, late items only after the 10, its OR item', () => {
+  const b = T.build.find((r) => r.hero === 'Lion' && r.pos === '4');
+  const card = { ...b, ...Object.fromEntries(Array.from({ length: 10 }, (_, i) => ['item_' + (i + 1), ''])),
+    core_items: 'Blink Dagger (12m)', item_1: 'Blink Dagger (12m)', item_2: 'Glimmer Cape (40m)' };
+  const a = liveAdvice(state, { ...T, buildRow: card, swaps: new Map([['Glimmer Cape', 'Black King Bar']]) }, '4');
+  const order = a.core.map((c) => c.item);
+  assert.equal(JSON.stringify(order.slice(0, 2)), JSON.stringify(['Blink Dagger', 'Glimmer Cape']));   // the card row, not T.build
+  assert.equal(a.next.item, 'Glimmer Cape');                                // late items wait for the 10 even if usually earlier
+  assert.equal(a.next.or, 'Black King Bar');
+  assert.match(nextItemText(a), /Glimmer Cape or Black King Bar against this draft/);
+  const other = liveAdvice(state, { ...T, buildRow: { ...card, hero: 'Axe' } }, '4');   // a row for another hero is ignored
+  assert.notEqual(other.core[1] && other.core[1].item, 'Glimmer Cape');
+});

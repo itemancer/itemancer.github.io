@@ -21,10 +21,13 @@ function defaultPos(hero, T) {
 // (bought by 10 min -> shown until 15, by 20 -> 30, by 30 -> 45, by 40 -> 60).
 function showUntil(avg) { return Math.max(10, Math.ceil(avg / 10) * 10) * 1.5; }
 
+// T.buildRow (optional): the exact build row the Draft builds card shows (rank build merged in), so
+// spoken tips and the card name the same items in the same order. T.swaps: Map item -> "OR" counter item.
 function liveAdvice(s, T, pos) {
   const hero = T.heroByNpc[s.hero] || '';
   pos = String(pos || defaultPos(hero, T));
-  const b = T.build.find((r) => r.hero === hero && r.pos === pos);
+  const b = (T.buildRow && T.buildRow.hero === hero && String(T.buildRow.pos) === pos) ? T.buildRow
+    : T.build.find((r) => r.hero === hero && r.pos === pos);
   const usual = new Map(T.itemRows.filter((r) => r.hero === hero && r.pos === pos).map((r) => [r.item, +r.avg_minute]));
   const name = (key) => T.itemByKey[key] || key;
   const have = new Set([...(s.items || []), ...(s.backpack || [])].filter(Boolean).map(name));
@@ -41,15 +44,19 @@ function liveAdvice(s, T, pos) {
     }
     return null;
   };
-  // The whole game: core items, then the rest of the 10-item build, then late items (Aghanim's first),
-  // in the order players usually finish them.
+  // The whole game, in the card's order: the 10-item build (by the minute in each item, as the card
+  // shows it), then late items (Aghanim's first) only after those, as the card's "Also good" list.
   const strip = (x) => x.replace(/ \(\d+m\)$/, '');
+  const minOf = (x) => { const m = x.match(/ \((\d+)m\)$/); return m ? +m[1] : null; };
   const coreNames = b ? (b.core_items || '').split(' > ').map(strip).filter(Boolean) : [];
-  const buildNames = b ? Array.from({ length: 10 }, (_, i) => strip(b['item_' + (i + 1)] || '')).filter(Boolean) : [];
-  const names = [...new Set([...coreNames, ...buildNames])];
+  const coreRaw = b ? (b.core_items || '').split(' > ').filter(Boolean) : [];
+  const buildRaw = b ? Array.from({ length: 10 }, (_, i) => b['item_' + (i + 1)] || '').filter(Boolean) : [];
+  for (const x of [...coreRaw, ...buildRaw]) if (minOf(x) !== null) usual.set(strip(x), minOf(x));   // the card's minute wins
+  // Card order: by minute (core items are part of the 10 in real data; any extra slots in by its minute)
+  const names = [...new Set([...buildRaw, ...coreRaw].map(strip))].map((item, i) => ({ item, i, m: usual.has(item) ? usual.get(item) : null }))
+    .sort((x, y) => (x.m ?? 999 + x.i) - (y.m ?? 999 + y.i) || x.i - y.i).map((x) => x.item);
   const late = b ? lateItems(T.itemRows, hero, pos, new Set(names)).map((x) => x.item) : [];
-  const order = [...names, ...late].map((item, i) => ({ item, i, avg: usual.has(item) ? usual.get(item) : null }))
-    .sort((x, y) => (x.avg ?? 99 + x.i) - (y.avg ?? 99 + y.i)).map((x) => x.item);
+  const order = [...names, ...late];
   const kind = (item) => (coreNames.includes(item) ? 'core' : late.includes(item) ? 'late' : 'build');
   const core = order.map((item) => {
     const avg = usual.has(item) ? usual.get(item) : null;
@@ -69,6 +76,8 @@ function liveAdvice(s, T, pos) {
   if (next) {   // what players usually build it into (Dragon Lance -> Hurricane Pike), from the end-of-game table
     const f = (T.finalRows || []).find((r) => r.hero === hero && String(r.pos) === String(pos) && r.item === next.item);
     if (f && f.upgrade) next.buildsInto = f.upgrade;
+    const alt = T.swaps && T.swaps.get(next.item);   // the card's gold "OR" item against this draft
+    if (alt) next.or = alt;
   }
   // Only 6 main slots: when they are full and an item is still to come, name the held item players
   // least often keep to the end of the game (sell it, or move it to the backpack)
@@ -164,7 +173,7 @@ function nextItemText(a) {
   const n = a.next, label = n.kind === 'core' ? 'Next core item' : n.kind === 'late' ? 'Next late item' : 'Next item';
   if (n.avg === null) return `${label}: ${n.item}.`;
   const diff = Math.round(a.clock / 60 - n.avg);
-  return `${label}: ${n.item}${n.buildsInto ? ` (later built into ${n.buildsInto})` : ''} — pos ${a.pos} players finish it around ${Math.round(n.avg)} min` +
+  return `${label}: ${n.item}${n.or ? ` or ${n.or} against this draft` : ''}${n.buildsInto ? ` (later built into ${n.buildsInto})` : ''} — pos ${a.pos} players finish it around ${Math.round(n.avg)} min` +
     (n.state === 'late' ? ` (you are ${diff} min past that).` : n.state === 'due' ? ' (about now).' : '.') +
     (a.room ? ` Slots are full: sell ${a.room.item} or move it to the backpack.` : '');
 }
@@ -213,7 +222,7 @@ function spokenTips(prev, a, said) {
   }
   const n = a.next;
   if (n) {
-    once('next:' + n.item, `Next item: ${n.item}${n.avg != null ? `, usually at ${Math.round(n.avg)} minutes` : ''}.`);
+    once('next:' + n.item, `Next item: ${n.item}${n.or ? `, or ${n.or} against this draft` : ''}${n.avg != null ? `, usually at ${Math.round(n.avg)} minutes` : ''}.`);
     if (n.state === 'due') once('due:' + n.item, `${n.item} is due about now.`);
     if (n.state === 'late') once('late:' + n.item, `${n.item} is getting late.`);
     if (a.room) once('room:' + a.room.item, `Slots are full. Make room by selling ${a.room.item} or putting it in the backpack.`);

@@ -111,14 +111,19 @@
   const liveHeroName = (s) => (s && D.heroByNpc && D.heroByNpc[s.hero]) || '';
   // Position for advice: the Draft builds position when you look at the same hero, else the one picked on the Live tab
   const livePos = (hero) => (state.you.hero === hero && state.you.pos ? state.you.pos : lv.pos[hero]);
+  // Tables for live advice: the same build row and "OR" swaps as the Draft builds card
+  const liveTables = (hero) => {
+    const pos = String(livePos(hero) || defaultPos(hero, D));
+    const sw = D.cardSwaps && D.cardSwaps.key === `${hero}|${pos}` ? D.cardSwaps.map : null;
+    return { ...D, ...reviewTables(rowsOf), buildRow: buildRowFor(hero, pos).b, swaps: sw };
+  };
 
   async function render() {
     const s = lv.last && lv.last.state;
     if (!s) { $('lvGame').innerHTML = ''; renderBuildLive(); return; }
     const hero = liveHeroName(s);
     if (hero && hero !== lv.loadedHero) { await loadHeroData([hero]); lv.loadedHero = hero; }
-    const T = { ...D, ...reviewTables(rowsOf) };
-    const a = liveAdvice(s, T, livePos(hero));
+    const a = liveAdvice(s, liveTables(hero), livePos(hero));
     const stale = isStale(lv.last);
     if (hero && !stale) speakTips(s, a); else keepAwake(false);
     const item = (k) => { const n = D.itemByKey[k] || k; return `<div class="it"><img src="${esc(itemImg(n))}" alt="">${esc(n)}${s.bought && s.bought[k] != null ? `<br>${mmss(s.bought[k])}` : ''}</div>`; };
@@ -141,7 +146,7 @@
     const s = liveState(), hero = liveHeroName(s);
     $('liveCard').hidden = !(s && hero);
     if (!s || !hero) { decorateBuild(null, ''); return; }
-    if (!a) a = liveAdvice(s, { ...D, ...reviewTables(rowsOf) }, livePos(hero));
+    if (!a) a = liveAdvice(s, liveTables(hero), livePos(hero));
     $('lcTitle').innerHTML = `Live game · <img src="${esc(heroImg(hero))}" alt="" style="width:36px;height:20px;border-radius:4px;vertical-align:middle;margin:0 4px">${esc(hero)} · pos ${esc(a.pos)}`;
     $('lcLine').textContent = `${PHASE[s.phase] || s.phase}${s.phase === 'playing' || s.phase === 'postgame' ? ' · ' + mmss(s.clock) : ''} · updated ${Math.max(0, Math.round((Date.now() - lv.last.t) / 1000))} s ago`;
     $('lcNext').textContent = nextItemText(a);

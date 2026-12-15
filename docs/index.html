@@ -491,11 +491,17 @@ function setConf(id, level, label) {
   el.textContent = label || (lv in CONF_RANK ? 'Confidence: ' + level : level || '');
 }
 
-function renderAll() {
-  const { hero, pos } = state.you;
+// The build row the card shows: all ranks, with the chosen rank's build merged in. Live tips use the
+// same row (live.js), so the spoken next item matches the card.
+function buildRowFor(hero, pos) {
   const all = D.build.find((r) => r.hero === hero && r.pos === pos);
   const rb = state.rank ? (D.rankBuild[state.rank] || []).find((r) => r.hero === hero && r.pos === pos && r.item_1) : null;
-  const b = all && rb ? { ...all, ...rb, skill_priority: rb.skill_priority || all.skill_priority, starting_items: rb.starting_items || all.starting_items, talents: rb.talents || all.talents, base_log_odds: rb.base_log_odds || all.base_log_odds } : all;
+  return { all, rb, b: all && rb ? { ...all, ...rb, skill_priority: rb.skill_priority || all.skill_priority, starting_items: rb.starting_items || all.starting_items, talents: rb.talents || all.talents, base_log_odds: rb.base_log_odds || all.base_log_odds } : all };
+}
+
+function renderAll() {
+  const { hero, pos } = state.you;
+  const { all, rb, b } = buildRowFor(hero, pos);
   const R = state.rank && D.rank[state.rank];
   const rankName = $('rank').selectedOptions[0]?.text || '';
   const allies = state.allies.filter((s) => s.hero), enemies = state.enemies.filter((s) => s.hero);
@@ -622,6 +628,7 @@ function renderAll() {
       if (adv !== null && adv > 0) swaps.set(best.i, { item, why: [...sc.why.keys()].slice(0, 2).join(', '), adv });
     }
   }
+  D.cardSwaps = { key: `${hero}|${pos}`, map: new Map([...swaps].map(([i, sw]) => [build[i].name, sw.item])) };   // for live tips
   // Build card by game phase. Kept = the item, or anything built from it, is in the final 6 slots
   // (final table, kept_share), divided by how often the item is bought, so late items most games
   // never reach are not called sold. Upgrade = what it is usually built into.
@@ -702,7 +709,7 @@ load().catch((e) => { $('status').textContent = 'Could not load the data. Refres
 <script src="photo.js?v=5"></script>
 <script src="review-core.js?v=7"></script>
 <script src="review.js?v=12"></script>
-<script src="live-core.js?v=11"></script>
-<script src="live.js?v=15"></script>
+<script src="live-core.js?v=12"></script>
+<script src="live.js?v=16"></script>
 </body>
 </html>
