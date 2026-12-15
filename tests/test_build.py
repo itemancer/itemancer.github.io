@@ -254,6 +254,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn("Battle Fury", row["core_items"])
         self.assertTrue(row["skill_priority"].startswith("Blink"))
         self.assertNotEqual(row["best_early_item"], "Aghanim's Blessing")  # late item bias filtered
+        self.assertTrue(row["has_item_data"])
 
     def test_best_mid_item_is_first_or_second_big_item(self):
         r = lambda i, n, m, lift, pick=0.5: {"item_id": i, "item": n, "avg_minute": m, "lift": lift, "pick_rate": pick}  # noqa: E731
@@ -265,7 +266,6 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(build.best_mid_item(items, cost), "Yasha")
         self.assertEqual(build.best_mid_item([r(6, "Skadi", 40, 0.3), r(4, "Butterfly", 45, 0.1)], cost), "Skadi")   # none mid: first two big
         self.assertEqual(build.best_mid_item(items, None), "")
-        self.assertTrue(row["has_item_data"])
 
     def test_summary_row_without_items_says_so(self):
         am1 = next(r for r in self.hero_pos if r["hero_id"] == 1 and r["pos"] == 1)
