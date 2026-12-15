@@ -142,6 +142,7 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 .dlg-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .dlg-top input{flex:1 1 220px;height:40px;border-radius:8px;border:1px solid var(--line2);background:#0f151b;color:var(--text);font:inherit;padding:0 12px}
 .chip{height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:#182028;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+.upd{margin:6px 0 10px;padding:8px 10px;border-radius:8px;background:#3a2c10;border:1px solid #f2a33a;color:#ffe3b0;font-size:13px}.upd a{color:#ffd27a}
 .bought{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 10px}.bought select{height:30px;border-radius:8px;border:1px solid var(--line2);background:#182028;color:var(--text);font:inherit;font-size:12px;padding:0 6px}
 .bought .chip{height:28px;padding:0 8px;display:inline-flex;align-items:center;gap:4px}.bought .chip img{width:20px;height:15px;border-radius:2px}
 .chip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2);background:#3a2c14}
@@ -224,6 +225,7 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
   <section class="card lvcore" id="liveCard" hidden aria-label="Live game">
     <h2 id="lcTitle">Live game</h2>
     <p id="lcLine" class="muted" style="margin:-4px 0 8px;font-size:13px"></p>
+    <p id="lcUpd" class="upd" role="status" hidden></p>
     <h3 id="lcNext" style="margin:6px 0 4px;font-size:16px"></h3>
     <div id="lcExtra" style="font-size:13px;margin:0 0 6px"></div>
     <p class="muted" style="margin:4px 0 0;font-size:12px">Your progress shows on the recommended build below: ✓ bought, gold border = next.</p>
@@ -725,7 +727,7 @@ load().catch((e) => { $('status').textContent = 'Could not load the data. Refres
 <script src="photo.js?v=6"></script>
 <script src="review-core.js?v=7"></script>
 <script src="review.js?v=12"></script>
-<script src="live-core.js?v=12"></script>
-<script src="live.js?v=16"></script>
+<script src="live-core.js?v=13"></script>
+<script src="live.js?v=17"></script>
 </body>
 </html>

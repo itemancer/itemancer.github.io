@@ -111,6 +111,10 @@
   const liveHeroName = (s) => (s && D.heroByNpc && D.heroByNpc[s.hero]) || '';
   // Position for advice: the Draft builds position when you look at the same hero, else the one picked on the Live tab
   const livePos = (hero) => (state.you.hero === hero && state.you.pos ? state.you.pos : lv.pos[hero]);
+  // "Update your helper / config file" when the state says it is old (live-core.js updateNotice)
+  const STORE = 'https://apps.microsoft.com/detail/9NLFTQNZGB4B';
+  const noticeHTML = (s) => { const n = updateNotice(s); return n ? esc(n.text) + (n.kind === 'helper' ? ` <a href="${STORE}" target="_blank" rel="noopener">Open the Store page</a>` : '') : ''; };
+
   // Tables for live advice: the same build row and "OR" swaps as the Draft builds card
   const liveTables = (hero) => {
     const pos = String(livePos(hero) || defaultPos(hero, D));
@@ -130,6 +134,7 @@
     // Live tab: only the game status, and the way to Draft builds (next items and spoken tips live there)
     $('lvGame').innerHTML = `<div class="card"${stale ? ' style="opacity:.6"' : ''}>
       <h2>${stale ? '<span class="muted" style="font-size:13px;font-weight:400">Last game · </span>' : ''}${hero ? `<img src="${esc(heroImg(hero))}" alt="" style="width:46px;height:26px;border-radius:5px;vertical-align:middle;margin-right:8px">${esc(hero)}` : 'Waiting for your hero'}</h2>
+      ${noticeHTML(s) ? `<p class="upd" role="status">${noticeHTML(s)}</p>` : ''}
       ${stale ? `<p class="muted" style="margin:0 0 6px;font-size:13px">No update for ${ago(Date.now() - lv.last.t)}: the game ended or Dota was closed. This clears when your next game starts.</p>` : ''}
       <p style="margin:0">${esc(stale && s.phase === 'playing' ? 'Last seen in game' : PHASE[s.phase] || s.phase)}${s.phase === 'playing' || s.phase === 'postgame' ? ` · ${mmss(s.clock)}` : ''}${s.level ? ` · level ${s.level}` : ''} · ${s.kda.join('/')} · ${s.lh}/${s.dn} last hits · ${s.gpm} GPM</p>
       <div class="lvitems">${(s.items || []).filter(Boolean).map(item).join('')}${(s.backpack || []).filter(Boolean).map(item).join('')}</div>
@@ -150,6 +155,7 @@
     $('lcTitle').innerHTML = `Live game · <img src="${esc(heroImg(hero))}" alt="" style="width:36px;height:20px;border-radius:4px;vertical-align:middle;margin:0 4px">${esc(hero)} · pos ${esc(a.pos)}`;
     $('lcLine').textContent = `${PHASE[s.phase] || s.phase}${s.phase === 'playing' || s.phase === 'postgame' ? ' · ' + mmss(s.clock) : ''} · updated ${Math.max(0, Math.round((Date.now() - lv.last.t) / 1000))} s ago`;
     $('lcNext').textContent = nextItemText(a);
+    { const n = noticeHTML(s); $('lcUpd').hidden = !n; $('lcUpd').innerHTML = n; }
     const t = a.talent, nt = a.neutral, extra = [];
     if (t) extra.push(`<b>Level ${t.tier} talent:</b> take ${esc(t.talent)}`);
     if (nt && (nt.artifact || nt.enchant)) extra.push(`<b>Tier ${nt.tier} neutral, when you craft:</b> ${[nt.artifact && esc(nt.artifact) + (nt.second ? ', then ' + esc(nt.second) : ''), nt.enchant && 'enchant ' + esc(nt.enchant)].filter(Boolean).join(' + ')}` +

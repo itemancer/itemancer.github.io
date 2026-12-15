@@ -165,7 +165,7 @@ test('neutral: best per tier by clock, and how the held one compares', () => {
 
 test('GSI config file points Dota at the relay once a minute with the key', () => {
   const t = vm.runInContext('gsiConfigText', ctx)('https://relay.example', 'ABCD2345', 'k3y');
-  assert.match(t, /"uri"\s+"https:\/\/relay\.example\/gsi\/ABCD2345"/);
+  assert.match(t, /"uri"\s+"https:\/\/relay\.example\/gsi\/ABCD2345\/\d+"/);   // + config file version
   assert.match(t, /"throttle"\s+"15\.0"/);
   assert.match(t, /"heartbeat"\s+"15\.0"/);
   assert.match(t, /"token"\s+"k3y"/);
@@ -199,4 +199,17 @@ test('spoken tips follow the card: its build row (rank), its order, late items o
   assert.match(nextItemText(a), /Glimmer Cape or Black King Bar against this draft/);
   const other = liveAdvice(state, { ...T, buildRow: { ...card, hero: 'Axe' } }, '4');   // a row for another hero is ignored
   assert.notEqual(other.core[1] && other.core[1].item, 'Glimmer Cape');
+});
+
+test('update notices: old config files and old helpers are asked to update, current ones are not', () => {
+  const { updateNotice, gsiConfigText } = ctx;
+  const CFG_VERSION = vm.runInContext('CFG_VERSION', ctx);
+  assert.equal(updateNotice({ src: 'cfg' }).kind, 'cfg');                       // files from before versions
+  assert.equal(updateNotice({ src: 'cfg', cfgv: CFG_VERSION }), null);
+  assert.equal(updateNotice({ helper_version: '0.1.9' }).kind, 'helper');
+  assert.equal(updateNotice({ helper_version: '0.1.11' }), null);
+  assert.equal(updateNotice({ helper_version: '0.1.12' }), null);
+  assert.equal(updateNotice({ helper_version: 'dev' }), null);
+  assert.equal(updateNotice({}), null);                                          // helpers before 0.1.12: not yet
+  assert.match(gsiConfigText('https://r', 'ABCD2345', 'k'), new RegExp(`/gsi/ABCD2345/${CFG_VERSION}"`));
 });

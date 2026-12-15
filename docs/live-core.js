@@ -178,6 +178,25 @@ function nextItemText(a) {
     (a.room ? ` Slots are full: sell ${a.room.item} or move it to the backpack.` : '');
 }
 
+// Update notices. CFG_VERSION: the config file version new downloads carry (in the uri, /gsi/<code>/<n>);
+// raise it when gsiConfigText changes. HELPER_LATEST: the newest helper in the Microsoft Store; raise it
+// only once the Store has approved that version. NAG_UNVERSIONED: helpers before 0.1.12 send no version;
+// turn on once 0.1.12 is in the Store, so they are asked to update too.
+const CFG_VERSION = 2;
+const HELPER_LATEST = '0.1.11';
+const NAG_UNVERSIONED = false;
+const older = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; };
+// null, or { kind: 'cfg' | 'helper', text } for a state from the relay
+function updateNotice(s) {
+  if (!s) return null;
+  if (s.src === 'cfg') return (s.cfgv || 1) < CFG_VERSION ? { kind: 'cfg', text: 'Your Dota config file is out of date. Get a new one (Live tab → No helper? Set up by hand), replace the old file, then fully restart Dota.' } : null;
+  const v = s.helper_version;
+  if (v === 'dev') return null;
+  if (v ? older(v, HELPER_LATEST) : NAG_UNVERSIONED) return { kind: 'helper', text: 'A new version of the PC helper is out. Update it in the Microsoft Store.' };
+  return null;
+}
+
 // GSI config file for players without the PC helper: Dota sends straight to the relay,
 // at most every 15 s (throttle) and at least every 15 s while running (heartbeat). The relay
 // saves only real changes, so most of these cost no storage write.
@@ -185,7 +204,7 @@ function nextItemText(a) {
 function gsiConfigText(relay, code, key) {
   return `"Itemancer"
 {
-	"uri"           "${relay}/gsi/${code}"
+	"uri"           "${relay}/gsi/${code}/${CFG_VERSION}"
 	"timeout"       "5.0"
 	"buffer"        "1.0"
 	"throttle"      "15.0"
@@ -239,4 +258,4 @@ function spokenTips(prev, a, said) {
   return out;
 }
 
-if (typeof module !== 'undefined') module.exports = { defaultPos, liveAdvice, nextItemText, showUntil, gsiConfigText, spokenTips, makeRoom, needsSlot, sellable, talentTip, neutralTip };
+if (typeof module !== 'undefined') module.exports = { updateNotice, CFG_VERSION, defaultPos, liveAdvice, nextItemText, showUntil, gsiConfigText, spokenTips, makeRoom, needsSlot, sellable, talentTip, neutralTip };

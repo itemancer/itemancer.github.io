@@ -338,3 +338,20 @@ func TestEnsureCodePairsOnceAtStart(t *testing.T) {
 		t.Fatalf("start page %q", got)
 	}
 }
+
+func TestPutStateSendsHelperVersion(t *testing.T) {
+	var got map[string]any
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		json.NewDecoder(r.Body).Decode(&got)
+	}))
+	defer srv.Close()
+	old := version
+	version = "0.1.12"
+	defer func() { version = old }()
+	if err := putState(srv.URL, "ABCD2345", "k", State{Phase: "playing"}); err != nil {
+		t.Fatal(err)
+	}
+	if got["helper_version"] != "0.1.12" {
+		t.Fatalf("helper_version = %v, want 0.1.12", got["helper_version"])
+	}
+}

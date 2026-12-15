@@ -146,6 +146,19 @@ test('GSI straight from Dota: trimmed like the helper, bought times kept, parse 
   assert.equal((await end()).parse, null);
 });
 
+test('GSI config version: /gsi/<code>/<n> is stored as cfgv, old files (no n) count as 1', async () => {
+  const { call } = await load();
+  const { code, key } = await (await call('POST', '/pair')).json();
+  const body = JSON.stringify({ auth: { token: key }, map: { game_state: 'DOTA_GAMERULES_STATE_GAME_IN_PROGRESS', clock_time: 60 }, hero: { name: 'npc_dota_hero_lion' } });
+  assert.equal((await call('POST', '/gsi/' + code, { body })).status, 200);
+  let { state } = await (await call('GET', '/state/' + code)).json();
+  assert.deepEqual([state.src, state.cfgv], ['cfg', 1]);
+  assert.equal((await call('POST', '/gsi/' + code + '/2', { body })).status, 200);
+  ({ state } = await (await call('GET', '/state/' + code)).json());
+  assert.equal(state.cfgv, 2);
+  assert.equal((await call('POST', '/gsi/' + code + '/x', { body })).status, 404);
+});
+
 async function sha(text) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');

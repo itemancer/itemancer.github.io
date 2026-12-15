@@ -4,7 +4,7 @@
 <style>body{font:16px/1.55 system-ui,sans-serif;background:#0e1217;color:#e6e9ec;max-width:720px;margin:32px auto;padding:0 18px}h1{font-size:24px}h2{font-size:18px;margin-top:28px}a{color:#f2a541}code{background:#1b232c;padding:1px 5px;border-radius:4px}</style></head>
 <body>
 <h1>Privacy</h1>
-<p>Last updated: December 8, 2026. This covers the website, the Android app and the Windows helper of Itemancer (formerly "Dota 2 Build Recommender"). It is a free, non-commercial project with no accounts, no ads and no analytics.</p>
+<p>Last updated: December 15, 2026. This covers the website, the Android app and the Windows helper of Itemancer (formerly "Dota 2 Build Recommender"). It is a free, non-commercial project with no accounts, no ads and no analytics.</p>
 
 <h2>Website and Android app</h2>
 <ul>
@@ -18,13 +18,13 @@
 <ul>
 <li>The helper reads Dota 2's Game State Integration data about your own hero only: hero, level, items, skills and talents, kills/deaths/assists, last hits, gold, the game clock and the match id. It never reads game memory and never sends keys or clicks to the game.</li>
 <li>It writes one configuration file into Dota 2's folder (<code>gamestate_integration_dota2builds.cfg</code>) and keeps its settings in your user folder. The "Remove from Dota" button deletes the configuration file.</li>
-<li>It sends the game state listed above to the relay so your phone can show it. It never sends your Steam name, Steam id or any other personal data.</li>
+<li>It sends the game state listed above to the relay so your phone can show it. With it goes the helper's version number, so the site can say when a newer helper is out. It never sends your Steam name, Steam id or any other personal data.</li>
 <li>When a match ends, it asks OpenDota to parse that match id (the same public request anyone can make).</li>
 </ul>
 
 <h2>Relay</h2>
 <ul>
-<li>The relay (a Cloudflare Worker) stores only the latest game state for a random pairing code, plus a one-way hash of the helper's key. There is no name, email or account.</li>
+<li>The relay (a Cloudflare Worker) stores only the latest game state for a random pairing code (with the helper or config file version, used only to say when an update is out), plus a one-way hash of the helper's key. There is no name, email or account.</li>
 <li>The game state is erased 6 hours after the last update. The pairing itself is deleted after 30 days without use.</li>
 <li>Cloudflare processes requests to run the service, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
 </ul>

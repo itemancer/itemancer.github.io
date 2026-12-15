@@ -36,6 +36,7 @@ func pair(base string) (code, key string, err error) {
 }
 
 func putState(base, code, key string, s State) error {
+	s.Helper = version
 	body, _ := json.Marshal(s)
 	req, _ := http.NewRequest(http.MethodPut, base+"/state/"+code, bytes.NewReader(body))
 	req.Header.Set("Authorization", "Bearer "+key)

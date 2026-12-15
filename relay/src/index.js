@@ -7,7 +7,7 @@
 //   POST /pair             -> { code, key }      new pairing (helper, once)
 //   PUT  /state/<code>     body: state JSON      helper update; header "Authorization: Bearer <key>"
 //   GET  /state/<code>     -> { v, t, state }    phone read; 404 if unknown or expired
-//   POST /gsi/<code>       body: Dota's GSI payload, key in auth.token. For players without the
+//   POST /gsi/<code>[/<n>] body: Dota's GSI payload, key in auth.token; n = config file version. For players without the
 //                          helper: the site gives them a GSI config file pointing here. The relay
 //                          trims the payload like the helper does and stores the same state.
 //
@@ -82,7 +82,8 @@ export default {
       return json({ error: 'try again' }, 503, req);
     }
 
-    const g = url.pathname.match(/^\/gsi\/([A-Z2-9]{8})$/);
+    // /gsi/<code>/<n>: n = config file version (files from before versions have none = 1)
+    const g = url.pathname.match(/^\/gsi\/([A-Z2-9]{8})(?:\/(\d{1,3}))?$/);
     if (g && req.method === 'POST') {
       const body = await req.text();
       if (body.length > MAX_GSI) return json({ error: 'too large' }, 413, req);
@@ -91,7 +92,7 @@ export default {
       const key = String((payload.auth && payload.auth.token) || '');
       delete payload.auth;
       const stub = env.PAIRS.get(env.PAIRS.idFromName(g[1]));
-      const r = await stub.fetch('https://do/gsi', { method: 'POST', body: JSON.stringify({ keyHash: await sha256(key), payload }) });
+      const r = await stub.fetch('https://do/gsi', { method: 'POST', body: JSON.stringify({ keyHash: await sha256(key), payload, cfgv: +(g[2] || 1) }) });
       if (r.status !== 200) return new Response(null, { status: r.status });
       const { parse } = await r.json();
       // Game over: ask OpenDota to parse the match (what the helper does), once per match
@@ -189,7 +190,8 @@ export class Pair {
     const body = await req.json();
     if (body.keyHash !== this.keyHash) return Response.json({ error: 'wrong key' }, { status: 403 });
     if (url.pathname === '/gsi') {   // raw GSI from Dota: trim it here, keeping "bought" times from last time
-      const state = toState(body.payload, this.rec.state ? JSON.parse(this.rec.state) : null);
+      // src/cfgv: from a config file and which version, so the page can ask for a new file when it is old
+      const state = { ...toState(body.payload, this.rec.state ? JSON.parse(this.rec.state) : null), src: 'cfg', cfgv: body.cfgv || 1 };
       let parse = null;
       if (state.phase === 'postgame' && state.match_id && (await s.get('parsed')) !== state.match_id) {
         parse = state.match_id;

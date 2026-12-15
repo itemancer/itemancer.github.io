@@ -62,6 +62,7 @@ type State struct {
 	Abilities map[string]int `json:"abilities,omitempty"` // ability name -> level
 	Talents   []int          `json:"talents,omitempty"`   // chosen talent indexes 1-8 (1-2 = level 10 ... 7-8 = level 25)
 	Bought    map[string]int `json:"bought,omitempty"`    // item -> game clock (s) when first seen
+	Helper    string         `json:"helper_version,omitempty"` // set when sent to the relay, so the site can ask old helpers to update
 }
 
 var phases = map[string]string{
