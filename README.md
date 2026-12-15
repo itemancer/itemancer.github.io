@@ -8,7 +8,10 @@ based on its position, its teammates and the enemy heroes.
 **PC helper (Windows, for the Live tab):** [Microsoft Store](https://apps.microsoft.com/detail/9NLFTQNZGB4B)
 
 Stats and positions Powered by [STRATZ](https://stratz.com),
-names from [OpenDota's dotaconstants](https://github.com/odota/dotaconstants).
+names from [OpenDota's dotaconstants](https://github.com/odota/dotaconstants),
+game rules from Valve's game files (via [SteamDatabase/GameTracking-Dota2](https://github.com/SteamDatabase/GameTracking-Dota2)),
+and hero, item, mechanics and patch pages from [Liquipedia](https://liquipedia.net/dota2/) under
+[CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), read weekly through its official API.
 Not affiliated with or endorsed by Valve.
 
 ## How it works
