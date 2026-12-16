@@ -279,6 +279,20 @@ class EnchantTests(unittest.TestCase):
         self.assertIn("3", store)
         self.assertFalse(any(u.endswith("/1") for u in calls))
 
+    def test_collect_pages_until_enough_new(self):
+        pages = []
+
+        def fake(url):
+            if "parsedMatches" in url:
+                pages.append(url)
+                start = 100 if "less_than" not in url else int(url.split("=")[1])
+                return [{"match_id": i} for i in range(start - 1, start - 4, -1)]
+            return {"start_time": 5, "duration": 60, "radiant_win": True,
+                    "players": [{"hero_id": 7, "player_slot": 1, "item_neutral2": 1585}]}
+        store = {"99": {"t": 1}, "98": {"t": 1}}
+        self.assertEqual(self.enchant.collect(store, fake, wait=0, limit=3), 3)   # 1 new on page 1, so a 2nd page
+        self.assertEqual(pages, [self.enchant.OPENDOTA + "/parsedMatches", self.enchant.OPENDOTA + "/parsedMatches?less_than_match_id=97"])
+
     def test_prune_drops_old_and_empty(self):
         store = {"a": {"t": 1000, "p": [[1, 1, 1]]}, "b": {"t": 10, "p": [[1, 1, 1]]}, "c": {"t": 1000, "p": []}}
         self.assertEqual(list(self.enchant.prune(store, 1000 + 86400, patch_start=500)), ["a"])

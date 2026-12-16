@@ -19,7 +19,8 @@ from collections import defaultdict
 import build
 
 OPENDOTA = "https://api.opendota.com/api"
-MATCHES_PER_RUN = 60          # 12 runs a day -> about 720 OpenDota calls, well under the free limit
+MATCHES_PER_RUN = 200         # 12 runs a day -> about 2,450 OpenDota calls, under the free 3,000 a day
+PAGES = 3                     # parsedMatches gives 100 ids a page; enough pages for MATCHES_PER_RUN new ones
 KEEP_DAYS = 14
 MIN_ENCHANT_GAMES = 30
 STORE = "enchant_matches.json.gz"
@@ -51,11 +52,20 @@ def compact(match):
 
 def collect(store, get_json, wait=1.1, limit=MATCHES_PER_RUN):
     """Add up to `limit` recent parsed matches to store. Returns how many were added."""
-    try:
-        ids = [m["match_id"] for m in get_json(f"{OPENDOTA}/parsedMatches") or [] if m.get("match_id")]
-    except Exception as err:   # OpenDota down: keep what we have
-        print(f"  OpenDota parsedMatches failed: {str(err)[:120]}")
-        return 0
+    ids = []
+    for _ in range(PAGES):
+        url = f"{OPENDOTA}/parsedMatches" + (f"?less_than_match_id={min(ids)}" if ids else "")
+        try:
+            page = [m["match_id"] for m in get_json(url) or [] if m.get("match_id")]
+        except Exception as err:   # OpenDota down: keep what we have
+            print(f"  OpenDota parsedMatches failed: {str(err)[:120]}")
+            break
+        if not page:
+            break
+        ids += page
+        if sum(1 for i in ids if str(i) not in store) >= limit:
+            break
+        time.sleep(wait)
     added = 0
     for mid in ids:
         if added >= limit:
