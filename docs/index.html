@@ -666,7 +666,7 @@ function renderAll() {
     const img = itemImg(x.name), sw = swaps.get(i), f = fate(x.name);
     // Timing (STRATZ, finish minute vs win rate): show "by N min" only when later finishes win clearly less
     const tm = D.timing.get(`${hero}|${pos}|${x.name}`);
-    const late = tm && tm.win_after !== '' && +tm.win_by_aim - +tm.win_after >= 0.03 && +tm.games_after >= 100;
+    const late = tm && tm.win_after !== '' && +tm.win_by_aim - +tm.win_after >= 0.03 && +tm.games_after >= Math.max(100, 0.05 * +tm.games);
     const aim = late ? `<div class="aim" title="${esc(`Finished by ${tm.aim_by} min: ${pct(+tm.win_by_aim, 0)} wins. Later: ${pct(+tm.win_after, 0)} (${(+tm.games).toLocaleString()} games, STRATZ)`)}">by ${tm.aim_by} min</div>` : '';
     const or = sw ? `<div class="or" title="${esc('Counters this draft: ' + sw.why + '. Win rate change vs ' + x.name + ': ' + signed(sw.adv) + ' (lift of this item minus lift of ' + x.name + ' for this hero and position)')}"><span class="ot">OR</span>${itemImg(sw.item) ? `<img src="${itemImg(sw.item)}" alt="">` : ''}<span class="nm">${esc(sw.item)}</span><span class="adv up">${signed(sw.adv)} win rate</span></div>` : '';
     const note = f.upgrade ? `<div class="upg" title="Most games that buy it end with it built into ${esc(f.upgrade)}">→ ${esc(f.upgrade)}</div>`

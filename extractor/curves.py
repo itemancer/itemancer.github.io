@@ -20,6 +20,7 @@ HEROES_PER_TIMING_QUERY = 5
 TIMING_FIELDS = "itemId time matchCount winCount"
 TIMING_COLUMNS = ["hero_id", "pos", "item_id", "minute", "games", "wins"]
 TIMING_MIN_GAMES = 50       # a time step needs this many games to count in the summary
+TIMING_MIN_SHARE = 0.01     # ... and at least this share of the item's games
 CURVE_FIELDS = "heroId time matchCount remainingMatchCount networth cs xp"
 LANE_FIELDS = "heroId1 heroId2 matchCount winCount drawCount lossCount stompWinCount stompLossCount"
 CURVE_COLUMNS = ["hero_id", "pos", "minute", "games", "games_left", "networth", "cs", "xp"]
@@ -143,7 +144,9 @@ def timing_summary(rows, const=None):
             (int(r["minute"]), int(r["games"]), int(r["wins"])))
     out = []
     for (h, p, i), steps in sorted(by.items()):
-        steps = sorted(s for s in steps if s[1] >= TIMING_MIN_GAMES)
+        # STRATZ steps are 1 minute: a thin late minute that won by luck must not move the target
+        floor = max(TIMING_MIN_GAMES, TIMING_MIN_SHARE * sum(g for _, g, _ in steps))
+        steps = sorted(s for s in steps if s[1] >= floor)
         games = sum(g for _, g, _ in steps)
         if len(steps) < 2 or not games:
             continue
