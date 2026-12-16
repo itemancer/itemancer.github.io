@@ -118,6 +118,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .pt{width:72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
 .pt img,.pt .ph{width:72px;aspect-ratio:88/64;border-radius:8px;background:#222b35;object-fit:cover}
 .pt .nm{font-size:12px;font-weight:600;line-height:1.2}.pt .mn{font-size:11px;color:var(--muted)}
+.pt .aim{font-size:11px;color:var(--good,#4caf50)}
 .pt .upg{font-size:11px;color:var(--gold);line-height:1.2}
 .pt.sold img{opacity:.45}.pt.sold .nm{color:var(--muted)}
 .pt .or{width:100%}
@@ -472,6 +473,7 @@ function rebuild() {
   D.choiceDraft = index([...rowsOf('talent_vs_draft'), ...rowsOf('skill_vs_draft')], (r) => `${r.hero}|${r.pos}|${r.rel}|${r.pick}`);
   D.neutral = index(rowsOf('neutral'), (r) => `${r.hero}|${r.pos}`);
   D.final = index(rowsOf('final'), (r) => `${r.hero}|${r.pos}`);
+  D.timing = new Map(rowsOf('item_timing').map((r) => [`${r.hero}|${r.pos}|${r.item}`, r]));
   D.skillOrder = firstBy(rowsOf('skill_order'), (r) => `${r.hero}|${r.pos}`);
   D.talents = index(rowsOf('talent'), (r) => `${r.hero}|${r.pos}`);
   D.rules = index(rowsOf('rule_counters'), (r) => r.enemy_pick);
@@ -662,10 +664,14 @@ function renderAll() {
   };
   const tile = (x, i) => {
     const img = itemImg(x.name), sw = swaps.get(i), f = fate(x.name);
+    // Timing (STRATZ, finish minute vs win rate): show "by N min" only when later finishes win clearly less
+    const tm = D.timing.get(`${hero}|${pos}|${x.name}`);
+    const late = tm && tm.win_after !== '' && +tm.win_by_aim - +tm.win_after >= 0.03 && +tm.games_after >= 100;
+    const aim = late ? `<div class="aim" title="${esc(`Finished by ${tm.aim_by} min: ${pct(+tm.win_by_aim, 0)} wins. Later: ${pct(+tm.win_after, 0)} (${(+tm.games).toLocaleString()} games, STRATZ)`)}">by ${tm.aim_by} min</div>` : '';
     const or = sw ? `<div class="or" title="${esc('Counters this draft: ' + sw.why + '. Win rate change vs ' + x.name + ': ' + signed(sw.adv) + ' (lift of this item minus lift of ' + x.name + ' for this hero and position)')}"><span class="ot">OR</span>${itemImg(sw.item) ? `<img src="${itemImg(sw.item)}" alt="">` : ''}<span class="nm">${esc(sw.item)}</span><span class="adv up">${signed(sw.adv)} win rate</span></div>` : '';
     const note = f.upgrade ? `<div class="upg" title="Most games that buy it end with it built into ${esc(f.upgrade)}">→ ${esc(f.upgrade)}</div>`
       : f.sold ? `<div class="mn" title="Kept to the end in ${pct(f.kept, 0)} of games that buy it">sell later</div>` : '';
-    return `<div class="pt${f.sold ? ' sold' : ''}" data-item="${esc(x.name)}">${img ? `<img src="${esc(img)}" alt="">` : '<div class="ph"></div>'}<div class="nm">${esc(x.name)}</div><div class="mn">${x.min !== null ? x.min + ' min' : ''}</div>${note}${or}</div>`;
+    return `<div class="pt${f.sold ? ' sold' : ''}" data-item="${esc(x.name)}">${img ? `<img src="${esc(img)}" alt="">` : '<div class="ph"></div>'}<div class="nm">${esc(x.name)}</div><div class="mn">${x.min !== null ? x.min + ' min' : ''}</div>${aim}${note}${or}</div>`;
   };
   const inBuild = new Set(build.filter(Boolean).map((x) => x.name));
   const phase = (label, sub, body) => body ? `<div class="phase"><div class="pl">${label}<span>${sub}</span></div><div class="ptiles">${body}</div></div>` : '';
@@ -674,14 +680,22 @@ function renderAll() {
   const also = [];
   for (const n of list(b && b.situational_items)) if (!inBuild.has(n)) { const l = D.itemLift.get(`${hero}|${pos}|${n}`); also.push([n, mini(n, l === undefined ? '' : `<span class="s ${l >= 0 ? 'up' : 'down'}">${signed(l)}</span>`)]); }
   for (const x of b ? lateItems(rowsOf('item'), hero, pos, inBuild) : []) if (!also.some(([n]) => n === x.item)) also.push([x.item, mini(x.item, `<span class="s">${Math.round(x.avg)} min</span>`)]);
-  const final6 = fin.slice().sort((x, y) => +y.held_share - +x.held_share).slice(0, 6);
+  // Final 6: what winners finish with, counting upgrades (win_kept_share; held_share for older data).
+  // An item usually built into something shows as that upgrade (Yasha -> Manta), once.
+  const finScore = (r) => (r.win_kept_share !== undefined && r.win_kept_share !== '' ? +r.win_kept_share : +r.held_share);
+  const final6 = [];
+  for (const r of fin.slice().sort((x, y) => finScore(y) - finScore(x))) {
+    const name = r.upgrade && finBy.has(r.upgrade) ? r.upgrade : r.item;
+    if (!final6.some((x) => x.item === name)) final6.push(finBy.get(name) || r);
+    if (final6.length === 6) break;
+  }
   $('phases').innerHTML = b ? [
     phase('Start', 'buy at 0:00', list(b.starting_items).map((n) => mini(n)).join('')),
     phase('Early', '0–15 min', tilesIn(-1, 15)),
     phase('Mid', '15–30 min', tilesIn(15, 30)),
     phase('Late', '30+ min', tilesIn(30, 999)),
     also.length ? `<div class="phase"><div class="pl">Also good<span>if the game calls for it</span></div><div class="palso">${also.map(([, h]) => h).join('')}</div></div>` : '',
-    final6.length ? `<div class="phase"><div class="pl">Final 6<span>most held at the end</span></div><div class="palso" title="Items most often in the 6 main slots when the game ends (${(+final6[0].games).toLocaleString()} games)">${final6.map((r) => mini(r.item)).join('')}</div></div>` : '',
+    final6.length ? `<div class="phase"><div class="pl">Final 6<span>what winners finish with</span></div><div class="palso" title="Items winners most often have at the end, counting upgrades (Yasha counts toward Manta) (${(+final6[0].games).toLocaleString()} games)">${final6.map((r) => mini(r.item)).join('')}</div></div>` : '',
   ].join('') : '';
 }
 

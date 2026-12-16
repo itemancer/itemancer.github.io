@@ -47,3 +47,22 @@ class CurvesTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ItemTimingTests(unittest.TestCase):
+    def test_query_and_rows(self):
+        q = C.timing_query([1, 2])
+        self.assertIn("h2p5: itemFullPurchase(heroId: 2, positionIds: [POSITION_5])", q)
+        ans = {"heroStats": {"h1p1": [{"itemId": 145, "time": 14, "matchCount": 300, "winCount": 170},
+                                      {"itemId": None, "time": 14, "matchCount": 5, "winCount": 1}], "h1p2": None}}
+        self.assertEqual(C.timing_rows(ans), [{"hero_id": 1, "pos": 1, "item_id": 145, "minute": 14, "games": 300, "wins": 170}])
+
+    def test_summary_aim_is_last_step_at_or_above_average(self):
+        rows = [{"hero_id": 1, "pos": 1, "item_id": 145, "minute": m, "games": g, "wins": w}
+                for m, g, w in ((10, 100, 60), (14, 200, 116), (18, 200, 96), (22, 100, 40), (26, 10, 9))]
+        r = C.timing_summary(rows)[0]
+        # 26 min has too few games; average of the rest = 312/600 = 0.52 -> 14 min is the last step at or above it
+        self.assertEqual((r["aim_by"], r["games"], r["win_by_aim"], r["win_after"], r["games_after"]), (14, 600, 0.5867, 0.4533, 300))
+
+    def test_summary_skips_single_step(self):
+        self.assertEqual(C.timing_summary([{"hero_id": 1, "pos": 1, "item_id": 1, "minute": 10, "games": 500, "wins": 250}]), [])

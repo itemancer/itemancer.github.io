@@ -16,6 +16,10 @@ import time
 REFRESH_DAYS = 7
 HEROES_PER_CURVE_QUERY = 20
 HEROES_PER_LANE_QUERY = 5
+HEROES_PER_TIMING_QUERY = 5
+TIMING_FIELDS = "itemId time matchCount winCount"
+TIMING_COLUMNS = ["hero_id", "pos", "item_id", "minute", "games", "wins"]
+TIMING_MIN_GAMES = 50       # a time step needs this many games to count in the summary
 CURVE_FIELDS = "heroId time matchCount remainingMatchCount networth cs xp"
 LANE_FIELDS = "heroId1 heroId2 matchCount winCount drawCount lossCount stompWinCount stompLossCount"
 CURVE_COLUMNS = ["hero_id", "pos", "minute", "games", "games_left", "networth", "cs", "xp"]
@@ -92,3 +96,68 @@ def save_meta(meta, state_dir):
     os.makedirs(state_dir, exist_ok=True)
     with open(os.path.join(state_dir, "curves_meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)
+
+
+
+# ---------------------------------------------------------------- item timing
+# STRATZ itemFullPurchase: for each hero and position, each item's completion time (in steps of a
+# few minutes) with games and wins. Gives "finish Battle Fury by 14 min" with the win rates behind it.
+def timing_query(heroes):
+    """One alias per hero and position (h<hero>p<pos>); the answer rows carry no position of their own."""
+    return "{ heroStats { " + " ".join(
+        f"h{h}p{p}: itemFullPurchase(heroId: {h}, positionIds: [POSITION_{p}]) {{ {TIMING_FIELDS} }}"
+        for h in heroes for p in range(1, 6)) + " } }"
+
+
+def timing_rows(answer):
+    rows = []
+    for alias, items in (answer.get("heroStats") or {}).items():
+        h, p = alias[1:].split("p")
+        for r in items or []:
+            if r.get("itemId") is None or r.get("time") is None:
+                continue
+            rows.append({"hero_id": int(h), "pos": int(p), "item_id": r["itemId"], "minute": int(r["time"]),
+                         "games": int(r.get("matchCount") or 0), "wins": int(r.get("winCount") or 0)})
+    return rows
+
+
+def collect_timing(heroes, stratz, sleep, wait):
+    """(rows, failed requests) for all heroes, HEROES_PER_TIMING_QUERY heroes per request."""
+    rows, failed = [], 0
+    for c in chunks(heroes, HEROES_PER_TIMING_QUERY):
+        sleep(wait)
+        try:
+            rows += timing_rows(stratz(timing_query(c)))
+        except RuntimeError as err:
+            failed += 1
+            print(f"  item timing request failed: {str(err)[:120]}")
+    return rows, failed
+
+
+def timing_summary(rows, const=None):
+    """Per hero, position and item: aim_by = the latest time step whose win rate is still at least the
+    item's overall win rate (steps with TIMING_MIN_GAMES games or more); win rates up to and after it."""
+    by = {}
+    for r in rows:
+        by.setdefault((int(r["hero_id"]), int(r["pos"]), int(r["item_id"])), []).append(
+            (int(r["minute"]), int(r["games"]), int(r["wins"])))
+    out = []
+    for (h, p, i), steps in sorted(by.items()):
+        steps = sorted(s for s in steps if s[1] >= TIMING_MIN_GAMES)
+        games = sum(g for _, g, _ in steps)
+        if len(steps) < 2 or not games:
+            continue
+        overall = sum(w for _, _, w in steps) / games
+        good = [t for t, g, w in steps if w / g >= overall]
+        if not good:
+            continue
+        aim = max(good)           # every later time step wins less than the item's average
+        early = [(g, w) for t, g, w in steps if t <= aim]
+        late = [(g, w) for t, g, w in steps if t > aim]
+        eg, ew = sum(g for g, _ in early), sum(w for _, w in early)
+        lg, lw = sum(g for g, _ in late), sum(w for _, w in late)
+        out.append({"hero_id": h, "hero": const.hero_name.get(h, h) if const else h, "pos": p, "item_id": i,
+                    "item": const.item_name.get(i, i) if const else i, "games": games, "aim_by": aim,
+                    "win_by_aim": round(ew / eg, 4) if eg else "", "win_after": round(lw / lg, 4) if lg else "",
+                    "games_after": lg})
+    return out

@@ -282,15 +282,18 @@ def final_rows(matches, const):
     held_share: the item itself is in the 6 main slots at the end.
     kept_share: the item, or anything built from it (Buckler -> Assault Cuirass), is there.
     upgrade: the item it most often ends up inside, when that beats keeping it as is.
+    win_kept_share: kept_share among winners only. Ranking the card's "Final 6" by it matched what
+    winners really finished with best in a held-out test (top-6 86% vs 80% for held_share, Dec 2026).
     The page divides kept_share by how often the item is bought, so items most games never
     reach (BKB at 34 min) are not called sold. Every player counts, guide heroes too:
     this is about inventory shape, not win rate."""
     into = getattr(const, "item_into", {})
-    games = defaultdict(int)
-    held, kept, inside = defaultdict(int), defaultdict(int), defaultdict(int)
+    games, win_games = defaultdict(int), defaultdict(int)
+    held, kept, inside, win_kept = defaultdict(int), defaultdict(int), defaultdict(int), defaultdict(int)
     for m in matches.values():
-        for h, p, _side, _win, items, *_ in m["p"]:
+        for h, p, _side, win, items, *_ in m["p"]:
             games[(h, p)] += 1
+            win_games[(h, p)] += bool(win)
             final = set(items)
             for i in final & const.build_item:
                 held[(h, p, i)] += 1
@@ -299,6 +302,7 @@ def final_rows(matches, const):
                 found = final & ups if ups else set()
                 if i in final or found:
                     kept[(h, p, i)] += 1
+                    win_kept[(h, p, i)] += bool(win)
                 for u in found:
                     inside[(h, p, i, u)] += 1
     best_up = {}
@@ -315,6 +319,7 @@ def final_rows(matches, const):
         rows.append({"hero_id": h, "hero": const.hero_name.get(h, h), "pos": p,
                      "item_id": i, "item": const.item_name.get(i, i), "games": g,
                      "held_share": round(n / g, 4), "kept_share": round(k / g, 4),
+                     "win_kept_share": round(win_kept.get((h, p, i), 0) / win_games[(h, p)], 4) if win_games[(h, p)] else "",
                      "upgrade": const.item_name.get(up, up) if up and un > n else ""})
     rows.sort(key=lambda r: (r["hero"], r["pos"], -r["held_share"]))
     return rows

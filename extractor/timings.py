@@ -23,6 +23,7 @@ import csv
 import os
 from collections import defaultdict
 
+import curves
 import draft
 
 BUCKETS = [(0, 25, "under 25"), (25, 35, "25-35"), (35, 45, "35-45"), (45, 10 ** 6, "45+")]
@@ -177,4 +178,5 @@ def tables(matches, details, const, state_dir):
     return {"hero_timing": hero_timing_rows(matches, details, const),
             "lane_impact": lane_impact_rows(matches, details, const),
             "lane_matchup": lane_matchup_rows(state_dir, const),
-            "power_curve": power_curve_rows(state_dir, const)}
+            "power_curve": power_curve_rows(state_dir, const),
+            "item_timing": curves.timing_summary(_read(os.path.join(state_dir, "item_timing.csv")), const)}

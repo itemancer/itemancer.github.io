@@ -315,6 +315,20 @@ class FinalInventoryTests(unittest.TestCase):
         self.assertEqual(rows["Bracer"]["kept_share"], 0.1)
         self.assertEqual((rows["Buckler"]["held_share"], rows["Buckler"]["kept_share"], rows["Buckler"]["upgrade"]), (0.05, 0.55, "Assault Cuirass"))
         self.assertEqual(rows["Assault Cuirass"]["held_share"], 0.5)
+        self.assertEqual(rows["Buckler"]["win_kept_share"], 0.55)        # every game here is a win
+
+    def test_win_kept_share_counts_winners_only(self):
+        class C:
+            build_item = {1}
+            hero_name = {7: "Lion"}
+            item_name = {1: "Blink Dagger"}
+            item_into = {}
+        matches = {i: {"p": [[7, 4, 1, int(i < 20), [1] if i % 2 == 0 else [99]]]} for i in range(40)}
+        r = draft.final_rows(matches, C)[0]
+        self.assertEqual((r["kept_share"], r["win_kept_share"]), (0.5, 0.5))
+        matches = {i: {"p": [[7, 4, 1, int(i < 20), [1] if i < 20 else [99]]]} for i in range(40)}   # only winners keep it
+        r = draft.final_rows(matches, C)[0]
+        self.assertEqual((r["kept_share"], r["win_kept_share"]), (0.5, 1.0))
 
     def test_recipes_follow_every_level(self):
         raw = {"heroes": {}, "item_ids": {"1": "a", "2": "b", "3": "c"}, "ability_ids": {}, "abilities": {}, "hero_abilities": {},
