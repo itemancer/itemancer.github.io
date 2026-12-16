@@ -23,18 +23,15 @@ jobs:
           import sys, json
           sys.path.insert(0, "extractor")
           import sources
-          for t in []:
+          d = sources.stratz('{ __type(name: "HeroStatsQuery") { fields { name args { name } type { name ofType { name ofType { name } } } } } }')
+          for f in d["__type"]["fields"]:
+              t = f["type"]; tn = t.get("name") or (t.get("ofType") or {}).get("name") or ((t.get("ofType") or {}).get("ofType") or {}).get("name")
+              print("SAMPLE field", f["name"], tn, [a["name"] for a in f["args"]])
+          for t in ["HeroItemPurchaseType", "HeroDryadType", "HeroItemType", "HeroMatchupType", "HeroStatsHeroDryadType"]:
               try:
-                  d = sources.stratz('{ __type(name: "%s") { fields { name } } }' % t)
-                  print("SAMPLE type", t, [f["name"] for f in (d["__type"] or {}).get("fields") or []])
+                  x = sources.stratz('{ __type(name: "%s") { fields { name type { name ofType { name } } } } }' % t)
+                  if x["__type"]:
+                      print("SAMPLE type", t, [(y["name"], (y["type"].get("name") or (y["type"].get("ofType") or {}).get("name"))) for y in x["__type"]["fields"]])
               except Exception as e:
-                  print("SAMPLE type error", t, str(e)[:200])
-          q = ('{ heroStats { guide(heroId: 1, positionId: POSITION_1, take: 3) { guides { matchId '
-               'matchPlayer { stats { itemPurchases { itemId time } } } } } } }')
-          try:
-              g = sources.stratz(q)["heroStats"]["guide"][0]["guides"][0]
-              ip = g["matchPlayer"]["stats"]["itemPurchases"]
-              print("SAMPLE purchases", g["matchId"], len(ip), json.dumps(ip[:25])[:900])
-          except Exception as e:
-              print("SAMPLE purchases error", str(e)[:400])
+                  print("SAMPLE type error", t, str(e)[:120])
           PY
