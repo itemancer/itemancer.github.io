@@ -1,0 +1,40 @@
+name: STRATZ schema probe (temporary)
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: List heroStats fields and a sample
+        env:
+          STRATZ_TOKEN: ${{ secrets.STRATZ_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import sys, json
+          sys.path.insert(0, "extractor")
+          import sources
+          for t in ["MatchPlayerStatsType", "MatchPlayerItemPurchaseEventType"]:
+              try:
+                  d = sources.stratz('{ __type(name: "%s") { fields { name } } }' % t)
+                  print("SAMPLE type", t, [f["name"] for f in (d["__type"] or {}).get("fields") or []])
+              except Exception as e:
+                  print("SAMPLE type error", t, str(e)[:200])
+          q = ('{ heroStats { guide(heroId: 1, positionIds: [POSITION_1], take: 3) { guides { matchId '
+               'matchPlayer { stats { itemPurchases { itemId time } } } } } } }')
+          try:
+              g = sources.stratz(q)["heroStats"]["guide"][0]["guides"][0]
+              ip = g["matchPlayer"]["stats"]["itemPurchases"]
+              print("SAMPLE purchases", g["matchId"], len(ip), json.dumps(ip[:25])[:900])
+          except Exception as e:
+              print("SAMPLE purchases error", str(e)[:400])
+          PY
