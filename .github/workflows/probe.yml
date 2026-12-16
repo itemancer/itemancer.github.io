@@ -23,13 +23,13 @@ jobs:
           import sys, json
           sys.path.insert(0, "extractor")
           import sources
-          for t in ["MatchPlayerStatsType", "MatchPlayerItemPurchaseEventType"]:
+          for t in []:
               try:
                   d = sources.stratz('{ __type(name: "%s") { fields { name } } }' % t)
                   print("SAMPLE type", t, [f["name"] for f in (d["__type"] or {}).get("fields") or []])
               except Exception as e:
                   print("SAMPLE type error", t, str(e)[:200])
-          q = ('{ heroStats { guide(heroId: 1, positionIds: [POSITION_1], take: 3) { guides { matchId '
+          q = ('{ heroStats { guide(heroId: 1, positionId: POSITION_1, take: 3) { guides { matchId '
                'matchPlayer { stats { itemPurchases { itemId time } } } } } } }')
           try:
               g = sources.stratz(q)["heroStats"]["guide"][0]["guides"][0]
