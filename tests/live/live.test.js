@@ -207,9 +207,10 @@ test('update notices: old config files and old helpers are asked to update, curr
   assert.equal(updateNotice({ src: 'cfg' }).kind, 'cfg');                       // files from before versions
   assert.equal(updateNotice({ src: 'cfg', cfgv: CFG_VERSION }), null);
   assert.equal(updateNotice({ helper_version: '0.1.9' }).kind, 'helper');
-  assert.equal(updateNotice({ helper_version: '0.1.11' }), null);
+  assert.equal(updateNotice({ helper_version: '0.1.11' }).kind, 'helper');
   assert.equal(updateNotice({ helper_version: '0.1.12' }), null);
+  assert.equal(updateNotice({ helper_version: '0.1.13' }), null);
   assert.equal(updateNotice({ helper_version: 'dev' }), null);
-  assert.equal(updateNotice({}), null);                                          // helpers before 0.1.12: not yet
+  assert.equal(updateNotice({}).kind, 'helper');                                 // helpers before 0.1.12 send no version
   assert.match(gsiConfigText('https://r', 'ABCD2345', 'k'), new RegExp(`/gsi/ABCD2345/${CFG_VERSION}"`));
 });

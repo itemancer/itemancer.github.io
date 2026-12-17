@@ -183,8 +183,8 @@ function nextItemText(a) {
 // only once the Store has approved that version. NAG_UNVERSIONED: helpers before 0.1.12 send no version;
 // turn on once 0.1.12 is in the Store, so they are asked to update too.
 const CFG_VERSION = 2;
-const HELPER_LATEST = '0.1.11';
-const NAG_UNVERSIONED = false;
+const HELPER_LATEST = '0.1.12';
+const NAG_UNVERSIONED = true;
 const older = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
   for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; };
 // null, or { kind: 'cfg' | 'helper', text } for a state from the relay
