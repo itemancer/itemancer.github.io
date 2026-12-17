@@ -18,7 +18,7 @@ HEROES_PER_CURVE_QUERY = 20
 HEROES_PER_LANE_QUERY = 5
 HEROES_PER_TIMING_QUERY = 5
 TIMING_FIELDS = "itemId time matchCount winCount"
-TIMING_COLUMNS = ["hero_id", "pos", "item_id", "minute", "games", "wins"]
+TIMING_COLUMNS = ["bracket", "hero_id", "pos", "item_id", "minute", "games", "wins"]
 TIMING_MIN_GAMES = 50       # a time step needs this many games to count in the summary
 TIMING_MIN_SHARE = 0.01     # ... and at least this share of the item's games
 CURVE_FIELDS = "heroId time matchCount remainingMatchCount networth cs xp"
@@ -103,36 +103,49 @@ def save_meta(meta, state_dir):
 # ---------------------------------------------------------------- item timing
 # STRATZ itemFullPurchase: for each hero and position, each item's completion time (in steps of a
 # few minutes) with games and wins. Gives "finish Battle Fury by 14 min" with the win rates behind it.
-def timing_query(heroes):
-    """One alias per hero and position (h<hero>p<pos>); the answer rows carry no position of their own."""
+def timing_query(heroes, bracket=None):
+    """One alias per hero and position (h<hero>p<pos>); the answer rows carry no position of their own.
+    bracket: one rank group (run.BRACKETS name), or None for all ranks."""
+    b = f", bracketBasicIds: [{bracket}]" if bracket else ""
     return "{ heroStats { " + " ".join(
-        f"h{h}p{p}: itemFullPurchase(heroId: {h}, positionIds: [POSITION_{p}]) {{ {TIMING_FIELDS} }}"
+        f"h{h}p{p}: itemFullPurchase(heroId: {h}, positionIds: [POSITION_{p}]{b}) {{ {TIMING_FIELDS} }}"
         for h in heroes for p in range(1, 6)) + " } }"
 
 
-def timing_rows(answer):
+def timing_rows(answer, bracket=""):
     rows = []
     for alias, items in (answer.get("heroStats") or {}).items():
         h, p = alias[1:].split("p")
         for r in items or []:
             if r.get("itemId") is None or r.get("time") is None:
                 continue
-            rows.append({"hero_id": int(h), "pos": int(p), "item_id": r["itemId"], "minute": int(r["time"]),
+            rows.append({"bracket": bracket, "hero_id": int(h), "pos": int(p), "item_id": r["itemId"], "minute": int(r["time"]),
                          "games": int(r.get("matchCount") or 0), "wins": int(r.get("winCount") or 0)})
     return rows
 
 
-def collect_timing(heroes, stratz, sleep, wait):
-    """(rows, failed requests) for all heroes, HEROES_PER_TIMING_QUERY heroes per request."""
+def collect_timing(heroes, stratz, sleep, wait, brackets=()):
+    """(rows, failed requests): all ranks (bracket "") and then each rank group in brackets,
+    HEROES_PER_TIMING_QUERY heroes per request."""
     rows, failed = [], 0
-    for c in chunks(heroes, HEROES_PER_TIMING_QUERY):
-        sleep(wait)
-        try:
-            rows += timing_rows(stratz(timing_query(c)))
-        except RuntimeError as err:
-            failed += 1
-            print(f"  item timing request failed: {str(err)[:120]}")
+    for bracket in [None, *brackets]:
+        for c in chunks(heroes, HEROES_PER_TIMING_QUERY):
+            sleep(wait)
+            try:
+                rows += timing_rows(stratz(timing_query(c, bracket)), bracket or "")
+            except RuntimeError as err:
+                failed += 1
+                print(f"  item timing request failed ({bracket or 'all ranks'}): {str(err)[:120]}")
     return rows, failed
+
+
+def timing_tables(rows, const, brackets=()):
+    """Table name -> summary rows: item_timing (all ranks) and item_timing_<bracket> per rank group.
+    Rows saved before ranks were added have no bracket column and count as all ranks."""
+    out = {"item_timing": timing_summary([r for r in rows if not r.get("bracket")], const)}
+    for b in brackets:
+        out[f"item_timing_{b.lower()}"] = timing_summary([r for r in rows if r.get("bracket") == b], const)
+    return out
 
 
 def timing_summary(rows, const=None):

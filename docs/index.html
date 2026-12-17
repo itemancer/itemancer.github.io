@@ -452,7 +452,7 @@ document.addEventListener('keydown', (ev) => {
 
 // Data is loaded per hero (out/hero/<slug>.json, plus <slug>_<rank>.json for a rank),
 // so the page only downloads the heroes in the draft.
-D.rankBuild = {}; D.rank = {};
+D.rankBuild = {}; D.rankTiming = {}; D.rank = {};
 const H = new Map();   // "hero|rank" -> { table: rows }
 const slugOf = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
 const picked = () => [...new Set([state.you, ...state.allies, ...state.enemies].map((s) => s.hero).filter(Boolean))];
@@ -482,6 +482,7 @@ function rebuild() {
   D.matchup = bothKeys(rowsOf('matchup'), 'enemy_pick'); D.ally = bothKeys(rowsOf('ally'), 'ally_pick');
   for (const r of new Set([...H.keys()].map((k) => k.slice(k.indexOf('|') + 1)).filter(Boolean))) {
     D.rankBuild[r] = rowsOf('build', r);
+    D.rankTiming[r] = new Map(rowsOf('item_timing', r).map((x) => [`${x.hero}|${x.pos}|${x.item}`, x]));
     D.rank[r] = { talents: index(rowsOf('talent', r), (x) => `${x.hero}|${x.pos}`), matchup: bothKeys(rowsOf('matchup', r), 'enemy_pick'), ally: bothKeys(rowsOf('ally', r), 'ally_pick') };
   }
 }
@@ -665,7 +666,8 @@ function renderAll() {
   const tile = (x, i) => {
     const img = itemImg(x.name), sw = swaps.get(i), f = fate(x.name);
     // Timing (STRATZ, finish minute vs win rate): show "by N min" only when later finishes win clearly less
-    const tm = D.timing.get(`${hero}|${pos}|${x.name}`);
+    // Finish-by target: the selected rank's when it has one, else all ranks
+    const tk = `${hero}|${pos}|${x.name}`, tm = (state.rank && D.rankTiming[state.rank]?.get(tk)) || D.timing.get(tk);
     const late = tm && tm.win_after !== '' && +tm.win_by_aim - +tm.win_after >= 0.03 && +tm.games_after >= Math.max(100, 0.05 * +tm.games);
     const aim = late ? `<div class="aim">by ${tm.aim_by} min</div>` : '';
     // One tooltip for the whole tile (picture, name, both times, upgrade note); the OR box keeps its own

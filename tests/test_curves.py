@@ -55,7 +55,7 @@ class ItemTimingTests(unittest.TestCase):
         self.assertIn("h2p5: itemFullPurchase(heroId: 2, positionIds: [POSITION_5])", q)
         ans = {"heroStats": {"h1p1": [{"itemId": 145, "time": 14, "matchCount": 300, "winCount": 170},
                                       {"itemId": None, "time": 14, "matchCount": 5, "winCount": 1}], "h1p2": None}}
-        self.assertEqual(C.timing_rows(ans), [{"hero_id": 1, "pos": 1, "item_id": 145, "minute": 14, "games": 300, "wins": 170}])
+        self.assertEqual(C.timing_rows(ans), [{"bracket": "", "hero_id": 1, "pos": 1, "item_id": 145, "minute": 14, "games": 300, "wins": 170}])
 
     def test_summary_aim_is_last_step_at_or_above_average(self):
         rows = [{"hero_id": 1, "pos": 1, "item_id": 145, "minute": m, "games": g, "wins": w}
@@ -66,3 +66,18 @@ class ItemTimingTests(unittest.TestCase):
 
     def test_summary_skips_single_step(self):
         self.assertEqual(C.timing_summary([{"hero_id": 1, "pos": 1, "item_id": 1, "minute": 10, "games": 500, "wins": 250}]), [])
+
+    def test_rank_query_and_tables(self):
+        self.assertIn("positionIds: [POSITION_1], bracketBasicIds: [LEGEND_ANCIENT])", C.timing_query([1], "LEGEND_ANCIENT"))
+        steps = ((10, 100, 60), (14, 200, 116), (18, 200, 96))
+        rows = [{"bracket": b, "hero_id": 1, "pos": 1, "item_id": 145, "minute": m, "games": g, "wins": w}
+                for b in ("", "LEGEND_ANCIENT") for m, g, w in steps]
+        rows += [{"hero_id": 1, "pos": 1, "item_id": 1, "minute": m, "games": g, "wins": w} for m, g, w in steps]  # old file: no bracket
+        t = C.timing_tables(rows, None, ["HERALD_GUARDIAN", "LEGEND_ANCIENT"])
+        self.assertEqual(sorted(t), ["item_timing", "item_timing_herald_guardian", "item_timing_legend_ancient"])
+        self.assertEqual((len(t["item_timing"]), len(t["item_timing_legend_ancient"]), t["item_timing_herald_guardian"]), (2, 1, []))
+
+    def test_collect_asks_all_ranks_then_each_rank(self):
+        asked = []
+        C.collect_timing([1, 2], lambda q: asked.append(q) or {"heroStats": {}}, lambda s: None, 0, ["HERALD_GUARDIAN"])
+        self.assertEqual((len(asked), "bracketBasicIds" in asked[0], "HERALD_GUARDIAN" in asked[1]), (2, False, True))

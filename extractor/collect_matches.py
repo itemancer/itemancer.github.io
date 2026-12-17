@@ -94,13 +94,15 @@ def main():
                 "collected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) if curve_rows and lane_rows
                 else meta.get("collected_utc")}
         curves.save_meta(meta, state_dir)
-    # Weekly: item completion time vs win rate (STRATZ itemFullPurchase), about 26 requests
+    # Weekly: item completion time vs win rate (STRATZ itemFullPurchase), all ranks + 4 rank groups,
+    # about 130 requests. ranked=False marks a download from before rank groups, so it is redone now.
     tmeta = meta.get("item_timing") or {}
-    if curves.due(tmeta.get("collected_utc")):
-        t_rows, t_failed = curves.collect_timing(sorted({r["hero_id"] for r in hero_pos}), sources.stratz, time.sleep, wait)
+    if curves.due(tmeta.get("collected_utc")) or not tmeta.get("ranked"):
+        t_rows, t_failed = curves.collect_timing(sorted({r["hero_id"] for r in hero_pos}), sources.stratz, time.sleep, wait,
+                                                 run.BRACKETS)
         if t_rows:
             run.write_csv(os.path.join(state_dir, "item_timing.csv"), t_rows)
-        meta["item_timing"] = {"rows": len(t_rows), "failed": t_failed,
+        meta["item_timing"] = {"rows": len(t_rows), "failed": t_failed, "ranked": bool(t_rows),
                                "collected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) if t_rows else tmeta.get("collected_utc")}
         curves.save_meta(meta, state_dir)
     report.update({"curves_" + k: v for k, v in meta.items()})
