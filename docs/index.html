@@ -118,7 +118,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .pt{width:72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
 .pt img,.pt .ph{width:72px;aspect-ratio:88/64;border-radius:8px;background:#222b35;object-fit:cover}
 .pt .nm{font-size:12px;font-weight:600;line-height:1.2}.pt .mn{font-size:11px;color:var(--muted)}
-.pt .aim{font-size:11px;color:var(--good,#4caf50)}
+.pt .aim{font-size:10px;white-space:nowrap;letter-spacing:-.2px;color:var(--good,#4caf50)}
 .pt .upg{font-size:11px;color:var(--gold);line-height:1.2}
 .pt.sold img{opacity:.45}.pt.sold .nm{color:var(--muted)}
 .pt .or{width:100%}
@@ -244,7 +244,7 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
   <div class="row2">
     <section class="card wide">
       <h2>Recommended build · in buy order<span class="pill cpill" id="confBuild" hidden></span></h2>
-      <p class="muted" style="margin:-6px 0 10px;font-size:12px">In buy order, by game phase. Grey time = when it is usually bought; green "by" time = finish it by then, later finishes win less. An arrow shows what an item is later built into. Faded items are usually sold to free a slot. Gold "OR" items counter this draft and win more than the item they replace.</p>
+      <p class="muted" style="margin:-6px 0 10px;font-size:12px">In buy order, by game phase. "buy ~" = when it is usually bought. "done by" = finish it by then, later loses more. An arrow shows what an item is later built into. Faded items are usually sold to free a slot. Gold "OR" items counter this draft and win more than the item they replace.</p>
       <div id="phases"></div>
     </section>
     <section class="card">
@@ -669,16 +669,16 @@ function renderAll() {
     // Finish-by target: the selected rank's when it has one, else all ranks
     const tk = `${hero}|${pos}|${x.name}`, tm = (state.rank && D.rankTiming[state.rank]?.get(tk)) || D.timing.get(tk);
     const late = tm && tm.win_after !== '' && +tm.win_by_aim - +tm.win_after >= 0.03 && +tm.games_after >= Math.max(100, 0.05 * +tm.games);
-    const aim = late ? `<div class="aim">by ${tm.aim_by} min</div>` : '';
+    const aim = late ? `<div class="aim">done by ${tm.aim_by} min</div>` : '';
     // One tooltip for the whole tile (picture, name, both times, upgrade note); the OR box keeps its own
     const tip = [x.name,
-      x.min !== null ? `Usually bought at ${x.min} min (grey).` : '',
-      late ? `Aim to finish by ${tm.aim_by} min (green): ${pct(+tm.win_by_aim, 0)} of those games are won, ${pct(+tm.win_after, 0)} when finished later (${(+tm.games).toLocaleString()} games, STRATZ).` : '',
+      x.min !== null ? `Buy: usually bought at ${x.min} min.` : '',
+      late ? `Finish by ${tm.aim_by} min: ${pct(+tm.win_by_aim, 0)} of those games are won, ${pct(+tm.win_after, 0)} when finished later (${(+tm.games).toLocaleString()} games, STRATZ).` : '',
       f.upgrade ? `Usually built into ${f.upgrade} later.` : f.sold ? `Kept to the end in only ${pct(f.kept, 0)} of games: usually sold later.` : ''].filter(Boolean).join('\n');
     const or = sw ? `<div class="or" title="${esc('Counters this draft: ' + sw.why + '. Win rate change vs ' + x.name + ': ' + signed(sw.adv) + ' (lift of this item minus lift of ' + x.name + ' for this hero and position)')}"><span class="ot">OR</span>${itemImg(sw.item) ? `<img src="${itemImg(sw.item)}" alt="">` : ''}<span class="nm">${esc(sw.item)}</span><span class="adv up">${signed(sw.adv)} win rate</span></div>` : '';
     const note = f.upgrade ? `<div class="upg" title="Most games that buy it end with it built into ${esc(f.upgrade)}">→ ${esc(f.upgrade)}</div>`
       : f.sold ? `<div class="mn" title="Kept to the end in ${pct(f.kept, 0)} of games that buy it">sell later</div>` : '';
-    return `<div class="pt${f.sold ? ' sold' : ''}" data-item="${esc(x.name)}" title="${esc(tip)}">${img ? `<img src="${esc(img)}" alt="">` : '<div class="ph"></div>'}<div class="nm">${esc(x.name)}</div><div class="mn">${x.min !== null ? x.min + ' min' : ''}</div>${aim}${note}${or}</div>`;
+    return `<div class="pt${f.sold ? ' sold' : ''}" data-item="${esc(x.name)}" title="${esc(tip)}">${img ? `<img src="${esc(img)}" alt="">` : '<div class="ph"></div>'}<div class="nm">${esc(x.name)}</div><div class="mn">${x.min !== null ? 'buy ~' + x.min + ' min' : ''}</div>${aim}${note}${or}</div>`;
   };
   const inBuild = new Set(build.filter(Boolean).map((x) => x.name));
   const phase = (label, sub, body) => body ? `<div class="phase"><div class="pl">${label}<span>${sub}</span></div><div class="ptiles">${body}</div></div>` : '';
