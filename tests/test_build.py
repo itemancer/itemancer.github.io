@@ -87,8 +87,8 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(by["Battle Fury"]["games"], 75510)
         row = build.build_summary_row(self.hero_pos[0], items, [], [])
         self.assertIn("Power Treads (9m)", row["core_items"])
-        self.assertNotIn("Phase Boots", row["core_items"] + " ".join(row[f"item_{n}"] for n in range(1, 11)))
-        self.assertIn("Boots of Travel (31m)", [row[f"item_{n}"] for n in range(1, 11)])   # late upgrade stays
+        self.assertNotIn("Phase Boots", row["core_items"] + " ".join(row[f"item_{n}"] for n in range(1, build.BUILD_ITEM_COLUMNS + 1)))
+        self.assertIn("Boots of Travel (31m)", [row[f"item_{n}"] for n in range(1, build.BUILD_ITEM_COLUMNS + 1)])   # late upgrade stays
 
     def test_shard_and_bottle_count_as_build_items(self):
         const = self.boots_const()
@@ -254,8 +254,8 @@ class BuildTests(unittest.TestCase):
         row = build.build_summary_row(am1, items, skills, talents, "7.42")
         self.assertEqual(row["patch"], "7.42")
         # item_1..item_10 in buy order: minutes never go down
-        minutes = [float(row[f"item_{n}"].rsplit("(", 1)[1].rstrip("m)")) for n in range(1, 11) if row[f"item_{n}"]]
-        self.assertEqual(len(minutes), 10)
+        minutes = [float(row[f"item_{n}"].rsplit("(", 1)[1].rstrip("m)")) for n in range(1, build.BUILD_ITEM_COLUMNS + 1) if row[f"item_{n}"]]
+        self.assertEqual(len(minutes), 13)   # every item 10%+ of games buy (real AM data), not a fixed 10
         self.assertEqual(minutes, sorted(minutes))
         self.assertIn(row["build_confidence"], {"High", "Medium", "Low"})
         self.assertIn("Battle Fury", row["core_items"])
@@ -459,3 +459,19 @@ class HeroFilesTests(unittest.TestCase):
         self.assertEqual(axe["matchup"].splitlines(), ["hero,enemy_pick,lift", "Axe,Lion (4),0.1", "Axe,Zeus (2),0.2"])
         self.assertIn("BKB", axe["rule_counters"])
         self.assertEqual(json.load(open(os.path.join(d, "hero", "axe_divine_immortal.json"))), {"build": "hero,pos\nAxe,3\n"})
+
+
+class BuildLengthTests(unittest.TestCase):
+    def rows(self, picks):
+        return [{"item": f"I{i}", "item_id": i, "pick_rate": p, "avg_minute": i, "confidence": "High", "category": "Core", "lift": 0}
+                for i, p in enumerate(picks)]
+
+    def test_every_item_over_the_floor_is_listed_not_just_10(self):
+        base = {"hero_id": 1, "hero": "Anti-Mage", "pos": 1, "games": 1000, "win_rate": 0.5, "position_share": 1,
+                "base_log_odds": 0, "confidence": "High"}
+        row = build.build_summary_row(base, self.rows([0.9] * 8 + [0.3] * 6 + [0.05] * 3), [], [])
+        listed = [row[f"item_{n}"] for n in range(1, build.BUILD_ITEM_COLUMNS + 1) if row[f"item_{n}"]]
+        self.assertEqual(len(listed), 14)                       # 8 + 6 over 10%; the 5% ones stay out
+        self.assertEqual(listed[-1], "I13 (13m)")
+        row = build.build_summary_row(base, self.rows([0.5] * 3 + [0.05] * 9), [], [])
+        self.assertEqual(sum(1 for n in range(1, build.BUILD_ITEM_COLUMNS + 1) if row[f"item_{n}"]), 10)   # thin data: still 10

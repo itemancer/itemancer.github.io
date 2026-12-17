@@ -628,9 +628,10 @@ function renderAll() {
     return `<tr><td>${img ? `<img class="ic" src="${img}" alt="">` : ''}<b>${esc(item)}</b></td><td class="why">${esc(why.join('; '))}</td><td class="num">${s.pts.toFixed(1)}</td></tr>`;
   }).join('') : '<tr><td colspan="3" class="muted">Add enemies above to see counter items.</td></tr>';
 
-  // Items 1..10, with an "OR" swap from the counters list. A counter item
-  // replaces the later build item (20+ min) closest to it in gold cost.
-  const build = b ? Array.from({ length: 10 }, (_, n) => {
+  // Items 1..N (every item a real share of games buys; older data has 10), with an "OR" swap from the
+  // counters list. A counter item replaces the later build item (20+ min) closest to it in gold cost.
+  const slots = b ? Object.keys(b).filter((k) => /^item_\d+$/.test(k)).length : 0;
+  const build = b ? Array.from({ length: slots }, (_, n) => {
     const raw = b['item_' + (n + 1)] || ''; const m = raw.match(/^(.*) \((\d+)m\)$/);
     return raw ? { name: m ? m[1] : raw, min: m ? +m[2] : null } : null;
   }) : [];
@@ -748,7 +749,7 @@ load().catch((e) => { $('status').textContent = 'Could not load the data. Refres
 <script src="photo.js?v=6"></script>
 <script src="review-core.js?v=7"></script>
 <script src="review.js?v=12"></script>
-<script src="live-core.js?v=16"></script>
+<script src="live-core.js?v=17"></script>
 <script src="live.js?v=19"></script>
 </body>
 </html>

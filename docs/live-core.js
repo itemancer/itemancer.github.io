@@ -50,7 +50,7 @@ function liveAdvice(s, T, pos) {
   const minOf = (x) => { const m = x.match(/ \((\d+)m\)$/); return m ? +m[1] : null; };
   const coreNames = b ? (b.core_items || '').split(' > ').map(strip).filter(Boolean) : [];
   const coreRaw = b ? (b.core_items || '').split(' > ').filter(Boolean) : [];
-  const buildRaw = b ? Array.from({ length: 10 }, (_, i) => b['item_' + (i + 1)] || '').filter(Boolean) : [];
+  const buildRaw = b ? Object.keys(b).filter((k) => /^item_\d+$/.test(k)).sort((x, y) => x.slice(5) - y.slice(5)).map((k) => b[k] || '').filter(Boolean) : [];
   for (const x of [...coreRaw, ...buildRaw]) if (minOf(x) !== null) usual.set(strip(x), minOf(x));   // the card's minute wins
   // Card order: by minute (core items are part of the 10 in real data; any extra slots in by its minute)
   const names = [...new Set([...buildRaw, ...coreRaw].map(strip))].map((item, i) => ({ item, i, m: usual.has(item) ? usual.get(item) : null }))

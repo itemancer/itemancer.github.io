@@ -19,7 +19,9 @@ EARLY_BOOTS_MINUTE = 20   # boots bought by then count as the first boots
 BOOTS_UPGRADE_GAP = 10    # a second boots item (e.g. Travel) stays in the build only if bought 10+ min after the main one
 # Bought as finished items but too cheap or not "assembled" to pass the build-item rule below
 EXTRA_BUILD_ITEMS = {"aghanims_shard", "bottle", "moon_shard", "gem"}
-BUILD_ITEM_COLUMNS = 10   # item_1 .. item_10 in build.csv, in buy order
+BUILD_ITEM_COLUMNS = 24   # item_1 .. item_24 in build.csv, in buy order (room, not a target: see BUILD_MIN_PICK)
+BUILD_MIN_PICK = 0.10     # the build lists every item at least this share of games buys ...
+BUILD_MIN_ITEMS = 10      # ... and never fewer than the 10 most-bought (heroes with thin data)
 CONFIDENCE_RANK = {"Low": 0, "Medium": 1, "High": 2}
 
 
@@ -527,12 +529,14 @@ def one_boots(items):
 def build_summary_row(base, items, skills, talents, patch="", starting="", item_cost=None):
     """One readable row per hero and position: the recommended build.
 
-    item_1 .. item_10: the 10 most-bought items, in the order they are
-    usually bought (average purchase minute).
+    item_1 .. item_N: every item at least BUILD_MIN_PICK of games buy (at least the BUILD_MIN_ITEMS most
+    bought), in the order they are usually bought (average purchase minute). No fixed 10: late items are
+    bought in fewer games (many games end first), and a cap of 10 left the late game with 1 or 2 items.
     build_confidence: the weakest confidence among those items.
     """
     items = one_boots(items)
-    top = sorted(items, key=lambda r: -r["pick_rate"])[:BUILD_ITEM_COLUMNS]
+    by_pick = sorted(items, key=lambda r: -r["pick_rate"])
+    top = [r for i, r in enumerate(by_pick) if i < BUILD_MIN_ITEMS or r["pick_rate"] >= BUILD_MIN_PICK][:BUILD_ITEM_COLUMNS]
     top.sort(key=lambda r: r["avg_minute"])
     core = sorted(items, key=lambda r: -r["pick_rate"])[:CORE_ITEMS]
     main_boots = main_boots_row(items)
@@ -542,7 +546,8 @@ def build_summary_row(base, items, skills, talents, patch="", starting="", item_
     core.sort(key=lambda r: r["avg_minute"])
     item_columns = {f"item_{n}": (f"{r['item']} ({r['avg_minute']:.0f}m)" if r else "")
                     for n, r in enumerate(top + [None] * (BUILD_ITEM_COLUMNS - len(top)), start=1)}
-    build_confidence = (min((r["confidence"] for r in top), key=CONFIDENCE_RANK.get)
+    # Confidence from the 10 most-bought, as before: the extra late items are rarer by nature
+    build_confidence = (min((r["confidence"] for r in by_pick[:BUILD_MIN_ITEMS]), key=CONFIDENCE_RANK.get)
                         if top else "No data")
     situational = sorted((r for r in items if r["category"] == "Situational" and r["lift"] > 0),
                          key=lambda r: -r["lift"])[:3]
