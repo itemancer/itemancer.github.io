@@ -58,7 +58,22 @@ function liveAdvice(s, T, pos) {
   const late = b ? lateItems(T.itemRows, hero, pos, new Set(names)).map((x) => x.item) : [];
   const order = [...names, ...late];
   const kind = (item) => (coreNames.includes(item) ? 'core' : late.includes(item) ? 'late' : 'build');
+  // One card slot: the item, or its gold "OR" item. Each keeps its own bought time; the slot is done
+  // when either is bought (byOr = only the OR one was).
+  const status = (item) => {
+    if (have.has(item) || boughtAt.has(item)) return { done: true, at: boughtAt.has(item) ? boughtAt.get(item) : null };
+    const up = upgradeOf(item);
+    return up ? { done: true, at: boughtAt.has(up) ? boughtAt.get(up) : null, into: up } : { done: false, at: null };
+  };
   const core = order.map((item) => {
+    const c = slot(item), alt = T.swaps && T.swaps.get(item);
+    if (!alt) return c;
+    const o = status(alt);
+    c.or = { item: alt, ...o };
+    if (o.done && c.state !== 'done') { c.state = 'done'; c.byOr = true; c.at = null; }
+    return c;
+  });
+  function slot(item) {
     const avg = usual.has(item) ? usual.get(item) : null;
     const k = kind(item);
     if (have.has(item) || boughtAt.has(item)) return { item, avg, kind: k, at: boughtAt.has(item) ? boughtAt.get(item) : null, state: 'done' };
@@ -68,7 +83,7 @@ function liveAdvice(s, T, pos) {
     if (alt) return { item: alt, avg, kind: k, at: boughtAt.has(alt) ? boughtAt.get(alt) : null, state: 'done' };
     const st = avg === null ? 'later' : min > showUntil(avg) ? 'dropped' : min > avg + 3 ? 'late' : min >= avg - 3 ? 'due' : 'later';
     return { item, avg, kind: k, at: null, state: st };
-  });
+  }
   // Slots full: an item that needs no new slot (Shard, or an upgrade of something you hold) goes first
   const pending = core.filter((c) => c.state !== 'done' && c.state !== 'dropped');
   const full = (s.items || []).filter(Boolean).length >= 6;
@@ -238,10 +253,13 @@ function spokenTips(prev, a, said) {
   if (a.phase !== 'playing' && a.phase !== 'pregame') return out;
   for (const c of a.core) {
     const p = prev && prev.core.find((x) => x.item === c.item);
-    if (c.state === 'done' && p && p.state !== 'done') {
-      const diff = c.avg != null && c.at != null ? Math.round(c.at / 60 - c.avg) : null;
-      once('done:' + c.item, `${c.item} done${diff == null ? '' : diff < -1 ? `, ${-diff} minutes ahead of usual` : diff > 1 ? `, ${diff} minutes behind usual` : ', right on time'}.`);
-    }
+    const doneText = (item, at) => {
+      const diff = c.avg != null && at != null ? Math.round(at / 60 - c.avg) : null;
+      return `${item} done${diff == null ? '' : diff < -1 ? `, ${-diff} minutes ahead of usual` : diff > 1 ? `, ${diff} minutes behind usual` : ', right on time'}.`;
+    };
+    const mainDone = c.state === 'done' && !c.byOr, prevMain = p && p.state === 'done' && !p.byOr;
+    if (mainDone && p && !prevMain) once('done:' + c.item, doneText(c.item, c.at));
+    if (c.or && c.or.done && p && !(p.or && p.or.done)) once('done:' + c.or.item, doneText(c.or.item, c.or.at));
   }
   const n = a.next;
   if (n) {

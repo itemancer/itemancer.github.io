@@ -675,7 +675,7 @@ function renderAll() {
       x.min !== null ? `Buy: usually bought at ${x.min} min.` : '',
       late ? `Finish by ${tm.aim_by} min: ${pct(+tm.win_by_aim, 0)} of those games are won, ${pct(+tm.win_after, 0)} when finished later (${(+tm.games).toLocaleString()} games, STRATZ).` : '',
       f.upgrade ? `Usually built into ${f.upgrade} later.` : f.sold ? `Kept to the end in only ${pct(f.kept, 0)} of games: usually sold later.` : ''].filter(Boolean).join('\n');
-    const or = sw ? `<div class="or" title="${esc('Counters this draft: ' + sw.why + '. Win rate change vs ' + x.name + ': ' + signed(sw.adv) + ' (lift of this item minus lift of ' + x.name + ' for this hero and position)')}"><span class="ot">OR</span>${itemImg(sw.item) ? `<img src="${itemImg(sw.item)}" alt="">` : ''}<span class="nm">${esc(sw.item)}</span><span class="adv up">${signed(sw.adv)} win rate</span></div>` : '';
+    const or = sw ? `<div class="or" data-or="${esc(sw.item)}" title="${esc('Counters this draft: ' + sw.why + '. Win rate change vs ' + x.name + ': ' + signed(sw.adv) + ' (lift of this item minus lift of ' + x.name + ' for this hero and position)')}"><span class="ot">OR</span>${itemImg(sw.item) ? `<img src="${itemImg(sw.item)}" alt="">` : ''}<span class="nm">${esc(sw.item)}</span><span class="adv up">${signed(sw.adv)} win rate</span></div>` : '';
     const note = f.upgrade ? `<div class="upg" title="Most games that buy it end with it built into ${esc(f.upgrade)}">→ ${esc(f.upgrade)}</div>`
       : f.sold ? `<div class="mn" title="Kept to the end in ${pct(f.kept, 0)} of games that buy it">sell later</div>` : '';
     return `<div class="pt${f.sold ? ' sold' : ''}" data-item="${esc(x.name)}" title="${esc(tip)}">${img ? `<img src="${esc(img)}" alt="">` : '<div class="ph"></div>'}<div class="nm">${esc(x.name)}</div><div class="mn">${x.min !== null ? 'buy ~' + x.min + ' min' : ''}</div>${aim}${note}${or}</div>`;
@@ -748,7 +748,7 @@ load().catch((e) => { $('status').textContent = 'Could not load the data. Refres
 <script src="photo.js?v=6"></script>
 <script src="review-core.js?v=7"></script>
 <script src="review.js?v=12"></script>
-<script src="live-core.js?v=15"></script>
-<script src="live.js?v=18"></script>
+<script src="live-core.js?v=16"></script>
+<script src="live.js?v=19"></script>
 </body>
 </html>

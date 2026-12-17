@@ -173,11 +173,18 @@
   function decorateBuild(a, hero) {
     for (const el of document.querySelectorAll('#phases [data-item]')) {
       el.classList.remove('lv-done', 'lv-next', 'lv-late', 'lv-due', 'lv-dropped');
-      el.querySelector('.lvb')?.remove();
+      for (const b of el.querySelectorAll('.lvb')) b.remove();
     }
+    for (const el of document.querySelectorAll('#phases [data-or]')) el.classList.remove('lv-done');
     if (!a || state.you.hero !== hero) return;
+    const bought = (x) => `✓ ${x.into ? 'in ' + x.into : x.at != null ? mmss(x.at) : 'bought'}`;
     for (const c of a.core) {
-      const label = c.state === 'done' ? `✓ ${c.into ? 'in ' + c.into : c.at != null ? mmss(c.at) : 'bought'}`
+      // The OR item keeps its own ✓ and time, inside its OR box
+      if (c.or && c.or.done) for (const el of document.querySelectorAll(`#phases [data-or="${CSS.escape(c.or.item)}"]`)) {
+        el.classList.add('lv-done'); el.insertAdjacentHTML('beforeend', `<span class="lvb done">${esc(bought(c.or))}</span>`);
+      }
+      if (c.byOr) continue;   // only the OR item was bought: the main item gets no ✓
+      const label = c.state === 'done' ? bought(c)
         : c === a.next ? (c.state === 'late' ? 'Next · late' : 'Next') : c.state === 'late' ? 'Late' : '';
       const cls = c.state === 'done' ? 'done' : c === a.next ? 'next' : c.state === 'late' ? 'late' : '';
       for (const el of document.querySelectorAll(`#phases [data-item="${CSS.escape(c.item)}"]`)) {

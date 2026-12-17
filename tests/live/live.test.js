@@ -222,3 +222,23 @@ test('update notices: old config files and old helpers are asked to update, curr
   assert.equal(updateNotice({}).kind, 'helper');                                 // helpers before 0.1.12 send no version
   assert.match(gsiConfigText('https://r', 'ABCD2345', 'k'), new RegExp(`/gsi/ABCD2345/${CFG_VERSION}"`));
 });
+
+test('OR items: each keeps its own bought time; buying only the OR item fills the slot', () => {
+  const base = liveAdvice(state, T, '4');
+  const main = base.next.item;                                   // first item not bought yet
+  const swaps = new Map([[main, 'Black King Bar'], ['Blink Dagger', 'Force Staff']]);
+  const T2 = { ...T, swaps };
+  // Only the OR item bought: the slot is done, the main item has no time, the OR one has its own
+  const s1 = { ...state, items: [...state.items.slice(0, 3), 'black_king_bar', '', ''], bought: { ...state.bought, black_king_bar: 1400 } };
+  const c1 = liveAdvice(s1, T2, '4').core.find((c) => c.item === main);
+  assert.equal(c1.state, 'done'); assert.equal(c1.byOr, true); assert.equal(c1.at, null);
+  assert.equal(c1.or.item, 'Black King Bar'); assert.equal(c1.or.at, 1400);
+  // Both bought: the main item keeps 725, the OR item its own later time (no overriding)
+  const s2 = { ...state, items: [...state.items.slice(0, 3), 'force_staff', '', ''], bought: { ...state.bought, force_staff: 1450 } };
+  const blink = liveAdvice(s2, T2, '4').core.find((c) => c.item === 'Blink Dagger');
+  assert.equal(blink.at, 725); assert.equal(blink.byOr, undefined); assert.equal(blink.or.at, 1450);
+  // Spoken: the OR purchase is said with its own name
+  const prev = liveAdvice(state, T2, '4');
+  const lines = [...vm.runInContext('spokenTips', ctx)(prev, liveAdvice(s2, T2, '4'), new Set())];
+  assert.ok(lines.some((l) => l.startsWith('Force Staff done')), lines.join(' | '));
+});
