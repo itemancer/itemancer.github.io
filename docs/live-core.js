@@ -162,7 +162,11 @@ function neutralTip(s, T, hero, pos) {
   const name = (key) => (key && T.itemByKey ? T.itemByKey[key] || key : key || '');
   const have = name(s.neutral), haveEnch = name(s.enchant);
   const heldRow = rows.find((r) => r.item === have);
-  return { tier, artifact: art && +art.lift_vs_tier > 0 ? art.item : null, second: arts[1] ? arts[1].item : null, enchant: ench && +ench.lift_vs_tier > 0 ? ench.item : null,
+  // picked: the player already holds an artifact of this tier (or one whose tier the table does not know),
+  // so the tip for this tier is done. An artifact from an older tier keeps the tip up.
+  const anyRow = have ? neutralFor(T.neutral, hero, pos).find((r) => r.item === have) : null;
+  const picked = !!have && (!anyRow || +anyRow.tier >= tier);
+  return { tier, picked, artifact: art && +art.lift_vs_tier > 0 ? art.item : null, second: arts[1] ? arts[1].item : null, enchant: ench && +ench.lift_vs_tier > 0 ? ench.item : null,
     have, haveEnch, rank: !have || !art ? null : have === art.item ? 'best' : heldRow ? +art.lift_vs_tier - +heldRow.lift_vs_tier : null };
 }
 
@@ -250,8 +254,8 @@ function spokenTips(prev, a, said) {
   if (t) once('talent:' + t.tier, `Level ${t.tier} talent coming up: take ${t.talent}.`);
   const nt = a.neutral;
   // Said once when the tier unlocks, before you craft. The 5 artifacts Dota offers are random, so it names
-  // the top two to look for. Nothing is said after you pick.
-  if (nt && (nt.artifact || nt.enchant)) {
+  // the top two to look for. Nothing is said once you hold an artifact of this tier.
+  if (nt && !nt.picked && (nt.artifact || nt.enchant)) {
     const look = nt.artifact ? `look for ${nt.artifact}${nt.second ? `, then ${nt.second}` : ''}` : '';
     once('ntier:' + nt.tier, `Tier ${nt.tier} neutrals are open. When you craft, ${[look, nt.enchant && `enchant with ${nt.enchant}`].filter(Boolean).join(', and ')}.`);
   }

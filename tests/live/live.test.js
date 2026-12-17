@@ -159,8 +159,16 @@ test('neutral: best per tier by clock, and how the held one compares', () => {
   const nt = vm.runInContext('neutralTip', ctx)({ clock: 16 * 60, neutral: 'safety_bubble', enchant: 'enhancement_nimble' }, T2, 'Lion', '4');
   assert.equal(nt.tier, 2); assert.equal(nt.artifact, 'Imp Claw'); assert.equal(nt.enchant, 'Nimble');
   assert.equal(nt.have, 'Safety Bubble'); assert.ok(Math.abs(nt.rank - 0.06) < 1e-9);
-  const lines = [...vm.runInContext('spokenTips', ctx)(null, { phase: 'playing', core: [], next: null, talent: null, neutral: nt }, new Set())];
-  assert.deepEqual(lines, ['Tier 2 neutrals are open. When you craft, look for Imp Claw, and enchant with Nimble.']);   // once, before the pick; nothing after
+  assert.equal(nt.picked, true);                                                 // holds a tier 2 artifact: tier done
+  const speak = (n) => [...vm.runInContext('spokenTips', ctx)(null, { phase: 'playing', core: [], next: null, talent: null, neutral: n }, new Set())];
+  assert.deepEqual(speak(nt), []);
+  // Holding a tier 1 artifact when tier 2 opens: the tip stays until a tier 2 one is taken
+  const T3 = { ...T2, neutral: new Map([['Lion|4', [...rows.slice(0, 2), { hero: 'Lion', pos: '4', tier: '1', kind: 'artifact', item: 'Trusty Shovel', lift_vs_tier: '0.01' }]], ['Lion|any', rows.slice(2)]]),
+    itemByKey: { ...T2.itemByKey, trusty_shovel: 'Trusty Shovel' } };
+  const old = vm.runInContext('neutralTip', ctx)({ clock: 16 * 60, neutral: 'trusty_shovel' }, T3, 'Lion', '4');
+  assert.equal(old.picked, false);
+  assert.deepEqual(speak(old), ['Tier 2 neutrals are open. When you craft, look for Imp Claw, and enchant with Nimble.']);
+  assert.equal(vm.runInContext('neutralTip', ctx)({ clock: 16 * 60 }, T3, 'Lion', '4').picked, false);   // nothing held
 });
 
 test('GSI config file points Dota at the relay once a minute with the key', () => {
