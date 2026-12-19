@@ -1,0 +1,128 @@
+{
+  "run_utc": "2026-12-19T18:37:32+00:00",
+  "source": "STRATZ heroStats (latest week), positions from STRATZ",
+  "patch": "7.42",
+  "heroes": 128,
+  "heroes_failed": {},
+  "stratz_error": null,
+  "rows_published": {
+    "hero_pos": 640,
+    "item": 1762,
+    "skill": 1285,
+    "talent": 2536,
+    "matchup": 39277,
+    "ally": 37124,
+    "build": 317,
+    "neutral": 3996,
+    "rule_counters": 9348,
+    "hero_timing": 2230,
+    "lane_impact": 1758,
+    "lane_matchup": 25434,
+    "power_curve": 632,
+    "item_timing": 3778,
+    "item_timing_herald_guardian": 362,
+    "item_timing_crusader_archon": 1657,
+    "item_timing_legend_ancient": 2014,
+    "item_timing_divine_immortal": 799,
+    "item_vs_enemy": 68673,
+    "item_with_ally": 52963,
+    "talent_vs_draft": 45580,
+    "skill_vs_draft": 17676,
+    "skill_order": 290,
+    "picks": 747,
+    "final": 9665
+  },
+  "guide_matches_stored": 31610,
+  "guide_matches_new": 8,
+  "guide_heroes_failed": 0,
+  "neutral_tiers_known": 48,
+  "guide_matches_with_neutral": 22480,
+  "bracket_refreshed": "DIVINE_IMMORTAL",
+  "bracket_rows": {
+    "build": 234,
+    "skill": 946,
+    "talent": 1872,
+    "matchup": 16683,
+    "ally": 13501
+  },
+  "stratz_talents_added": 1,
+  "talent_gaps": {
+    "Invoker 2": {
+      "tiers": [
+        25
+      ],
+      "unknown_ids": [
+        5290
+      ]
+    },
+    "Invoker 4": {
+      "tiers": [
+        25
+      ],
+      "unknown_ids": []
+    },
+    "Invoker 5": {
+      "tiers": [
+        25
+      ],
+      "unknown_ids": [
+        5019
+      ]
+    }
+  },
+  "boots_item_rows": 1018,
+  "boots_skipped_heroes": [],
+  "starting_skipped_heroes": [],
+  "builds_with_starting_items": 317,
+  "knowledge_heroes": 129,
+  "knowledge_abilities": 1321,
+  "knowledge_items": 432,
+  "knowledge_check_failures": [],
+  "liquipedia_pages": 4576,
+  "liquipedia_abilities_matched": 808,
+  "liquipedia_items_matched": 277,
+  "liquipedia_disagree_count": 42,
+  "liquipedia_disagree": [
+    "Chilling Touch: Linken's True -> False (Liquipedia)",
+    "Brain Sap mana: Valve [105.0, 120.0, 135.0, 150.0] vs Liquipedia [105.0, 120.0, 135.0, 140.0] (Valve kept)",
+    "Eldritch Grasp cooldown: Valve [26.0, 22.0, 18.0, 14.0] vs Liquipedia [26.0, 22.0, 18.0, 16.0] (Valve kept)",
+    "Jinada: Linken's True -> False (Liquipedia)",
+    "Searing Arrows: Linken's True -> False (Liquipedia)",
+    "Kinetic Fence cooldown: Valve [0.0] vs Liquipedia [12.0] (Valve kept)",
+    "Devour: Linken's True -> False (Liquipedia)",
+    "Infernal Blade: Linken's True -> False (Liquipedia)",
+    "Boulder Smash: Linken's False -> True (Liquipedia)",
+    "Impetus: Linken's True -> False (Liquipedia)",
+    "Hunter's Boomerang: Linken's False -> True (Liquipedia)",
+    "Burning Spear: Linken's True -> False (Liquipedia)",
+    "Liquid Fire: Linken's True -> False (Liquipedia)",
+    "Will-O-Wisp cooldown: Valve [55.0] vs Liquipedia [60.0] (Valve kept)",
+    "Kazurai Katana cooldown: Valve [24.0, 18.0, 12.0, 6.0] vs Liquipedia [20.0, 15.0, 10.0, 5.0] (Valve kept)"
+  ],
+  "liquipedia_unmatched": 41,
+  "liquipedia_patch_heroes": 125,
+  "patch_notes_versions": [
+    "7.42",
+    "7.42a"
+  ],
+  "patch_notes_unmatched": 108,
+  "knowledge_counter_rows": 3654,
+  "item_counter_rows": 43,
+  "curves_curve_rows": 22752,
+  "curves_lane_rows": 32472,
+  "curves_failed": 0,
+  "curves_collected_utc": "2026-12-14T19:02:01Z",
+  "curves_item_timing": {
+    "rows": 92588,
+    "failed": 0,
+    "ranked": true,
+    "collected_utc": "2026-12-17T01:33:34Z"
+  },
+  "enchant_matches_stored": 8680,
+  "enchant_matches_new": 0,
+  "match_details_stored": 31610,
+  "match_details_missing": 0,
+  "match_details_added": 0,
+  "match_details_failed": 0,
+  "matches_collected_utc": "2026-12-19T18:54:07Z"
+}

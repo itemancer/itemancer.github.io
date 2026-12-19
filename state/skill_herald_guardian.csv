@@ -1,0 +1,260 @@
+hero_id,hero,pos,ability_id,ability,first_level,max_level,max_level_share,games_maxed,priority
+1,Anti-Mage,1,5004,Blink,2,9,0.5015,339,1
+1,Anti-Mage,1,5003,Mana Break,1,10,0.5444,338,2
+1,Anti-Mage,1,7314,Counterspell,4,15,0.9319,323,3
+1,Anti-Mage,1,5006,Mana Void,6,,,0,4
+2,Axe,3,5009,Counter Helix,2,7,0.7616,411,1
+2,Axe,3,5007,Berserker's Call,4,10,0.3835,399,2
+2,Axe,3,5008,Battle Hunger,1,15,0.6929,394,3
+2,Axe,3,5010,Culling Blade,6,,,0,4
+5,Crystal Maiden,4,5127,Frostbite,1,7,0.3216,171,1
+5,Crystal Maiden,4,5126,Crystal Nova,2,15,0.5605,157,2
+5,Crystal Maiden,4,5128,Arcane Aura,2,15,0.2812,160,3
+5,Crystal Maiden,4,5129,Freezing Field,6,,,0,4
+5,Crystal Maiden,5,5127,Frostbite,1,7,0.374,385,1
+5,Crystal Maiden,5,5128,Arcane Aura,2,12,0.3227,375,2
+5,Crystal Maiden,5,5126,Crystal Nova,5,15,0.5263,361,3
+5,Crystal Maiden,5,5129,Freezing Field,6,,,0,4
+6,Drow Ranger,1,343,Multishot,2,8,0.4147,217,1
+6,Drow Ranger,1,5019,Frost Arrows,1,10,0.4429,219,2
+6,Drow Ranger,1,5632,Gust,4,15,0.9038,208,3
+6,Drow Ranger,1,5022,Marksmanship,6,,,0,4
+7,Earthshaker,2,5025,Aftershock,2,7,0.4828,203,1
+7,Earthshaker,2,5024,Enchant Totem,1,10,0.6188,202,2
+7,Earthshaker,2,5023,Fissure,4,15,0.8814,194,3
+7,Earthshaker,2,5026,Echo Slam,6,,,0,4
+7,Earthshaker,3,5025,Aftershock,2,7,0.3814,215,1
+7,Earthshaker,3,5024,Enchant Totem,1,10,0.4393,214,2
+7,Earthshaker,3,5023,Fissure,4,15,0.7921,202,3
+7,Earthshaker,3,5026,Echo Slam,6,,,0,4
+8,Juggernaut,1,5028,Blade Fury,1,7,0.668,250,1
+8,Juggernaut,1,5027,Blade Dance,2,10,0.452,250,2
+8,Juggernaut,1,5029,Healing Ward,2,15,0.9083,240,3
+8,Juggernaut,1,5030,Omnislash,6,,,0,4
+11,Shadow Fiend,2,5059,Shadowraze,1,7,0.7962,157,1
+11,Shadow Fiend,2,5063,Presence of the Dark Lord,2,9,0.7547,322,2
+11,Shadow Fiend,2,1216,Feast of Souls,10,15,0.9085,295,3
+11,Shadow Fiend,2,5064,Requiem of Souls,6,,,0,4
+12,Phantom Lancer,1,5065,Spirit Lance,1,7,0.8037,270,1
+12,Phantom Lancer,1,1221,Phantom Rush,4,10,0.7201,268,2
+12,Phantom Lancer,1,5066,Doppelganger,2,15,0.8958,259,3
+12,Phantom Lancer,1,5067,Juxtapose,6,,,0,4
+14,Pudge,3,5076,Rot,2,7,0.6439,132,1
+14,Pudge,3,5075,Meat Hook,1,15,0.5197,127,2
+14,Pudge,3,5074,Meat Shield,4,15,0.4297,128,3
+14,Pudge,3,5077,Dismember,6,,,0,4
+14,Pudge,4,5076,Rot,2,7,0.5737,251,1
+14,Pudge,4,5075,Meat Hook,1,15,0.3151,238,2
+14,Pudge,4,5074,Meat Shield,4,15,0.569,232,3
+14,Pudge,4,5077,Dismember,6,,,0,4
+14,Pudge,5,5076,Rot,2,7,0.6291,213,1
+14,Pudge,5,5075,Meat Hook,1,15,0.3592,206,2
+14,Pudge,5,5074,Meat Shield,4,15,0.568,206,3
+14,Pudge,5,5077,Dismember,6,,,0,4
+17,Storm Spirit,2,5098,Static Remnant,1,7,0.741,166,1
+17,Storm Spirit,2,5100,Overload,2,10,0.589,163,2
+17,Storm Spirit,2,5099,Electric Vortex,3,15,0.915,153,3
+17,Storm Spirit,2,5101,Ball Lightning,6,,,0,4
+18,Sven,1,5095,Great Cleave,3,7,0.6977,215,1
+18,Sven,1,5094,Storm Hammer,1,10,0.5775,213,2
+18,Sven,1,5096,Warcry,2,15,0.8269,208,3
+18,Sven,1,5097,God's Strength,6,,,0,4
+21,Windranger,4,5131,Powershot,1,7,0.8056,180,1
+21,Windranger,4,5132,Windrun,2,10,0.6067,178,2
+21,Windranger,4,5130,Shackleshot,4,15,0.8037,163,3
+21,Windranger,4,5133,Focus Fire,6,,,0,4
+22,Zeus,4,5111,Lightning Bolt,1,7,0.5455,132,1
+22,Zeus,4,5110,Arc Lightning,2,10,0.3231,130,2
+22,Zeus,4,641,Heavenly Jump,2,15,0.8632,117,3
+22,Zeus,4,5113,Thundergod's Wrath,6,,,0,4
+25,Lina,2,5040,Dragon Slave,1,7,0.6732,153,1
+25,Lina,2,5042,Fiery Soul,2,10,0.5163,153,2
+25,Lina,2,5041,Light Strike Array,8,15,0.8919,148,3
+25,Lina,2,5043,Laguna Blade,6,,,0,4
+26,Lion,4,5044,Earth Spike,1,9,0.2644,261,1
+26,Lion,4,5046,Mana Drain,2,15,0.2957,257,2
+26,Lion,4,5045,Hex,4,15,0.5667,240,3
+26,Lion,4,5047,Finger of Death,6,,,0,4
+26,Lion,5,5044,Earth Spike,1,9,0.2575,431,1
+26,Lion,5,5046,Mana Drain,2,15,0.2758,417,2
+26,Lion,5,5045,Hex,4,15,0.602,397,3
+26,Lion,5,5047,Finger of Death,6,,,0,4
+27,Shadow Shaman,4,5080,Shackles,1,7,0.522,205,1
+27,Shadow Shaman,4,5079,Hex,2,10,0.3485,198,2
+27,Shadow Shaman,4,5078,Ether Shock,2,15,0.6963,191,3
+27,Shadow Shaman,4,5081,Mass Serpent Ward,6,,,0,4
+27,Shadow Shaman,5,5080,Shackles,1,7,0.6087,437,1
+27,Shadow Shaman,5,5079,Hex,2,10,0.3396,424,2
+27,Shadow Shaman,5,5078,Ether Shock,2,15,0.7201,393,3
+27,Shadow Shaman,5,5081,Mass Serpent Ward,6,,,0,4
+28,Slardar,3,5115,Slithereen Crush,1,7,0.6606,165,1
+28,Slardar,3,5114,Guardian Sprint,4,10,0.4472,161,2
+28,Slardar,3,5116,Bash of the Deep,2,15,0.5064,156,3
+28,Slardar,3,5117,Corrosive Haze,6,,,0,4
+29,Tidehunter,3,5120,Anchor Smash,1,7,0.5896,173,1
+29,Tidehunter,3,5118,Gush,2,15,0.4821,168,2
+29,Tidehunter,3,5119,Kraken Shell,4,15,0.4691,162,3
+29,Tidehunter,3,5121,Ravage,6,,,0,4
+30,Witch Doctor,4,5140,Maledict,1,7,0.5306,245,1
+30,Witch Doctor,4,5138,Paralyzing Cask,1,9,0.3374,243,2
+30,Witch Doctor,4,5139,Voodoo Restoration,4,15,0.8507,221,3
+30,Witch Doctor,4,5141,Death Ward,6,,,0,4
+30,Witch Doctor,5,5140,Maledict,2,7,0.5512,381,1
+30,Witch Doctor,5,5138,Paralyzing Cask,1,9,0.2838,377,2
+30,Witch Doctor,5,5139,Voodoo Restoration,4,15,0.8491,338,3
+30,Witch Doctor,5,5141,Death Ward,6,,,0,4
+31,Lich,5,5134,Frost Blast,1,7,0.5463,216,1
+31,Lich,5,5136,Frost Shield,2,10,0.2632,209,2
+31,Lich,5,7325,Sinister Gaze,2,15,0.6355,203,3
+31,Lich,5,5137,Chain Frost,6,,,0,4
+32,Riki,1,5143,Blink Strike,1,9,0.4012,162,1
+32,Riki,1,5145,Tricks of the Trade,2,10,0.6687,160,2
+32,Riki,1,5142,Smoke Screen,4,15,0.9172,157,3
+32,Riki,1,5144,Cloak and Dagger,6,,,0,4
+35,Sniper,2,5155,Headshot,2,10,0.2215,298,1
+35,Sniper,2,5154,Shrapnel,1,15,0.3072,293,2
+35,Sniper,2,5156,Take Aim,2,15,0.5204,294,3
+35,Sniper,2,5157,Assassinate,6,,,0,4
+36,Necrophos,2,5158,Death Pulse,1,7,0.7917,144,1
+36,Necrophos,2,5159,Heartstopper Aura,2,10,0.6736,144,2
+36,Necrophos,2,1270,Ghost Shroud,4,15,0.9485,136,3
+36,Necrophos,2,5161,Reaper's Scythe,6,,,0,4
+39,Queen of Pain,2,5175,Scream Of Pain,1,7,0.5062,162,1
+39,Queen of Pain,2,5174,Blink,2,9,0.3438,160,2
+39,Queen of Pain,2,5173,Shadow Strike,10,15,0.6538,156,3
+39,Queen of Pain,2,5176,Sonic Wave,6,,,0,4
+41,Faceless Void,1,5182,Time Walk,1,7,0.4279,222,1
+41,Faceless Void,1,5184,Time Lock,2,10,0.5,220,2
+41,Faceless Void,1,5691,Time Dilation,4,15,0.8744,207,3
+41,Faceless Void,1,5185,Chronosphere,6,,,0,4
+42,Wraith King,3,5087,Bone Guard,2,7,0.3158,247,1
+42,Wraith King,3,5088,Mortal Strike,2,10,0.3644,247,2
+42,Wraith King,3,5086,Wraithfire Blast,1,15,0.7881,236,3
+42,Wraith King,3,5089,Reincarnation,6,,,0,4
+44,Phantom Assassin,1,5190,Stifling Dagger,1,7,0.3928,415,1
+44,Phantom Assassin,1,5191,Phantom Strike,2,9,0.3641,412,2
+44,Phantom Assassin,1,1287,Immaterial,10,15,0.8046,394,3
+44,Phantom Assassin,1,5193,Coup de Grace,6,,,0,4
+48,Luna,1,5222,Lucent Beam,1,7,0.3208,240,1
+48,Luna,1,5223,Moon Glaives,2,9,0.3471,242,2
+48,Luna,1,1462,Lunar Orbit,10,15,0.6962,237,3
+48,Luna,1,5225,Eclipse,6,,,0,4
+50,Dazzle,5,5233,Poison Touch,1,7,0.3556,239,1
+50,Dazzle,5,5235,Shadow Wave,2,10,0.3028,251,2
+50,Dazzle,5,5234,Shallow Grave,4,15,0.614,228,3
+50,Dazzle,5,1550,Nothl Projection,6,,,0,4
+54,Lifestealer,1,5250,Feast,1,7,0.9416,154,1
+54,Lifestealer,1,5249,Rage,4,10,0.6667,153,2
+54,Lifestealer,1,5251,Open Wounds,2,15,0.8803,142,3
+54,Lifestealer,1,5252,Infest,6,,,0,4
+60,Night Stalker,3,5275,Void,1,7,0.5068,148,1
+60,Night Stalker,3,5276,Crippling Fear,4,10,0.3288,146,2
+60,Night Stalker,3,1753,Midnight Feast,2,15,0.6014,143,3
+60,Night Stalker,3,5278,Dark Ascension,6,,,0,4
+61,Broodmother,2,5280,Spin Web,1,7,0.5249,181,1
+61,Broodmother,2,5281,Incapacitating Bite,4,10,0.2778,180,2
+61,Broodmother,2,5282,Insatiable Hunger,2,15,0.8101,179,3
+61,Broodmother,2,5279,Spawn Spiderlings,6,,,0,4
+67,Spectre,1,5334,Spectral Dagger,1,7,0.7333,210,1
+67,Spectre,1,5336,Dispersion,4,10,0.6019,206,2
+67,Spectre,1,1679,Shadow Step,2,15,0.855,200,3
+67,Spectre,1,5337,Haunt,6,,,0,4
+68,Ancient Apparition,5,5347,Chilling Touch,1,7,0.4307,137,1
+68,Ancient Apparition,5,5345,Cold Feet,2,10,0.3258,132,2
+68,Ancient Apparition,5,5346,Ice Vortex,2,15,0.4878,123,3
+68,Ancient Apparition,5,5348,Ice Blast,6,,,0,4
+70,Ursa,1,5359,Fury Swipes,1,7,0.7154,130,1
+70,Ursa,1,5358,Overpower,4,10,0.7538,130,2
+70,Ursa,1,5357,Earthshock,2,15,0.935,123,3
+70,Ursa,1,5360,Enrage,6,,,0,4
+71,Spirit Breaker,4,5355,Greater Bash,1,7,0.4291,254,1
+71,Spirit Breaker,4,5353,Charge of Darkness,2,10,0.3819,254,2
+71,Spirit Breaker,4,7301,Bulldoze,4,15,0.9738,229,3
+71,Spirit Breaker,4,5356,Nether Strike,6,,,0,4
+74,Invoker,2,5372,Exort,1,8,0.9007,282,1
+74,Invoker,2,5370,Quas,2,9,0.7636,275,2
+74,Invoker,2,5371,Wex,7,15,0.4762,252,3
+84,Ogre Magi,4,5439,Ignite,1,7,0.7135,185,1
+84,Ogre Magi,4,5438,Fireblast,2,15,0.3051,177,2
+84,Ogre Magi,4,5440,Bloodlust,4,15,0.6207,174,3
+84,Ogre Magi,4,5441,Multicast,6,,,0,4
+84,Ogre Magi,5,5439,Ignite,1,7,0.6291,151,1
+84,Ogre Magi,5,5438,Fireblast,2,10,0.2162,148,2
+84,Ogre Magi,5,5440,Bloodlust,4,15,0.6345,145,3
+84,Ogre Magi,5,5441,Multicast,6,,,0,4
+85,Undying,4,5442,Decay,1,7,0.408,125,1
+85,Undying,4,5444,Tombstone,2,9,0.2437,119,2
+85,Undying,4,5443,Soul Rip,2,15,0.641,117,3
+85,Undying,4,5447,Flesh Golem,6,,,0,4
+86,Rubick,4,5450,Fade Bolt,1,7,0.8742,151,1
+86,Rubick,4,7320,Arcane Supremacy,4,10,0.5667,150,2
+86,Rubick,4,5448,Telekinesis,2,15,0.8143,140,3
+86,Rubick,4,5452,Spell Steal,6,,,0,4
+93,Slark,1,5494,Dark Pact,3,7,0.6738,141,1
+93,Slark,1,5495,Pounce,1,10,0.4929,140,2
+93,Slark,1,1693,Saltwater Shiv,1,15,0.7368,133,3
+93,Slark,1,5497,Shadow Dance,6,,,0,4
+99,Bristleback,3,5549,Quill Spray,1,7,0.6821,324,1
+99,Bristleback,3,5550,Bristleback,2,10,0.7072,321,2
+99,Bristleback,3,5548,Viscous Nasal Goo,4,15,0.9338,302,3
+99,Bristleback,3,5551,Warpath,6,,,0,4
+101,Skywrath Mage,4,5581,Arcane Bolt,2,7,0.2523,222,1
+101,Skywrath Mage,4,5582,Concussive Shot,1,15,0.3714,210,2
+101,Skywrath Mage,4,5583,Ancient Seal,4,15,0.4591,220,3
+101,Skywrath Mage,4,5584,Mystic Flare,6,,,0,4
+101,Skywrath Mage,5,5581,Arcane Bolt,2,7,0.2565,191,1
+101,Skywrath Mage,5,5582,Concussive Shot,1,15,0.381,189,2
+101,Skywrath Mage,5,5583,Ancient Seal,4,15,0.4574,188,3
+101,Skywrath Mage,5,5584,Mystic Flare,6,,,0,4
+102,Abaddon,3,5586,Aphotic Shield,1,7,0.3466,176,1
+102,Abaddon,3,5587,Curse of Avernus,2,9,0.3466,176,2
+102,Abaddon,3,5585,Mist Coil,10,15,0.8512,168,3
+102,Abaddon,3,5588,Borrowed Time,6,,,0,4
+104,Legion Commander,3,5595,Overwhelming Odds,1,7,0.706,432,1
+104,Legion Commander,3,5597,Moment of Courage,2,10,0.6465,430,2
+104,Legion Commander,3,5596,Press The Attack,4,15,0.9337,407,3
+104,Legion Commander,3,5598,Duel,6,,,0,4
+105,Techies,4,5601,Blast Off!,1,7,0.625,144,1
+105,Techies,4,886,Reactive Tazer,2,15,0.4338,136,2
+105,Techies,4,879,Sticky Bomb,2,15,0.4621,132,3
+105,Techies,4,5599,Proximity Mines,6,,,0,4
+113,Arc Warden,2,5679,Spark Wraith,1,7,0.6445,211,1
+113,Arc Warden,2,5677,Flux,2,10,0.6124,209,2
+113,Arc Warden,2,5678,Magnetic Field,4,15,0.8599,207,3
+113,Arc Warden,2,5683,Tempest Double,6,,,0,4
+114,Monkey King,1,5721,Tree Dance,4,8,0.2552,192,1
+114,Monkey King,1,5716,Boundless Strike,1,12,0.4145,193,2
+114,Monkey King,1,5723,Jingu Mastery,2,14,0.2953,193,3
+114,Monkey King,1,5725,Wukong's Command,6,,,0,4
+123,Hoodwink,4,8158,Bushwhack,1,7,0.5191,183,1
+123,Hoodwink,4,8429,Acorn Shot,2,10,0.4402,184,2
+123,Hoodwink,4,9501,Scurry,4,15,0.913,161,3
+123,Hoodwink,4,8106,Sharpshooter,6,,,0,4
+123,Hoodwink,5,8158,Bushwhack,1,7,0.6,205,1
+123,Hoodwink,5,8429,Acorn Shot,2,10,0.5049,204,2
+123,Hoodwink,5,9501,Scurry,4,15,0.9448,181,3
+123,Hoodwink,5,8106,Sharpshooter,6,,,0,4
+126,Void Spirit,2,7710,Resonant Pulse,1,7,0.6016,123,1
+126,Void Spirit,2,6470,Dissimilate,4,10,0.459,122,2
+126,Void Spirit,2,7701,Aether Remnant,2,15,0.7863,117,3
+126,Void Spirit,2,7705,Astral Step,6,,,0,4
+131,Ring Master,5,352,Tame the Beasts,2,8,0.4524,126,1
+131,Ring Master,5,386,Impalement Arts,1,10,0.6063,127,2
+131,Ring Master,5,383,Escape Act,4,15,0.9238,105,3
+131,Ring Master,5,385,Wheel of Wonder,6,,,0,4
+135,Dawnbreaker,3,7914,Celestial Hammer,1,7,0.7812,160,1
+135,Dawnbreaker,3,7902,Starbreaker,2,10,0.6196,163,2
+135,Dawnbreaker,3,7918,Luminosity,4,15,0.8301,153,3
+135,Dawnbreaker,3,7906,Solar Guardian,6,,,0,4
+150,Bex,2,1968,Cosmic Horrors,1,8,0.3288,146,1
+150,Bex,2,1964,Shriek of Shuggoth,2,12,0.2808,146,2
+150,Bex,2,1970,Eldritch Grasp,7,15,0.9007,141,3
+150,Bex,2,1966,The Howling Mass,6,,,0,4
+150,Bex,4,1968,Cosmic Horrors,1,8,0.2717,346,1
+150,Bex,4,1964,Shriek of Shuggoth,2,12,0.2082,341,2
+150,Bex,4,1970,Eldritch Grasp,2,15,0.7315,324,3
+150,Bex,4,1966,The Howling Mass,6,,,0,4
+150,Bex,5,1964,Shriek of Shuggoth,2,7,0.2291,371,1
+150,Bex,5,1968,Cosmic Horrors,1,8,0.2387,377,2
+150,Bex,5,1970,Eldritch Grasp,2,15,0.7478,341,3
+150,Bex,5,1966,The Howling Mass,6,,,0,4

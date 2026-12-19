@@ -1,0 +1,282 @@
+hero,ally_pick,games,lift,log_odds_delta,confidence
+Anti-Mage,Pudge (2),58,0.011,0.0442,Low
+Anti-Mage,Pudge (3),58,0.011,0.0442,Low
+Anti-Mage,Pudge (4),58,0.011,0.0442,Low
+Anti-Mage,Pudge (5),58,0.011,0.0442,Low
+Anti-Mage,Bex (2),63,-0.0026,-0.0103,Low
+Anti-Mage,Bex (3),63,-0.0026,-0.0103,Low
+Anti-Mage,Bex (4),63,-0.0026,-0.0103,Low
+Anti-Mage,Bex (5),63,-0.0026,-0.0103,Low
+Axe,Bex (2),74,0.0026,0.0105,Low
+Axe,Bex (3),74,0.0026,0.0105,Low
+Axe,Bex (4),74,0.0026,0.0105,Low
+Axe,Bex (5),74,0.0026,0.0105,Low
+Axe,Lion (4),54,-0.0484,-0.1951,Low
+Axe,Lion (5),54,-0.0484,-0.1951,Low
+Crystal Maiden,Bex (2),60,0.0591,0.2416,Low
+Crystal Maiden,Bex (3),60,0.0591,0.2416,Low
+Crystal Maiden,Bex (4),60,0.0591,0.2416,Low
+Crystal Maiden,Bex (5),60,0.0591,0.2416,Low
+Crystal Maiden,Sniper (1),51,0.0235,0.0952,Low
+Crystal Maiden,Sniper (2),51,0.0235,0.0952,Low
+Crystal Maiden,Sniper (3),51,0.0235,0.0952,Low
+Crystal Maiden,Sniper (4),51,0.0235,0.0952,Low
+Crystal Maiden,Legion Commander (3),52,0.0278,0.1125,Low
+Crystal Maiden,Pudge (2),63,-0.01,-0.04,Low
+Crystal Maiden,Pudge (3),63,-0.01,-0.04,Low
+Crystal Maiden,Pudge (4),63,-0.01,-0.04,Low
+Crystal Maiden,Pudge (5),63,-0.01,-0.04,Low
+Crystal Maiden,Earthshaker (2),51,-0.0359,-0.144,Low
+Crystal Maiden,Earthshaker (3),51,-0.0359,-0.144,Low
+Crystal Maiden,Earthshaker (4),51,-0.0359,-0.144,Low
+Crystal Maiden,Earthshaker (5),51,-0.0359,-0.144,Low
+Crystal Maiden,Anti-Mage (1),51,-0.0557,-0.2232,Low
+Drow Ranger,Bex (2),54,0.0455,0.1828,Low
+Drow Ranger,Bex (3),54,0.0455,0.1828,Low
+Drow Ranger,Bex (4),54,0.0455,0.1828,Low
+Drow Ranger,Bex (5),54,0.0455,0.1828,Low
+Earthshaker,Pudge (2),72,0.0143,0.0574,Low
+Earthshaker,Pudge (3),72,0.0143,0.0574,Low
+Earthshaker,Pudge (4),72,0.0143,0.0574,Low
+Earthshaker,Pudge (5),72,0.0143,0.0574,Low
+Earthshaker,Lion (4),66,-0.002,-0.0079,Low
+Earthshaker,Lion (5),66,-0.002,-0.0079,Low
+Earthshaker,Bex (2),58,0.0166,0.0666,Low
+Earthshaker,Bex (3),58,0.0166,0.0666,Low
+Earthshaker,Bex (4),58,0.0166,0.0666,Low
+Earthshaker,Bex (5),58,0.0166,0.0666,Low
+Earthshaker,Witch Doctor (4),55,-0.0066,-0.0263,Low
+Earthshaker,Witch Doctor (5),55,-0.0066,-0.0263,Low
+Shadow Fiend,Lion (4),52,0.0207,0.083,Low
+Shadow Fiend,Lion (5),52,0.0207,0.083,Low
+Pudge,Earthshaker (2),65,0.024,0.096,Low
+Pudge,Earthshaker (3),65,0.024,0.096,Low
+Pudge,Earthshaker (4),65,0.024,0.096,Low
+Pudge,Earthshaker (5),65,0.024,0.096,Low
+Pudge,Anti-Mage (1),54,0.0197,0.0787,Low
+Pudge,Bex (2),91,0.0586,0.2348,Low
+Pudge,Bex (3),91,0.0586,0.2348,Low
+Pudge,Bex (4),91,0.0586,0.2348,Low
+Pudge,Bex (5),91,0.0586,0.2348,Low
+Pudge,Sniper (1),59,0.0151,0.0603,Low
+Pudge,Sniper (2),59,0.0151,0.0603,Low
+Pudge,Sniper (3),59,0.0151,0.0603,Low
+Pudge,Sniper (4),59,0.0151,0.0603,Low
+Pudge,Shadow Fiend (1),62,0.0107,0.0429,Low
+Pudge,Shadow Fiend (2),62,0.0107,0.0429,Low
+Pudge,Lion (4),68,-0.0058,-0.0232,Low
+Pudge,Lion (5),68,-0.0058,-0.0232,Low
+Pudge,Crystal Maiden (4),55,0.0244,0.0978,Low
+Pudge,Crystal Maiden (5),55,0.0244,0.0978,Low
+Pudge,Phantom Assassin (1),67,-0.0103,-0.0412,Low
+Pudge,Legion Commander (3),56,-0.0086,-0.0346,Low
+Pudge,Shadow Shaman (4),53,-0.0434,-0.175,Low
+Pudge,Shadow Shaman (5),53,-0.0434,-0.175,Low
+Windranger,Bex (2),59,0.0736,0.295,Low
+Windranger,Bex (3),59,0.0736,0.295,Low
+Windranger,Bex (4),59,0.0736,0.295,Low
+Windranger,Bex (5),59,0.0736,0.295,Low
+Windranger,Pudge (2),60,-0.013,-0.0526,Low
+Windranger,Pudge (3),60,-0.013,-0.0526,Low
+Windranger,Pudge (4),60,-0.013,-0.0526,Low
+Windranger,Pudge (5),60,-0.013,-0.0526,Low
+Lion,Anti-Mage (1),53,0.0709,0.2847,Low
+Lion,Juggernaut (1),50,0.0376,0.1505,Low
+Lion,Axe (3),62,0.0263,0.1051,Low
+Lion,Shadow Fiend (1),58,0.0359,0.1438,Low
+Lion,Shadow Fiend (2),58,0.0359,0.1438,Low
+Lion,Bex (2),78,0.0483,0.1935,Low
+Lion,Bex (3),78,0.0483,0.1935,Low
+Lion,Bex (4),78,0.0483,0.1935,Low
+Lion,Bex (5),78,0.0483,0.1935,Low
+Lion,Sniper (1),61,0.0038,0.0154,Low
+Lion,Sniper (2),61,0.0038,0.0154,Low
+Lion,Sniper (3),61,0.0038,0.0154,Low
+Lion,Sniper (4),61,0.0038,0.0154,Low
+Lion,Legion Commander (3),68,0.0172,0.069,Low
+Lion,Pudge (2),81,-0.0173,-0.0694,Low
+Lion,Pudge (3),81,-0.0173,-0.0694,Low
+Lion,Pudge (4),81,-0.0173,-0.0694,Low
+Lion,Pudge (5),81,-0.0173,-0.0694,Low
+Lion,Monkey King (1),58,-0.0196,-0.0787,Low
+Lion,Monkey King (2),58,-0.0196,-0.0787,Low
+Lion,Monkey King (3),58,-0.0196,-0.0787,Low
+Lion,Monkey King (4),58,-0.0196,-0.0787,Low
+Lion,Earthshaker (2),62,-0.0273,-0.1096,Low
+Lion,Earthshaker (3),62,-0.0273,-0.1096,Low
+Lion,Earthshaker (4),62,-0.0273,-0.1096,Low
+Lion,Earthshaker (5),62,-0.0273,-0.1096,Low
+Lion,Invoker (2),57,-0.0246,-0.0988,Low
+Lion,Invoker (4),57,-0.0246,-0.0988,Low
+Lion,Invoker (5),57,-0.0246,-0.0988,Low
+Lion,Phantom Assassin (1),60,-0.0463,-0.1862,Low
+Shadow Shaman,Invoker (2),63,0.0599,0.2415,Low
+Shadow Shaman,Invoker (4),63,0.0599,0.2415,Low
+Shadow Shaman,Invoker (5),63,0.0599,0.2415,Low
+Shadow Shaman,Legion Commander (3),55,0.0463,0.1862,Low
+Shadow Shaman,Anti-Mage (1),51,0.0288,0.1155,Low
+Shadow Shaman,Bex (2),99,0.0493,0.1985,Low
+Shadow Shaman,Bex (3),99,0.0493,0.1985,Low
+Shadow Shaman,Bex (4),99,0.0493,0.1985,Low
+Shadow Shaman,Bex (5),99,0.0493,0.1985,Low
+Shadow Shaman,Axe (3),51,-0.0009,-0.0037,Low
+Shadow Shaman,Phantom Assassin (1),64,-0.0153,-0.0612,Low
+Shadow Shaman,Shadow Fiend (1),51,-0.0108,-0.0433,Low
+Shadow Shaman,Shadow Fiend (2),51,-0.0108,-0.0433,Low
+Shadow Shaman,Pudge (2),94,-0.0562,-0.2253,Low
+Shadow Shaman,Pudge (3),94,-0.0562,-0.2253,Low
+Shadow Shaman,Pudge (4),94,-0.0562,-0.2253,Low
+Shadow Shaman,Pudge (5),94,-0.0562,-0.2253,Low
+Witch Doctor,Sniper (1),61,0.0233,0.0944,Low
+Witch Doctor,Sniper (2),61,0.0233,0.0944,Low
+Witch Doctor,Sniper (3),61,0.0233,0.0944,Low
+Witch Doctor,Sniper (4),61,0.0233,0.0944,Low
+Witch Doctor,Legion Commander (3),57,0.0353,0.1436,Low
+Witch Doctor,Axe (3),63,0.0043,0.0174,Low
+Witch Doctor,Bex (2),76,0.0267,0.1084,Low
+Witch Doctor,Bex (3),76,0.0267,0.1084,Low
+Witch Doctor,Bex (4),76,0.0267,0.1084,Low
+Witch Doctor,Bex (5),76,0.0267,0.1084,Low
+Witch Doctor,Phantom Lancer (1),50,-0.0039,-0.0158,Low
+Witch Doctor,Pudge (2),72,-0.0282,-0.1135,Low
+Witch Doctor,Pudge (3),72,-0.0282,-0.1135,Low
+Witch Doctor,Pudge (4),72,-0.0282,-0.1135,Low
+Witch Doctor,Pudge (5),72,-0.0282,-0.1135,Low
+Witch Doctor,Phantom Assassin (1),62,-0.0265,-0.1065,Low
+Witch Doctor,Earthshaker (2),64,-0.0619,-0.2484,Low
+Witch Doctor,Earthshaker (3),64,-0.0619,-0.2484,Low
+Witch Doctor,Earthshaker (4),64,-0.0619,-0.2484,Low
+Witch Doctor,Earthshaker (5),64,-0.0619,-0.2484,Low
+Sniper,Witch Doctor (4),52,0.0634,0.254,Low
+Sniper,Witch Doctor (5),52,0.0634,0.254,Low
+Sniper,Bex (2),89,0.0432,0.1731,Low
+Sniper,Bex (3),89,0.0432,0.1731,Low
+Sniper,Bex (4),89,0.0432,0.1731,Low
+Sniper,Bex (5),89,0.0432,0.1731,Low
+Sniper,Lion (4),55,-0.0281,-0.1131,Low
+Sniper,Lion (5),55,-0.0281,-0.1131,Low
+Sniper,Pudge (2),64,-0.028,-0.1129,Low
+Sniper,Pudge (3),64,-0.028,-0.1129,Low
+Sniper,Pudge (4),64,-0.028,-0.1129,Low
+Sniper,Pudge (5),64,-0.028,-0.1129,Low
+Wraith King,Bex (2),53,-0.0026,-0.0105,Low
+Wraith King,Bex (3),53,-0.0026,-0.0105,Low
+Wraith King,Bex (4),53,-0.0026,-0.0105,Low
+Wraith King,Bex (5),53,-0.0026,-0.0105,Low
+Phantom Assassin,Witch Doctor (4),51,0.0327,0.1309,Low
+Phantom Assassin,Witch Doctor (5),51,0.0327,0.1309,Low
+Phantom Assassin,Bex (2),79,0.0247,0.099,Low
+Phantom Assassin,Bex (3),79,0.0247,0.099,Low
+Phantom Assassin,Bex (4),79,0.0247,0.099,Low
+Phantom Assassin,Bex (5),79,0.0247,0.099,Low
+Phantom Assassin,Pudge (2),60,-0.0203,-0.0813,Low
+Phantom Assassin,Pudge (3),60,-0.0203,-0.0813,Low
+Phantom Assassin,Pudge (4),60,-0.0203,-0.0813,Low
+Phantom Assassin,Pudge (5),60,-0.0203,-0.0813,Low
+Phantom Assassin,Lion (4),54,-0.0886,-0.3576,Low
+Phantom Assassin,Lion (5),54,-0.0886,-0.3576,Low
+Invoker,Bex (2),63,0.0435,0.1748,Low
+Invoker,Bex (3),63,0.0435,0.1748,Low
+Invoker,Bex (4),63,0.0435,0.1748,Low
+Invoker,Bex (5),63,0.0435,0.1748,Low
+Invoker,Pudge (2),51,-0.0195,-0.0781,Low
+Invoker,Pudge (3),51,-0.0195,-0.0781,Low
+Invoker,Pudge (4),51,-0.0195,-0.0781,Low
+Invoker,Pudge (5),51,-0.0195,-0.0781,Low
+Ogre Magi,Bex (2),66,0.0438,0.1756,Low
+Ogre Magi,Bex (3),66,0.0438,0.1756,Low
+Ogre Magi,Bex (4),66,0.0438,0.1756,Low
+Ogre Magi,Bex (5),66,0.0438,0.1756,Low
+Ogre Magi,Pudge (2),56,-0.0654,-0.2632,Low
+Ogre Magi,Pudge (3),56,-0.0654,-0.2632,Low
+Ogre Magi,Pudge (4),56,-0.0654,-0.2632,Low
+Ogre Magi,Pudge (5),56,-0.0654,-0.2632,Low
+Undying,Bex (2),60,0.0698,0.2832,Low
+Undying,Bex (3),60,0.0698,0.2832,Low
+Undying,Bex (4),60,0.0698,0.2832,Low
+Undying,Bex (5),60,0.0698,0.2832,Low
+Skywrath Mage,Bex (2),71,0.0436,0.1765,Low
+Skywrath Mage,Bex (3),71,0.0436,0.1765,Low
+Skywrath Mage,Bex (4),71,0.0436,0.1765,Low
+Skywrath Mage,Bex (5),71,0.0436,0.1765,Low
+Skywrath Mage,Pudge (2),68,-0.0181,-0.0724,Low
+Skywrath Mage,Pudge (3),68,-0.0181,-0.0724,Low
+Skywrath Mage,Pudge (4),68,-0.0181,-0.0724,Low
+Skywrath Mage,Pudge (5),68,-0.0181,-0.0724,Low
+Skywrath Mage,Earthshaker (2),52,-0.0258,-0.1033,Low
+Skywrath Mage,Earthshaker (3),52,-0.0258,-0.1033,Low
+Skywrath Mage,Earthshaker (4),52,-0.0258,-0.1033,Low
+Skywrath Mage,Earthshaker (5),52,-0.0258,-0.1033,Low
+Legion Commander,Witch Doctor (4),50,0.0741,0.3027,Low
+Legion Commander,Witch Doctor (5),50,0.0741,0.3027,Low
+Legion Commander,Lion (4),52,0.0034,0.0136,Low
+Legion Commander,Lion (5),52,0.0034,0.0136,Low
+Legion Commander,Pudge (2),57,-0.059,-0.2363,Low
+Legion Commander,Pudge (3),57,-0.059,-0.2363,Low
+Legion Commander,Pudge (4),57,-0.059,-0.2363,Low
+Legion Commander,Pudge (5),57,-0.059,-0.2363,Low
+Legion Commander,Bex (2),75,-0.0471,-0.1885,Low
+Legion Commander,Bex (3),75,-0.0471,-0.1885,Low
+Legion Commander,Bex (4),75,-0.0471,-0.1885,Low
+Legion Commander,Bex (5),75,-0.0471,-0.1885,Low
+Monkey King,Bex (2),62,0.0215,0.0859,Low
+Monkey King,Bex (3),62,0.0215,0.0859,Low
+Monkey King,Bex (4),62,0.0215,0.0859,Low
+Monkey King,Bex (5),62,0.0215,0.0859,Low
+Hoodwink,Bex (2),52,0.0097,0.0389,Low
+Hoodwink,Bex (3),52,0.0097,0.0389,Low
+Hoodwink,Bex (4),52,0.0097,0.0389,Low
+Hoodwink,Bex (5),52,0.0097,0.0389,Low
+Bex,Arc Warden (1),54,0.0747,0.3071,Low
+Bex,Arc Warden (2),54,0.0747,0.3071,Low
+Bex,Windranger (1),57,0.0387,0.1574,Low
+Bex,Windranger (2),57,0.0387,0.1574,Low
+Bex,Windranger (3),57,0.0387,0.1574,Low
+Bex,Windranger (4),57,0.0387,0.1574,Low
+Bex,Windranger (5),57,0.0387,0.1574,Low
+Bex,Sven (1),51,0.0435,0.1769,Low
+Bex,Sven (3),51,0.0435,0.1769,Low
+Bex,Phantom Assassin (1),74,0.0237,0.0961,Low
+Bex,Juggernaut (1),57,0.0294,0.1191,Low
+Bex,Wraith King (1),55,0.0498,0.2029,Low
+Bex,Wraith King (3),55,0.0498,0.2029,Low
+Bex,Witch Doctor (4),66,0.0368,0.1496,Low
+Bex,Witch Doctor (5),66,0.0368,0.1496,Low
+Bex,Pudge (2),102,0.0052,0.0209,Low
+Bex,Pudge (3),102,0.0052,0.0209,Low
+Bex,Pudge (4),102,0.0052,0.0209,Low
+Bex,Pudge (5),102,0.0052,0.0209,Low
+Bex,Lion (4),76,-0.0011,-0.0044,Low
+Bex,Lion (5),76,-0.0011,-0.0044,Low
+Bex,Sniper (1),85,0.0073,0.0296,Low
+Bex,Sniper (2),85,0.0073,0.0296,Low
+Bex,Sniper (3),85,0.0073,0.0296,Low
+Bex,Sniper (4),85,0.0073,0.0296,Low
+Bex,Crystal Maiden (4),59,0.0281,0.1138,Low
+Bex,Crystal Maiden (5),59,0.0281,0.1138,Low
+Bex,Axe (3),79,-0.0059,-0.0238,Low
+Bex,Earthshaker (2),91,0.0053,0.0212,Low
+Bex,Earthshaker (3),91,0.0053,0.0212,Low
+Bex,Earthshaker (4),91,0.0053,0.0212,Low
+Bex,Earthshaker (5),91,0.0053,0.0212,Low
+Bex,Shadow Shaman (4),60,0.0047,0.0191,Low
+Bex,Shadow Shaman (5),60,0.0047,0.0191,Low
+Bex,Monkey King (1),87,-0.0299,-0.1199,Low
+Bex,Monkey King (2),87,-0.0299,-0.1199,Low
+Bex,Monkey King (3),87,-0.0299,-0.1199,Low
+Bex,Monkey King (4),87,-0.0299,-0.1199,Low
+Bex,Necrophos (2),54,-0.0022,-0.0089,Low
+Bex,Necrophos (3),54,-0.0022,-0.0089,Low
+Bex,Necrophos (4),54,-0.0022,-0.0089,Low
+Bex,Riki (1),54,-0.0022,-0.0089,Low
+Bex,Riki (2),54,-0.0022,-0.0089,Low
+Bex,Riki (3),54,-0.0022,-0.0089,Low
+Bex,Riki (4),54,-0.0022,-0.0089,Low
+Bex,Legion Commander (3),65,-0.0103,-0.0414,Low
+Bex,Anti-Mage (1),75,-0.0448,-0.1795,Low
+Bex,Phantom Lancer (1),53,-0.0358,-0.1436,Low
+Bex,Shadow Fiend (1),60,-0.0407,-0.1632,Low
+Bex,Shadow Fiend (2),60,-0.0407,-0.1632,Low
+Bex,Invoker (2),58,-0.05,-0.2002,Low
+Bex,Invoker (4),58,-0.05,-0.2002,Low
+Bex,Invoker (5),58,-0.05,-0.2002,Low

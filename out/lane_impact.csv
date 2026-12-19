@@ -1,0 +1,1759 @@
+hero_id,hero,pos,lane,games,wins,win_rate,lane_swing,swing_vs_pos
+1,Anti-Mage,1,draw,576,260,0.4514,0.3774,-0.01
+1,Anti-Mage,1,lost,657,181,0.2755,0.3774,-0.01
+1,Anti-Mage,1,won,1357,886,0.6529,0.3774,-0.01
+1,Anti-Mage,2,draw,27,14,0.5185,,
+1,Anti-Mage,2,lost,16,5,0.3125,,
+1,Anti-Mage,2,won,40,29,0.725,,
+1,Anti-Mage,3,draw,11,8,0.7273,,
+1,Anti-Mage,3,lost,12,3,0.25,,
+1,Anti-Mage,3,won,21,13,0.619,,
+1,Anti-Mage,4,draw,3,1,0.3333,,
+1,Anti-Mage,4,lost,5,1,0.2,,
+1,Anti-Mage,4,won,6,4,0.6667,,
+1,Anti-Mage,5,draw,1,1,1.0,,
+1,Anti-Mage,5,lost,5,1,0.2,,
+1,Anti-Mage,5,won,8,6,0.75,,
+2,Axe,1,draw,6,3,0.5,,
+2,Axe,1,lost,4,0,0.0,,
+2,Axe,1,won,3,1,0.3333,,
+2,Axe,2,draw,17,4,0.2353,0.1527,-0.1547
+2,Axe,2,lost,37,11,0.2973,0.1527,-0.1547
+2,Axe,2,won,20,9,0.45,0.1527,-0.1547
+2,Axe,3,draw,542,278,0.5129,0.4286,0.0352
+2,Axe,3,lost,1309,352,0.2689,0.4286,0.0352
+2,Axe,3,won,628,438,0.6975,0.4286,0.0352
+2,Axe,4,draw,20,8,0.4,,
+2,Axe,4,lost,51,9,0.1765,,
+2,Axe,4,won,15,10,0.6667,,
+2,Axe,5,draw,11,2,0.1818,,
+2,Axe,5,lost,16,5,0.3125,,
+2,Axe,5,won,17,9,0.5294,,
+3,Bane,1,lost,1,0,0.0,,
+3,Bane,1,won,1,0,0.0,,
+3,Bane,2,draw,10,2,0.2,,
+3,Bane,2,lost,3,0,0.0,,
+3,Bane,2,won,7,5,0.7143,,
+3,Bane,3,draw,1,1,1.0,,
+3,Bane,3,lost,2,2,1.0,,
+3,Bane,3,won,2,1,0.5,,
+3,Bane,4,draw,38,21,0.5526,0.5363,0.1254
+3,Bane,4,lost,84,23,0.2738,0.5363,0.1254
+3,Bane,4,won,79,64,0.8101,0.5363,0.1254
+3,Bane,5,draw,81,33,0.4074,0.3454,-0.0493
+3,Bane,5,lost,124,35,0.2823,0.3454,-0.0493
+3,Bane,5,won,137,86,0.6277,0.3454,-0.0493
+4,Bloodseeker,1,draw,61,29,0.4754,0.3258,-0.0616
+4,Bloodseeker,1,lost,110,34,0.3091,0.3258,-0.0616
+4,Bloodseeker,1,won,126,80,0.6349,0.3258,-0.0616
+4,Bloodseeker,2,draw,16,11,0.6875,,
+4,Bloodseeker,2,lost,28,11,0.3929,,
+4,Bloodseeker,2,won,19,10,0.5263,,
+4,Bloodseeker,3,draw,16,10,0.625,,
+4,Bloodseeker,3,lost,26,10,0.3846,,
+4,Bloodseeker,3,won,13,10,0.7692,,
+4,Bloodseeker,4,draw,1,1,1.0,,
+4,Bloodseeker,4,lost,4,3,0.75,,
+4,Bloodseeker,4,won,1,1,1.0,,
+4,Bloodseeker,5,draw,1,0,0.0,,
+4,Bloodseeker,5,lost,1,0,0.0,,
+5,Crystal Maiden,1,draw,1,1,1.0,,
+5,Crystal Maiden,1,lost,2,0,0.0,,
+5,Crystal Maiden,2,draw,1,1,1.0,,
+5,Crystal Maiden,2,lost,14,0,0.0,,
+5,Crystal Maiden,2,won,14,7,0.5,,
+5,Crystal Maiden,3,draw,1,1,1.0,,
+5,Crystal Maiden,3,lost,1,0,0.0,,
+5,Crystal Maiden,3,won,2,1,0.5,,
+5,Crystal Maiden,4,draw,118,54,0.4576,0.3809,-0.03
+5,Crystal Maiden,4,lost,217,51,0.235,0.3809,-0.03
+5,Crystal Maiden,4,won,164,101,0.6159,0.3809,-0.03
+5,Crystal Maiden,5,draw,422,176,0.4171,0.4248,0.0301
+5,Crystal Maiden,5,lost,685,127,0.1854,0.4248,0.0301
+5,Crystal Maiden,5,won,703,429,0.6102,0.4248,0.0301
+6,Drow Ranger,1,draw,256,97,0.3789,0.3241,-0.0633
+6,Drow Ranger,1,lost,281,76,0.2705,0.3241,-0.0633
+6,Drow Ranger,1,won,661,393,0.5946,0.3241,-0.0633
+6,Drow Ranger,2,draw,5,3,0.6,,
+6,Drow Ranger,2,lost,9,1,0.1111,,
+6,Drow Ranger,2,won,9,6,0.6667,,
+6,Drow Ranger,3,draw,3,2,0.6667,,
+6,Drow Ranger,3,won,2,2,1.0,,
+6,Drow Ranger,4,lost,2,1,0.5,,
+6,Drow Ranger,4,won,1,0,0.0,,
+6,Drow Ranger,5,draw,2,2,1.0,,
+6,Drow Ranger,5,lost,4,0,0.0,,
+7,Earthshaker,1,draw,6,4,0.6667,,
+7,Earthshaker,1,lost,10,0,0.0,,
+7,Earthshaker,1,won,5,3,0.6,,
+7,Earthshaker,2,draw,1123,556,0.4951,0.3208,0.0134
+7,Earthshaker,2,lost,1480,477,0.3223,0.3208,0.0134
+7,Earthshaker,2,won,905,582,0.6431,0.3208,0.0134
+7,Earthshaker,3,draw,265,133,0.5019,0.4108,0.0174
+7,Earthshaker,3,lost,594,168,0.2828,0.4108,0.0174
+7,Earthshaker,3,won,235,163,0.6936,0.4108,0.0174
+7,Earthshaker,4,draw,263,130,0.4943,0.4016,-0.0093
+7,Earthshaker,4,lost,613,165,0.2692,0.4016,-0.0093
+7,Earthshaker,4,won,240,161,0.6708,0.4016,-0.0093
+7,Earthshaker,5,draw,52,18,0.3462,0.4639,0.0692
+7,Earthshaker,5,lost,105,26,0.2476,0.4639,0.0692
+7,Earthshaker,5,won,52,37,0.7115,0.4639,0.0692
+8,Juggernaut,1,draw,409,187,0.4572,0.3828,-0.0046
+8,Juggernaut,1,lost,528,126,0.2386,0.3828,-0.0046
+8,Juggernaut,1,won,589,366,0.6214,0.3828,-0.0046
+8,Juggernaut,2,draw,5,2,0.4,,
+8,Juggernaut,2,lost,5,1,0.2,,
+8,Juggernaut,2,won,5,4,0.8,,
+8,Juggernaut,3,draw,5,3,0.6,,
+8,Juggernaut,3,lost,5,1,0.2,,
+8,Juggernaut,3,won,1,0,0.0,,
+8,Juggernaut,4,draw,3,1,0.3333,,
+8,Juggernaut,4,lost,6,0,0.0,,
+8,Juggernaut,4,won,1,1,1.0,,
+8,Juggernaut,5,draw,3,1,0.3333,,
+8,Juggernaut,5,lost,5,0,0.0,,
+8,Juggernaut,5,won,1,1,1.0,,
+9,Mirana,1,draw,27,12,0.4444,0.35,-0.0374
+9,Mirana,1,lost,24,6,0.25,0.35,-0.0374
+9,Mirana,1,won,45,27,0.6,0.35,-0.0374
+9,Mirana,2,draw,30,15,0.5,,
+9,Mirana,2,lost,40,12,0.3,,
+9,Mirana,2,won,16,8,0.5,,
+9,Mirana,3,draw,17,6,0.3529,,
+9,Mirana,3,lost,33,12,0.3636,,
+9,Mirana,3,won,11,8,0.7273,,
+9,Mirana,4,draw,256,120,0.4688,0.3544,-0.0565
+9,Mirana,4,lost,488,141,0.2889,0.3544,-0.0565
+9,Mirana,4,won,300,193,0.6433,0.3544,-0.0565
+9,Mirana,5,draw,126,59,0.4683,0.3655,-0.0292
+9,Mirana,5,lost,216,59,0.2731,0.3655,-0.0292
+9,Mirana,5,won,166,106,0.6386,0.3655,-0.0292
+10,Morphling,1,draw,334,153,0.4581,0.3218,-0.0656
+10,Morphling,1,lost,612,170,0.2778,0.3218,-0.0656
+10,Morphling,1,won,487,292,0.5996,0.3218,-0.0656
+10,Morphling,2,draw,22,10,0.4545,0.247,-0.0604
+10,Morphling,2,lost,22,7,0.3182,0.247,-0.0604
+10,Morphling,2,won,23,13,0.5652,0.247,-0.0604
+10,Morphling,3,draw,2,0,0.0,,
+10,Morphling,3,lost,8,2,0.25,,
+10,Morphling,4,draw,2,2,1.0,,
+10,Morphling,4,lost,3,0,0.0,,
+10,Morphling,4,won,2,2,1.0,,
+10,Morphling,5,draw,1,1,1.0,,
+10,Morphling,5,lost,2,0,0.0,,
+10,Morphling,5,won,2,2,1.0,,
+11,Shadow Fiend,1,draw,50,13,0.26,0.3016,-0.0858
+11,Shadow Fiend,1,lost,80,14,0.175,0.3016,-0.0858
+11,Shadow Fiend,1,won,107,51,0.4766,0.3016,-0.0858
+11,Shadow Fiend,2,draw,327,136,0.4159,0.2799,-0.0275
+11,Shadow Fiend,2,lost,368,87,0.2364,0.2799,-0.0275
+11,Shadow Fiend,2,won,552,285,0.5163,0.2799,-0.0275
+11,Shadow Fiend,3,draw,2,1,0.5,,
+11,Shadow Fiend,3,lost,10,3,0.3,,
+11,Shadow Fiend,3,won,3,2,0.6667,,
+11,Shadow Fiend,4,draw,1,1,1.0,,
+11,Shadow Fiend,4,lost,17,2,0.1176,,
+11,Shadow Fiend,4,won,5,2,0.4,,
+11,Shadow Fiend,5,draw,2,2,1.0,,
+11,Shadow Fiend,5,lost,3,0,0.0,,
+11,Shadow Fiend,5,won,1,1,1.0,,
+12,Phantom Lancer,1,draw,502,214,0.4263,0.336,-0.0514
+12,Phantom Lancer,1,lost,852,220,0.2582,0.336,-0.0514
+12,Phantom Lancer,1,won,552,328,0.5942,0.336,-0.0514
+12,Phantom Lancer,2,draw,1,0,0.0,,
+12,Phantom Lancer,2,lost,3,2,0.6667,,
+12,Phantom Lancer,2,won,1,1,1.0,,
+12,Phantom Lancer,3,draw,2,0,0.0,,
+12,Phantom Lancer,3,lost,3,0,0.0,,
+12,Phantom Lancer,3,won,2,2,1.0,,
+12,Phantom Lancer,4,won,1,1,1.0,,
+12,Phantom Lancer,5,draw,1,1,1.0,,
+12,Phantom Lancer,5,lost,5,0,0.0,,
+12,Phantom Lancer,5,won,3,3,1.0,,
+13,Puck,1,draw,2,0,0.0,,
+13,Puck,1,lost,1,0,0.0,,
+13,Puck,1,won,3,3,1.0,,
+13,Puck,2,draw,415,200,0.4819,0.3226,0.0152
+13,Puck,2,lost,476,143,0.3004,0.3226,0.0152
+13,Puck,2,won,374,233,0.623,0.3226,0.0152
+13,Puck,3,draw,1,0,0.0,,
+13,Puck,3,lost,3,1,0.3333,,
+13,Puck,3,won,1,1,1.0,,
+13,Puck,4,draw,1,0,0.0,,
+13,Puck,4,lost,1,0,0.0,,
+13,Puck,5,lost,3,1,0.3333,,
+13,Puck,5,won,1,0,0.0,,
+14,Pudge,1,draw,37,14,0.3784,0.523,0.1356
+14,Pudge,1,lost,68,11,0.1618,0.523,0.1356
+14,Pudge,1,won,92,63,0.6848,0.523,0.1356
+14,Pudge,2,draw,197,95,0.4822,0.4106,0.1032
+14,Pudge,2,lost,368,92,0.25,0.4106,0.1032
+14,Pudge,2,won,218,144,0.6606,0.4106,0.1032
+14,Pudge,3,draw,332,155,0.4669,0.4174,0.024
+14,Pudge,3,lost,673,164,0.2437,0.4174,0.024
+14,Pudge,3,won,543,359,0.6611,0.4174,0.024
+14,Pudge,4,draw,617,283,0.4587,0.4373,0.0264
+14,Pudge,4,lost,1564,351,0.2244,0.4373,0.0264
+14,Pudge,4,won,807,534,0.6617,0.4373,0.0264
+14,Pudge,5,draw,506,183,0.3617,0.4117,0.017
+14,Pudge,5,lost,906,188,0.2075,0.4117,0.017
+14,Pudge,5,won,625,387,0.6192,0.4117,0.017
+15,Razor,1,draw,35,11,0.3143,0.5444,0.157
+15,Razor,1,lost,29,1,0.0345,0.5444,0.157
+15,Razor,1,won,95,55,0.5789,0.5444,0.157
+15,Razor,2,draw,48,18,0.375,0.2911,-0.0163
+15,Razor,2,lost,43,11,0.2558,0.2911,-0.0163
+15,Razor,2,won,64,35,0.5469,0.2911,-0.0163
+15,Razor,3,draw,128,54,0.4219,0.3809,-0.0125
+15,Razor,3,lost,163,41,0.2515,0.3809,-0.0125
+15,Razor,3,won,253,160,0.6324,0.3809,-0.0125
+15,Razor,4,draw,5,2,0.4,,
+15,Razor,4,lost,9,3,0.3333,,
+15,Razor,4,won,17,12,0.7059,,
+15,Razor,5,draw,5,2,0.4,,
+15,Razor,5,lost,12,3,0.25,,
+15,Razor,5,won,17,10,0.5882,,
+16,Sand King,1,draw,8,3,0.375,,
+16,Sand King,1,lost,6,2,0.3333,,
+16,Sand King,1,won,7,4,0.5714,,
+16,Sand King,2,draw,1082,564,0.5213,0.3035,-0.0039
+16,Sand King,2,lost,1574,556,0.3532,0.3035,-0.0039
+16,Sand King,2,won,501,329,0.6567,0.3035,-0.0039
+16,Sand King,3,draw,440,251,0.5705,0.4059,0.0125
+16,Sand King,3,lost,1202,379,0.3153,0.4059,0.0125
+16,Sand King,3,won,312,225,0.7212,0.4059,0.0125
+16,Sand King,4,draw,4,1,0.25,,
+16,Sand King,4,lost,25,6,0.24,,
+16,Sand King,4,won,6,5,0.8333,,
+16,Sand King,5,draw,2,1,0.5,,
+16,Sand King,5,lost,4,1,0.25,,
+16,Sand King,5,won,4,2,0.5,,
+17,Storm Spirit,1,draw,5,1,0.2,,
+17,Storm Spirit,1,lost,8,3,0.375,,
+17,Storm Spirit,1,won,11,9,0.8182,,
+17,Storm Spirit,2,draw,705,321,0.4553,0.3565,0.0491
+17,Storm Spirit,2,lost,906,281,0.3102,0.3565,0.0491
+17,Storm Spirit,2,won,561,374,0.6667,0.3565,0.0491
+17,Storm Spirit,3,draw,4,3,0.75,,
+17,Storm Spirit,3,lost,7,1,0.1429,,
+17,Storm Spirit,3,won,4,4,1.0,,
+17,Storm Spirit,4,draw,4,2,0.5,,
+17,Storm Spirit,4,lost,3,1,0.3333,,
+17,Storm Spirit,4,won,3,2,0.6667,,
+17,Storm Spirit,5,lost,1,0,0.0,,
+18,Sven,1,draw,1081,484,0.4477,0.3624,-0.025
+18,Sven,1,lost,1869,501,0.2681,0.3624,-0.025
+18,Sven,1,won,1077,679,0.6305,0.3624,-0.025
+18,Sven,2,draw,1,1,1.0,,
+18,Sven,2,lost,5,1,0.2,,
+18,Sven,2,won,1,1,1.0,,
+18,Sven,3,draw,10,5,0.5,,
+18,Sven,3,lost,16,4,0.25,,
+18,Sven,3,won,3,3,1.0,,
+18,Sven,4,draw,2,0,0.0,,
+18,Sven,4,lost,7,2,0.2857,,
+18,Sven,4,won,5,5,1.0,,
+18,Sven,5,draw,2,1,0.5,,
+18,Sven,5,lost,5,0,0.0,,
+18,Sven,5,won,1,0,0.0,,
+19,Tiny,1,draw,257,107,0.4163,0.3888,0.0014
+19,Tiny,1,lost,455,108,0.2374,0.3888,0.0014
+19,Tiny,1,won,321,201,0.6262,0.3888,0.0014
+19,Tiny,2,draw,330,129,0.3909,0.3487,0.0413
+19,Tiny,2,lost,464,124,0.2672,0.3487,0.0413
+19,Tiny,2,won,164,101,0.6159,0.3487,0.0413
+19,Tiny,3,draw,56,24,0.4286,0.3592,-0.0342
+19,Tiny,3,lost,168,33,0.1964,0.3592,-0.0342
+19,Tiny,3,won,45,25,0.5556,0.3592,-0.0342
+19,Tiny,4,draw,67,34,0.5075,0.3968,-0.0141
+19,Tiny,4,lost,210,45,0.2143,0.3968,-0.0141
+19,Tiny,4,won,54,33,0.6111,0.3968,-0.0141
+19,Tiny,5,draw,17,6,0.3529,,
+19,Tiny,5,lost,58,8,0.1379,,
+19,Tiny,5,won,19,9,0.4737,,
+20,Vengeful Spirit,1,draw,57,15,0.2632,0.391,0.0036
+20,Vengeful Spirit,1,lost,67,14,0.209,0.391,0.0036
+20,Vengeful Spirit,1,won,110,66,0.6,0.391,0.0036
+20,Vengeful Spirit,2,draw,21,9,0.4286,0.1952,-0.1122
+20,Vengeful Spirit,2,lost,31,11,0.3548,0.1952,-0.1122
+20,Vengeful Spirit,2,won,20,11,0.55,0.1952,-0.1122
+20,Vengeful Spirit,3,draw,52,26,0.5,0.3677,-0.0257
+20,Vengeful Spirit,3,lost,102,26,0.2549,0.3677,-0.0257
+20,Vengeful Spirit,3,won,53,33,0.6226,0.3677,-0.0257
+20,Vengeful Spirit,4,draw,90,53,0.5889,0.3221,-0.0888
+20,Vengeful Spirit,4,lost,160,51,0.3187,0.3221,-0.0888
+20,Vengeful Spirit,4,won,103,66,0.6408,0.3221,-0.0888
+20,Vengeful Spirit,5,draw,104,48,0.4615,0.4445,0.0498
+20,Vengeful Spirit,5,lost,161,40,0.2484,0.4445,0.0498
+20,Vengeful Spirit,5,won,140,97,0.6929,0.4445,0.0498
+21,Windranger,1,draw,167,73,0.4371,0.3801,-0.0073
+21,Windranger,1,lost,163,35,0.2147,0.3801,-0.0073
+21,Windranger,1,won,459,273,0.5948,0.3801,-0.0073
+21,Windranger,2,draw,170,68,0.4,0.3331,0.0257
+21,Windranger,2,lost,146,38,0.2603,0.3331,0.0257
+21,Windranger,2,won,241,143,0.5934,0.3331,0.0257
+21,Windranger,3,draw,187,87,0.4652,0.3815,-0.0119
+21,Windranger,3,lost,190,50,0.2632,0.3815,-0.0119
+21,Windranger,3,won,273,176,0.6447,0.3815,-0.0119
+21,Windranger,4,draw,601,274,0.4559,0.4057,-0.0052
+21,Windranger,4,lost,1004,255,0.254,0.4057,-0.0052
+21,Windranger,4,won,1058,698,0.6597,0.4057,-0.0052
+21,Windranger,5,draw,174,72,0.4138,0.3857,-0.009
+21,Windranger,5,lost,230,49,0.213,0.3857,-0.009
+21,Windranger,5,won,319,191,0.5987,0.3857,-0.009
+22,Zeus,1,draw,2,1,0.5,,
+22,Zeus,1,lost,1,0,0.0,,
+22,Zeus,1,won,5,3,0.6,,
+22,Zeus,2,draw,155,51,0.329,0.2484,-0.059
+22,Zeus,2,lost,206,49,0.2379,0.2484,-0.059
+22,Zeus,2,won,146,71,0.4863,0.2484,-0.059
+22,Zeus,3,draw,6,5,0.8333,,
+22,Zeus,3,lost,10,4,0.4,,
+22,Zeus,3,won,10,8,0.8,,
+22,Zeus,4,draw,235,90,0.383,0.3686,-0.0423
+22,Zeus,4,lost,433,95,0.2194,0.3686,-0.0423
+22,Zeus,4,won,267,157,0.588,0.3686,-0.0423
+22,Zeus,5,draw,103,54,0.5243,0.4735,0.0788
+22,Zeus,5,lost,178,29,0.1629,0.4735,0.0788
+22,Zeus,5,won,209,133,0.6364,0.4735,0.0788
+23,Kunkka,1,draw,5,1,0.2,,
+23,Kunkka,1,lost,9,0,0.0,,
+23,Kunkka,1,won,17,12,0.7059,,
+23,Kunkka,2,draw,250,106,0.424,0.3065,-0.0009
+23,Kunkka,2,lost,202,55,0.2723,0.3065,-0.0009
+23,Kunkka,2,won,330,191,0.5788,0.3065,-0.0009
+23,Kunkka,3,draw,225,102,0.4533,0.3682,-0.0252
+23,Kunkka,3,lost,508,122,0.2402,0.3682,-0.0252
+23,Kunkka,3,won,332,202,0.6084,0.3682,-0.0252
+23,Kunkka,4,draw,9,5,0.5556,,
+23,Kunkka,4,lost,20,5,0.25,,
+23,Kunkka,4,won,2,2,1.0,,
+23,Kunkka,5,draw,7,4,0.5714,,
+23,Kunkka,5,lost,10,3,0.3,,
+23,Kunkka,5,won,2,2,1.0,,
+25,Lina,1,draw,5,2,0.4,,
+25,Lina,1,lost,6,2,0.3333,,
+25,Lina,1,won,14,6,0.4286,,
+25,Lina,2,draw,178,59,0.3315,0.2603,-0.0471
+25,Lina,2,lost,204,52,0.2549,0.2603,-0.0471
+25,Lina,2,won,198,102,0.5152,0.2603,-0.0471
+25,Lina,3,draw,5,3,0.6,,
+25,Lina,3,lost,2,2,1.0,,
+25,Lina,3,won,2,1,0.5,,
+25,Lina,4,draw,32,12,0.375,0.5317,0.1208
+25,Lina,4,lost,45,9,0.2,0.5317,0.1208
+25,Lina,4,won,41,30,0.7317,0.5317,0.1208
+25,Lina,5,draw,17,6,0.3529,0.4345,0.0398
+25,Lina,5,lost,21,4,0.1905,0.4345,0.0398
+25,Lina,5,won,24,15,0.625,0.4345,0.0398
+26,Lion,1,draw,2,1,0.5,,
+26,Lion,1,lost,6,0,0.0,,
+26,Lion,1,won,2,2,1.0,,
+26,Lion,2,draw,106,49,0.4623,0.3,-0.0074
+26,Lion,2,lost,161,40,0.2484,0.3,-0.0074
+26,Lion,2,won,62,34,0.5484,0.3,-0.0074
+26,Lion,3,draw,7,3,0.4286,,
+26,Lion,3,lost,7,3,0.4286,,
+26,Lion,3,won,3,2,0.6667,,
+26,Lion,4,draw,316,143,0.4525,0.4049,-0.006
+26,Lion,4,lost,777,206,0.2651,0.4049,-0.006
+26,Lion,4,won,406,272,0.67,0.4049,-0.006
+26,Lion,5,draw,502,195,0.3884,0.406,0.0113
+26,Lion,5,lost,960,202,0.2104,0.406,0.0113
+26,Lion,5,won,670,413,0.6164,0.406,0.0113
+27,Shadow Shaman,1,draw,1,0,0.0,,
+27,Shadow Shaman,1,lost,6,1,0.1667,,
+27,Shadow Shaman,2,draw,2,1,0.5,,
+27,Shadow Shaman,2,lost,7,2,0.2857,,
+27,Shadow Shaman,2,won,3,2,0.6667,,
+27,Shadow Shaman,3,draw,2,1,0.5,,
+27,Shadow Shaman,3,lost,5,0,0.0,,
+27,Shadow Shaman,3,won,2,2,1.0,,
+27,Shadow Shaman,4,draw,174,78,0.4483,0.4207,0.0098
+27,Shadow Shaman,4,lost,391,109,0.2788,0.4207,0.0098
+27,Shadow Shaman,4,won,193,135,0.6995,0.4207,0.0098
+27,Shadow Shaman,5,draw,383,163,0.4256,0.4332,0.0385
+27,Shadow Shaman,5,lost,642,173,0.2695,0.4332,0.0385
+27,Shadow Shaman,5,won,518,364,0.7027,0.4332,0.0385
+28,Slardar,1,draw,3,0,0.0,,
+28,Slardar,1,lost,8,1,0.125,,
+28,Slardar,1,won,5,5,1.0,,
+28,Slardar,2,draw,43,21,0.4884,0.378,0.0706
+28,Slardar,2,lost,78,24,0.3077,0.378,0.0706
+28,Slardar,2,won,35,24,0.6857,0.378,0.0706
+28,Slardar,3,draw,162,86,0.5309,0.4308,0.0374
+28,Slardar,3,lost,380,122,0.3211,0.4308,0.0374
+28,Slardar,3,won,133,100,0.7519,0.4308,0.0374
+28,Slardar,4,draw,2,1,0.5,,
+28,Slardar,4,lost,6,2,0.3333,,
+28,Slardar,4,won,3,1,0.3333,,
+28,Slardar,5,draw,1,1,1.0,,
+29,Tidehunter,1,draw,3,0,0.0,,
+29,Tidehunter,1,lost,2,0,0.0,,
+29,Tidehunter,1,won,1,1,1.0,,
+29,Tidehunter,2,draw,15,3,0.2,,
+29,Tidehunter,2,lost,21,7,0.3333,,
+29,Tidehunter,2,won,12,10,0.8333,,
+29,Tidehunter,3,draw,278,147,0.5288,0.4166,0.0232
+29,Tidehunter,3,lost,839,232,0.2765,0.4166,0.0232
+29,Tidehunter,3,won,189,131,0.6931,0.4166,0.0232
+29,Tidehunter,4,draw,2,0,0.0,,
+29,Tidehunter,4,lost,17,1,0.0588,,
+29,Tidehunter,5,draw,2,1,0.5,,
+29,Tidehunter,5,lost,7,1,0.1429,,
+29,Tidehunter,5,won,6,4,0.6667,,
+30,Witch Doctor,1,draw,1,0,0.0,,
+30,Witch Doctor,1,lost,1,1,1.0,,
+30,Witch Doctor,2,draw,1,1,1.0,,
+30,Witch Doctor,2,lost,3,0,0.0,,
+30,Witch Doctor,2,won,5,3,0.6,,
+30,Witch Doctor,3,draw,1,1,1.0,,
+30,Witch Doctor,3,lost,5,0,0.0,,
+30,Witch Doctor,3,won,1,0,0.0,,
+30,Witch Doctor,4,draw,181,92,0.5083,0.3913,-0.0196
+30,Witch Doctor,4,lost,357,92,0.2577,0.3913,-0.0196
+30,Witch Doctor,4,won,245,159,0.649,0.3913,-0.0196
+30,Witch Doctor,5,draw,704,285,0.4048,0.3583,-0.0364
+30,Witch Doctor,5,lost,858,191,0.2226,0.3583,-0.0364
+30,Witch Doctor,5,won,1100,639,0.5809,0.3583,-0.0364
+31,Lich,1,draw,1,1,1.0,,
+31,Lich,2,draw,1,0,0.0,,
+31,Lich,2,lost,2,0,0.0,,
+31,Lich,2,won,3,3,1.0,,
+31,Lich,3,draw,1,0,0.0,,
+31,Lich,3,lost,7,3,0.4286,,
+31,Lich,3,won,1,1,1.0,,
+31,Lich,4,draw,144,60,0.4167,0.4281,0.0172
+31,Lich,4,lost,291,71,0.244,0.4281,0.0172
+31,Lich,4,won,183,123,0.6721,0.4281,0.0172
+31,Lich,5,draw,470,191,0.4064,0.4025,0.0078
+31,Lich,5,lost,858,193,0.2249,0.4025,0.0078
+31,Lich,5,won,891,559,0.6274,0.4025,0.0078
+32,Riki,1,draw,290,153,0.5276,0.4522,0.0648
+32,Riki,1,lost,588,158,0.2687,0.4522,0.0648
+32,Riki,1,won,412,297,0.7209,0.4522,0.0648
+32,Riki,2,draw,214,107,0.5,0.3604,0.053
+32,Riki,2,lost,559,195,0.3488,0.3604,0.053
+32,Riki,2,won,141,100,0.7092,0.3604,0.053
+32,Riki,3,draw,50,26,0.52,0.4761,0.0827
+32,Riki,3,lost,115,32,0.2783,0.4761,0.0827
+32,Riki,3,won,57,43,0.7544,0.4761,0.0827
+32,Riki,4,draw,35,9,0.2571,,
+32,Riki,4,lost,78,15,0.1923,,
+32,Riki,4,won,19,12,0.6316,,
+32,Riki,5,draw,9,2,0.2222,,
+32,Riki,5,lost,26,4,0.1538,,
+32,Riki,5,won,11,8,0.7273,,
+33,Enigma,1,draw,1,1,1.0,,
+33,Enigma,2,draw,8,5,0.625,,
+33,Enigma,2,lost,13,3,0.2308,,
+33,Enigma,2,won,17,10,0.5882,,
+33,Enigma,3,draw,100,54,0.54,0.259,-0.1344
+33,Enigma,3,lost,189,64,0.3386,0.259,-0.1344
+33,Enigma,3,won,169,101,0.5976,0.259,-0.1344
+33,Enigma,4,draw,23,12,0.5217,0.4921,0.0812
+33,Enigma,4,lost,36,8,0.2222,0.4921,0.0812
+33,Enigma,4,won,28,20,0.7143,0.4921,0.0812
+33,Enigma,5,draw,14,6,0.4286,,
+33,Enigma,5,lost,18,5,0.2778,,
+33,Enigma,5,won,11,7,0.6364,,
+34,Tinker,1,draw,2,0,0.0,,
+34,Tinker,1,lost,5,0,0.0,,
+34,Tinker,1,won,2,1,0.5,,
+34,Tinker,2,draw,319,110,0.3448,0.2354,-0.072
+34,Tinker,2,lost,342,71,0.2076,0.2354,-0.072
+34,Tinker,2,won,158,70,0.443,0.2354,-0.072
+34,Tinker,3,draw,1,0,0.0,,
+34,Tinker,3,lost,6,2,0.3333,,
+34,Tinker,3,won,1,0,0.0,,
+34,Tinker,4,draw,4,2,0.5,,
+34,Tinker,4,lost,13,2,0.1538,,
+34,Tinker,4,won,7,2,0.2857,,
+34,Tinker,5,draw,4,0,0.0,,
+34,Tinker,5,lost,6,1,0.1667,,
+34,Tinker,5,won,6,2,0.3333,,
+35,Sniper,1,draw,57,22,0.386,0.3904,0.003
+35,Sniper,1,lost,76,21,0.2763,0.3904,0.003
+35,Sniper,1,won,102,68,0.6667,0.3904,0.003
+35,Sniper,2,draw,533,222,0.4165,0.3154,0.008
+35,Sniper,2,lost,523,133,0.2543,0.3154,0.008
+35,Sniper,2,won,567,323,0.5697,0.3154,0.008
+35,Sniper,3,draw,4,2,0.5,,
+35,Sniper,3,lost,20,5,0.25,,
+35,Sniper,3,won,9,6,0.6667,,
+35,Sniper,4,draw,49,22,0.449,0.4619,0.051
+35,Sniper,4,lost,83,17,0.2048,0.4619,0.051
+35,Sniper,4,won,54,36,0.6667,0.4619,0.051
+35,Sniper,5,draw,11,4,0.3636,,
+35,Sniper,5,lost,23,5,0.2174,,
+35,Sniper,5,won,19,7,0.3684,,
+36,Necrophos,1,draw,40,13,0.325,0.3943,0.0069
+36,Necrophos,1,lost,30,5,0.1667,0.3943,0.0069
+36,Necrophos,1,won,82,46,0.561,0.3943,0.0069
+36,Necrophos,2,draw,212,81,0.3821,0.213,-0.0944
+36,Necrophos,2,lost,218,52,0.2385,0.213,-0.0944
+36,Necrophos,2,won,361,163,0.4515,0.213,-0.0944
+36,Necrophos,3,draw,100,41,0.41,0.3952,0.0018
+36,Necrophos,3,lost,172,36,0.2093,0.3952,0.0018
+36,Necrophos,3,won,177,107,0.6045,0.3952,0.0018
+36,Necrophos,4,draw,4,2,0.5,,
+36,Necrophos,4,lost,5,1,0.2,,
+36,Necrophos,4,won,2,0,0.0,,
+36,Necrophos,5,draw,2,1,0.5,,
+36,Necrophos,5,lost,4,1,0.25,,
+36,Necrophos,5,won,3,2,0.6667,,
+37,Warlock,1,lost,1,0,0.0,,
+37,Warlock,1,won,1,0,0.0,,
+37,Warlock,3,lost,1,0,0.0,,
+37,Warlock,3,won,2,1,0.5,,
+37,Warlock,4,draw,46,16,0.3478,0.3797,-0.0312
+37,Warlock,4,lost,89,19,0.2135,0.3797,-0.0312
+37,Warlock,4,won,59,35,0.5932,0.3797,-0.0312
+37,Warlock,5,draw,328,126,0.3841,0.3935,-0.0012
+37,Warlock,5,lost,402,77,0.1915,0.3935,-0.0012
+37,Warlock,5,won,494,289,0.585,0.3935,-0.0012
+38,Beastmaster,1,draw,8,4,0.5,,
+38,Beastmaster,1,lost,4,1,0.25,,
+38,Beastmaster,1,won,19,10,0.5263,,
+38,Beastmaster,2,draw,109,50,0.4587,0.2805,-0.0269
+38,Beastmaster,2,lost,123,36,0.2927,0.2805,-0.0269
+38,Beastmaster,2,won,157,90,0.5732,0.2805,-0.0269
+38,Beastmaster,3,draw,417,192,0.4604,0.4217,0.0283
+38,Beastmaster,3,lost,778,218,0.2802,0.4217,0.0283
+38,Beastmaster,3,won,718,504,0.7019,0.4217,0.0283
+38,Beastmaster,4,draw,21,13,0.619,0.2873,-0.1236
+38,Beastmaster,4,lost,41,11,0.2683,0.2873,-0.1236
+38,Beastmaster,4,won,45,25,0.5556,0.2873,-0.1236
+38,Beastmaster,5,draw,24,7,0.2917,0.4366,0.0419
+38,Beastmaster,5,lost,36,9,0.25,0.4366,0.0419
+38,Beastmaster,5,won,67,46,0.6866,0.4366,0.0419
+39,Queen of Pain,1,draw,13,3,0.2308,,
+39,Queen of Pain,1,lost,18,2,0.1111,,
+39,Queen of Pain,1,won,24,14,0.5833,,
+39,Queen of Pain,2,draw,796,362,0.4548,0.2873,-0.0201
+39,Queen of Pain,2,lost,849,253,0.298,0.2873,-0.0201
+39,Queen of Pain,2,won,873,511,0.5853,0.2873,-0.0201
+39,Queen of Pain,3,draw,34,20,0.5882,0.5323,0.1389
+39,Queen of Pain,3,lost,64,15,0.2344,0.5323,0.1389
+39,Queen of Pain,3,won,30,23,0.7667,0.5323,0.1389
+39,Queen of Pain,4,draw,45,26,0.5778,0.422,0.0111
+39,Queen of Pain,4,lost,91,24,0.2637,0.422,0.0111
+39,Queen of Pain,4,won,70,48,0.6857,0.422,0.0111
+39,Queen of Pain,5,draw,14,4,0.2857,0.4697,0.075
+39,Queen of Pain,5,lost,33,7,0.2121,0.4697,0.075
+39,Queen of Pain,5,won,22,15,0.6818,0.4697,0.075
+40,Venomancer,1,draw,4,1,0.25,,
+40,Venomancer,1,lost,2,1,0.5,,
+40,Venomancer,1,won,6,4,0.6667,,
+40,Venomancer,2,draw,5,1,0.2,,
+40,Venomancer,2,lost,11,3,0.2727,,
+40,Venomancer,2,won,11,5,0.4545,,
+40,Venomancer,3,draw,15,6,0.4,0.4183,0.0249
+40,Venomancer,3,lost,32,10,0.3125,0.4183,0.0249
+40,Venomancer,3,won,26,19,0.7308,0.4183,0.0249
+40,Venomancer,4,draw,152,55,0.3618,0.4366,0.0257
+40,Venomancer,4,lost,243,41,0.1687,0.4366,0.0257
+40,Venomancer,4,won,228,138,0.6053,0.4366,0.0257
+40,Venomancer,5,draw,157,57,0.3631,0.4321,0.0374
+40,Venomancer,5,lost,207,28,0.1353,0.4321,0.0374
+40,Venomancer,5,won,319,181,0.5674,0.4321,0.0374
+41,Faceless Void,1,draw,563,304,0.54,0.3561,-0.0313
+41,Faceless Void,1,lost,1143,364,0.3185,0.3561,-0.0313
+41,Faceless Void,1,won,670,452,0.6746,0.3561,-0.0313
+41,Faceless Void,2,draw,18,13,0.7222,,
+41,Faceless Void,2,lost,33,11,0.3333,,
+41,Faceless Void,2,won,10,7,0.7,,
+41,Faceless Void,3,draw,32,27,0.8438,,
+41,Faceless Void,3,lost,66,27,0.4091,,
+41,Faceless Void,3,won,18,14,0.7778,,
+41,Faceless Void,4,draw,16,11,0.6875,,
+41,Faceless Void,4,lost,21,2,0.0952,,
+41,Faceless Void,4,won,10,10,1.0,,
+41,Faceless Void,5,lost,11,3,0.2727,,
+41,Faceless Void,5,won,4,3,0.75,,
+42,Wraith King,1,draw,209,89,0.4258,0.3815,-0.0059
+42,Wraith King,1,lost,225,54,0.24,0.3815,-0.0059
+42,Wraith King,1,won,317,197,0.6215,0.3815,-0.0059
+42,Wraith King,2,draw,9,4,0.4444,,
+42,Wraith King,2,lost,12,3,0.25,,
+42,Wraith King,2,won,10,6,0.6,,
+42,Wraith King,3,draw,233,116,0.4979,0.3472,-0.0462
+42,Wraith King,3,lost,400,110,0.275,0.3472,-0.0462
+42,Wraith King,3,won,270,168,0.6222,0.3472,-0.0462
+42,Wraith King,4,draw,3,1,0.3333,,
+42,Wraith King,4,lost,7,2,0.2857,,
+42,Wraith King,4,won,1,1,1.0,,
+42,Wraith King,5,draw,2,0,0.0,,
+42,Wraith King,5,lost,2,0,0.0,,
+42,Wraith King,5,won,1,1,1.0,,
+43,Death Prophet,1,draw,7,2,0.2857,,
+43,Death Prophet,1,lost,6,1,0.1667,,
+43,Death Prophet,1,won,13,8,0.6154,,
+43,Death Prophet,2,draw,116,36,0.3103,0.3693,0.0619
+43,Death Prophet,2,lost,106,17,0.1604,0.3693,0.0619
+43,Death Prophet,2,won,219,116,0.5297,0.3693,0.0619
+43,Death Prophet,3,draw,114,34,0.2982,0.4126,0.0192
+43,Death Prophet,3,lost,154,24,0.1558,0.4126,0.0192
+43,Death Prophet,3,won,190,108,0.5684,0.4126,0.0192
+43,Death Prophet,4,draw,12,6,0.5,0.4286,0.0177
+43,Death Prophet,4,lost,42,3,0.0714,0.4286,0.0177
+43,Death Prophet,4,won,24,12,0.5,0.4286,0.0177
+43,Death Prophet,5,draw,15,6,0.4,0.3821,-0.0126
+43,Death Prophet,5,lost,28,4,0.1429,0.3821,-0.0126
+43,Death Prophet,5,won,40,21,0.525,0.3821,-0.0126
+44,Phantom Assassin,1,draw,663,281,0.4238,0.4488,0.0614
+44,Phantom Assassin,1,lost,1398,343,0.2454,0.4488,0.0614
+44,Phantom Assassin,1,won,775,538,0.6942,0.4488,0.0614
+44,Phantom Assassin,2,draw,8,6,0.75,,
+44,Phantom Assassin,2,lost,12,3,0.25,,
+44,Phantom Assassin,2,won,7,5,0.7143,,
+44,Phantom Assassin,3,draw,2,1,0.5,,
+44,Phantom Assassin,3,lost,15,3,0.2,,
+44,Phantom Assassin,3,won,3,1,0.3333,,
+44,Phantom Assassin,4,draw,1,0,0.0,,
+44,Phantom Assassin,4,lost,11,1,0.0909,,
+44,Phantom Assassin,4,won,4,3,0.75,,
+44,Phantom Assassin,5,draw,3,1,0.3333,,
+44,Phantom Assassin,5,lost,8,2,0.25,,
+44,Phantom Assassin,5,won,1,1,1.0,,
+45,Pugna,1,draw,1,0,0.0,,
+45,Pugna,1,lost,1,1,1.0,,
+45,Pugna,2,draw,46,20,0.4348,0.25,-0.0574
+45,Pugna,2,lost,60,12,0.2,0.25,-0.0574
+45,Pugna,2,won,40,18,0.45,0.25,-0.0574
+45,Pugna,3,draw,2,0,0.0,,
+45,Pugna,3,lost,10,1,0.1,,
+45,Pugna,3,won,2,1,0.5,,
+45,Pugna,4,draw,96,37,0.3854,0.3512,-0.0597
+45,Pugna,4,lost,180,33,0.1833,0.3512,-0.0597
+45,Pugna,4,won,116,62,0.5345,0.3512,-0.0597
+45,Pugna,5,draw,95,31,0.3263,0.3186,-0.0761
+45,Pugna,5,lost,173,29,0.1676,0.3186,-0.0761
+45,Pugna,5,won,109,53,0.4862,0.3186,-0.0761
+46,Templar Assassin,1,draw,182,53,0.2912,0.3356,-0.0518
+46,Templar Assassin,1,lost,355,66,0.1859,0.3356,-0.0518
+46,Templar Assassin,1,won,209,109,0.5215,0.3356,-0.0518
+46,Templar Assassin,2,draw,49,15,0.3061,0.3158,0.0084
+46,Templar Assassin,2,lost,53,8,0.1509,0.3158,0.0084
+46,Templar Assassin,2,won,30,14,0.4667,0.3158,0.0084
+46,Templar Assassin,3,draw,2,0,0.0,,
+46,Templar Assassin,3,lost,1,0,0.0,,
+46,Templar Assassin,4,draw,1,0,0.0,,
+46,Templar Assassin,4,lost,4,1,0.25,,
+46,Templar Assassin,4,won,1,1,1.0,,
+46,Templar Assassin,5,lost,1,1,1.0,,
+47,Viper,1,draw,8,3,0.375,,
+47,Viper,1,lost,9,0,0.0,,
+47,Viper,1,won,35,20,0.5714,,
+47,Viper,2,draw,114,38,0.3333,0.3059,-0.0015
+47,Viper,2,lost,112,27,0.2411,0.3059,-0.0015
+47,Viper,2,won,287,157,0.547,0.3059,-0.0015
+47,Viper,3,draw,97,39,0.4021,0.4393,0.0459
+47,Viper,3,lost,139,27,0.1942,0.4393,0.0459
+47,Viper,3,won,221,140,0.6335,0.4393,0.0459
+47,Viper,4,draw,26,7,0.2692,0.6105,0.1996
+47,Viper,4,lost,41,6,0.1463,0.6105,0.1996
+47,Viper,4,won,37,28,0.7568,0.6105,0.1996
+47,Viper,5,draw,14,8,0.5714,,
+47,Viper,5,lost,14,2,0.1429,,
+47,Viper,5,won,44,19,0.4318,,
+48,Luna,1,draw,755,338,0.4477,0.3792,-0.0082
+48,Luna,1,lost,1382,314,0.2272,0.3792,-0.0082
+48,Luna,1,won,747,453,0.6064,0.3792,-0.0082
+48,Luna,2,draw,12,4,0.3333,,
+48,Luna,2,lost,15,3,0.2,,
+48,Luna,2,won,1,0,0.0,,
+48,Luna,3,draw,2,2,1.0,,
+48,Luna,3,lost,8,4,0.5,,
+48,Luna,3,won,4,4,1.0,,
+48,Luna,4,draw,2,1,0.5,,
+48,Luna,4,lost,9,2,0.2222,,
+48,Luna,4,won,2,2,1.0,,
+48,Luna,5,lost,8,4,0.5,,
+49,Dragon Knight,1,draw,82,24,0.2927,0.416,0.0286
+49,Dragon Knight,1,lost,104,20,0.1923,0.416,0.0286
+49,Dragon Knight,1,won,120,73,0.6083,0.416,0.0286
+49,Dragon Knight,2,draw,220,87,0.3955,0.3313,0.0239
+49,Dragon Knight,2,lost,191,40,0.2094,0.3313,0.0239
+49,Dragon Knight,2,won,246,133,0.5407,0.3313,0.0239
+49,Dragon Knight,3,draw,234,107,0.4573,0.382,-0.0114
+49,Dragon Knight,3,lost,396,100,0.2525,0.382,-0.0114
+49,Dragon Knight,3,won,249,158,0.6345,0.382,-0.0114
+49,Dragon Knight,4,draw,1,0,0.0,,
+49,Dragon Knight,4,lost,5,1,0.2,,
+50,Dazzle,1,lost,2,0,0.0,,
+50,Dazzle,1,won,3,3,1.0,,
+50,Dazzle,2,draw,17,10,0.5882,,
+50,Dazzle,2,lost,13,4,0.3077,,
+50,Dazzle,2,won,26,19,0.7308,,
+50,Dazzle,3,draw,5,3,0.6,,
+50,Dazzle,3,lost,13,4,0.3077,,
+50,Dazzle,3,won,11,5,0.4545,,
+50,Dazzle,4,draw,80,33,0.4125,0.4979,0.087
+50,Dazzle,4,lost,174,37,0.2126,0.4979,0.087
+50,Dazzle,4,won,114,81,0.7105,0.4979,0.087
+50,Dazzle,5,draw,585,241,0.412,0.3692,-0.0255
+50,Dazzle,5,lost,839,192,0.2288,0.3692,-0.0255
+50,Dazzle,5,won,1189,711,0.598,0.3692,-0.0255
+51,Clockwerk,1,draw,1,0,0.0,,
+51,Clockwerk,1,lost,2,0,0.0,,
+51,Clockwerk,2,draw,13,7,0.5385,,
+51,Clockwerk,2,lost,17,4,0.2353,,
+51,Clockwerk,2,won,11,8,0.7273,,
+51,Clockwerk,3,draw,18,10,0.5556,0.4502,0.0568
+51,Clockwerk,3,lost,45,13,0.2889,0.4502,0.0568
+51,Clockwerk,3,won,23,17,0.7391,0.4502,0.0568
+51,Clockwerk,4,draw,96,47,0.4896,0.4083,-0.0026
+51,Clockwerk,4,lost,170,46,0.2706,0.4083,-0.0026
+51,Clockwerk,4,won,109,74,0.6789,0.4083,-0.0026
+51,Clockwerk,5,draw,81,26,0.321,0.4497,0.055
+51,Clockwerk,5,lost,109,19,0.1743,0.4497,0.055
+51,Clockwerk,5,won,125,78,0.624,0.4497,0.055
+52,Leshrac,1,draw,32,18,0.5625,0.375,-0.0124
+52,Leshrac,1,lost,25,5,0.2,0.375,-0.0124
+52,Leshrac,1,won,40,23,0.575,0.375,-0.0124
+52,Leshrac,2,draw,135,52,0.3852,0.2397,-0.0677
+52,Leshrac,2,lost,170,43,0.2529,0.2397,-0.0677
+52,Leshrac,2,won,136,67,0.4926,0.2397,-0.0677
+52,Leshrac,3,draw,12,6,0.5,,
+52,Leshrac,3,lost,14,4,0.2857,,
+52,Leshrac,3,won,12,5,0.4167,,
+52,Leshrac,4,draw,4,3,0.75,,
+52,Leshrac,4,lost,12,4,0.3333,,
+52,Leshrac,4,won,8,4,0.5,,
+52,Leshrac,5,draw,3,1,0.3333,,
+52,Leshrac,5,lost,3,0,0.0,,
+52,Leshrac,5,won,4,1,0.25,,
+53,Nature's Prophet,1,draw,69,27,0.3913,0.4223,0.0349
+53,Nature's Prophet,1,lost,97,15,0.1546,0.4223,0.0349
+53,Nature's Prophet,1,won,130,75,0.5769,0.4223,0.0349
+53,Nature's Prophet,2,draw,69,30,0.4348,0.2923,-0.0151
+53,Nature's Prophet,2,lost,102,36,0.3529,0.2923,-0.0151
+53,Nature's Prophet,2,won,93,60,0.6452,0.2923,-0.0151
+53,Nature's Prophet,3,draw,29,12,0.4138,0.293,-0.1004
+53,Nature's Prophet,3,lost,54,12,0.2222,0.293,-0.1004
+53,Nature's Prophet,3,won,33,17,0.5152,0.293,-0.1004
+53,Nature's Prophet,4,draw,69,28,0.4058,0.4629,0.052
+53,Nature's Prophet,4,lost,132,24,0.1818,0.4629,0.052
+53,Nature's Prophet,4,won,76,49,0.6447,0.4629,0.052
+53,Nature's Prophet,5,draw,35,13,0.3714,0.2966,-0.0981
+53,Nature's Prophet,5,lost,59,12,0.2034,0.2966,-0.0981
+53,Nature's Prophet,5,won,28,14,0.5,0.2966,-0.0981
+54,Lifestealer,1,draw,538,248,0.461,0.3888,0.0014
+54,Lifestealer,1,lost,858,215,0.2506,0.3888,0.0014
+54,Lifestealer,1,won,660,422,0.6394,0.3888,0.0014
+54,Lifestealer,2,draw,2,0,0.0,,
+54,Lifestealer,2,lost,2,0,0.0,,
+54,Lifestealer,2,won,2,2,1.0,,
+54,Lifestealer,3,lost,5,2,0.4,,
+54,Lifestealer,3,won,4,2,0.5,,
+54,Lifestealer,4,draw,1,1,1.0,,
+54,Lifestealer,4,lost,3,0,0.0,,
+54,Lifestealer,5,lost,2,0,0.0,,
+54,Lifestealer,5,won,1,0,0.0,,
+55,Dark Seer,1,draw,1,1,1.0,,
+55,Dark Seer,1,lost,1,0,0.0,,
+55,Dark Seer,2,draw,4,1,0.25,,
+55,Dark Seer,2,lost,13,4,0.3077,,
+55,Dark Seer,2,won,8,7,0.875,,
+55,Dark Seer,3,draw,297,163,0.5488,0.3872,-0.0062
+55,Dark Seer,3,lost,611,170,0.2782,0.3872,-0.0062
+55,Dark Seer,3,won,257,171,0.6654,0.3872,-0.0062
+55,Dark Seer,4,draw,1,0,0.0,,
+55,Dark Seer,4,lost,9,0,0.0,,
+55,Dark Seer,5,lost,3,3,1.0,,
+55,Dark Seer,5,won,1,1,1.0,,
+56,Clinkz,1,draw,298,124,0.4161,0.4094,0.022
+56,Clinkz,1,lost,330,70,0.2121,0.4094,0.022
+56,Clinkz,1,won,531,330,0.6215,0.4094,0.022
+56,Clinkz,2,draw,114,47,0.4123,0.4037,0.0963
+56,Clinkz,2,lost,63,13,0.2063,0.4037,0.0963
+56,Clinkz,2,won,100,61,0.61,0.4037,0.0963
+56,Clinkz,3,draw,2,1,0.5,,
+56,Clinkz,3,lost,9,1,0.1111,,
+56,Clinkz,3,won,5,3,0.6,,
+56,Clinkz,4,draw,4,1,0.25,,
+56,Clinkz,4,lost,12,5,0.4167,,
+56,Clinkz,4,won,4,3,0.75,,
+56,Clinkz,5,draw,3,1,0.3333,,
+56,Clinkz,5,lost,4,1,0.25,,
+56,Clinkz,5,won,2,2,1.0,,
+57,Omniknight,1,draw,23,10,0.4348,0.3085,-0.0789
+57,Omniknight,1,lost,28,8,0.2857,0.3085,-0.0789
+57,Omniknight,1,won,69,41,0.5942,0.3085,-0.0789
+57,Omniknight,2,draw,75,39,0.52,0.2525,-0.0549
+57,Omniknight,2,lost,79,26,0.3291,0.2525,-0.0549
+57,Omniknight,2,won,141,82,0.5816,0.2525,-0.0549
+57,Omniknight,3,draw,564,272,0.4823,0.4118,0.0184
+57,Omniknight,3,lost,930,235,0.2527,0.4118,0.0184
+57,Omniknight,3,won,1088,723,0.6645,0.4118,0.0184
+57,Omniknight,4,draw,19,7,0.3684,0.3377,-0.0732
+57,Omniknight,4,lost,72,23,0.3194,0.3377,-0.0732
+57,Omniknight,4,won,35,23,0.6571,0.3377,-0.0732
+57,Omniknight,5,draw,51,19,0.3725,0.4448,0.0501
+57,Omniknight,5,lost,87,20,0.2299,0.4448,0.0501
+57,Omniknight,5,won,83,56,0.6747,0.4448,0.0501
+58,Enchantress,1,draw,1,0,0.0,,
+58,Enchantress,1,lost,2,1,0.5,,
+58,Enchantress,1,won,4,1,0.25,,
+58,Enchantress,2,draw,29,14,0.4828,0.4927,0.1853
+58,Enchantress,2,lost,25,7,0.28,0.4927,0.1853
+58,Enchantress,2,won,22,17,0.7727,0.4927,0.1853
+58,Enchantress,3,draw,22,11,0.5,0.4389,0.0455
+58,Enchantress,3,lost,55,12,0.2182,0.4389,0.0455
+58,Enchantress,3,won,35,23,0.6571,0.4389,0.0455
+58,Enchantress,4,draw,44,18,0.4091,0.4866,0.0757
+58,Enchantress,4,lost,106,11,0.1038,0.4866,0.0757
+58,Enchantress,4,won,83,49,0.5904,0.4866,0.0757
+58,Enchantress,5,draw,95,23,0.2421,0.3531,-0.0416
+58,Enchantress,5,lost,126,17,0.1349,0.3531,-0.0416
+58,Enchantress,5,won,166,81,0.488,0.3531,-0.0416
+59,Huskar,1,draw,5,1,0.2,,
+59,Huskar,1,lost,9,1,0.1111,,
+59,Huskar,1,won,7,5,0.7143,,
+59,Huskar,2,draw,126,36,0.2857,0.2473,-0.0601
+59,Huskar,2,lost,211,37,0.1754,0.2473,-0.0601
+59,Huskar,2,won,291,123,0.4227,0.2473,-0.0601
+59,Huskar,3,draw,23,10,0.4348,0.4535,0.0601
+59,Huskar,3,lost,58,12,0.2069,0.4535,0.0601
+59,Huskar,3,won,53,35,0.6604,0.4535,0.0601
+59,Huskar,4,draw,5,1,0.2,,
+59,Huskar,4,lost,19,1,0.0526,,
+59,Huskar,4,won,7,4,0.5714,,
+59,Huskar,5,draw,12,6,0.5,,
+59,Huskar,5,lost,13,1,0.0769,,
+59,Huskar,5,won,15,8,0.5333,,
+60,Night Stalker,1,draw,5,1,0.2,,
+60,Night Stalker,1,lost,2,0,0.0,,
+60,Night Stalker,1,won,6,4,0.6667,,
+60,Night Stalker,2,draw,30,19,0.6333,0.4286,0.1212
+60,Night Stalker,2,lost,42,12,0.2857,0.4286,0.1212
+60,Night Stalker,2,won,42,30,0.7143,0.4286,0.1212
+60,Night Stalker,3,draw,440,232,0.5273,0.4077,0.0143
+60,Night Stalker,3,lost,792,240,0.303,0.4077,0.0143
+60,Night Stalker,3,won,643,457,0.7107,0.4077,0.0143
+60,Night Stalker,4,draw,5,2,0.4,,
+60,Night Stalker,4,lost,11,5,0.4545,,
+60,Night Stalker,4,won,8,7,0.875,,
+60,Night Stalker,5,draw,1,1,1.0,,
+60,Night Stalker,5,lost,3,1,0.3333,,
+61,Broodmother,1,draw,25,13,0.52,0.3435,-0.0439
+61,Broodmother,1,lost,60,16,0.2667,0.3435,-0.0439
+61,Broodmother,1,won,59,36,0.6102,0.3435,-0.0439
+61,Broodmother,2,draw,126,48,0.381,0.3658,0.0584
+61,Broodmother,2,lost,169,35,0.2071,0.3658,0.0584
+61,Broodmother,2,won,199,114,0.5729,0.3658,0.0584
+61,Broodmother,3,draw,29,12,0.4138,0.3284,-0.065
+61,Broodmother,3,lost,89,18,0.2022,0.3284,-0.065
+61,Broodmother,3,won,49,26,0.5306,0.3284,-0.065
+61,Broodmother,4,won,1,1,1.0,,
+61,Broodmother,5,lost,2,0,0.0,,
+62,Bounty Hunter,1,lost,1,0,0.0,,
+62,Bounty Hunter,1,won,2,2,1.0,,
+62,Bounty Hunter,2,draw,4,1,0.25,,
+62,Bounty Hunter,2,lost,10,1,0.1,,
+62,Bounty Hunter,2,won,2,1,0.5,,
+62,Bounty Hunter,3,draw,4,1,0.25,,
+62,Bounty Hunter,3,lost,8,1,0.125,,
+62,Bounty Hunter,3,won,9,4,0.4444,,
+62,Bounty Hunter,4,draw,449,217,0.4833,0.3565,-0.0544
+62,Bounty Hunter,4,lost,770,208,0.2701,0.3565,-0.0544
+62,Bounty Hunter,4,won,533,334,0.6266,0.3565,-0.0544
+62,Bounty Hunter,5,draw,56,24,0.4286,0.3791,-0.0156
+62,Bounty Hunter,5,lost,99,20,0.202,0.3791,-0.0156
+62,Bounty Hunter,5,won,74,43,0.5811,0.3791,-0.0156
+63,Weaver,1,draw,162,73,0.4506,0.3826,-0.0048
+63,Weaver,1,lost,200,44,0.22,0.3826,-0.0048
+63,Weaver,1,won,390,235,0.6026,0.3826,-0.0048
+63,Weaver,2,draw,10,7,0.7,,
+63,Weaver,2,lost,26,8,0.3077,,
+63,Weaver,2,won,18,11,0.6111,,
+63,Weaver,3,draw,41,14,0.3415,0.4107,0.0173
+63,Weaver,3,lost,56,17,0.3036,0.4107,0.0173
+63,Weaver,3,won,56,40,0.7143,0.4107,0.0173
+63,Weaver,4,draw,211,96,0.455,0.361,-0.0499
+63,Weaver,4,lost,332,103,0.3102,0.361,-0.0499
+63,Weaver,4,won,292,196,0.6712,0.361,-0.0499
+63,Weaver,5,draw,65,22,0.3385,0.3362,-0.0585
+63,Weaver,5,lost,96,28,0.2917,0.3362,-0.0585
+63,Weaver,5,won,129,81,0.6279,0.3362,-0.0585
+64,Jakiro,1,draw,3,1,0.3333,,
+64,Jakiro,1,lost,6,2,0.3333,,
+64,Jakiro,1,won,4,2,0.5,,
+64,Jakiro,2,draw,8,5,0.625,,
+64,Jakiro,2,lost,19,7,0.3684,,
+64,Jakiro,2,won,12,8,0.6667,,
+64,Jakiro,3,draw,1,0,0.0,,
+64,Jakiro,3,lost,10,3,0.3,,
+64,Jakiro,3,won,9,6,0.6667,,
+64,Jakiro,4,draw,74,26,0.3514,0.4058,-0.0051
+64,Jakiro,4,lost,149,30,0.2013,0.4058,-0.0051
+64,Jakiro,4,won,112,68,0.6071,0.4058,-0.0051
+64,Jakiro,5,draw,187,68,0.3636,0.4009,0.0062
+64,Jakiro,5,lost,290,52,0.1793,0.4009,0.0062
+64,Jakiro,5,won,343,199,0.5802,0.4009,0.0062
+65,Batrider,1,draw,109,41,0.3761,0.4227,0.0353
+65,Batrider,1,lost,176,20,0.1136,0.4227,0.0353
+65,Batrider,1,won,179,96,0.5363,0.4227,0.0353
+65,Batrider,2,draw,245,94,0.3837,0.3343,0.0269
+65,Batrider,2,lost,394,91,0.231,0.3343,0.0269
+65,Batrider,2,won,352,199,0.5653,0.3343,0.0269
+65,Batrider,3,draw,206,82,0.3981,0.4356,0.0422
+65,Batrider,3,lost,506,122,0.2411,0.4356,0.0422
+65,Batrider,3,won,232,157,0.6767,0.4356,0.0422
+65,Batrider,4,draw,62,19,0.3065,0.4076,-0.0033
+65,Batrider,4,lost,164,32,0.1951,0.4076,-0.0033
+65,Batrider,4,won,73,44,0.6027,0.4076,-0.0033
+65,Batrider,5,draw,31,10,0.3226,0.2972,-0.0975
+65,Batrider,5,lost,55,14,0.2545,0.2972,-0.0975
+65,Batrider,5,won,58,32,0.5517,0.2972,-0.0975
+66,Chen,1,draw,1,1,1.0,,
+66,Chen,1,lost,1,0,0.0,,
+66,Chen,1,won,1,1,1.0,,
+66,Chen,3,draw,2,2,1.0,,
+66,Chen,3,lost,2,0,0.0,,
+66,Chen,3,won,1,1,1.0,,
+66,Chen,4,draw,40,12,0.3,0.711,0.3001
+66,Chen,4,lost,57,4,0.0702,0.711,0.3001
+66,Chen,4,won,64,50,0.7812,0.711,0.3001
+66,Chen,5,draw,174,55,0.3161,0.4291,0.0344
+66,Chen,5,lost,195,40,0.2051,0.4291,0.0344
+66,Chen,5,won,473,300,0.6342,0.4291,0.0344
+67,Spectre,1,draw,276,138,0.5,0.3618,-0.0256
+67,Spectre,1,lost,427,153,0.3583,0.3618,-0.0256
+67,Spectre,1,won,468,337,0.7201,0.3618,-0.0256
+67,Spectre,2,draw,4,2,0.5,,
+67,Spectre,2,lost,8,2,0.25,,
+67,Spectre,2,won,2,1,0.5,,
+67,Spectre,3,draw,3,1,0.3333,,
+67,Spectre,3,lost,8,2,0.25,,
+67,Spectre,3,won,4,4,1.0,,
+67,Spectre,4,lost,5,3,0.6,,
+67,Spectre,4,won,3,3,1.0,,
+67,Spectre,5,lost,3,1,0.3333,,
+67,Spectre,5,won,5,3,0.6,,
+68,Ancient Apparition,1,draw,1,0,0.0,,
+68,Ancient Apparition,1,lost,2,1,0.5,,
+68,Ancient Apparition,2,draw,8,4,0.5,,
+68,Ancient Apparition,2,lost,22,9,0.4091,,
+68,Ancient Apparition,2,won,9,4,0.4444,,
+68,Ancient Apparition,3,draw,1,1,1.0,,
+68,Ancient Apparition,3,lost,5,2,0.4,,
+68,Ancient Apparition,4,draw,157,77,0.4904,0.4321,0.0212
+68,Ancient Apparition,4,lost,437,98,0.2243,0.4321,0.0212
+68,Ancient Apparition,4,won,163,107,0.6564,0.4321,0.0212
+68,Ancient Apparition,5,draw,499,210,0.4208,0.3727,-0.022
+68,Ancient Apparition,5,lost,1100,259,0.2355,0.3727,-0.022
+68,Ancient Apparition,5,won,582,354,0.6082,0.3727,-0.022
+69,Doom,1,draw,11,3,0.2727,,
+69,Doom,1,lost,13,3,0.2308,,
+69,Doom,1,won,20,10,0.5,,
+69,Doom,2,draw,17,8,0.4706,,
+69,Doom,2,lost,41,15,0.3659,,
+69,Doom,2,won,17,11,0.6471,,
+69,Doom,3,draw,325,148,0.4554,0.4147,0.0213
+69,Doom,3,lost,621,169,0.2721,0.4147,0.0213
+69,Doom,3,won,348,239,0.6868,0.4147,0.0213
+69,Doom,4,draw,9,4,0.4444,,
+69,Doom,4,lost,24,3,0.125,,
+69,Doom,4,won,10,7,0.7,,
+69,Doom,5,draw,4,1,0.25,,
+69,Doom,5,lost,10,2,0.2,,
+69,Doom,5,won,10,8,0.8,,
+70,Ursa,1,draw,317,152,0.4795,0.418,0.0306
+70,Ursa,1,lost,547,120,0.2194,0.418,0.0306
+70,Ursa,1,won,513,327,0.6374,0.418,0.0306
+70,Ursa,2,draw,17,8,0.4706,,
+70,Ursa,2,lost,29,7,0.2414,,
+70,Ursa,2,won,13,8,0.6154,,
+70,Ursa,3,draw,13,6,0.4615,,
+70,Ursa,3,lost,31,9,0.2903,,
+70,Ursa,3,won,12,10,0.8333,,
+70,Ursa,4,draw,3,1,0.3333,,
+70,Ursa,4,lost,6,0,0.0,,
+70,Ursa,4,won,1,1,1.0,,
+70,Ursa,5,draw,2,1,0.5,,
+70,Ursa,5,lost,3,1,0.3333,,
+70,Ursa,5,won,1,0,0.0,,
+71,Spirit Breaker,1,draw,2,0,0.0,,
+71,Spirit Breaker,1,lost,1,1,1.0,,
+71,Spirit Breaker,1,won,3,2,0.6667,,
+71,Spirit Breaker,2,draw,16,11,0.6875,,
+71,Spirit Breaker,2,lost,35,11,0.3143,,
+71,Spirit Breaker,2,won,9,5,0.5556,,
+71,Spirit Breaker,3,draw,36,13,0.3611,0.4823,0.0889
+71,Spirit Breaker,3,lost,122,29,0.2377,0.4823,0.0889
+71,Spirit Breaker,3,won,50,36,0.72,0.4823,0.0889
+71,Spirit Breaker,4,draw,562,280,0.4982,0.4382,0.0273
+71,Spirit Breaker,4,lost,1177,303,0.2574,0.4382,0.0273
+71,Spirit Breaker,4,won,565,393,0.6956,0.4382,0.0273
+71,Spirit Breaker,5,draw,85,35,0.4118,0.3754,-0.0193
+71,Spirit Breaker,5,lost,182,36,0.1978,0.3754,-0.0193
+71,Spirit Breaker,5,won,82,47,0.5732,0.3754,-0.0193
+72,Gyrocopter,1,draw,66,13,0.197,0.3267,-0.0607
+72,Gyrocopter,1,lost,123,18,0.1463,0.3267,-0.0607
+72,Gyrocopter,1,won,148,70,0.473,0.3267,-0.0607
+72,Gyrocopter,2,draw,15,7,0.4667,,
+72,Gyrocopter,2,lost,19,9,0.4737,,
+72,Gyrocopter,2,won,4,0,0.0,,
+72,Gyrocopter,3,draw,7,4,0.5714,,
+72,Gyrocopter,3,lost,21,4,0.1905,,
+72,Gyrocopter,3,won,9,5,0.5556,,
+72,Gyrocopter,4,draw,100,54,0.54,0.2922,-0.1187
+72,Gyrocopter,4,lost,242,62,0.2562,0.2922,-0.1187
+72,Gyrocopter,4,won,93,51,0.5484,0.2922,-0.1187
+72,Gyrocopter,5,draw,56,32,0.5714,0.3882,-0.0065
+72,Gyrocopter,5,lost,89,20,0.2247,0.3882,-0.0065
+72,Gyrocopter,5,won,62,38,0.6129,0.3882,-0.0065
+73,Alchemist,1,draw,147,64,0.4354,0.416,0.0286
+73,Alchemist,1,lost,273,46,0.1685,0.416,0.0286
+73,Alchemist,1,won,142,83,0.5845,0.416,0.0286
+73,Alchemist,2,draw,44,18,0.4091,,
+73,Alchemist,2,lost,65,15,0.2308,,
+73,Alchemist,2,won,13,7,0.5385,,
+73,Alchemist,3,draw,28,11,0.3929,,
+73,Alchemist,3,lost,50,13,0.26,,
+73,Alchemist,3,won,19,12,0.6316,,
+73,Alchemist,4,draw,15,5,0.3333,,
+73,Alchemist,4,lost,57,15,0.2632,,
+73,Alchemist,4,won,7,4,0.5714,,
+73,Alchemist,5,draw,10,6,0.6,,
+73,Alchemist,5,lost,38,7,0.1842,,
+73,Alchemist,5,won,16,9,0.5625,,
+74,Invoker,1,draw,5,3,0.6,,
+74,Invoker,1,lost,7,1,0.1429,,
+74,Invoker,1,won,2,1,0.5,,
+74,Invoker,2,draw,1114,509,0.4569,0.3019,-0.0055
+74,Invoker,2,lost,1805,525,0.2909,0.3019,-0.0055
+74,Invoker,2,won,943,559,0.5928,0.3019,-0.0055
+74,Invoker,3,draw,8,6,0.75,,
+74,Invoker,3,lost,25,5,0.2,,
+74,Invoker,3,won,7,6,0.8571,,
+74,Invoker,4,draw,144,66,0.4583,0.3758,-0.0351
+74,Invoker,4,lost,404,101,0.25,0.3758,-0.0351
+74,Invoker,4,won,163,102,0.6258,0.3758,-0.0351
+74,Invoker,5,draw,67,24,0.3582,0.3463,-0.0484
+74,Invoker,5,lost,109,18,0.1651,0.3463,-0.0484
+74,Invoker,5,won,88,45,0.5114,0.3463,-0.0484
+75,Silencer,1,draw,7,4,0.5714,,
+75,Silencer,1,lost,4,2,0.5,,
+75,Silencer,1,won,14,12,0.8571,,
+75,Silencer,2,draw,59,31,0.5254,0.3668,0.0594
+75,Silencer,2,lost,82,33,0.4024,0.3668,0.0594
+75,Silencer,2,won,104,80,0.7692,0.3668,0.0594
+75,Silencer,3,draw,22,13,0.5909,,
+75,Silencer,3,lost,17,5,0.2941,,
+75,Silencer,3,won,27,21,0.7778,,
+75,Silencer,4,draw,136,80,0.5882,0.4299,0.019
+75,Silencer,4,lost,286,92,0.3217,0.4299,0.019
+75,Silencer,4,won,306,230,0.7516,0.4299,0.019
+75,Silencer,5,draw,291,139,0.4777,0.4398,0.0451
+75,Silencer,5,lost,399,109,0.2732,0.4398,0.0451
+75,Silencer,5,won,540,385,0.713,0.4398,0.0451
+76,Outworld Devourer,1,draw,30,14,0.4667,0.4389,0.0515
+76,Outworld Devourer,1,lost,38,9,0.2368,0.4389,0.0515
+76,Outworld Devourer,1,won,37,25,0.6757,0.4389,0.0515
+76,Outworld Devourer,2,draw,289,107,0.3702,0.2795,-0.0279
+76,Outworld Devourer,2,lost,221,55,0.2489,0.2795,-0.0279
+76,Outworld Devourer,2,won,564,298,0.5284,0.2795,-0.0279
+76,Outworld Devourer,3,draw,7,3,0.4286,,
+76,Outworld Devourer,3,lost,9,2,0.2222,,
+76,Outworld Devourer,3,won,4,2,0.5,,
+76,Outworld Devourer,4,draw,4,2,0.5,,
+76,Outworld Devourer,4,lost,3,0,0.0,,
+76,Outworld Devourer,4,won,4,1,0.25,,
+76,Outworld Devourer,5,draw,4,1,0.25,,
+76,Outworld Devourer,5,lost,3,0,0.0,,
+76,Outworld Devourer,5,won,1,1,1.0,,
+77,Lycan,1,draw,46,25,0.5435,0.3766,-0.0108
+77,Lycan,1,lost,51,15,0.2941,0.3766,-0.0108
+77,Lycan,1,won,82,55,0.6707,0.3766,-0.0108
+77,Lycan,2,draw,67,31,0.4627,0.3177,0.0103
+77,Lycan,2,lost,44,16,0.3636,0.3177,0.0103
+77,Lycan,2,won,91,62,0.6813,0.3177,0.0103
+77,Lycan,3,draw,349,200,0.5731,0.3916,-0.0018
+77,Lycan,3,lost,504,161,0.3194,0.3916,-0.0018
+77,Lycan,3,won,391,278,0.711,0.3916,-0.0018
+77,Lycan,4,draw,1,0,0.0,,
+77,Lycan,4,lost,4,0,0.0,,
+77,Lycan,4,won,2,2,1.0,,
+77,Lycan,5,draw,1,1,1.0,,
+78,Brewmaster,1,draw,1,0,0.0,,
+78,Brewmaster,1,lost,2,0,0.0,,
+78,Brewmaster,1,won,1,1,1.0,,
+78,Brewmaster,2,draw,14,8,0.5714,,
+78,Brewmaster,2,lost,17,7,0.4118,,
+78,Brewmaster,2,won,11,7,0.6364,,
+78,Brewmaster,3,draw,203,121,0.5961,0.3616,-0.0318
+78,Brewmaster,3,lost,430,136,0.3163,0.3616,-0.0318
+78,Brewmaster,3,won,208,141,0.6779,0.3616,-0.0318
+78,Brewmaster,4,draw,10,4,0.4,,
+78,Brewmaster,4,lost,18,5,0.2778,,
+78,Brewmaster,4,won,9,8,0.8889,,
+78,Brewmaster,5,draw,1,0,0.0,,
+78,Brewmaster,5,lost,6,1,0.1667,,
+78,Brewmaster,5,won,5,3,0.6,,
+79,Shadow Demon,1,draw,1,1,1.0,,
+79,Shadow Demon,2,draw,3,0,0.0,,
+79,Shadow Demon,2,lost,5,1,0.2,,
+79,Shadow Demon,2,won,14,8,0.5714,,
+79,Shadow Demon,3,lost,5,1,0.2,,
+79,Shadow Demon,3,won,1,0,0.0,,
+79,Shadow Demon,4,draw,229,116,0.5066,0.35,-0.0609
+79,Shadow Demon,4,lost,442,104,0.2353,0.35,-0.0609
+79,Shadow Demon,4,won,258,151,0.5853,0.35,-0.0609
+79,Shadow Demon,5,draw,285,125,0.4386,0.3616,-0.0331
+79,Shadow Demon,5,lost,498,108,0.2169,0.3616,-0.0331
+79,Shadow Demon,5,won,325,188,0.5785,0.3616,-0.0331
+80,Lone Druid,1,draw,28,11,0.3929,0.3926,0.0052
+80,Lone Druid,1,lost,24,3,0.125,0.3926,0.0052
+80,Lone Druid,1,won,85,44,0.5176,0.3926,0.0052
+80,Lone Druid,2,draw,30,11,0.3667,0.4211,0.1137
+80,Lone Druid,2,lost,31,5,0.1613,0.4211,0.1137
+80,Lone Druid,2,won,91,53,0.5824,0.4211,0.1137
+80,Lone Druid,3,draw,8,2,0.25,,
+80,Lone Druid,3,lost,18,6,0.3333,,
+80,Lone Druid,3,won,24,12,0.5,,
+80,Lone Druid,4,lost,1,0,0.0,,
+80,Lone Druid,4,won,3,2,0.6667,,
+80,Lone Druid,5,draw,1,0,0.0,,
+80,Lone Druid,5,lost,1,0,0.0,,
+81,Chaos Knight,1,draw,79,24,0.3038,0.4392,0.0518
+81,Chaos Knight,1,lost,105,23,0.219,0.4392,0.0518
+81,Chaos Knight,1,won,158,104,0.6582,0.4392,0.0518
+81,Chaos Knight,2,draw,8,4,0.5,,
+81,Chaos Knight,2,lost,12,5,0.4167,,
+81,Chaos Knight,2,won,8,3,0.375,,
+81,Chaos Knight,3,draw,69,31,0.4493,0.4699,0.0765
+81,Chaos Knight,3,lost,120,19,0.1583,0.4699,0.0765
+81,Chaos Knight,3,won,78,49,0.6282,0.4699,0.0765
+81,Chaos Knight,4,draw,5,2,0.4,,
+81,Chaos Knight,4,lost,10,1,0.1,,
+81,Chaos Knight,4,won,11,6,0.5455,,
+81,Chaos Knight,5,lost,2,1,0.5,,
+81,Chaos Knight,5,won,2,0,0.0,,
+82,Meepo,1,draw,27,15,0.5556,0.2551,-0.1323
+82,Meepo,1,lost,30,7,0.2333,0.2551,-0.1323
+82,Meepo,1,won,43,21,0.4884,0.2551,-0.1323
+82,Meepo,2,draw,138,60,0.4348,0.2564,-0.051
+82,Meepo,2,lost,131,49,0.374,0.2564,-0.051
+82,Meepo,2,won,138,87,0.6304,0.2564,-0.051
+82,Meepo,3,draw,6,5,0.8333,,
+82,Meepo,3,lost,4,1,0.25,,
+82,Meepo,3,won,7,6,0.8571,,
+82,Meepo,4,lost,3,1,0.3333,,
+82,Meepo,5,draw,1,0,0.0,,
+82,Meepo,5,lost,1,0,0.0,,
+83,Treant Protector,1,won,2,2,1.0,,
+83,Treant Protector,2,draw,1,1,1.0,,
+83,Treant Protector,2,lost,1,0,0.0,,
+83,Treant Protector,2,won,1,0,0.0,,
+83,Treant Protector,3,draw,6,4,0.6667,,
+83,Treant Protector,3,lost,6,0,0.0,,
+83,Treant Protector,3,won,6,2,0.3333,,
+83,Treant Protector,4,draw,17,6,0.3529,,
+83,Treant Protector,4,lost,39,6,0.1538,,
+83,Treant Protector,4,won,15,8,0.5333,,
+83,Treant Protector,5,draw,44,12,0.2727,0.4419,0.0472
+83,Treant Protector,5,lost,95,12,0.1263,0.4419,0.0472
+83,Treant Protector,5,won,44,25,0.5682,0.4419,0.0472
+84,Ogre Magi,1,draw,1,0,0.0,,
+84,Ogre Magi,1,lost,7,2,0.2857,,
+84,Ogre Magi,1,won,4,3,0.75,,
+84,Ogre Magi,2,draw,45,18,0.4,0.2684,-0.039
+84,Ogre Magi,2,lost,66,20,0.303,0.2684,-0.039
+84,Ogre Magi,2,won,42,24,0.5714,0.2684,-0.039
+84,Ogre Magi,3,draw,50,28,0.56,0.3808,-0.0126
+84,Ogre Magi,3,lost,168,39,0.2321,0.3808,-0.0126
+84,Ogre Magi,3,won,62,38,0.6129,0.3808,-0.0126
+84,Ogre Magi,4,draw,84,42,0.5,0.3844,-0.0265
+84,Ogre Magi,4,lost,270,69,0.2556,0.3844,-0.0265
+84,Ogre Magi,4,won,125,80,0.64,0.3844,-0.0265
+84,Ogre Magi,5,draw,189,82,0.4339,0.415,0.0203
+84,Ogre Magi,5,lost,408,73,0.1789,0.415,0.0203
+84,Ogre Magi,5,won,261,155,0.5939,0.415,0.0203
+85,Undying,1,draw,4,1,0.25,,
+85,Undying,1,lost,6,2,0.3333,,
+85,Undying,1,won,8,7,0.875,,
+85,Undying,2,draw,18,9,0.5,,
+85,Undying,2,lost,14,4,0.2857,,
+85,Undying,2,won,17,11,0.6471,,
+85,Undying,3,draw,108,46,0.4259,0.3086,-0.0848
+85,Undying,3,lost,142,38,0.2676,0.3086,-0.0848
+85,Undying,3,won,151,87,0.5762,0.3086,-0.0848
+85,Undying,4,draw,133,47,0.3534,0.3761,-0.0348
+85,Undying,4,lost,186,43,0.2312,0.3761,-0.0348
+85,Undying,4,won,219,133,0.6073,0.3761,-0.0348
+85,Undying,5,draw,197,63,0.3198,0.4196,0.0249
+85,Undying,5,lost,226,37,0.1637,0.4196,0.0249
+85,Undying,5,won,420,245,0.5833,0.4196,0.0249
+86,Rubick,1,draw,5,2,0.4,,
+86,Rubick,1,lost,4,0,0.0,,
+86,Rubick,1,won,1,0,0.0,,
+86,Rubick,2,draw,224,81,0.3616,0.3829,0.0755
+86,Rubick,2,lost,230,55,0.2391,0.3829,0.0755
+86,Rubick,2,won,164,102,0.622,0.3829,0.0755
+86,Rubick,3,draw,14,7,0.5,,
+86,Rubick,3,lost,47,5,0.1064,,
+86,Rubick,3,won,16,13,0.8125,,
+86,Rubick,4,draw,912,361,0.3958,0.4078,-0.0031
+86,Rubick,4,lost,1924,447,0.2323,0.4078,-0.0031
+86,Rubick,4,won,1092,699,0.6401,0.4078,-0.0031
+86,Rubick,5,draw,356,127,0.3567,0.3954,0.0007
+86,Rubick,5,lost,578,115,0.199,0.3954,0.0007
+86,Rubick,5,won,466,277,0.5944,0.3954,0.0007
+87,Disruptor,1,lost,4,1,0.25,,
+87,Disruptor,2,draw,2,2,1.0,,
+87,Disruptor,2,lost,8,2,0.25,,
+87,Disruptor,2,won,10,5,0.5,,
+87,Disruptor,3,lost,1,0,0.0,,
+87,Disruptor,3,won,1,1,1.0,,
+87,Disruptor,4,draw,141,74,0.5248,0.4224,0.0115
+87,Disruptor,4,lost,264,73,0.2765,0.4224,0.0115
+87,Disruptor,4,won,186,130,0.6989,0.4224,0.0115
+87,Disruptor,5,draw,515,213,0.4136,0.4236,0.0289
+87,Disruptor,5,lost,861,208,0.2416,0.4236,0.0289
+87,Disruptor,5,won,938,624,0.6652,0.4236,0.0289
+88,Nyx Assassin,1,draw,2,1,0.5,,
+88,Nyx Assassin,1,lost,3,1,0.3333,,
+88,Nyx Assassin,1,won,2,2,1.0,,
+88,Nyx Assassin,2,draw,68,34,0.5,0.2366,-0.0708
+88,Nyx Assassin,2,lost,70,23,0.3286,0.2366,-0.0708
+88,Nyx Assassin,2,won,46,26,0.5652,0.2366,-0.0708
+88,Nyx Assassin,3,draw,32,17,0.5312,0.359,-0.0344
+88,Nyx Assassin,3,lost,65,20,0.3077,0.359,-0.0344
+88,Nyx Assassin,3,won,30,20,0.6667,0.359,-0.0344
+88,Nyx Assassin,4,draw,484,232,0.4793,0.4188,0.0079
+88,Nyx Assassin,4,lost,1179,347,0.2943,0.4188,0.0079
+88,Nyx Assassin,4,won,481,343,0.7131,0.4188,0.0079
+88,Nyx Assassin,5,draw,80,32,0.4,0.2991,-0.0956
+88,Nyx Assassin,5,lost,183,52,0.2842,0.2991,-0.0956
+88,Nyx Assassin,5,won,108,63,0.5833,0.2991,-0.0956
+89,Naga Siren,1,draw,54,25,0.463,0.4404,0.053
+89,Naga Siren,1,lost,110,20,0.1818,0.4404,0.053
+89,Naga Siren,1,won,45,28,0.6222,0.4404,0.053
+89,Naga Siren,2,draw,1,0,0.0,,
+89,Naga Siren,2,lost,1,0,0.0,,
+89,Naga Siren,2,won,2,2,1.0,,
+89,Naga Siren,3,draw,9,3,0.3333,,
+89,Naga Siren,3,lost,11,5,0.4545,,
+89,Naga Siren,3,won,5,2,0.4,,
+89,Naga Siren,4,lost,4,0,0.0,,
+89,Naga Siren,4,won,1,1,1.0,,
+89,Naga Siren,5,draw,6,4,0.6667,,
+89,Naga Siren,5,lost,4,1,0.25,,
+89,Naga Siren,5,won,2,1,0.5,,
+90,Keeper of the Light,1,draw,3,1,0.3333,,
+90,Keeper of the Light,1,lost,3,0,0.0,,
+90,Keeper of the Light,2,draw,155,69,0.4452,0.3872,0.0798
+90,Keeper of the Light,2,lost,156,41,0.2628,0.3872,0.0798
+90,Keeper of the Light,2,won,80,52,0.65,0.3872,0.0798
+90,Keeper of the Light,3,draw,4,1,0.25,,
+90,Keeper of the Light,3,lost,12,2,0.1667,,
+90,Keeper of the Light,3,won,2,0,0.0,,
+90,Keeper of the Light,4,draw,41,11,0.2683,0.3767,-0.0342
+90,Keeper of the Light,4,lost,121,25,0.2066,0.3767,-0.0342
+90,Keeper of the Light,4,won,48,28,0.5833,0.3767,-0.0342
+90,Keeper of the Light,5,draw,18,4,0.2222,,
+90,Keeper of the Light,5,lost,45,6,0.1333,,
+90,Keeper of the Light,5,won,12,6,0.5,,
+91,Io,1,draw,5,5,1.0,,
+91,Io,1,lost,20,2,0.1,,
+91,Io,1,won,7,5,0.7143,,
+91,Io,2,draw,68,35,0.5147,0.3671,0.0597
+91,Io,2,lost,101,21,0.2079,0.3671,0.0597
+91,Io,2,won,40,23,0.575,0.3671,0.0597
+91,Io,3,draw,7,6,0.8571,,
+91,Io,3,lost,20,7,0.35,,
+91,Io,3,won,10,6,0.6,,
+91,Io,4,draw,35,16,0.4571,0.4329,0.022
+91,Io,4,lost,77,11,0.1429,0.4329,0.022
+91,Io,4,won,66,38,0.5758,0.4329,0.022
+91,Io,5,draw,126,42,0.3333,0.399,0.0043
+91,Io,5,lost,174,33,0.1897,0.399,0.0043
+91,Io,5,won,231,136,0.5887,0.399,0.0043
+92,Visage,1,draw,2,1,0.5,,
+92,Visage,1,won,2,1,0.5,,
+92,Visage,2,draw,69,29,0.4203,0.2413,-0.0661
+92,Visage,2,lost,89,36,0.4045,0.2413,-0.0661
+92,Visage,2,won,48,31,0.6458,0.2413,-0.0661
+92,Visage,3,draw,85,35,0.4118,0.4204,0.027
+92,Visage,3,lost,172,47,0.2733,0.4204,0.027
+92,Visage,3,won,111,77,0.6937,0.4204,0.027
+92,Visage,4,draw,20,11,0.55,0.3057,-0.1052
+92,Visage,4,lost,47,10,0.2128,0.3057,-0.1052
+92,Visage,4,won,27,14,0.5185,0.3057,-0.1052
+92,Visage,5,draw,12,4,0.3333,0.3703,-0.0244
+92,Visage,5,lost,27,7,0.2593,0.3703,-0.0244
+92,Visage,5,won,27,17,0.6296,0.3703,-0.0244
+93,Slark,1,draw,559,238,0.4258,0.4468,0.0594
+93,Slark,1,lost,1134,250,0.2205,0.4468,0.0594
+93,Slark,1,won,1133,756,0.6673,0.4468,0.0594
+93,Slark,2,draw,107,46,0.4299,0.3433,0.0359
+93,Slark,2,lost,214,63,0.2944,0.3433,0.0359
+93,Slark,2,won,138,88,0.6377,0.3433,0.0359
+93,Slark,3,draw,41,22,0.5366,0.4097,0.0163
+93,Slark,3,lost,102,32,0.3137,0.4097,0.0163
+93,Slark,3,won,47,34,0.7234,0.4097,0.0163
+93,Slark,4,draw,24,10,0.4167,0.3004,-0.1105
+93,Slark,4,lost,73,17,0.2329,0.3004,-0.1105
+93,Slark,4,won,30,16,0.5333,0.3004,-0.1105
+93,Slark,5,draw,13,4,0.3077,,
+93,Slark,5,lost,40,5,0.125,,
+93,Slark,5,won,12,11,0.9167,,
+94,Medusa,1,draw,81,35,0.4321,0.3984,0.011
+94,Medusa,1,lost,126,31,0.246,0.3984,0.011
+94,Medusa,1,won,90,58,0.6444,0.3984,0.011
+94,Medusa,2,draw,5,2,0.4,,
+94,Medusa,2,lost,14,2,0.1429,,
+94,Medusa,2,won,1,1,1.0,,
+94,Medusa,3,draw,2,0,0.0,,
+94,Medusa,3,lost,4,1,0.25,,
+94,Medusa,4,lost,1,0,0.0,,
+94,Medusa,4,won,1,0,0.0,,
+94,Medusa,5,draw,1,1,1.0,,
+94,Medusa,5,lost,3,1,0.3333,,
+94,Medusa,5,won,1,1,1.0,,
+95,Troll Warlord,1,draw,200,92,0.46,0.3719,-0.0155
+95,Troll Warlord,1,lost,271,60,0.2214,0.3719,-0.0155
+95,Troll Warlord,1,won,445,264,0.5933,0.3719,-0.0155
+95,Troll Warlord,2,draw,5,1,0.2,,
+95,Troll Warlord,2,lost,8,3,0.375,,
+95,Troll Warlord,2,won,8,4,0.5,,
+95,Troll Warlord,3,draw,3,1,0.3333,,
+95,Troll Warlord,3,lost,4,2,0.5,,
+95,Troll Warlord,3,won,5,3,0.6,,
+95,Troll Warlord,4,lost,2,1,0.5,,
+95,Troll Warlord,5,won,1,1,1.0,,
+96,Centaur Warrunner,2,draw,3,2,0.6667,,
+96,Centaur Warrunner,2,lost,3,1,0.3333,,
+96,Centaur Warrunner,2,won,2,1,0.5,,
+96,Centaur Warrunner,3,draw,80,36,0.45,0.4391,0.0457
+96,Centaur Warrunner,3,lost,236,60,0.2542,0.4391,0.0457
+96,Centaur Warrunner,3,won,75,52,0.6933,0.4391,0.0457
+96,Centaur Warrunner,4,lost,5,1,0.2,,
+96,Centaur Warrunner,5,draw,3,3,1.0,,
+96,Centaur Warrunner,5,lost,5,1,0.2,,
+96,Centaur Warrunner,5,won,3,2,0.6667,,
+97,Magnus,1,draw,29,10,0.3448,0.5028,0.1154
+97,Magnus,1,lost,37,5,0.1351,0.5028,0.1154
+97,Magnus,1,won,58,37,0.6379,0.5028,0.1154
+97,Magnus,2,draw,370,164,0.4432,0.2499,-0.0575
+97,Magnus,2,lost,369,113,0.3062,0.2499,-0.0575
+97,Magnus,2,won,428,238,0.5561,0.2499,-0.0575
+97,Magnus,3,draw,689,305,0.4427,0.3597,-0.0337
+97,Magnus,3,lost,1302,349,0.268,0.3597,-0.0337
+97,Magnus,3,won,838,526,0.6277,0.3597,-0.0337
+97,Magnus,4,draw,138,58,0.4203,0.3776,-0.0333
+97,Magnus,4,lost,288,80,0.2778,0.3776,-0.0333
+97,Magnus,4,won,177,116,0.6554,0.3776,-0.0333
+97,Magnus,5,draw,82,30,0.3659,0.3185,-0.0762
+97,Magnus,5,lost,153,37,0.2418,0.3185,-0.0762
+97,Magnus,5,won,116,65,0.5603,0.3185,-0.0762
+98,Timbersaw,1,draw,3,0,0.0,,
+98,Timbersaw,1,lost,3,0,0.0,,
+98,Timbersaw,1,won,5,4,0.8,,
+98,Timbersaw,2,draw,42,15,0.3571,0.2788,-0.0286
+98,Timbersaw,2,lost,84,23,0.2738,0.2788,-0.0286
+98,Timbersaw,2,won,38,21,0.5526,0.2788,-0.0286
+98,Timbersaw,3,draw,254,110,0.4331,0.3774,-0.016
+98,Timbersaw,3,lost,751,185,0.2463,0.3774,-0.016
+98,Timbersaw,3,won,194,121,0.6237,0.3774,-0.016
+98,Timbersaw,4,draw,1,0,0.0,,
+98,Timbersaw,4,lost,16,5,0.3125,,
+98,Timbersaw,4,won,1,1,1.0,,
+98,Timbersaw,5,lost,2,0,0.0,,
+98,Timbersaw,5,won,1,0,0.0,,
+99,Bristleback,1,draw,17,4,0.2353,0.4055,0.0181
+99,Bristleback,1,lost,33,7,0.2121,0.4055,0.0181
+99,Bristleback,1,won,34,21,0.6176,0.4055,0.0181
+99,Bristleback,2,draw,13,4,0.3077,,
+99,Bristleback,2,lost,16,7,0.4375,,
+99,Bristleback,2,won,8,4,0.5,,
+99,Bristleback,3,draw,190,81,0.4263,0.3582,-0.0352
+99,Bristleback,3,lost,391,91,0.2327,0.3582,-0.0352
+99,Bristleback,3,won,154,91,0.5909,0.3582,-0.0352
+99,Bristleback,4,lost,3,1,0.3333,,
+99,Bristleback,5,draw,1,0,0.0,,
+99,Bristleback,5,lost,3,0,0.0,,
+100,Tusk,1,draw,1,0,0.0,,
+100,Tusk,1,lost,2,1,0.5,,
+100,Tusk,1,won,2,0,0.0,,
+100,Tusk,2,draw,42,26,0.619,0.327,0.0196
+100,Tusk,2,lost,49,17,0.3469,0.327,0.0196
+100,Tusk,2,won,46,31,0.6739,0.327,0.0196
+100,Tusk,3,draw,34,11,0.3235,0.3424,-0.051
+100,Tusk,3,lost,37,12,0.3243,0.3424,-0.051
+100,Tusk,3,won,45,30,0.6667,0.3424,-0.051
+100,Tusk,4,draw,173,63,0.3642,0.3806,-0.0303
+100,Tusk,4,lost,404,99,0.245,0.3806,-0.0303
+100,Tusk,4,won,211,132,0.6256,0.3806,-0.0303
+100,Tusk,5,draw,189,74,0.3915,0.3769,-0.0178
+100,Tusk,5,lost,349,62,0.1777,0.3769,-0.0178
+100,Tusk,5,won,366,203,0.5546,0.3769,-0.0178
+101,Skywrath Mage,1,lost,2,1,0.5,,
+101,Skywrath Mage,1,won,2,2,1.0,,
+101,Skywrath Mage,2,draw,50,23,0.46,0.3041,-0.0033
+101,Skywrath Mage,2,lost,67,19,0.2836,0.3041,-0.0033
+101,Skywrath Mage,2,won,114,67,0.5877,0.3041,-0.0033
+101,Skywrath Mage,3,lost,9,2,0.2222,,
+101,Skywrath Mage,3,won,8,7,0.875,,
+101,Skywrath Mage,4,draw,301,120,0.3987,0.3891,-0.0218
+101,Skywrath Mage,4,lost,578,142,0.2457,0.3891,-0.0218
+101,Skywrath Mage,4,won,523,332,0.6348,0.3891,-0.0218
+101,Skywrath Mage,5,draw,145,59,0.4069,0.3588,-0.0359
+101,Skywrath Mage,5,lost,200,47,0.235,0.3588,-0.0359
+101,Skywrath Mage,5,won,325,193,0.5938,0.3588,-0.0359
+102,Abaddon,1,draw,78,29,0.3718,0.4317,0.0443
+102,Abaddon,1,lost,128,20,0.1562,0.4317,0.0443
+102,Abaddon,1,won,165,97,0.5879,0.4317,0.0443
+102,Abaddon,2,draw,32,13,0.4062,0.2185,-0.0889
+102,Abaddon,2,lost,27,13,0.4815,0.2185,-0.0889
+102,Abaddon,2,won,20,14,0.7,0.2185,-0.0889
+102,Abaddon,3,draw,762,358,0.4698,0.3805,-0.0129
+102,Abaddon,3,lost,1388,372,0.268,0.3805,-0.0129
+102,Abaddon,3,won,1121,727,0.6485,0.3805,-0.0129
+102,Abaddon,4,draw,46,24,0.5217,0.4302,0.0193
+102,Abaddon,4,lost,126,29,0.2302,0.4302,0.0193
+102,Abaddon,4,won,53,35,0.6604,0.4302,0.0193
+102,Abaddon,5,draw,116,45,0.3879,0.3335,-0.0612
+102,Abaddon,5,lost,195,43,0.2205,0.3335,-0.0612
+102,Abaddon,5,won,139,77,0.554,0.3335,-0.0612
+103,Elder Titan,1,draw,6,1,0.1667,,
+103,Elder Titan,1,lost,7,1,0.1429,,
+103,Elder Titan,1,won,10,4,0.4,,
+103,Elder Titan,2,draw,5,3,0.6,,
+103,Elder Titan,2,lost,20,5,0.25,,
+103,Elder Titan,2,won,5,3,0.6,,
+103,Elder Titan,3,draw,44,20,0.4545,0.1851,-0.2083
+103,Elder Titan,3,lost,82,21,0.2561,0.1851,-0.2083
+103,Elder Titan,3,won,34,15,0.4412,0.1851,-0.2083
+103,Elder Titan,4,draw,31,16,0.5161,0.3925,-0.0184
+103,Elder Titan,4,lost,62,17,0.2742,0.3925,-0.0184
+103,Elder Titan,4,won,27,18,0.6667,0.3925,-0.0184
+103,Elder Titan,5,draw,30,10,0.3333,0.2458,-0.1489
+103,Elder Titan,5,lost,59,15,0.2542,0.2458,-0.1489
+103,Elder Titan,5,won,40,20,0.5,0.2458,-0.1489
+104,Legion Commander,1,draw,8,7,0.875,,
+104,Legion Commander,1,lost,9,0,0.0,,
+104,Legion Commander,1,won,11,8,0.7273,,
+104,Legion Commander,2,draw,36,15,0.4167,,
+104,Legion Commander,2,lost,64,18,0.2812,,
+104,Legion Commander,2,won,15,7,0.4667,,
+104,Legion Commander,3,draw,433,206,0.4758,0.3959,0.0025
+104,Legion Commander,3,lost,870,244,0.2805,0.3959,0.0025
+104,Legion Commander,3,won,547,370,0.6764,0.3959,0.0025
+104,Legion Commander,4,draw,2,1,0.5,,
+104,Legion Commander,4,lost,9,3,0.3333,,
+104,Legion Commander,4,won,3,1,0.3333,,
+104,Legion Commander,5,lost,1,0,0.0,,
+104,Legion Commander,5,won,3,2,0.6667,,
+105,Techies,1,lost,1,1,1.0,,
+105,Techies,2,draw,13,4,0.3077,,
+105,Techies,2,lost,26,6,0.2308,,
+105,Techies,2,won,6,5,0.8333,,
+105,Techies,3,draw,1,1,1.0,,
+105,Techies,3,lost,8,2,0.25,,
+105,Techies,3,won,2,2,1.0,,
+105,Techies,4,draw,292,129,0.4418,0.3836,-0.0273
+105,Techies,4,lost,530,136,0.2566,0.3836,-0.0273
+105,Techies,4,won,378,242,0.6402,0.3836,-0.0273
+105,Techies,5,draw,214,69,0.3224,0.3811,-0.0136
+105,Techies,5,lost,346,77,0.2225,0.3811,-0.0136
+105,Techies,5,won,280,169,0.6036,0.3811,-0.0136
+106,Ember Spirit,1,draw,5,4,0.8,,
+106,Ember Spirit,1,lost,9,0,0.0,,
+106,Ember Spirit,1,won,4,3,0.75,,
+106,Ember Spirit,2,draw,386,182,0.4715,0.3212,0.0138
+106,Ember Spirit,2,lost,552,172,0.3116,0.3212,0.0138
+106,Ember Spirit,2,won,354,224,0.6328,0.3212,0.0138
+106,Ember Spirit,3,draw,6,1,0.1667,,
+106,Ember Spirit,3,lost,13,6,0.4615,,
+106,Ember Spirit,3,won,5,3,0.6,,
+106,Ember Spirit,4,draw,7,3,0.4286,,
+106,Ember Spirit,4,lost,15,3,0.2,,
+106,Ember Spirit,4,won,3,2,0.6667,,
+106,Ember Spirit,5,draw,2,0,0.0,,
+106,Ember Spirit,5,lost,8,2,0.25,,
+106,Ember Spirit,5,won,1,1,1.0,,
+107,Earth Spirit,1,lost,1,0,0.0,,
+107,Earth Spirit,1,won,1,0,0.0,,
+107,Earth Spirit,2,draw,90,47,0.5222,0.2069,-0.1005
+107,Earth Spirit,2,lost,140,54,0.3857,0.2069,-0.1005
+107,Earth Spirit,2,won,54,32,0.5926,0.2069,-0.1005
+107,Earth Spirit,3,draw,15,7,0.4667,,
+107,Earth Spirit,3,lost,64,15,0.2344,,
+107,Earth Spirit,3,won,18,12,0.6667,,
+107,Earth Spirit,4,draw,98,48,0.4898,0.364,-0.0469
+107,Earth Spirit,4,lost,246,71,0.2886,0.364,-0.0469
+107,Earth Spirit,4,won,95,62,0.6526,0.364,-0.0469
+107,Earth Spirit,5,draw,27,12,0.4444,0.5265,0.1318
+107,Earth Spirit,5,lost,48,14,0.2917,0.5265,0.1318
+107,Earth Spirit,5,won,22,18,0.8182,0.5265,0.1318
+108,Underlord,1,draw,3,2,0.6667,,
+108,Underlord,1,lost,1,0,0.0,,
+108,Underlord,2,draw,6,3,0.5,,
+108,Underlord,2,lost,3,0,0.0,,
+108,Underlord,2,won,4,1,0.25,,
+108,Underlord,3,draw,162,76,0.4691,0.2991,-0.0943
+108,Underlord,3,lost,273,76,0.2784,0.2991,-0.0943
+108,Underlord,3,won,142,82,0.5775,0.2991,-0.0943
+108,Underlord,4,draw,1,1,1.0,,
+108,Underlord,4,lost,8,0,0.0,,
+108,Underlord,4,won,3,3,1.0,,
+108,Underlord,5,draw,3,0,0.0,,
+108,Underlord,5,lost,4,1,0.25,,
+109,Terrorblade,1,draw,215,76,0.3535,0.2715,-0.1159
+109,Terrorblade,1,lost,440,111,0.2523,0.2715,-0.1159
+109,Terrorblade,1,won,231,121,0.5238,0.2715,-0.1159
+109,Terrorblade,2,lost,1,0,0.0,,
+109,Terrorblade,2,won,1,0,0.0,,
+109,Terrorblade,3,draw,5,4,0.8,,
+109,Terrorblade,3,lost,8,2,0.25,,
+109,Terrorblade,3,won,7,3,0.4286,,
+109,Terrorblade,4,draw,4,1,0.25,,
+109,Terrorblade,4,lost,3,1,0.3333,,
+109,Terrorblade,4,won,2,2,1.0,,
+109,Terrorblade,5,draw,1,0,0.0,,
+109,Terrorblade,5,lost,3,1,0.3333,,
+109,Terrorblade,5,won,1,1,1.0,,
+110,Phoenix,1,won,1,1,1.0,,
+110,Phoenix,2,draw,40,17,0.425,0.4326,0.1252
+110,Phoenix,2,lost,52,11,0.2115,0.4326,0.1252
+110,Phoenix,2,won,59,38,0.6441,0.4326,0.1252
+110,Phoenix,3,draw,57,26,0.4561,0.28,-0.1134
+110,Phoenix,3,lost,93,28,0.3011,0.28,-0.1134
+110,Phoenix,3,won,74,43,0.5811,0.28,-0.1134
+110,Phoenix,4,draw,99,36,0.3636,0.3994,-0.0115
+110,Phoenix,4,lost,213,45,0.2113,0.3994,-0.0115
+110,Phoenix,4,won,131,80,0.6107,0.3994,-0.0115
+110,Phoenix,5,draw,63,27,0.4286,0.4653,0.0706
+110,Phoenix,5,lost,105,24,0.2286,0.4653,0.0706
+110,Phoenix,5,won,98,68,0.6939,0.4653,0.0706
+111,Oracle,1,lost,1,0,0.0,,
+111,Oracle,1,won,2,1,0.5,,
+111,Oracle,2,draw,6,3,0.5,,
+111,Oracle,2,lost,11,3,0.2727,,
+111,Oracle,2,won,11,9,0.8182,,
+111,Oracle,3,draw,1,1,1.0,,
+111,Oracle,3,lost,4,0,0.0,,
+111,Oracle,4,draw,44,15,0.3409,0.6132,0.2023
+111,Oracle,4,lost,101,23,0.2277,0.6132,0.2023
+111,Oracle,4,won,44,37,0.8409,0.6132,0.2023
+111,Oracle,5,draw,232,93,0.4009,0.4024,0.0077
+111,Oracle,5,lost,423,92,0.2175,0.4024,0.0077
+111,Oracle,5,won,342,212,0.6199,0.4024,0.0077
+112,Winter Wyvern,1,draw,2,1,0.5,,
+112,Winter Wyvern,1,lost,4,1,0.25,,
+112,Winter Wyvern,1,won,2,2,1.0,,
+112,Winter Wyvern,2,draw,18,7,0.3889,,
+112,Winter Wyvern,2,lost,22,5,0.2273,,
+112,Winter Wyvern,2,won,15,13,0.8667,,
+112,Winter Wyvern,3,draw,30,20,0.6667,0.5266,0.1332
+112,Winter Wyvern,3,lost,74,26,0.3514,0.5266,0.1332
+112,Winter Wyvern,3,won,41,36,0.878,0.5266,0.1332
+112,Winter Wyvern,4,draw,92,42,0.4565,0.4651,0.0542
+112,Winter Wyvern,4,lost,212,45,0.2123,0.4651,0.0542
+112,Winter Wyvern,4,won,124,84,0.6774,0.4651,0.0542
+112,Winter Wyvern,5,draw,295,117,0.3966,0.3992,0.0045
+112,Winter Wyvern,5,lost,480,109,0.2271,0.3992,0.0045
+112,Winter Wyvern,5,won,479,300,0.6263,0.3992,0.0045
+113,Arc Warden,1,draw,15,4,0.2667,0.3836,-0.0038
+113,Arc Warden,1,lost,22,3,0.1364,0.3836,-0.0038
+113,Arc Warden,1,won,25,13,0.52,0.3836,-0.0038
+113,Arc Warden,2,draw,215,92,0.4279,0.3396,0.0322
+113,Arc Warden,2,lost,316,87,0.2753,0.3396,0.0322
+113,Arc Warden,2,won,296,182,0.6149,0.3396,0.0322
+113,Arc Warden,3,draw,2,2,1.0,,
+113,Arc Warden,3,lost,6,2,0.3333,,
+113,Arc Warden,3,won,2,1,0.5,,
+113,Arc Warden,4,draw,26,12,0.4615,0.4328,0.0219
+113,Arc Warden,4,lost,51,14,0.2745,0.4328,0.0219
+113,Arc Warden,4,won,41,29,0.7073,0.4328,0.0219
+113,Arc Warden,5,draw,14,6,0.4286,,
+113,Arc Warden,5,lost,13,3,0.2308,,
+113,Arc Warden,5,won,14,10,0.7143,,
+114,Monkey King,1,draw,1230,496,0.4033,0.4021,0.0147
+114,Monkey King,1,lost,1742,355,0.2038,0.4021,0.0147
+114,Monkey King,1,won,2116,1282,0.6059,0.4021,0.0147
+114,Monkey King,2,draw,237,117,0.4937,0.3965,0.0891
+114,Monkey King,2,lost,360,95,0.2639,0.3965,0.0891
+114,Monkey King,2,won,265,175,0.6604,0.3965,0.0891
+114,Monkey King,3,draw,69,27,0.3913,0.2782,-0.1152
+114,Monkey King,3,lost,144,39,0.2708,0.2782,-0.1152
+114,Monkey King,3,won,102,56,0.549,0.2782,-0.1152
+114,Monkey King,4,draw,44,17,0.3864,0.4448,0.0339
+114,Monkey King,4,lost,122,26,0.2131,0.4448,0.0339
+114,Monkey King,4,won,38,25,0.6579,0.4448,0.0339
+114,Monkey King,5,draw,9,3,0.3333,,
+114,Monkey King,5,lost,32,5,0.1562,,
+114,Monkey King,5,won,8,3,0.375,,
+119,Dark Willow,1,won,3,3,1.0,,
+119,Dark Willow,2,draw,11,6,0.5455,,
+119,Dark Willow,2,lost,10,5,0.5,,
+119,Dark Willow,2,won,15,8,0.5333,,
+119,Dark Willow,3,draw,2,0,0.0,,
+119,Dark Willow,3,lost,6,2,0.3333,,
+119,Dark Willow,3,won,2,1,0.5,,
+119,Dark Willow,4,draw,312,149,0.4776,0.4112,0.0003
+119,Dark Willow,4,lost,547,141,0.2578,0.4112,0.0003
+119,Dark Willow,4,won,423,283,0.669,0.4112,0.0003
+119,Dark Willow,5,draw,203,75,0.3695,0.4096,0.0149
+119,Dark Willow,5,lost,332,64,0.1928,0.4096,0.0149
+119,Dark Willow,5,won,332,200,0.6024,0.4096,0.0149
+120,Pangolier,1,draw,2,2,1.0,,
+120,Pangolier,1,lost,3,0,0.0,,
+120,Pangolier,1,won,1,1,1.0,,
+120,Pangolier,2,draw,271,96,0.3542,0.326,0.0186
+120,Pangolier,2,lost,362,93,0.2569,0.326,0.0186
+120,Pangolier,2,won,211,123,0.5829,0.326,0.0186
+120,Pangolier,3,draw,83,45,0.5422,0.36,-0.0334
+120,Pangolier,3,lost,229,59,0.2576,0.36,-0.0334
+120,Pangolier,3,won,68,42,0.6176,0.36,-0.0334
+120,Pangolier,4,draw,3,3,1.0,,
+120,Pangolier,4,lost,8,2,0.25,,
+120,Pangolier,4,won,1,1,1.0,,
+120,Pangolier,5,lost,1,0,0.0,,
+121,Grimstroke,1,lost,4,1,0.25,,
+121,Grimstroke,1,won,2,2,1.0,,
+121,Grimstroke,2,draw,13,6,0.4615,,
+121,Grimstroke,2,lost,20,6,0.3,,
+121,Grimstroke,2,won,9,5,0.5556,,
+121,Grimstroke,3,draw,3,1,0.3333,,
+121,Grimstroke,3,lost,9,4,0.4444,,
+121,Grimstroke,4,draw,366,186,0.5082,0.438,0.0271
+121,Grimstroke,4,lost,774,221,0.2855,0.438,0.0271
+121,Grimstroke,4,won,463,335,0.7235,0.438,0.0271
+121,Grimstroke,5,draw,409,203,0.4963,0.3897,-0.005
+121,Grimstroke,5,lost,658,165,0.2508,0.3897,-0.005
+121,Grimstroke,5,won,701,449,0.6405,0.3897,-0.005
+123,Hoodwink,1,draw,3,2,0.6667,,
+123,Hoodwink,1,lost,3,0,0.0,,
+123,Hoodwink,1,won,4,2,0.5,,
+123,Hoodwink,2,draw,10,4,0.4,,
+123,Hoodwink,2,lost,22,9,0.4091,,
+123,Hoodwink,2,won,4,3,0.75,,
+123,Hoodwink,3,draw,3,1,0.3333,,
+123,Hoodwink,3,lost,8,0,0.0,,
+123,Hoodwink,3,won,5,5,1.0,,
+123,Hoodwink,4,draw,284,108,0.3803,0.3954,-0.0155
+123,Hoodwink,4,lost,570,109,0.1912,0.3954,-0.0155
+123,Hoodwink,4,won,433,254,0.5866,0.3954,-0.0155
+123,Hoodwink,5,draw,176,48,0.2727,0.3805,-0.0142
+123,Hoodwink,5,lost,258,49,0.1899,0.3805,-0.0142
+123,Hoodwink,5,won,277,158,0.5704,0.3805,-0.0142
+126,Void Spirit,1,draw,340,146,0.4294,0.3885,0.0011
+126,Void Spirit,1,lost,439,106,0.2415,0.3885,0.0011
+126,Void Spirit,1,won,527,332,0.63,0.3885,0.0011
+126,Void Spirit,2,draw,759,361,0.4756,0.3166,0.0092
+126,Void Spirit,2,lost,975,304,0.3118,0.3166,0.0092
+126,Void Spirit,2,won,689,433,0.6284,0.3166,0.0092
+126,Void Spirit,3,draw,112,43,0.3839,0.4257,0.0323
+126,Void Spirit,3,lost,252,64,0.254,0.4257,0.0323
+126,Void Spirit,3,won,153,104,0.6797,0.4257,0.0323
+126,Void Spirit,4,draw,16,12,0.75,,
+126,Void Spirit,4,lost,31,4,0.129,,
+126,Void Spirit,4,won,9,8,0.8889,,
+126,Void Spirit,5,draw,4,2,0.5,,
+126,Void Spirit,5,lost,6,1,0.1667,,
+126,Void Spirit,5,won,5,2,0.4,,
+128,Snapfire,1,draw,1,0,0.0,,
+128,Snapfire,1,lost,4,2,0.5,,
+128,Snapfire,2,draw,64,19,0.2969,0.2594,-0.048
+128,Snapfire,2,lost,74,12,0.1622,0.2594,-0.048
+128,Snapfire,2,won,102,43,0.4216,0.2594,-0.048
+128,Snapfire,3,draw,35,10,0.2857,0.6459,0.2525
+128,Snapfire,3,lost,48,7,0.1458,0.6459,0.2525
+128,Snapfire,3,won,24,19,0.7917,0.6459,0.2525
+128,Snapfire,4,draw,118,45,0.3814,0.4041,-0.0068
+128,Snapfire,4,lost,278,47,0.1691,0.4041,-0.0068
+128,Snapfire,4,won,164,94,0.5732,0.4041,-0.0068
+128,Snapfire,5,draw,80,28,0.35,0.3971,0.0024
+128,Snapfire,5,lost,158,27,0.1709,0.3971,0.0024
+128,Snapfire,5,won,125,71,0.568,0.3971,0.0024
+129,Mars,1,draw,4,2,0.5,,
+129,Mars,1,lost,4,1,0.25,,
+129,Mars,1,won,5,4,0.8,,
+129,Mars,2,draw,45,21,0.4667,0.1615,-0.1459
+129,Mars,2,lost,53,19,0.3585,0.1615,-0.1459
+129,Mars,2,won,25,13,0.52,0.1615,-0.1459
+129,Mars,3,draw,436,219,0.5023,0.3464,-0.047
+129,Mars,3,lost,945,287,0.3037,0.3464,-0.047
+129,Mars,3,won,443,288,0.6501,0.3464,-0.047
+129,Mars,4,draw,3,1,0.3333,,
+129,Mars,4,lost,20,4,0.2,,
+129,Mars,4,won,5,4,0.8,,
+129,Mars,5,draw,4,2,0.5,,
+129,Mars,5,lost,8,2,0.25,,
+129,Mars,5,won,7,5,0.7143,,
+131,Ring Master,1,lost,8,2,0.25,,
+131,Ring Master,2,draw,1,1,1.0,,
+131,Ring Master,2,lost,3,2,0.6667,,
+131,Ring Master,2,won,3,1,0.3333,,
+131,Ring Master,3,draw,1,1,1.0,,
+131,Ring Master,3,lost,4,3,0.75,,
+131,Ring Master,4,draw,286,116,0.4056,0.3357,-0.0752
+131,Ring Master,4,lost,635,147,0.2315,0.3357,-0.0752
+131,Ring Master,4,won,305,173,0.5672,0.3357,-0.0752
+131,Ring Master,5,draw,379,130,0.343,0.4272,0.0325
+131,Ring Master,5,lost,692,136,0.1965,0.4272,0.0325
+131,Ring Master,5,won,582,363,0.6237,0.4272,0.0325
+135,Dawnbreaker,1,draw,2,1,0.5,,
+135,Dawnbreaker,1,lost,5,2,0.4,,
+135,Dawnbreaker,1,won,6,2,0.3333,,
+135,Dawnbreaker,2,draw,46,24,0.5217,0.1711,-0.1363
+135,Dawnbreaker,2,lost,59,18,0.3051,0.1711,-0.1363
+135,Dawnbreaker,2,won,42,20,0.4762,0.1711,-0.1363
+135,Dawnbreaker,3,draw,483,246,0.5093,0.42,0.0266
+135,Dawnbreaker,3,lost,963,289,0.3001,0.42,0.0266
+135,Dawnbreaker,3,won,536,386,0.7201,0.42,0.0266
+135,Dawnbreaker,4,draw,15,9,0.6,,
+135,Dawnbreaker,4,lost,34,12,0.3529,,
+135,Dawnbreaker,4,won,14,7,0.5,,
+135,Dawnbreaker,5,draw,16,6,0.375,,
+135,Dawnbreaker,5,lost,22,6,0.2727,,
+135,Dawnbreaker,5,won,11,8,0.7273,,
+136,Marci,1,draw,23,10,0.4348,,
+136,Marci,1,lost,18,5,0.2778,,
+136,Marci,1,won,28,17,0.6071,,
+136,Marci,2,draw,147,80,0.5442,0.4257,0.1183
+136,Marci,2,lost,203,51,0.2512,0.4257,0.1183
+136,Marci,2,won,229,155,0.6769,0.4257,0.1183
+136,Marci,3,draw,52,24,0.4615,0.3932,-0.0002
+136,Marci,3,lost,125,38,0.304,0.3932,-0.0002
+136,Marci,3,won,109,76,0.6972,0.3932,-0.0002
+136,Marci,4,draw,56,17,0.3036,0.3063,-0.1046
+136,Marci,4,lost,133,32,0.2406,0.3063,-0.1046
+136,Marci,4,won,64,35,0.5469,0.3063,-0.1046
+136,Marci,5,draw,37,13,0.3514,0.4875,0.0928
+136,Marci,5,lost,75,8,0.1067,0.4875,0.0928
+136,Marci,5,won,69,41,0.5942,0.4875,0.0928
+137,Primal Beast,1,draw,1,0,0.0,,
+137,Primal Beast,1,lost,3,1,0.3333,,
+137,Primal Beast,1,won,6,3,0.5,,
+137,Primal Beast,2,draw,451,242,0.5366,0.3129,0.0055
+137,Primal Beast,2,lost,826,252,0.3051,0.3129,0.0055
+137,Primal Beast,2,won,233,144,0.618,0.3129,0.0055
+137,Primal Beast,3,draw,448,226,0.5045,0.3254,-0.068
+137,Primal Beast,3,lost,1085,305,0.2811,0.3254,-0.068
+137,Primal Beast,3,won,399,242,0.6065,0.3254,-0.068
+137,Primal Beast,4,draw,11,6,0.5455,,
+137,Primal Beast,4,lost,15,7,0.4667,,
+137,Primal Beast,4,won,5,3,0.6,,
+137,Primal Beast,5,lost,7,2,0.2857,,
+137,Primal Beast,5,won,4,2,0.5,,
+138,Muerta,1,draw,134,50,0.3731,0.3588,-0.0286
+138,Muerta,1,lost,186,48,0.2581,0.3588,-0.0286
+138,Muerta,1,won,261,161,0.6169,0.3588,-0.0286
+138,Muerta,2,draw,18,7,0.3889,,
+138,Muerta,2,lost,12,2,0.1667,,
+138,Muerta,2,won,30,15,0.5,,
+138,Muerta,3,draw,5,2,0.4,,
+138,Muerta,3,lost,6,3,0.5,,
+138,Muerta,3,won,5,3,0.6,,
+138,Muerta,4,draw,20,6,0.3,0.335,-0.0759
+138,Muerta,4,lost,46,13,0.2826,0.335,-0.0759
+138,Muerta,4,won,34,21,0.6176,0.335,-0.0759
+138,Muerta,5,draw,10,3,0.3,,
+138,Muerta,5,lost,13,3,0.2308,,
+138,Muerta,5,won,8,4,0.5,,
