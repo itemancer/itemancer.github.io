@@ -66,12 +66,13 @@ def main():
     enchants = enchant.load(state_dir)
     enchant_new = enchant.collect(enchants, sources.get_json)
     enchants = enchant.prune(enchants, int(time.time()), const.current_patch_start)
+    enchant_filled, enchant_failed = enchant.fill(enchants, sources.stratz, time.sleep, wait, int(time.time()))
     enchant.save(enchants, state_dir)
     neutral_text = sources.get_text(sources.NEUTRAL_ITEMS_URL)
     tiers = draft.neutral_tiers(neutral_text)
     if tiers:   # keep the last published neutral.csv if Valve's file cannot be read
         run.write_csv(os.path.join(out_dir, "neutral.csv"), draft.neutral_rows(matches, const, tiers)
-                      + enchant.rows(enchants, const, enchant.tier_starts(neutral_text)))
+                      + enchant.rows(enchants, const, enchant.tier_starts(neutral_text), enchant.offered(neutral_text)))
     for name, rows in zip(("talent_vs_draft", "skill_vs_draft", "skill_order"), draft.choice_rows(matches, const)):
         run.write_csv(os.path.join(out_dir, f"{name}.csv"), rows)
     for name, rows in timings.tables(matches, details, const, state_dir).items():   # step 3: timing tables
@@ -108,6 +109,8 @@ def main():
     report.update({"curves_" + k: v for k, v in meta.items()})
     # Liquipedia is read once per major patch by .github/workflows/liquipedia.yml (liquipedia_run.py)
     report.update({"enchant_matches_stored": len(enchants), "enchant_matches_new": enchant_new,
+                   "enchant_modes_known": sum("tb" in m for m in enchants.values()),
+                   "enchant_filled": enchant_filled, "enchant_fill_failed": enchant_failed,
                    "guide_matches_stored": len(matches), "guide_matches_new": max(len(matches) - before, 0),
                    "guide_heroes_failed": failed, "match_details_stored": len(details),
                    "match_details_missing": len(match_details.missing(matches, details)),

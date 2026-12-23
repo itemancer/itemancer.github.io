@@ -247,7 +247,44 @@ class EnchantTests(unittest.TestCase):
         m = {"start_time": 100, "duration": 1800, "radiant_win": True,
              "players": [{"hero_id": 1, "player_slot": 0, "item_neutral2": 1585},
                          {"hero_id": 2, "player_slot": 128, "item_neutral2": 0}]}
-        self.assertEqual(self.enchant.compact(m), {"t": 100, "d": 1800, "rw": 1, "p": [[1, 1, 1585]]})
+        self.assertEqual(self.enchant.compact(m), {"t": 100, "d": 1800, "rw": 1, "p": [[1, 1, 1585, 0, 0]]})
+        m["game_mode"] = 23
+        m["players"][0]["item_neutral"] = 9
+        c = self.enchant.compact(m)
+        self.assertEqual((c["tb"], c["p"]), (1, [[1, 1, 1585, 9, 0]]))
+
+    VALVE = """"neutral_tiers" { "1" { "start_time" "0:00" "enhancements" { "global" { "item_enhancement_quick" "1" } } }
+      "2" { "start_time" "15:00" "enhancements" { "global" { "item_enhancement_quick" "2" } "strength" { "item_enhancement_crude" "1" } } }
+      "4" { "start_time" "50:00" "enhancements" { "global" { "item_enhancement_vamp" "1" } } } }"""
+
+    def test_turbo_games_use_half_times_and_old_tier_enchantments_are_left_out(self):
+        class C:
+            item_key = {1: "enhancement_quick", 2: "enhancement_crude", 3: "enhancement_vamp"}
+        starts, offers = self.enchant.tier_starts(self.VALVE), self.enchant.offered(self.VALVE)
+        self.assertEqual(offers, {1: {"enhancement_quick"}, 2: {"enhancement_quick", "enhancement_crude"}, 4: {"enhancement_vamp"}})
+        def got(m):
+            return [(t, [p[2] for p in ps]) for _, t, ps in self.enchant.tiered({"a": m}, C, starts, offers)]
+        self.assertEqual(got({"d": 27 * 60, "p": [[7, 1, 3], [8, 1, 1]]}), [(4, [3])])          # no mode stored: tier 4 at 27 min = Turbo
+        self.assertEqual(got({"d": 27 * 60, "p": [[7, 1, 2], [8, 1, 1]]}), [(2, [2, 1])])       # nothing says Turbo
+        self.assertEqual(got({"d": 10 * 60, "tb": 1, "p": [[7, 1, 2]]}), [(2, [2])])            # stored mode wins
+        self.assertEqual(got({"d": 55 * 60, "tb": 0, "p": [[7, 1, 2], [8, 0, 3]]}), [(4, [3])])
+
+    def test_fill_adds_mode_position_and_artifact_once(self):
+        store = {"10": {"t": 5, "p": [[7, 1, 1585], [8, 0, 1586, 44, 0]]}, "11": {"t": 4, "p": [[7, 1, 1585]]},
+                 "12": {"t": 99999999, "p": [[7, 1, 1585]]}}
+        asked = []
+        def stratz(q):
+            asked.append(q)
+            return {"m0": {"id": 10, "gameMode": "TURBO", "players": [{"heroId": 7, "position": "POSITION_4", "neutral0Id": 33},
+                                                                     {"heroId": 8, "position": None, "neutral0Id": 55}]}, "m1": None}
+        self.assertEqual(self.enchant.fill(store, stratz, lambda s: None, 0, 1000000), (1, 0))
+        self.assertEqual((store["10"]["tb"], store["10"]["p"]), (1, [[7, 1, 1585, 33, 4], [8, 0, 1586, 44, 0]]))
+        self.assertNotIn("tb", store["11"])
+        self.assertNotIn("match(id: 12)", asked[0])                          # too new: STRATZ may not have it yet
+        self.enchant.fill(store, lambda q: asked.append(q) or {}, lambda s: None, 0, 1000000)
+        self.assertNotIn("match(id: 10)", asked[1])                          # answered once, not asked again
+        self.enchant.fill(store, lambda q: asked.append(q) or {}, lambda s: None, 0, 1000000)
+        self.assertEqual(len(asked), 2)                                      # match 11: two tries, then left alone
 
     def test_rows_compare_within_hero_and_tier(self):
         class C:

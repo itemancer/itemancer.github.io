@@ -290,7 +290,7 @@ def main():
         tiers = draft.neutral_tiers(neutral_text)
         # Enchantments come from OpenDota samples the collector stores (enchant.py); no fetching here
         tables["neutral"] = ((draft.neutral_rows(matches, const, tiers) if tiers else [])
-                             + enchant.rows(enchant.load(state_dir), const, enchant.tier_starts(neutral_text)))
+                             + enchant.rows(enchant.load(state_dir), const, enchant.tier_starts(neutral_text), enchant.offered(neutral_text)))
         draft_info = {"guide_matches_stored": len(matches),
                       "guide_matches_new": max(len(matches) - stored_before, 0),
                       "guide_heroes_failed": guide_failed,
