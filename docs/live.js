@@ -119,7 +119,7 @@
   const liveTables = (hero) => {
     const pos = String(livePos(hero) || defaultPos(hero, D));
     const sw = D.cardSwaps && D.cardSwaps.key === `${hero}|${pos}` ? D.cardSwaps.map : null;
-    return { ...D, ...reviewTables(rowsOf), buildRow: buildRowFor(hero, pos).b, swaps: sw };
+    return { ...D, ...reviewTables(rowsOf), buildRow: D.cardRow && D.cardRow.key === `${hero}|${pos}` && D.cardRow.row ? D.cardRow.row : buildRowFor(hero, pos).b, swaps: sw };
   };
 
   async function render() {

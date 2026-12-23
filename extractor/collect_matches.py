@@ -6,6 +6,7 @@ adds matches to data/state and rewrites the draft tables built from them
 (item_vs_enemy, item_with_ally, picks); every other published file is left
 as it is.
 """
+import csv
 import json
 import os
 import sys
@@ -62,6 +63,9 @@ def main():
     run.write_csv(os.path.join(out_dir, "item_with_ally.csv"), with_ally)
     run.write_csv(os.path.join(out_dir, "picks.csv"), draft.pick_list(matches, const))
     run.write_csv(os.path.join(out_dir, "final.csv"), draft.final_rows(matches, const))
+    item_path = os.path.join(out_dir, "item.csv")          # for the usual buy minutes; from the last main run
+    item_rows = list(csv.DictReader(open(item_path, encoding="utf-8"))) if os.path.exists(item_path) else []
+    run.write_csv(os.path.join(out_dir, "draft_buys.csv"), draft.draft_buys(matches, const, item_rows))
     # Enchantments: sample recent parsed matches from OpenDota (STRATZ has no enchantment field)
     enchants = enchant.load(state_dir)
     enchant_new = enchant.collect(enchants, sources.get_json)

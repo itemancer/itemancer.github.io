@@ -286,6 +286,7 @@ def main():
         tables["talent_vs_draft"], tables["skill_vs_draft"], tables["skill_order"] = draft.choice_rows(matches, const)
         tables["picks"] = draft.pick_list(matches, const)
         tables["final"] = draft.final_rows(matches, const)
+        tables["draft_buys"] = draft.draft_buys(matches, const, tables["item"])
         neutral_text = sources.get_text(sources.NEUTRAL_ITEMS_URL)
         tiers = draft.neutral_tiers(neutral_text)
         # Enchantments come from OpenDota samples the collector stores (enchant.py); no fetching here

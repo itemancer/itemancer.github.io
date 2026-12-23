@@ -118,6 +118,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .pt{width:72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
 .pt img,.pt .ph{width:72px;aspect-ratio:88/64;border-radius:8px;background:#222b35;object-fit:cover}
 .pt .nm{font-size:12px;font-weight:600;line-height:1.2}.pt .mn{font-size:11px;color:var(--muted)}
+.pt.ctr img{outline:2px solid #e0b040;outline-offset:1px;border-radius:6px}.pt .vs{font-size:11px;font-weight:700;color:#e0b040;overflow-wrap:anywhere}
 .pt .aim{font-size:10px;white-space:nowrap;letter-spacing:-.2px;color:var(--good,#4caf50)}
 .pt .upg{font-size:11px;color:var(--gold);line-height:1.2}
 .pt.sold img{opacity:.45}.pt.sold .nm{color:var(--muted)}
@@ -244,7 +245,7 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
   <div class="row2">
     <section class="card wide">
       <h2>Recommended build · in buy order<span class="pill cpill" id="confBuild" hidden></span></h2>
-      <p class="muted" style="margin:-6px 0 10px;font-size:12px">In buy order, by game phase. "buy ~" = when it is usually bought. "done by" = finish it by then, later loses more. An arrow shows what an item is later built into. Faded items are usually sold to free a slot. Gold "OR" items counter this draft and win more than the item they replace.</p>
+      <p class="muted" style="margin:-6px 0 10px;font-size:12px">In buy order, by game phase. "buy ~" = when it is usually bought. "done by" = finish it by then, later loses more. A gold frame marks an item winners buy much more often against these enemies. An arrow shows what an item is later built into. Faded items are usually sold to free a slot. Gold "OR" items counter this draft and win more than the item they replace.</p>
       <div id="phases"></div>
     </section>
     <section class="card">
@@ -338,7 +339,7 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
   <div class="hgrid" id="pickGrid"></div>
 </dialog>
 
-<script src="shared.js?v=6"></script>
+<script src="shared.js?v=7"></script>
 <script>
 const DATA = 'https://raw.githubusercontent.com/itemancer/itemancer.github.io/data/out/';
 const CONST = 'https://raw.githubusercontent.com/odota/dotaconstants/master/build/';
@@ -473,6 +474,7 @@ function rebuild() {
   D.choiceDraft = index([...rowsOf('talent_vs_draft'), ...rowsOf('skill_vs_draft')], (r) => `${r.hero}|${r.pos}|${r.rel}|${r.pick}`);
   D.neutral = index(rowsOf('neutral'), (r) => `${r.hero}|${r.pos}`);
   D.final = index(rowsOf('final'), (r) => `${r.hero}|${r.pos}`);
+  D.draftBuys = index(rowsOf('draft_buys'), (r) => `${r.hero}|${r.pos}`);
   D.timing = new Map(rowsOf('item_timing').map((r) => [`${r.hero}|${r.pos}|${r.item}`, r]));
   D.skillOrder = firstBy(rowsOf('skill_order'), (r) => `${r.hero}|${r.pos}`);
   D.talents = index(rowsOf('talent'), (r) => `${r.hero}|${r.pos}`);
@@ -630,16 +632,20 @@ function renderAll() {
 
   // Items 1..N (every item a real share of games buys; older data has 10), with an "OR" swap from the
   // counters list. A counter item replaces the later build item (20+ min) closest to it in gold cost.
-  const slots = b ? Object.keys(b).filter((k) => /^item_\d+$/.test(k)).length : 0;
+  // First the items winners buy much more often against these enemies: they join the main row (gold frame).
+  const buys = draftBuys(D.draftBuys.get(`${hero}|${pos}`), enemies, D.itemInto), buyOf = new Map(buys.map((x) => [x.item, x]));
+  const row = withDraftBuys(b, buys);
+  D.cardRow = { key: `${hero}|${pos}`, row };   // for live tips
+  const slots = b ? Object.keys(row).filter((k) => /^item_\d+$/.test(k)).length : 0;
   const build = b ? Array.from({ length: slots }, (_, n) => {
-    const raw = b['item_' + (n + 1)] || ''; const m = raw.match(/^(.*) \((\d+)m\)$/);
+    const raw = row['item_' + (n + 1)] || ''; const m = raw.match(/^(.*) \((\d+)m\)$/);
     return raw ? { name: m ? m[1] : raw, min: m ? +m[2] : null } : null;
   }) : [];
   const swaps = new Map(), names = new Set(build.filter(Boolean).map((x) => x.name));
   for (const [item, sc] of top.filter(([item]) => !names.has(item) && (D.itemCost[item] || 0) >= 1500).slice(0, 6)) {
     let best = null;
     build.forEach((x, i) => {
-      if (!x || swaps.has(i) || x.min < 20) return;
+      if (!x || swaps.has(i) || x.min < 20 || buyOf.has(x.name)) return;
       const c = D.itemCost[x.name] || 0, diff = Math.abs(c - D.itemCost[item]);
       if (c >= 2000 && diff <= 0.4 * c && (!best || diff < best.diff)) best = { i, diff };
     });
@@ -664,8 +670,9 @@ function renderAll() {
     if (r && r.upgrade && kept >= 0.4) return { upgrade: r.upgrade, kept };
     return kept < 0.35 ? { sold: true, kept } : { kept };
   };
+  const inFinal = (n) => finBy.has(n);
   const tile = (x, i) => {
-    const img = itemImg(x.name), sw = swaps.get(i), f = fate(x.name);
+    const img = itemImg(x.name), sw = swaps.get(i), f = buyOf.has(x.name) && !inFinal(x.name) ? {} : fate(x.name), ct = buyOf.get(x.name);
     // Timing (STRATZ, finish minute vs win rate): show "by N min" only when later finishes win clearly less
     // Finish-by target: the selected rank's when it has one, else all ranks
     const tk = `${hero}|${pos}|${x.name}`, tm = (state.rank && D.rankTiming[state.rank]?.get(tk)) || D.timing.get(tk);
@@ -673,13 +680,15 @@ function renderAll() {
     const aim = late ? `<div class="aim">done by ${tm.aim_by} min</div>` : '';
     // One tooltip for the whole tile (picture, name, both times, upgrade note); the OR box keeps its own
     const tip = [x.name,
+      ct ? `Counters this draft: ${pct(ct.share, 0)} of winners have it against ${ct.vs.join(', ')} (${pct(ct.usual, 0)} normally).` : '',
       x.min !== null ? `Buy: usually bought at ${x.min} min.` : '',
       late ? `Finish by ${tm.aim_by} min: ${pct(+tm.win_by_aim, 0)} of those games are won, ${pct(+tm.win_after, 0)} when finished later (${(+tm.games).toLocaleString()} games, STRATZ).` : '',
       f.upgrade ? `Usually built into ${f.upgrade} later.` : f.sold ? `Kept to the end in only ${pct(f.kept, 0)} of games: usually sold later.` : ''].filter(Boolean).join('\n');
     const or = sw ? `<div class="or" data-or="${esc(sw.item)}" title="${esc('Counters this draft: ' + sw.why + '. Win rate change vs ' + x.name + ': ' + signed(sw.adv) + ' (lift of this item minus lift of ' + x.name + ' for this hero and position)')}"><span class="ot">OR</span>${itemImg(sw.item) ? `<img src="${itemImg(sw.item)}" alt="">` : ''}<span class="nm">${esc(sw.item)}</span><span class="adv up">${signed(sw.adv)} win rate</span></div>` : '';
     const note = f.upgrade ? `<div class="upg" title="Most games that buy it end with it built into ${esc(f.upgrade)}">→ ${esc(f.upgrade)}</div>`
       : f.sold ? `<div class="mn" title="Kept to the end in ${pct(f.kept, 0)} of games that buy it">sell later</div>` : '';
-    return `<div class="pt${f.sold ? ' sold' : ''}" data-item="${esc(x.name)}" title="${esc(tip)}">${img ? `<img src="${esc(img)}" alt="">` : '<div class="ph"></div>'}<div class="nm">${esc(x.name)}</div><div class="mn">${x.min !== null ? 'buy ~' + x.min + ' min' : ''}</div>${aim}${note}${or}</div>`;
+    const vs = ct ? `<div class="vs">vs ${esc(ct.vs[0])}${ct.vs.length > 1 ? ' +' + (ct.vs.length - 1) : ''}</div>` : '';
+    return `<div class="pt${ct ? ' ctr' : f.sold ? ' sold' : ''}" data-item="${esc(x.name)}" title="${esc(tip)}">${img ? `<img src="${esc(img)}" alt="">` : '<div class="ph"></div>'}<div class="nm">${esc(x.name)}</div><div class="mn">${x.min !== null ? 'buy ~' + x.min + ' min' : ''}</div>${vs}${aim}${note}${or}</div>`;
   };
   const inBuild = new Set(build.filter(Boolean).map((x) => x.name));
   const phase = (label, sub, body) => body ? `<div class="phase"><div class="pl">${label}<span>${sub}</span></div><div class="ptiles">${body}</div></div>` : '';
@@ -750,6 +759,6 @@ load().catch((e) => { $('status').textContent = 'Could not load the data. Refres
 <script src="review-core.js?v=7"></script>
 <script src="review.js?v=12"></script>
 <script src="live-core.js?v=17"></script>
-<script src="live.js?v=19"></script>
+<script src="live.js?v=20"></script>
 </body>
 </html>

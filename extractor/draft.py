@@ -18,6 +18,7 @@ No network access here, so everything in this file is unit-tested offline.
 
 import gzip
 import json
+import math
 import os
 import re
 from collections import defaultdict
@@ -323,6 +324,98 @@ def final_rows(matches, const):
                      "upgrade": const.item_name.get(up, up) if up and un > n else ""})
     rows.sort(key=lambda r: (r["hero"], r["pos"], -r["held_share"]))
     return rows
+
+
+BUY_MIN_COST = 2000       # gold: smaller items are not counters worth a build slot
+BUY_MIN_SHARE = 0.01      # the hero's winners must end with the item at least this often at all
+BUY_MIN_SEEN = 30         # winners seen with the item against the enemy (all heroes together)
+BUY_MIN_SHIFT = 0.3       # smaller shifts are noise
+BUY_MIN_WITH = 0.10       # share against the enemy before a row is kept
+BUY_PRIOR = 0.5           # spread of real shifts: pulls rarely seen pairs toward 0
+
+
+def _logit(x):
+    return math.log(x / (1 - x))
+
+
+def _sigmoid(z):
+    return 1 / (1 + math.exp(-z))
+
+
+def draft_buys(matches, const, item_rows=()):
+    """Rows for draft_buys.csv: items winners end with much more often when a given enemy is there.
+
+    usual_share = share of the hero's winners (at that position) who end with the item or something
+    built from it. shift = how much an enemy hero moves that, in log-odds, for whoever faces it: one
+    number per enemy and item, fitted over all heroes, because one hero alone meets one enemy too
+    rarely. The page (shared.js draftBuys) uses sigmoid(logit(usual_share) + 0.75 * sum of the shifts of
+    the enemies picked). Held-out test (41k matches, Dec 2026): items that rule put at 25%+ and 10+
+    points above usual were really there in 45.0% of games (45.7% predicted, 28.9% normally). An earlier model that saw only what enemies
+    do (evasion, stuns), not which hero they are, had missed this.
+    """
+    into = getattr(const, "item_into", {})
+    made = {u for ups in into.values() for u in ups}      # has parts: leaves out plain components (Ultimate Orb)
+    items = [i for i in const.build_item if const.item_cost.get(i, 0) >= BUY_MIN_COST and i in made
+             and not build.is_boots(const.item_name.get(i, ""))]
+    holds = defaultdict(set)                  # item held at the end -> the items it is or was built from
+    for i in items:
+        holds[i].add(i)
+        for up in into.get(i, ()):
+            holds[up].add(i)
+    n, has, pos_n, pos_has = defaultdict(int), defaultdict(int), defaultdict(int), defaultdict(int)
+    faced, seen = defaultdict(lambda: defaultdict(int)), defaultdict(int)
+    for m in matches.values():
+        for h, p, side, win, final, *_ in m["p"]:
+            if not win:
+                continue
+            got = set().union(*(holds.get(i, ()) for i in final)) if final else set()
+            n[(h, p)] += 1
+            pos_n[p] += 1
+            for i in got:
+                has[(h, p, i)] += 1
+                pos_has[(p, i)] += 1
+            for e, _q, other, *_ in m["p"]:
+                if other != side:
+                    faced[e][(h, p)] += 1
+                    for i in got:
+                        seen[(e, i)] += 1
+    usual = defaultdict(dict)                 # item -> {(hero, pos): share}, small samples pulled to the position's
+    for (h, p, i), k in has.items():
+        share = (k + 10 * pos_has[(p, i)] / pos_n[p]) / (n[(h, p)] + 10)
+        if share >= BUY_MIN_SHARE / 2:
+            usual[i][(h, p)] = min(share, 0.99)
+    minute = {}
+    total = defaultdict(lambda: [0.0, 0.0])   # item -> average minute over every hero, for rare buyers
+    for r in item_rows:
+        g, i = float(r["games"]), int(r["item_id"])
+        minute[(int(r["hero_id"]), int(r["pos"]), i)] = float(r["avg_minute"])
+        total[i][0] += g * float(r["avg_minute"])
+        total[i][1] += g
+    out = []
+    for (e, i), k in seen.items():
+        if k < BUY_MIN_SEEN:
+            continue
+        pairs = [(faced[e][hp], _logit(b)) for hp, b in usual[i].items() if faced[e].get(hp)]
+        shift = 0.0
+        for _ in range(10):                   # Newton steps to the shift that explains k
+            probs = [(g, _sigmoid(z + shift)) for g, z in pairs]
+            step = (k - sum(g * q for g, q in probs) - shift / BUY_PRIOR ** 2) / \
+                (sum(g * q * (1 - q) for g, q in probs) + 1 / BUY_PRIOR ** 2)
+            shift += max(-1.0, min(1.0, step))
+            if abs(step) < 1e-4:
+                break
+        if shift < BUY_MIN_SHIFT:
+            continue
+        for (h, p), b in usual[i].items():
+            if h == e or b < BUY_MIN_SHARE or _sigmoid(_logit(b) + shift) < BUY_MIN_WITH or n[(h, p)] < MIN_GAMES:
+                continue
+            avg = minute.get((h, p, i)) or (total[i][0] / total[i][1] if total[i][1] else "")
+            out.append({"hero_id": h, "hero": const.hero_name.get(h, h), "pos": p, "item_id": i,
+                        "item": const.item_name.get(i, i), "enemy_hero": const.hero_name.get(e, e),
+                        "usual_share": round(b, 4), "shift": round(shift, 3), "seen": k,
+                        "avg_minute": round(avg, 1) if avg != "" else ""})
+    out.sort(key=lambda r: (r["hero"], r["pos"], r["item"], -r["shift"]))
+    return out
 
 
 def pick_list(matches, const):

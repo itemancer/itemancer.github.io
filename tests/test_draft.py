@@ -373,3 +373,41 @@ class FinalInventoryTests(unittest.TestCase):
         const = build.Constants(raw)
         self.assertEqual(const.item_into[1], {2, 3})   # A -> B -> C
         self.assertEqual(const.item_into[2], {3})
+
+
+class DraftBuysTests(unittest.TestCase):
+    """Items winners buy much more often against a given enemy (draft.draft_buys)."""
+
+    class C:
+        build_item = {1, 2, 3}
+        item_name = {1: "Demon Edge", 2: "Monkey King Bar", 3: "Butterfly"}
+        item_cost = {1: 2200, 2: 4700, 3: 5000}
+        item_into = {1: {2}, 9: {3}}          # Demon Edge is only a part; Butterfly is made of 9
+        hero_name = {10: "Sven", 11: "Luna", 50: "Phantom Assassin", 51: "Lion"}
+
+    def matches(self):
+        out = {}
+        for i in range(800):
+            foe = 50 if i % 4 == 0 else 51    # MKB in 60% of wins against PA, 10% against Lion; Butterfly always 30%
+            mkb = (i // 4) % 10 < (6 if foe == 50 else 1)
+            fly = (i // 4) % 10 in (7, 8, 9)
+            hero = 10 if (i // 40) % 2 == 0 else 11
+            out[i] = {"p": [[hero, 1, 1, 1, [2] * mkb + [3] * fly], [foe, 2, 0, 0, []]]}
+        return out
+
+    def test_finds_the_item_bought_against_an_enemy(self):
+        items = [{"hero_id": 10, "pos": 1, "item_id": 2, "games": 100, "avg_minute": 30},
+                 {"hero_id": 12, "pos": 1, "item_id": 2, "games": 300, "avg_minute": 34}]
+        rows = draft.draft_buys(self.matches(), self.C, items)
+        self.assertEqual({(r["item"], r["enemy_hero"]) for r in rows}, {("Monkey King Bar", "Phantom Assassin")})
+        sven = next(r for r in rows if r["hero"] == "Sven")
+        self.assertAlmostEqual(sven["usual_share"], 0.225, delta=0.02)
+        self.assertGreater(sven["shift"], 1.2)
+        self.assertEqual(sven["avg_minute"], 30)                                             # the hero's own minute
+        self.assertEqual(next(r for r in rows if r["hero"] == "Luna")["avg_minute"], 33)      # else everyone's average
+
+    def test_losers_and_rare_pairs_do_not_count(self):
+        lost = {k: {"p": [[*p[:3], 1 - p[3], *p[4:]] for p in m["p"]]} for k, m in self.matches().items()}
+        self.assertEqual(draft.draft_buys(lost, self.C), [])
+        few = dict(list(self.matches().items())[:100])
+        self.assertEqual(draft.draft_buys(few, self.C), [])
