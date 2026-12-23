@@ -11,11 +11,9 @@ the enchantment kept at the end is usually the one crafted at that tier.
 Turbo: tiers open at half the time, and OpenDota's parsed matches hold many Turbo
 games. New matches store the game mode. Matches stored before Dec 23 2026 have
 none, so fill() asks STRATZ for it, together with positions and artifacts.
-The rest of the site is built on ranked games, so rows() counts ranked games only
-once enough of them are known (MIN_RANKED).
 
 Stored per match id: t start, d seconds, rw radiant won, tb 1 = Turbo / 0 = not
-(missing = unknown), rk 1 = ranked lobby / 0 = not (missing = unknown), x = STRATZ lookups done (LOOKED = answered),
+(missing = unknown), x = STRATZ lookups done (LOOKED = answered),
 p players [hero, radiant, enchantment, artifact or 0, position or 0]
 (older rows have only the first three).
 """
@@ -33,15 +31,12 @@ MATCHES_PER_RUN = 200         # 12 runs a day -> about 2,450 OpenDota calls, und
 PAGES = 3                     # parsedMatches gives 100 ids a page; enough pages for MATCHES_PER_RUN new ones
 KEEP_DAYS = 14
 MIN_ENCHANT_GAMES = 30
-MIN_RANKED = 5000             # ranked matches needed before the others are left out
 STORE = "enchant_matches.json.gz"
 TURBO = 23                    # OpenDota game_mode
-RANKED = 7                    # OpenDota lobby_type
 FILL_BATCH = 10               # single-match STRATZ lookups per request
 FILL_REQUESTS = 250           # 2,500 matches per run, about 13 min
 FILL_AFTER = 86400            # give STRATZ a day to parse a match before asking
-LOOKED = 10                   # x: STRATZ answered; 1 or 2 = asked that often without an answer
-OLD_LOOKED = 9                # answered on Dec 23 2026 before the lobby type was stored: asked again
+LOOKED = 9                    # x: STRATZ answered; 1 or 2 = asked that often without an answer
 FILL_TRIES = 2
 
 
@@ -89,19 +84,17 @@ def compact(match):
            "rw": 1 if match.get("radiant_win") else 0, "p": players}
     if match.get("game_mode") is not None:
         out["tb"] = int(match["game_mode"] == TURBO)
-    if match.get("lobby_type") is not None:
-        out["rk"] = int(match["lobby_type"] == RANKED)
     return out
 
 
 def fill_query(ids):
-    return "{ " + " ".join("m%d: match(id: %d) { id gameMode lobbyType players { heroId position neutral0Id } }" % (n, int(i))
+    return "{ " + " ".join("m%d: match(id: %d) { id gameMode players { heroId position neutral0Id } }" % (n, int(i))
                            for n, i in enumerate(ids)) + " }"
 
 
 def fill(store, stratz, sleep, wait, now, requests=FILL_REQUESTS):
     """Add game mode, positions and artifacts from STRATZ, newest first. Returns (filled, failed requests)."""
-    todo = sorted((k for k, m in store.items() if (m.get("x", 0) < FILL_TRIES or m["x"] == OLD_LOOKED) and m.get("t", 0) < now - FILL_AFTER),
+    todo = sorted((k for k, m in store.items() if m.get("x", 0) < FILL_TRIES and m.get("t", 0) < now - FILL_AFTER),
                   key=lambda k: -store[k].get("t", 0))
     filled = failed = 0
     for start in range(0, min(len(todo), requests * FILL_BATCH), FILL_BATCH):
@@ -118,12 +111,10 @@ def fill(store, stratz, sleep, wait, now, requests=FILL_REQUESTS):
         for k in ids:
             m, extra = store[k], got.get(k)
             if not extra or not extra.get("gameMode"):
-                m["x"] = m.get("x", 0) % OLD_LOOKED + 1
+                m["x"] = m.get("x", 0) + 1
                 continue
             m["x"] = LOOKED
             m["tb"] = int(extra["gameMode"] == "TURBO")
-            if extra.get("lobbyType"):
-                m["rk"] = int(extra["lobbyType"] == "RANKED")
             by_hero = {p.get("heroId"): p for p in extra.get("players") or []}
             for p in m["p"]:
                 p += [0] * (5 - len(p))
@@ -193,15 +184,8 @@ def tiered(store, const, starts, offers=None):
                         and (not ok or const.item_key[p[2]] in ok)]
 
 
-def ranked_only(store):
-    """The ranked matches once there are MIN_RANKED of them, else every match."""
-    ranked = {k: m for k, m in store.items() if m.get("rk") == 1}
-    return ranked if len(ranked) >= MIN_RANKED else store
-
-
 def rows(store, const, starts, offers=None):
     """Enchantment rows in the neutral table's shape (pos "any", kind "enchantment")."""
-    store = ranked_only(store)
     counts = defaultdict(lambda: [0, 0])
     for m, tier, players in tiered(store, const, starts, offers):
         for hero, radiant, enchant, *_ in players:
