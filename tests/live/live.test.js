@@ -242,3 +242,11 @@ test('OR items: each keeps its own bought time; buying only the OR item fills th
   const lines = [...vm.runInContext('spokenTips', ctx)(prev, liveAdvice(s2, T2, '4'), new Set())];
   assert.ok(lines.some((l) => l.startsWith('Force Staff done')), lines.join(' | '));
 });
+
+test('neutral order: artifacts by win rate gain, enchantments by what winners took most', () => {
+  const { neutralOrder } = require('../../docs/shared.js');
+  const r = (kind, item, games, win_rate, lift_vs_tier) => ({ kind, item, games: String(games), win_rate: String(win_rate), lift_vs_tier: String(lift_vs_tier) });
+  const names = (rows) => rows.sort(neutralOrder).map((x) => x.item);
+  assert.deepEqual(names([r('enchantment', 'Brawny', 100, 0.6, 0.05), r('enchantment', 'Alert', 400, 0.5, -0.01)]), ['Alert', 'Brawny']);   // 200 wins, 60 wins
+  assert.deepEqual(names([r('artifact', 'Popular', 400, 0.5, -0.01), r('artifact', 'Strong', 100, 0.6, 0.05)]), ['Strong', 'Popular']);
+});

@@ -163,7 +163,7 @@ function talentTip(s, T, hero, pos) {
 }
 
 // Neutral items: the tier unlocked by the clock (Valve: 0, 15, 30, 50 min), the best artifact and
-// enchantment for it (neutral table, lift vs the tier's other choices), and what the player holds.
+// enchantment for it (neutral table: artifacts by lift, enchantments by what winners took most), and what the player holds.
 // rank: 'best' when the held artifact is the top one, else how much more the top one wins.
 const NEUTRAL_TIER_MIN = { 1: 0, 2: 15, 3: 30, 4: 50 };
 function neutralTip(s, T, hero, pos) {
@@ -171,7 +171,7 @@ function neutralTip(s, T, hero, pos) {
   const min = (s.clock || 0) / 60;
   const tier = Math.max(...Object.entries(NEUTRAL_TIER_MIN).filter(([, m]) => min >= m).map(([t]) => +t), 1);
   const rows = neutralFor(T.neutral, hero, pos).filter((r) => +r.tier === tier);
-  const top = (kind) => rows.filter((r) => (r.kind === 'enchantment') === (kind === 'enchantment')).sort((a, b) => +b.lift_vs_tier - +a.lift_vs_tier)[0] || null;
+  const top = (kind) => rows.filter((r) => (r.kind === 'enchantment') === (kind === 'enchantment')).sort(neutralOrder)[0] || null;
   const arts = rows.filter((r) => r.kind !== 'enchantment' && +r.lift_vs_tier > 0).sort((a, b) => +b.lift_vs_tier - +a.lift_vs_tier);
   const art = top('artifact'), ench = top('enchantment');
   const name = (key) => (key && T.itemByKey ? T.itemByKey[key] || key : key || '');
@@ -181,7 +181,7 @@ function neutralTip(s, T, hero, pos) {
   // so the tip for this tier is done. An artifact from an older tier keeps the tip up.
   const anyRow = have ? neutralFor(T.neutral, hero, pos).find((r) => r.item === have) : null;
   const picked = !!have && (!anyRow || +anyRow.tier >= tier);
-  return { tier, picked, artifact: art && +art.lift_vs_tier > 0 ? art.item : null, second: arts[1] ? arts[1].item : null, enchant: ench && +ench.lift_vs_tier > 0 ? ench.item : null,
+  return { tier, picked, artifact: art && +art.lift_vs_tier > 0 ? art.item : null, second: arts[1] ? arts[1].item : null, enchant: ench ? ench.item : null,
     have, haveEnch, rank: !have || !art ? null : have === art.item ? 'best' : heldRow ? +art.lift_vs_tier - +heldRow.lift_vs_tier : null };
 }
 
