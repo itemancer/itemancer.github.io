@@ -269,16 +269,33 @@ class EnchantTests(unittest.TestCase):
         self.assertEqual(got({"d": 10 * 60, "tb": 1, "p": [[7, 1, 2]]}), [(2, [2])])            # stored mode wins
         self.assertEqual(got({"d": 55 * 60, "tb": 0, "p": [[7, 1, 2], [8, 0, 3]]}), [(4, [3])])
 
+    def test_only_ranked_matches_count_once_there_are_enough(self):
+        self.assertEqual(self.enchant.compact({"lobby_type": 7})["rk"], 1)
+        self.assertEqual(self.enchant.compact({"lobby_type": 0})["rk"], 0)
+        store = {"a": {"rk": 1}, "b": {"rk": 0}, "c": {}}
+        self.assertEqual(list(self.enchant.ranked_only(store)), ["a", "b", "c"])     # too few ranked: use all
+        old, self.enchant.MIN_RANKED = self.enchant.MIN_RANKED, 1
+        self.addCleanup(setattr, self.enchant, "MIN_RANKED", old)
+        self.assertEqual(list(self.enchant.ranked_only(store)), ["a"])
+
+    def test_fill_asks_again_for_matches_filled_before_the_lobby_type(self):
+        store = {"10": {"t": 5, "x": 9, "tb": 0, "p": []}}
+        asked = []
+        self.enchant.fill(store, lambda q: asked.append(q) or {}, lambda s: None, 0, 1000000)
+        self.assertIn("lobbyType", asked[0])
+        self.assertEqual(store["10"]["x"], 1)
+
     def test_fill_adds_mode_position_and_artifact_once(self):
         store = {"10": {"t": 5, "p": [[7, 1, 1585], [8, 0, 1586, 44, 0]]}, "11": {"t": 4, "p": [[7, 1, 1585]]},
                  "12": {"t": 99999999, "p": [[7, 1, 1585]]}}
         asked = []
         def stratz(q):
             asked.append(q)
-            return {"m0": {"id": 10, "gameMode": "TURBO", "players": [{"heroId": 7, "position": "POSITION_4", "neutral0Id": 33},
+            return {"m0": {"id": 10, "gameMode": "TURBO", "lobbyType": "UNRANKED", "players": [{"heroId": 7, "position": "POSITION_4", "neutral0Id": 33},
                                                                      {"heroId": 8, "position": None, "neutral0Id": 55}]}, "m1": None}
         self.assertEqual(self.enchant.fill(store, stratz, lambda s: None, 0, 1000000), (1, 0))
         self.assertEqual((store["10"]["tb"], store["10"]["p"]), (1, [[7, 1, 1585, 33, 4], [8, 0, 1586, 44, 0]]))
+        self.assertEqual(store["10"]["rk"], 0)
         self.assertNotIn("tb", store["11"])
         self.assertNotIn("match(id: 12)", asked[0])                          # too new: STRATZ may not have it yet
         self.enchant.fill(store, lambda q: asked.append(q) or {}, lambda s: None, 0, 1000000)
