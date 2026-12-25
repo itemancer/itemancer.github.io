@@ -31,6 +31,7 @@ import enchant  # noqa: E402
 import knowledge  # noqa: E402
 import match_details  # noqa: E402
 import hero_files  # noqa: E402
+import plan  # noqa: E402
 import rules  # noqa: E402
 import timings  # noqa: E402
 import sources  # noqa: E402
@@ -326,7 +327,7 @@ def main():
         else:
             write_csv(os.path.join(out_dir, f"{name}.csv"), rows)
 
-    hero_files.write(out_dir, BRACKETS)
+    hero_files.write(out_dir, BRACKETS, plan.from_state(state_dir, matches, const, tables["item"]))
     with open(os.path.join(out_dir, "ability_icons.json"), "w", encoding="utf-8") as f:
         json.dump(const.ability_icons, f, separators=(",", ":"), sort_keys=True)
     # Game knowledge from Valve's own files (heroes, abilities, items); a failure keeps the last file
