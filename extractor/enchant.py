@@ -14,8 +14,10 @@ none, so fill() asks STRATZ for it, together with positions and artifacts.
 
 Stored per match id: t start, d seconds, rw radiant won, tb 1 = Turbo / 0 = not
 (missing = unknown), x = STRATZ lookups done (LOOKED = answered),
-p players [hero, radiant, enchantment, artifact or 0, position or 0]
-(older rows have only the first three).
+p players [hero, radiant, enchantment, artifact or 0, position or 0, history]
+(older rows have only the first three; matches stored before Dec 25 2026 have no history).
+history: every neutral item the player crafted, in order: [second, artifact name, enchantment name]
+(OpenDota's neutral_item_history). The end-of-game fields say nothing about tier 1: hardly any game ends there.
 """
 import gzip
 import json
@@ -73,13 +75,21 @@ def tier_at(minutes, starts):
     return max(reached) if reached else None
 
 
+def history(player):
+    """[[second, artifact, enchantment], ...] from OpenDota's neutral_item_history; empty when it is missing."""
+    return [[h.get("time") or 0, h.get("item_neutral") or "", h.get("item_neutral_enhancement") or ""]
+            for h in player.get("neutral_item_history") or [] if h.get("item_neutral") or h.get("item_neutral_enhancement")]
+
+
 def compact(match):
     """OpenDota match -> the stored shape (see the top of this file); position comes later from STRATZ."""
     players = []
     for p in match.get("players") or []:
         hero, enchant = p.get("hero_id"), p.get("item_neutral2") or 0
-        if hero and enchant:
-            players.append([hero, 1 if (p.get("player_slot") or 0) < 128 else 0, enchant, p.get("item_neutral") or 0, 0])
+        past = history(p)
+        if hero and (enchant or past):
+            players.append([hero, 1 if (p.get("player_slot") or 0) < 128 else 0, enchant, p.get("item_neutral") or 0, 0]
+                           + ([past] if past else []))
     out = {"t": match.get("start_time") or 0, "d": match.get("duration") or 0,
            "rw": 1 if match.get("radiant_win") else 0, "p": players}
     if match.get("game_mode") is not None:

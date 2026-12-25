@@ -258,6 +258,18 @@ class EnchantTests(unittest.TestCase):
         self.assertEqual(self.enchant.tier_at(14.9, starts), 1)
         self.assertEqual(self.enchant.tier_at(30, starts), 3)
 
+    def test_compact_keeps_what_was_crafted_at_every_tier(self):
+        m = {"start_time": 100, "duration": 2000, "radiant_win": True, "players": [
+            {"hero_id": 1, "player_slot": 0, "item_neutral2": 1585, "item_neutral": 9, "neutral_item_history": [
+                {"time": 330, "item_neutral": "chipped_vest", "item_neutral_enhancement": "enhancement_alert"},
+                {"time": 960, "item_neutral": "imp_claw"}, {"time": 970}]},
+            {"hero_id": 2, "player_slot": 128, "item_neutral2": 0, "neutral_item_history": None}]}
+        p = self.enchant.compact(m)["p"]
+        self.assertEqual(p, [[1, 1, 1585, 9, 0, [[330, "chipped_vest", "enhancement_alert"], [960, "imp_claw", ""]]]])
+        self.enchant.fill({"5": {**self.enchant.compact(m), "t": 1}}, lambda q: {"m0": {"id": 5, "gameMode": "ALL_PICK_RANKED", "players": [
+            {"heroId": 1, "position": "POSITION_1", "neutral0Id": 7}]}}, lambda s: None, 0, 10**9)
+        self.assertEqual(p[0][5][0][1], "chipped_vest")
+
     def test_compact_keeps_players_with_an_enchantment(self):
         m = {"start_time": 100, "duration": 1800, "radiant_win": True,
              "players": [{"hero_id": 1, "player_slot": 0, "item_neutral2": 1585},

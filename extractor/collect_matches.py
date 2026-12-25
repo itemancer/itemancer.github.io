@@ -122,6 +122,7 @@ def main():
     # Liquipedia is read once per major patch by .github/workflows/liquipedia.yml (liquipedia_run.py)
     report.update({"enchant_matches_stored": len(enchants), "enchant_matches_new": enchant_new,
                    "enchant_modes_known": sum("tb" in m for m in enchants.values()),
+                   "enchant_history_matches": sum(any(len(p) > 5 for p in m["p"]) for m in enchants.values()),
                    "enchant_filled": enchant_filled, "enchant_fill_failed": enchant_failed,
                    "guide_matches_stored": len(matches), "guide_matches_new": max(len(matches) - before, 0),
                    "purchases_stored": purchases.count(buys), "purchases_missing": len(purchases.missing(matches, buys)),
