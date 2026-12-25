@@ -12,8 +12,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <script>
-// Android app opens the page with ?src=app; remember it for this session so the phone layout applies only there.
-(function(){try{if(new URLSearchParams(location.search).get('src')==='app'||document.referrer.indexOf('android-app://')===0)sessionStorage.setItem('app','1');if(sessionStorage.getItem('app'))document.documentElement.classList.add('app')}catch(e){}})();
+// Phone layout (html.app): in the Android app (it opens the page with ?src=app; remembered for this session)
+// and on any screen up to 600 px wide. Turning the phone sideways switches it.
+(function(){
+  var app=false; try{if(new URLSearchParams(location.search).get('src')==='app'||document.referrer.indexOf('android-app://')===0)sessionStorage.setItem('app','1');app=!!sessionStorage.getItem('app');}catch(e){}
+  var phone=matchMedia('(max-width:600px)');
+  var set=function(){document.documentElement.classList.toggle('app',app||phone.matches);};
+  set(); phone.addEventListener('change',function(){set();if(typeof D!=='undefined'&&D.heroNames)renderSlots();});
+})();
 </script>
 <style>
 :root{--bg:#0e1217;--panel:#161d25;--line:#232c36;--line2:#2b3541;--text:#e6e8eb;--muted:#a3adb8;--dim:#8a95a1;--gold:#f2a541;--gold2:#ffd08a;--ally:#6fd3a8;--foe:#f08b7a}
@@ -161,17 +167,17 @@ html.app .pt .aim{white-space:normal} html.app .phase{grid-template-columns:58px
 #neutrals{overflow-x:auto}
 .busy .kpis,.busy .row2,.busy #tiles{opacity:.35}
 /* Keep room for the draft and the build until the data is in, so the page does not jump */
-html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{min-height:155px}html:not(.app) .loading #phases{min-height:640px}
+html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{min-height:155px}.loading #phases{min-height:640px}.loading #updated{min-width:222px}
 @media (max-width:1200px){html:not(.app) .loading #ours{min-height:212px}html:not(.app) .loading #theirs{min-height:194px}}
 @media (max-width:900px){html:not(.app) .loading #ours{min-height:187px}html:not(.app) .loading #theirs{min-height:165px}}
-@media (max-width:600px){html:not(.app) .loading #ours{min-height:156px}html:not(.app) .loading #theirs{min-height:138px}}
+@media (max-width:600px){html.app .loading #ours,html.app .loading #theirs{min-height:calc(20vw + 55px)}}
 @media (max-width:900px){
  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
  .items{grid-template-columns:repeat(5,minmax(0,1fr))}
  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
  .vs{width:100%;justify-content:center}
 }
-/* Android app only (html.app is set when opened from the app): one-row draft strip, swipeable build, compact cards */
+/* Phones, in the app and in the browser (html.app is set at the top of the page): one-row draft strip, swipeable build, compact cards */
 @media (max-width:600px){
  html.app header{padding:12px 14px;gap:8px}
  html.app h1{font-size:18px}
@@ -511,7 +517,7 @@ async function refresh() {
   const wait = setTimeout(() => {
     const miss = picked().filter((h) => !H.has(h + '|') || (state.rank && !H.has(h + '|' + state.rank)));
     if (n !== refreshing || !miss.length) return;
-    $('status').textContent = `Loading ${miss.join(', ')}…`; $('buildView').classList.add('busy');
+    $('status').textContent = `Loading ${miss.length > 2 ? miss.length + ' heroes' : miss.join(', ')}…`; $('buildView').classList.add('busy');
   }, 200);
   await ensureData();
   clearTimeout(wait);
