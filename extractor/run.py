@@ -327,7 +327,6 @@ def main():
         else:
             write_csv(os.path.join(out_dir, f"{name}.csv"), rows)
 
-    hero_files.write(out_dir, BRACKETS, plan.from_state(state_dir, matches, const, tables["item"]))
     with open(os.path.join(out_dir, "ability_icons.json"), "w", encoding="utf-8") as f:
         json.dump(const.ability_icons, f, separators=(",", ":"), sort_keys=True)
     # Game knowledge from Valve's own files (heroes, abilities, items); a failure keeps the last file
@@ -357,6 +356,8 @@ def main():
     except Exception as err:   # noqa: BLE001 - never lose the rest of the run for this
         print(f"  knowledge skipped: {str(err)[:200]}")
         knowledge_info = {"knowledge_error": str(err)[:200]}
+    # Last, so the hero files carry the counter reasons merged just above
+    hero_files.write(out_dir, BRACKETS, plan.from_state(state_dir, matches, const, tables["item"]))
 
     report = {
         "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),

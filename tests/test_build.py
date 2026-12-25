@@ -399,6 +399,20 @@ class RunTests(unittest.TestCase):
             # pos 1 (91% of games) and pos 2 (5%) pass the 3% cut; pos 3-5 do not
             self.assertEqual({r["pos"] for r in rows}, {"1", "2"})
 
+    def test_hero_files_carry_the_specific_counter_reasons(self):
+        known = [{"enemy_pick": "Anti-Mage (1)", "enemy_hero": "Anti-Mage", "enemy_position": 1, "item": "Black King Bar", "rule_weight": 1.5, "reason": "Mana Void: BKB blocks it"}]
+        with tempfile.TemporaryDirectory() as tmp, \
+             mock.patch.object(run.knowledge, "build", return_value={"heroes": {}, "abilities": {}, "items": {}}), \
+             mock.patch.object(run, "add_liquipedia", return_value={}), \
+             mock.patch.object(run.knowledge, "check", return_value=[]), \
+             mock.patch.object(run.knowledge, "compact", return_value={}), \
+             mock.patch.object(run.counters, "item_counter_rows", return_value=[]), \
+             mock.patch.object(run.counters, "knowledge_rows", return_value=known), \
+             mock.patch.object(run.counters, "merge", return_value=known):
+            self.run_main(tmp)
+            with open(os.path.join(tmp, "hero", "anti_mage.json"), encoding="utf-8") as f:
+                self.assertIn("Mana Void: BKB blocks it", json.load(f)["rule_counters"])
+
     def test_a_few_failures_still_publish(self):
         with tempfile.TemporaryDirectory() as tmp:
             report = self.run_main(tmp, fail_heroes={1})
