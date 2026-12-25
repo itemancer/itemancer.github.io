@@ -816,11 +816,13 @@ function renderPlan() {
     rows.push(row('Mid', '15–30 min', at(15, 30)));
     rows.push(row('Late', '30+ min', at(30, 999)));
   }
-  // Also good: situational items (with their win-rate lift) and late items, none already in the plan
+  // Also good: situational items and late items, none already in the plan
   const shown = new Set([...p.steps.flatMap((s) => [s.item, s.or?.item, s.instead?.item]), ...(p.live ? p.live.own : []), ...p.h.start.map(([k]) => k)].filter(Boolean).map(n));
-  const also = names(b.situational_items).filter(([x]) => !shown.has(x)).map(([x]) => { const l = D.itemLift.get(`${hero}|${pos}|${x}`); return [x, l === undefined ? '' : `<span class="s ${l >= 0 ? 'up' : 'down'}">${signed(l)}</span>`]; });
-  for (const x of lateItems(rowsOf('item'), hero, pos, shown)) if (!also.some(([y]) => y === x.item)) also.push([x.item, `<span class="s">${Math.round(x.avg)} min</span>`]);
-  rows.push(line('Also good', 'if the game calls for it', chips(also)));
+  const seen = new Set(), also = [...names(b.situational_items).map(([x]) => x).filter((x) => !shown.has(x)), ...lateItems(rowsOf('item'), hero, pos, shown).map((x) => x.item)].filter((x) => !seen.has(x) && seen.add(x));
+  const bought = new Map(rowsOf('item').filter((r) => r.hero === hero && r.pos === pos).map((r) => [r.item, r]));
+  const alsoChip = (x) => { const r = bought.get(x), min = r && Math.round(+r.avg_minute);
+    return `<span class="mini" data-item="${esc(x)}" ${tipAttr({ t: x, i: itemImg(x), r: [r && ['Players who buy it', share(+r.pick_rate)], r && ['Usual time', min + ' min'], ['Price', D.plan.cost(D.keyByName[x]).toLocaleString() + ' gold']] })}>${itemImg(x) ? `<img src="${esc(itemImg(x))}" alt="">` : ''}<span>${esc(x)}</span>${r ? `<span class="s">~${min} min</span>` : ''}</span>`; };
+  rows.push(line('Also good', 'if the game calls for it', also.map(alsoChip).join('')));
   $('phases').innerHTML = rows.join('');
 }
 $('buildCard').addEventListener('click', (ev) => {
