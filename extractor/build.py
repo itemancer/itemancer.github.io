@@ -314,14 +314,15 @@ def skill_rows(hero, pos, max_levels, min_levels, const):
     return rows
 
 
-SECOND_TALENT_LEVEL = 27   # from here a hero gets the talents it skipped
+SECOND_TALENT_LEVEL = 26   # from here a hero gets the talents it skipped (level 10's is the first of them)
 
 
 def talent_rows(hero, pos, min_levels, const):
     """Talent picks per tier (10/15/20/25, tiers from dotaconstants).
 
-    Picks at level 27 and later are left out: those are the options the hero skipped, which every hero gets in a
-    very long game. Counting them made the less picked talent look better (Dec 2026: 34% of the level-10 records
+    Picks at level 26 and later are left out: those are the options the hero skipped, which every hero gets in a
+    very long game. (Leaving out 27 and later removed 11-12% of the records of levels 15 to 25 but only 0.5% of
+    level 10's, so STRATZ counts the skipped level-10 talent at 26.) Counting them made the less picked talent look better (Dec 2026: 34% of the level-10 records
     in STRATZ against 24% of winners' real first choices).
 
     STRATZ has no stats yet for talents added in recent patches (ids around

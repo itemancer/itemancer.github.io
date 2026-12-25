@@ -195,14 +195,15 @@ class BuildTests(unittest.TestCase):
                 continue
             self.assertAlmostEqual(sum(t["pick_rate_in_tier"] for t in opts), 1.0, places=3)
 
-    def test_talents_taken_from_level_27_are_not_a_choice(self):
+    def test_talents_taken_from_level_26_are_not_a_choice(self):
         c = build.Constants.__new__(build.Constants)
         c.hero_talent_tier = {(1, 11): 10, (1, 12): 10}
         c.talent_tier, c.talent_heroes, c.hero_talent_list = {11: 10, 12: 10}, {1}, {}
         c.hero_name, c.ability_name = {1: "Hero"}, {11: "Usual", 12: "Skipped"}
         rows = build.talent_rows(1, 1, [{"abilityId": 11, "level": 10, "matchCount": 800, "winCount": 400},
                                         {"abilityId": 12, "level": 10, "matchCount": 200, "winCount": 100},
-                                        {"abilityId": 12, "level": 27, "matchCount": 200, "winCount": 150}], c)
+                                        {"abilityId": 12, "level": 26, "matchCount": 200, "winCount": 150},
+                                        {"abilityId": 12, "level": 27, "matchCount": 50, "winCount": 40}], c)
         by = {r["talent"]: r for r in rows}
         self.assertEqual((by["Skipped"]["games"], by["Skipped"]["win_rate"], by["Skipped"]["pick_rate_in_tier"]), (200, 0.5, 0.2))
 
