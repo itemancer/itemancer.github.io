@@ -159,7 +159,9 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 .hcell img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
 .hcell:hover,.hcell:focus-visible{border-color:var(--gold)}
 .hcell[disabled]{opacity:.35;cursor:not-allowed}
-.use{font:inherit;font-size:12px;white-space:nowrap;color:var(--gold);background:none;border:1px solid currentColor;border-radius:999px;padding:3px 9px;min-height:26px;cursor:pointer}.use:focus-visible{outline:2px solid var(--gold);outline-offset:2px}html.app .use{padding:5px 12px;min-height:32px}
+#tip{position:fixed;z-index:60;width:max-content;max-width:250px;padding:10px 12px;border-radius:10px;background:#0b0f14;border:1px solid #6b5a2f;box-shadow:0 8px 24px #000a;font-size:13px;pointer-events:none}#tip[hidden]{display:none}
+#tip .tt{display:flex;align-items:center;gap:8px;font-size:14px}#tip .tt img{width:34px;height:25px;object-fit:cover;border-radius:4px}#tip .tr{display:flex;justify-content:space-between;gap:18px;margin-top:6px}#tip .tr span{color:var(--muted)}#tip .tr b{font-variant-numeric:tabular-nums;white-space:nowrap}#tip b.up{color:#7fe0b8}#tip b.down{color:#f3a99c}#tip p{margin:6px 0 0;color:var(--gold)}
+.use{font:inherit;font-size:12px;white-space:nowrap;color:var(--gold);background:none;border:1px solid currentColor;border-radius:999px;padding:3px 9px;min-height:26px;cursor:pointer}.use:focus-visible{outline:2px solid var(--gold);outline-offset:2px}html.app .pt .or img{width:60%}html.app .use{padding:5px 12px;min-height:32px}
 #styles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}#styles[hidden]{display:none}#styleBtns{display:flex;flex-wrap:wrap;gap:8px}#styleWhy{margin:8px 0;font-size:13px;color:var(--gold)}#styleWhy:empty{display:none}
 #paceLine{margin:8px 0;padding:8px 12px;border-radius:8px;border:1px solid #2f6b57;background:#14271f;font-size:13px}#paceLine.behind{border-color:#5d4418;background:#2a2113}
 .rank{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
@@ -291,7 +293,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
     </section>
     <section class="card" id="neutralCard" hidden>
       <h2>Neutral items · take the top one offered<span class="pill cpill" id="confNeutral" hidden></span></h2>
-      <p class="muted" style="margin:-6px 0 12px;font-size:12px">Each tier: one artifact (the ability) and one enchantment (the stats). Artifacts: best win rate first. Enchantments: what winners take most first. Win rate change is against the other choices of the same tier for this hero. Tiers without enough games for this position use all positions until they fill in. Hover a line for details.</p>
+      <p class="muted" style="margin:-6px 0 12px;font-size:12px">Each tier: one artifact (the ability) and one enchantment (the stats). Artifacts: best win rate first. Enchantments: what winners take most first. Win rate change is against the other choices of the same tier for this hero. Tiers without enough games for this position use all positions until they fill in. Hover or tap a line for details.</p>
       <div id="neutrals"></div>
     </section>
   </div>
@@ -367,6 +369,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
 
 <script src="shared.js?v=12"></script>
 <script src="plan.js?v=3"></script>
+<script src="tip.js?v=1"></script>
 <script>
 const DATA = 'data/', CONST = 'data/const/';   // published with the site; openData (shared.js) knows the backup address
 const CDN = 'https://cdn.cloudflare.steamstatic.com';
@@ -599,10 +602,10 @@ function renderAll() {
   for (const r of neu) { const t = r.tier || '?'; if (!byTier.has(t)) byTier.set(t, { artifact: [], enchantment: [] }); byTier.get(t)[r.kind === 'enchantment' ? 'enchantment' : 'artifact'].push(r); }
   const tiersSorted = [...byTier].sort(([a], [b]) => String(a).localeCompare(String(b)));
   const lift = (r) => `<span class="${+r.lift_vs_tier >= 0 ? 'up' : 'down'}">${signed(+r.lift_vs_tier)}</span>`;
-  const tipOf = (r) => `${r.item}: wins ${pct(+r.win_rate)}, ${signed(+r.lift_vs_tier)} vs the other choices of this tier, taken ${pct(+r.share_in_tier, 0)}, confidence ${r.confidence}${r.kind === 'enchantment' ? ' (all positions)' : ''}`;
+  const tipOf = (r) => tipAttr({ t: r.item, i: itemImg(r.item), r: [['Win rate', pct(+r.win_rate, 0)], ['Games', (+r.games).toLocaleString()], ['Confidence', r.confidence, r.confidence === 'High' ? 'up' : r.confidence === 'Low' ? 'down' : '']] });
   const nimg = (r) => { const u = itemImg(r.item); return u ? `<img class="nic" src="${esc(u)}" alt="">` : '<span class="nic"></span>'; };
   const max = Math.max(0.01, ...neu.map((r) => Math.abs(+r.lift_vs_tier)));
-  const line = (r, i) => `<tr title="${esc(tipOf(r))}"${i === 0 && (r.kind === 'enchantment' || +r.lift_vs_tier > 0) ? ' class="nbest"' : ''}><td>${nimg(r)}</td><td>${esc(r.item)}</td><td class="nbar"><span style="width:${Math.max(3, Math.round(Math.abs(+r.lift_vs_tier) / max * 100))}%" class="${+r.lift_vs_tier >= 0 ? 'bup' : 'bdn'}"></span></td><td class="num">${lift(r)}</td><td class="num muted">${pct(+r.share_in_tier, 0)}</td></tr>`;
+  const line = (r, i) => `<tr ${tipOf(r)}${i === 0 && (r.kind === 'enchantment' || +r.lift_vs_tier > 0) ? ' class="nbest"' : ''}><td>${nimg(r)}</td><td>${esc(r.item)}</td><td class="nbar"><span style="width:${Math.max(3, Math.round(Math.abs(+r.lift_vs_tier) / max * 100))}%" class="${+r.lift_vs_tier >= 0 ? 'bup' : 'bdn'}"></span></td><td class="num">${lift(r)}</td><td class="num muted">${pct(+r.share_in_tier, 0)}</td></tr>`;
   const block = (name, rows) => `<tr class="nsub"><td colspan="5">${name}${rows.length && rows[0].pos === 'any' ? ' <span class="muted">(all positions)</span>' : ''}</td></tr>` + (rows.length
     ? rows.slice().sort(neutralOrder).slice(0, 5).map(line).join('')
     : '<tr><td colspan="5" class="muted" style="font-size:12px">Not enough games yet</td></tr>');
@@ -685,11 +688,11 @@ function renderCounters() {
   $('likelyWhen').hidden = !!now; $('likelyNow').textContent = now ? `at ${mmss(Math.max(0, now.clock || 0))}` : '';
   const chip = (x) => {
     const img = itemImg(x.name), known = D.itemRules.has(x.name), on = (state.bought || []).includes(x.name), text = `${img ? `<img src="${esc(img)}" alt="">` : ''}${esc(x.name)} ${on ? '✓' : pct(x.p, 0)}`;
-    return known ? `<button class="chip" data-likely="${esc(x.name)}" aria-pressed="${on}" title="${on ? 'You confirmed it. Tap to undo.' : 'Tap when you see it: its counters then count fully.'}">${text}</button>`
-      : `<span class="lk" title="No special item answers this one">${text}</span>`;
+    return known ? `<button class="chip" data-likely="${esc(x.name)}" aria-pressed="${on}" ${tipAttr({ t: x.name, i: img, r: [['Chance they have it', on ? 'confirmed' : pct(x.p, 0)]], n: on ? 'Tap to undo.' : 'Tap it when you see it on them.' })}>${text}</button>`
+      : `<span class="lk" ${tipAttr({ t: x.name, i: img, r: [['Chance they have it', pct(x.p, 0)]], n: 'No special item answers this one.' })}>${text}</span>`;
   };
   $('likelyRows').innerHTML = t < 8 && now ? '<p class="muted">Shows from minute 8.</p>'
-    : by.map((e) => `<div class="lkr"><img class="lkh" src="${esc(heroImg(e.hero))}" alt="${esc(e.hero)}" title="${esc(e.hero)}"><div>${e.items.map(chip).join('') || '<span class="muted">nothing sure yet</span>'}</div></div>`).join('');
+    : by.map((e) => `<div class="lkr"><img class="lkh" src="${esc(heroImg(e.hero))}" alt="${esc(e.hero)}" ${tipAttr({ t: e.hero })}><div>${e.items.map(chip).join('') || '<span class="muted">nothing sure yet</span>'}</div></div>`).join('');
   // Counters: role rules for each enemy + data from matches with these picks
   const top = counterScores(hero, pos, allies, enemies, b, D, state.bought || [], likely.filter((x) => x.p >= LIKELY_COUNTS));
   { const rows = top.flatMap(([, s]) => s.conf || []); setConf('confCounters', top.length ? (rows.length ? weakest(rows) : 'Game rules') : null); }
@@ -767,17 +770,19 @@ function renderPlan() {
     const v = voc.get(k), tk = `${hero}|${pos}|${n(k)}`, tm = (state.rank && D.rankTiming[state.rank]?.get(tk)) || D.timing.get(tk);
     // Finish minute against win rate (STRATZ), only when later finishes win clearly less
     const late = tm && tm.win_after !== '' && +tm.win_by_aim - +tm.win_after >= 0.03 && +tm.games_after >= Math.max(100, 0.05 * +tm.games);
-    const title = [n(k), v && `${share(v.s)} of winners end the game with it. Usually bought at ${Math.round(v.m)} min.`,
-      late && `Done by ${tm.aim_by} min: ${share(+tm.win_by_aim)} of games won. Later: ${share(+tm.win_after)}.`, ...tip].filter(Boolean).join('\n');
-    return `<div class="pt ${cls}" data-item="${esc(n(k))}" title="${esc(title)}">${pic(k)}<div class="nm">${esc(n(k))}</div>${lines.map((l) => `<div class="mn">${esc(l)}</div>`).join('')}${after}</div>`;
+    const rows = [v && ['Winners who end with it', share(v.s)], v && ['Usual time', Math.round(v.m) + ' min'], ...tip,
+      late && [`Done by ${tm.aim_by} min`, `${share(+tm.win_by_aim)} won`, 'up'], late && ['Done later', `${share(+tm.win_after)} won`, 'down']].filter(Boolean);
+    // The draft's effect and the deadline matter most; the usual time is already near the minute on the tile
+    const pick = rows.length > 3 ? rows.filter(([l]) => l !== 'Usual time') : rows;
+    return `<div class="pt ${cls}" data-item="${esc(n(k))}" ${rows.length ? tipAttr({ t: n(k), i: itemImg(n(k)), r: pick }) : ''}>${pic(k)}<div class="nm">${esc(n(k))}</div>${lines.map((l) => `<div class="mn">${esc(l)}</div>`).join('')}${after}</div>`;
   };
   const step = (s) => {
     const next = p.live && s === p.steps[0], why = [];
     let after = '';
-    if (s.instead) { after += `<div class="vs">vs ${esc(s.instead.vs)}</div><div class="mn">instead of ${esc(n(s.instead.item))}</div>`; why.push(`This draft changes it: ${share(s.instead.usual)} usually, ${share(s.instead.here)} here.`); }
+    if (s.instead) { after += `<div class="vs">vs ${esc(s.instead.vs)}</div><div class="mn">instead of ${esc(n(s.instead.item))}</div>`; why.push(['Usual → this draft', `${share(s.instead.usual)} → ${share(s.instead.here)}`, 'up']); }
     if (s.chosen) after += `<div class="mn">your choice</div><button class="use" data-undo="${esc(s.chosen)}" aria-label="Go back to ${esc(n(s.chosen))}">Undo</button>`;
     if (next) after += `<span class="lvb next">Next</span>`;
-    if (s.or) after += `<div class="or" title="${esc(`Winners buy ${n(s.or.item)} next in ${share(s.or.here)} of games like this, ${share(s.or.usual)} usually. Mostly because of ${s.or.vs}.`)}"><span class="ot">OR</span>${pic(s.or.item)}<div class="nm">${esc(n(s.or.item))}</div><div class="vs">vs ${esc(s.or.vs)}</div><button class="use" data-swap="${esc(s.item)}" data-to="${esc(s.or.item)}" aria-label="Use ${esc(n(s.or.item))} instead of ${esc(n(s.item))}">Use</button></div>`;
+    if (s.or) after += `<div class="or" ${tipAttr({ t: n(s.or.item), i: itemImg(n(s.or.item)), r: [['Usually bought next', share(s.or.usual)], ['Against this draft', share(s.or.here), 'up'], ['Because of', s.or.vs]] })}><span class="ot">OR</span>${pic(s.or.item)}<div class="nm">${esc(n(s.or.item))}</div><div class="vs">vs ${esc(s.or.vs)}</div><button class="use" data-swap="${esc(s.item)}" data-to="${esc(s.or.item)}" aria-label="Use ${esc(n(s.or.item))} instead of ${esc(n(s.item))}">Use</button></div>`;
     return tile(s.item, [s.now ? 'now' : about(s.min), `${Math.round(s.need).toLocaleString()} gold`, ...(s.via ? [`first ${n(s.via[0])}, ${s.via[1] <= (p.live?.t ?? -1) ? 'now' : about(s.via[1])}`] : [])],
       { cls: (next ? 'lv-next' : '') + (s.instead ? ' ctr' : ''), tip: why, after });
   };
