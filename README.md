@@ -31,9 +31,10 @@ Not affiliated with or endorsed by Valve.
 3. **Publish**: tables go to the `data` branch as one force-pushed commit, so history never
    grows. `out/` holds the published files, `state/` what is kept between runs
    (stored matches, rank-group tables).
-4. **Dashboard** (`docs/index.html`, GitHub Pages): one static page that reads the CSVs
-   straight from the `data` branch and works out the draft win chance, counters and
-   "OR" item swaps in the browser. No server, no database.
+4. **Dashboard** (`docs/index.html`, GitHub Pages): one static page. The files it needs are copied
+   from the `data` branch into the site at every publish (`tools/site_data.sh`), and the site is
+   published again after each data update. The `data` branch address is only a backup. The page works
+   out the draft win chance, counters and "OR" item swaps in the browser. No server, no database.
 
 ## Published tables (`data` branch, `out/` folder)
 

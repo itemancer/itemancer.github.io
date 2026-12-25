@@ -139,7 +139,7 @@
     const s = lv.last && lv.last.state;
     if (!s) { $('lvGame').innerHTML = ''; renderBuildLive(); return; }
     const hero = liveHeroName(s);
-    if (hero && hero !== lv.loadedHero) { await loadHeroData([hero]); lv.loadedHero = hero; }
+    if (hero && hero !== lv.loadedHero) { await loadHeroData([hero]); if (H.has(hero + '|')) lv.loadedHero = hero; }
     const a = liveAdvice(s, liveTables(hero), livePos(hero));
     const stale = isStale(lv.last);
     if (hero && !stale) speakTips(s, a); else keepAwake(false);

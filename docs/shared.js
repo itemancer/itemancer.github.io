@@ -98,4 +98,22 @@ function neutralFor(table, hero, pos) {
 const neutralScore = (r) => (r.kind === 'enchantment' ? (+r.games || 0) * (+r.win_rate || 0) : +r.lift_vs_tier);
 const neutralOrder = (x, y) => neutralScore(y) - neutralScore(x);
 
-if (typeof module !== 'undefined') module.exports = { esc, pct, signed, parseCSV, pick, counterScores, index, bothKeys, firstBy, mmss, isBoots, lateItems, neutralFor, neutralOrder, draftBuys, withDraftBuys };
+// --- Loading data files ---
+// Every file is published with the site (tools/site_data.sh). If the site cannot give one, the
+// original address is tried. Returns the response, or null when the file does not exist; throws when
+// it could not be loaded, so "no data for this hero" and "the download failed" are never mixed up.
+const DATA_BACKUP = [['data/const/', 'https://raw.githubusercontent.com/odota/dotaconstants/master/build/'],
+  ['data/', 'https://raw.githubusercontent.com/itemancer/itemancer.github.io/data/out/']];
+async function openData(path, get = fetch) {
+  const [own, backup] = DATA_BACKUP.find(([p]) => path.startsWith(p));
+  let last = 0;
+  for (const url of [path, backup + path.slice(own.length)]) {
+    const r = await get(url).catch(() => null);
+    if (r && r.ok) return r;
+    last = r ? r.status : 0;
+  }
+  if (last === 404) return null;
+  throw new Error(last ? 'error ' + last : 'no connection');
+}
+
+if (typeof module !== 'undefined') module.exports = { openData, esc, pct, signed, parseCSV, pick, counterScores, index, bothKeys, firstBy, mmss, isBoots, lateItems, neutralFor, neutralOrder, draftBuys, withDraftBuys };

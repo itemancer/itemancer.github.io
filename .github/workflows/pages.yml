@@ -6,6 +6,9 @@ name: Test and publish site
 on:
   push:
     branches: [main]
+  workflow_run:               # new build data: publish the site again with it (tools/site_data.sh)
+    workflows: ["Update Dota 2 build data"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +20,7 @@ concurrency:
 
 jobs:
   test:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -51,6 +55,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+      - name: Copy the build data into the site
+        run: tools/site_data.sh
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -58,3 +64,10 @@ jobs:
           include-hidden-files: true   # docs/.well-known/assetlinks.json (Android app link)
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: Check the published data
+        run: |
+          for f in last_run.json hero_pos.csv hero/lion.json hero/lion_divine_immortal.json const/heroes.json const/items.json; do
+            curl -sfL --retry 5 --retry-all-errors --retry-delay 5 "${{ steps.deployment.outputs.page_url }}data/$f" -o /tmp/f \
+              || { echo "::error::data/$f is not on the site"; exit 1; }
+            echo "data/$f: $(wc -c < /tmp/f) bytes"
+          done

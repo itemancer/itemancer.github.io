@@ -124,11 +124,7 @@
 
   // Load this site's per-hero files for all 10 heroes (all ranks).
   async function loadHeroes(names) {
-    await Promise.all(names.filter((n) => !H.has(n + '|')).map(async (n) => {
-      const j = await json(DATA + 'hero/' + slugOf(n) + '.json') || {};
-      const t = {}; for (const [k, v] of Object.entries(j)) t[k] = parseCSV(v);
-      H.set(n + '|', t);
-    }));
+    await Promise.all(names.filter((n) => !H.has(n + '|')).map((n) => loadHeroFile(n)));
     rebuild();
   }
 
@@ -136,6 +132,7 @@
   async function abilities() {
     if (rv.abil) return rv.abil;
     const [ids, ab] = await Promise.all([json(CONST + 'ability_ids.json'), json(CONST + 'abilities.json')]);
+    if (!ids || !ab) return null;   // not downloaded: leave skills and talents out, try again next time
     rv.abil = abilityNames(ids, ab);
     return rv.abil;
   }
@@ -145,6 +142,7 @@
     $('rvResult').innerHTML = '<p class="muted">Comparing with this week\u2019s data…</p>';
     await loadHeroes(m.players.map(heroOf));
     const me = m.players.find((p) => p.player_slot === rv.me);
+    if (!H.has(heroOf(me) + '|')) { $('rvResult').innerHTML = `<p class="muted">Could not download this week\u2019s data for ${esc(heroOf(me))}. Check your connection, then choose the player again.</p>`; return; }
     const abil = me.ability_upgrades_arr ? await abilities() : null;
     const T = { ...D, ...reviewTables(rowsOf) };
     $('rvResult').innerHTML = analyseMatch(m, rv.me, rv.pos, T, abil).cards.join('');

@@ -5,3 +5,4 @@ helper/helper
 helper/*.exe
 
 *.syso
+docs/data/

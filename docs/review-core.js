@@ -201,7 +201,7 @@ function analyseMatch(m, mySlot, P, T, abil) {
   }
 
   // 4. Skills and talents (parsed matches only)
-  if (b && me.ability_upgrades_arr) {
+  if (b && me.ability_upgrades_arr && abil) {
     const ab = abil || {}; const pts = [];
     const ups = me.ability_upgrades_arr.map((id) => ab[id] || { name: 'Ability ' + id, talent: false });
     const order = ups.filter((u) => !u.talent).slice(0, 10).map((u) => u.name);

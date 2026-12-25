@@ -347,16 +347,16 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
   <div class="hgrid" id="pickGrid"></div>
 </dialog>
 
-<script src="shared.js?v=8"></script>
+<script src="shared.js?v=9"></script>
 <script>
-const DATA = 'https://raw.githubusercontent.com/itemancer/itemancer.github.io/data/out/';
-const CONST = 'https://raw.githubusercontent.com/odota/dotaconstants/master/build/';
+const DATA = 'data/', CONST = 'data/const/';   // published with the site; openData (shared.js) knows the backup address
 const CDN = 'https://cdn.cloudflare.steamstatic.com';
 const $ = (id) => document.getElementById(id);
 
 // Small CSV parser that handles quoted fields.
-const csv = (name) => fetch(DATA + name + '.csv').then((r) => r.ok ? r.text() : '').then(parseCSV);
-const json = (url) => fetch(url).then((r) => r.ok ? r.json() : null).catch(() => null);
+const csv = (name) => openData(DATA + name + '.csv').then((r) => r ? r.text() : '').then(parseCSV);
+const json = (path) => openData(path).then((r) => r ? r.json() : null).catch(() => null);   // null = missing or failed
+const must = (path) => openData(path).then((r) => { if (!r) throw new Error('file missing'); return r.json(); });
 
 const D = {}; // loaded tables
 const state = { rank: '', you: { hero: 'Anti-Mage', pos: '1' }, allies: Array.from({ length: 4 }, () => ({ hero: '', pos: '' })), enemies: Array.from({ length: 5 }, () => ({ hero: '', pos: '' })) };
@@ -465,14 +465,18 @@ D.rankBuild = {}; D.rankTiming = {}; D.rank = {};
 const H = new Map();   // "hero|rank" -> { table: rows }
 const slugOf = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
 const picked = () => [...new Set([state.you, ...state.allies, ...state.enemies].map((s) => s.hero).filter(Boolean))];
+const failed = new Set();   // "hero|rank" whose file could not be downloaded; tried again on the next refresh
+async function loadHeroFile(n, r = '') {
+  try {
+    const f = await openData(DATA + 'hero/' + slugOf(n) + (r ? '_' + r : '') + '.json');
+    const t = {}; for (const [k, v] of Object.entries(f ? await f.json() : {})) t[k] = parseCSV(v);
+    H.set(n + '|' + r, t); failed.delete(n + '|' + r);
+  } catch (e) { failed.add(n + '|' + r); }
+}
 async function ensureData() {
   const want = picked().flatMap((n) => [[n, ''], ...(state.rank ? [[n, state.rank]] : [])]).filter(([n, r]) => !H.has(n + '|' + r));
   if (!want.length) return;
-  await Promise.all(want.map(async ([n, r]) => {
-    const j = await json(DATA + 'hero/' + slugOf(n) + (r ? '_' + r : '') + '.json') || {};
-    const t = {}; for (const [k, v] of Object.entries(j)) t[k] = parseCSV(v);
-    H.set(n + '|' + r, t);
-  }));
+  await Promise.all(want.map(([n, r]) => loadHeroFile(n, r)));
   rebuild();
 }
 function rowsOf(table, rank = '') { const out = []; for (const [k, t] of H) if (k.slice(k.indexOf('|') + 1) === rank && t[table]) out.push(...t[table]); return out; }
@@ -538,6 +542,8 @@ function renderAll() {
   const rankName = $('rank').selectedOptions[0]?.text || '';
   const allies = state.allies.filter((s) => s.hero), enemies = state.enemies.filter((s) => s.hero);
   $('status').textContent = state.rank && all && !rb ? `No ${rankName} data for ${hero} pos ${pos} yet. Showing all ranks.` : b ? '' : (hero ? `No build data for ${hero} at pos ${pos || '?'} this week. Try another position.` : 'Pick your hero to start.');
+  const lost = picked().filter((n) => failed.has(n + '|') || (state.rank && failed.has(n + '|' + state.rank)));
+  if (lost.length) $('status').innerHTML = `Could not download the data for ${esc(lost.join(', '))}. ${b ? 'Some tips are missing.' : 'This is a connection problem, not a missing build.'} <button class="chip" id="retryData">Try again</button>`;
 
   setConf('confBuild', b && b.build_confidence);
   $('kWrLabel').textContent = b ? `Win rate (pos ${pos})` : 'Win rate';
@@ -729,9 +735,10 @@ function renderAll() {
 async function load() {
   readHash();
   const [heroPos, run, heroes, items, abilityIcons, itemCounters] = await Promise.all([
-    csv('hero_pos'), json(DATA + 'last_run.json'), json(CONST + 'heroes.json'), json(CONST + 'items.json'), json(DATA + 'ability_icons.json'),
+    csv('hero_pos'), json(DATA + 'last_run.json'), must(CONST + 'heroes.json'), must(CONST + 'items.json'), json(DATA + 'ability_icons.json'),
     csv('item_counters').catch(() => [])
   ]);
+  if (!heroPos.length) throw new Error('hero list is empty');
   D.itemRules = index(itemCounters, (r) => r.enemy_item);
   $('boughtAdd').insertAdjacentHTML('beforeend', [...D.itemRules.keys()].sort().map((n) => `<option>${esc(n)}</option>`).join(''));
   D.abilityIcons = abilityIcons || {};
@@ -760,14 +767,19 @@ document.addEventListener('click', (ev) => {
   const c = ev.target.closest('[data-bought]');
   if (c) { state.bought = state.bought.filter((n) => n !== c.dataset.bought); renderBought(); refresh(); }
 });
+document.addEventListener('click', (ev) => {
+  if (ev.target.id !== 'retryData') return;
+  if (!D.heroNames) return location.reload();   // the first load failed: start over
+  $('status').textContent = 'Trying again…'; refresh();
+});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-load().catch((e) => { document.body.classList.remove('loading'); $('status').textContent = 'Could not load the data. Refresh to try again. (' + e.message + ')'; });
+load().catch((e) => { document.body.classList.remove('loading'); $('status').innerHTML = `Could not load the build data (${esc(e.message)}). Check your connection. <button class="chip" id="retryData">Try again</button>`; });
 </script>
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=8"></script>
-<script src="review-core.js?v=7"></script>
-<script src="review.js?v=12"></script>
+<script src="review-core.js?v=8"></script>
+<script src="review.js?v=13"></script>
 <script src="live-core.js?v=19"></script>
-<script src="live.js?v=21"></script>
+<script src="live.js?v=22"></script>
 </body>
 </html>
