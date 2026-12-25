@@ -20,6 +20,7 @@ import draft  # noqa: E402
 import enchant  # noqa: E402
 import hero_files  # noqa: E402
 import match_details  # noqa: E402
+import purchases  # noqa: E402
 import run  # noqa: E402
 import sources  # noqa: E402
 import timings  # noqa: E402
@@ -57,6 +58,12 @@ def main():
     details_added, details_failed = match_details.collect(
         matches, details, sources.stratz, time.sleep, wait, int(env("DETAIL_REQUESTS", match_details.REQUESTS_PER_RUN)))
     match_details.save(details, state_dir)
+    # Buy minutes and net worth per player, for a later win model (backfill, newest first)
+    buys = purchases.load(state_dir)
+    changed = purchases.prune(buys, matches)
+    buys_added, buys_failed, new_days = purchases.collect(
+        matches, buys, const.item_cost, sources.stratz, time.sleep, wait, int(env("PURCHASE_REQUESTS", purchases.REQUESTS_PER_RUN)))
+    purchases.save(buys, state_dir, changed | new_days)
     os.makedirs(out_dir, exist_ok=True)
     vs_enemy, with_ally = draft.draft_rows(matches, const)
     run.write_csv(os.path.join(out_dir, "item_vs_enemy.csv"), vs_enemy)
@@ -116,6 +123,8 @@ def main():
                    "enchant_modes_known": sum("tb" in m for m in enchants.values()),
                    "enchant_filled": enchant_filled, "enchant_fill_failed": enchant_failed,
                    "guide_matches_stored": len(matches), "guide_matches_new": max(len(matches) - before, 0),
+                   "purchases_stored": purchases.count(buys), "purchases_missing": len(purchases.missing(matches, buys)),
+                   "purchases_added": buys_added, "purchases_failed": buys_failed,
                    "guide_heroes_failed": failed, "match_details_stored": len(details),
                    "match_details_missing": len(match_details.missing(matches, details)),
                    "match_details_added": details_added, "match_details_failed": details_failed, "matches_collected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
