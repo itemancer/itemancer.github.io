@@ -306,22 +306,57 @@
   const msg = (t) => { document.getElementById('photoMsg').textContent = t; };
   const readBtn = document.getElementById('photoRead'), useBtn = document.getElementById('photoUse');
 
-  async function run(blob) {
+  async function run(blob, fromScreen = false) {
     msg('Reading the picture…');
     document.getElementById('photoTeams').innerHTML = '';
-    readBtn.hidden = true; useBtn.hidden = false;
+    readBtn.hidden = true; useBtn.hidden = false; document.getElementById('photoMark').hidden = true;
     if (!dlg.open) dlg.showModal();
     const url = URL.createObjectURL(blob);
     try {
       const img = await loadImg(url);
       current = await detect(img);
       // A photo of a monitor (or an odd screen size) doesn't line up: ask where the bar is.
-      if (!current || current.total / 10 < 0.6) { markBar(img); return; }
+      if (!current || current.total / 10 < 0.6) {
+        if (!fromScreen) { markBar(img); return; }
+        useBtn.hidden = true;
+        msg('The 10 heroes are not in what you shared. Click “Read my screen” again during the strategy screen or a game, and pick the Dota 2 window.');
+        return;
+      }
       show(img, current);
       markMe(img, current);
     } catch (e) {
       msg('Could not read this picture. Try a PNG or JPG.');
     } finally { URL.revokeObjectURL(url); }
+  }
+
+  // "Read my screen": the browser asks which window to share, one picture is taken from it and
+  // sharing stops at once. Nothing is recorded or sent.
+  const isBlack = (v) => { sctx.drawImage(v, 0, 0, FW, FH); return sctx.getImageData(0, 0, FW, FH).data.every((x, i) => i % 4 === 3 || x < 12); };
+  const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  async function readScreen() {
+    let stream;
+    const opts = { video: { displaySurface: 'window', frameRate: 5 }, audio: false, selfBrowserSurface: 'exclude' };
+    if (window.CaptureController?.prototype.setFocusBehavior) {   // stay on this page after picking the window
+      opts.controller = new CaptureController();
+      try { opts.controller.setFocusBehavior('no-focus-change'); } catch { /* older browser: it switches to Dota, still works */ }
+    }
+    try { stream = await navigator.mediaDevices.getDisplayMedia(opts); } catch { return; }   // the user closed the browser's window list
+    try {
+      const v = Object.assign(document.createElement('video'), { srcObject: stream, muted: true });
+      await v.play();
+      // The first pictures can be black: wait up to 2 seconds for a real one
+      for (let i = 0; i < 20 && (!v.videoWidth || isBlack(v)); i++) await pause(100);
+      if (!v.videoWidth || isBlack(v)) {
+        document.getElementById('photoTeams').innerHTML = ''; readBtn.hidden = useBtn.hidden = true; document.getElementById('photoMark').hidden = true;
+        msg('Dota sent a black picture. In Dota: Settings → Video → Display mode → Borderless window, then try again. Or take a screenshot and paste it with Ctrl+V.');
+        if (!dlg.open) dlg.showModal();
+        return;
+      }
+      const c = Object.assign(document.createElement('canvas'), { width: v.videoWidth, height: v.videoHeight });
+      c.getContext('2d').drawImage(v, 0, 0);
+      stream.getTracks().forEach((t) => t.stop());
+      await run(await new Promise((ok) => c.toBlob(ok)), true);
+    } finally { stream.getTracks().forEach((t) => t.stop()); }
   }
 
   // Let the user drag a box around the 10 hero pictures, then read inside it.
@@ -416,6 +451,9 @@
 
   const cam = document.getElementById('photoCam'), camBtn = document.getElementById('photoCamBtn');
   camBtn.hidden = !matchMedia('(pointer: coarse)').matches;   // phones and tablets
+  const scrBtn = document.getElementById('photoScreenBtn');
+  scrBtn.hidden = !navigator.mediaDevices?.getDisplayMedia || matchMedia('(pointer: coarse)').matches;   // computers only
+  scrBtn.addEventListener('click', readScreen);
   document.getElementById('photoBtn').addEventListener('click', () => file.click());
   camBtn.addEventListener('click', () => cam.click());
   for (const input of [file, cam]) input.addEventListener('change', () => { if (input.files[0]) run(input.files[0]); input.value = ''; });

@@ -214,13 +214,14 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
 
 <main>
   <div id="buildView" class="view">
-  <div class="photobar"><button class="chip" id="photoBtn">🖼️ Fill from screenshot</button><button class="chip" id="photoCamBtn" hidden>📷 Take photo</button><span class="muted">or paste one (Ctrl+V). Any size works: full screen, a window or just the hero bar. It stays on your device.</span><input type="file" id="photoFile" accept="image/*" hidden><input type="file" id="photoCam" accept="image/*" capture="environment" hidden></div>
+  <div class="photobar"><button class="chip" id="photoScreenBtn" title="Pick the Dota 2 window: one picture is read on this device, then sharing stops" hidden>🖥️ Read my screen</button><button class="chip" id="photoBtn">🖼️ Fill from screenshot</button><button class="chip" id="photoCamBtn" hidden>📷 Take photo</button><span class="muted">or paste one (Ctrl+V). Any size works: full screen, a window or just the hero bar. It stays on your device.</span><input type="file" id="photoFile" accept="image/*" hidden><input type="file" id="photoCam" accept="image/*" capture="environment" hidden></div>
   <details class="ptips"><summary>Tips for a good photo</summary><ul>
+    <li>Fastest on the PC: "Read my screen", then pick the Dota 2 window. Dota must be in Borderless window mode.</li>
     <li>On the PC a screenshot works best: Steam's F12, or Win+Shift+S. Paste it here with Ctrl+V. It can be the full screen, a window, or just the top bar, as long as all 10 heroes and the colored lines above them are in it.</li>
     <li>With a phone: hold it straight in front of the screen, not at an angle, and keep the whole top bar (all 10 heroes) in the picture.</li>
     <li>Turn off desk lamps or lights that reflect on the screen, and wait for the camera to focus.</li>
     <li>Best moments: the strategy screen before the horn, or early in the game when no one is dead (dead heroes turn grey and are harder to read).</li>
-    <li>If heroes come out wrong, use "Read this bar" and drag a box around just the top bar.</li>
+    <li>If heroes come out wrong, use "Read this bar" and drag a box around just the top bar. More help in the <a href="faq.html#draft">FAQ</a>.</li>
   </ul></details>
   <section class="draft" aria-label="Draft">
     <div class="team ours"><div class="label">Your team</div><div class="slots" id="ours"></div></div>
@@ -304,7 +305,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
         <li>Keep the file to yourself: it holds the key for your code. Getting a new file makes a new code.</li>
       </ol>
       </details>
-      <p class="muted" style="margin:10px 0 0;font-size:13px">Nothing showing up? See the <a href="faq.html">FAQ</a>.</p>
+      <p class="muted" style="margin:10px 0 0;font-size:13px">Nothing showing up? See the <a href="faq.html#live">FAQ</a>.</p>
       <p style="margin:18px 0 8px;font-size:15px"><b>2. Connect your phone</b> <span class="muted" style="font-size:13px">or any other browser: open this site and type the code from the helper (or from the config file)</span></p>
       <form id="lvForm" class="rvform"><input id="lvCode" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="Pairing code, e.g. ABCD2345" aria-label="Pairing code"><button class="chip" aria-pressed="true">Connect</button></form>
       <div id="lvQrBox" hidden style="margin:12px 0 0"><p class="muted" style="margin:0 0 6px;font-size:13px">Or scan this with your phone camera to open it already connected:</p><div id="lvQr" style="background:#fff;padding:8px;display:inline-block;border-radius:6px"></div></div>
@@ -761,7 +762,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 load().catch((e) => { document.body.classList.remove('loading'); $('status').textContent = 'Could not load the data. Refresh to try again. (' + e.message + ')'; });
 </script>
 <script src="photo-bar.js?v=2"></script>
-<script src="photo.js?v=7"></script>
+<script src="photo.js?v=8"></script>
 <script src="review-core.js?v=7"></script>
 <script src="review.js?v=12"></script>
 <script src="live-core.js?v=18"></script>

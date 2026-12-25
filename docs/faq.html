@@ -5,9 +5,81 @@
 <body>
 <p><a href="./">← Back to Itemancer</a></p>
 <h1>FAQ</h1>
+<p><a href="#draft">Draft</a> · <a href="#builds">Builds</a> · <a href="#review">Match review</a> · <a href="#live">Live game</a> · <a href="#other">Other</a></p>
 
-<h2>Live game setup</h2>
-<details open><summary>My game does not show up on the Live tab</summary>
+<h2 id="draft">Filling in the draft</h2>
+<details><summary>What is the fastest way to fill in all 10 heroes?</summary>
+<p>On a computer:</p>
+<ol>
+<li>Click <b>Read my screen</b> during the strategy screen or a game, and pick the Dota 2 window.</li>
+<li>Check the heroes, choose <b>Me</b> on yours, fix a position if it is wrong, then click <b>Use this draft</b>.</li>
+</ol>
+<p>You can also paste a screenshot with Ctrl+V or use <b>Fill from screenshot</b>. On a phone, use <b>Take photo</b> and photograph the monitor.</p>
+</details>
+<details id="screen"><summary>“Read my screen” shows a black picture, or Dota is not in the list</summary>
+<ul>
+<li><b>Black picture:</b> in Dota, go to Settings → Video and set the display mode to <b>Borderless window</b>. Exclusive full screen can hide the game from the browser.</li>
+<li><b>Dota is not in the list:</b> it is probably minimized. Switch to Dota once, come back to the browser and try again.</li>
+<li><b>No button:</b> phones and some browsers cannot share a window. Use a screenshot or a photo.</li>
+</ul>
+</details>
+<details><summary>Which screenshots work?</summary>
+<p>Full screen, a window, two monitors or just the hero bar. All 10 heroes and the colored lines above them must be in the picture. If you crop to just the bar, choose <b>Me</b> yourself, because your hero's name is not in the picture.</p>
+</details>
+<details><summary>Some heroes come out wrong</summary>
+<ul>
+<li>An orange outline with "check" means the reader is not sure. Click the hero to change it.</li>
+<li>Custom portraits (arcanas, personas) and dead heroes, which turn grey, are the hardest to read. The strategy screen works best.</li>
+<li>A portrait you correct is remembered in your browser for next time.</li>
+<li>With a phone photo, hold the phone straight in front of the screen and avoid reflections.</li>
+</ul>
+</details>
+<details><summary>Is my screen or picture uploaded?</summary>
+<p>No. The picture is read inside your browser and never sent anywhere. "Read my screen" takes one picture, then stops sharing.</p>
+</details>
+<details><summary>Can I send my draft to a friend?</summary>
+<p>Yes. The draft is saved in the page address, so copy the address and send it.</p>
+</details>
+
+<h2 id="builds">Builds and data</h2>
+<details><summary>What do the labels on the items mean?</summary>
+<ul>
+<li><b>buy ~12 min</b>: when players usually buy it.</li>
+<li><b>done by 18 min</b>: finish it by then. Games where it came later were won less often.</li>
+<li><b>Gold frame with "vs"</b>: winners buy it much more often against those enemies.</li>
+<li><b>Gold "OR"</b>: it counters this draft and wins more than the item it would replace.</li>
+<li><b>Faded</b>: usually sold later to free a slot.</li>
+</ul>
+</details>
+<details><summary>Why does the build change so little between drafts?</summary>
+<p>Most of a hero's items stay the same whoever the enemies are, because that is what winners do. The draft changes the parts where the matches show a real difference: gold-frame items (up to 3), "OR" choices and the counters list. An item gets a gold frame when at least 25% of winners buy it against these enemies, and that is at least 10 points more than usual.</p>
+</details>
+<details><summary>Will I win if I follow the build?</summary>
+<p>No build can promise that. A win depends mostly on how you and your team play. Itemancer shows what winning players buy, skill and pick, when they do it, and what answers the enemy heroes.</p>
+</details>
+<details><summary>What does the rank menu do?</summary>
+<p>It shows builds from games at that rank. There are fewer games per rank, so if your hero has too few, the page says so and shows all ranks.</p>
+</details>
+<details><summary>What does Confidence mean?</summary>
+<p>How sure the win rates are. High: within about 2 points. Medium: within about 4. Low: further off, because there are few games for that hero and position. A card shows the lowest level among its main items.</p>
+</details>
+<details><summary>Where do the builds come from?</summary>
+<p>Public match statistics from <a href="https://stratz.com" target="_blank" rel="noopener">STRATZ</a> for the current patch, refreshed every 6 hours. Recent full matches are added every 2 hours. Game rules come from Valve's own game files, and some mechanics notes from <a href="https://liquipedia.net/dota2/" target="_blank" rel="noopener">Liquipedia</a> (CC-BY-SA).</p>
+</details>
+<details><summary>What do the counter items and their reasons mean?</summary>
+<p>Each enemy's abilities point to items that answer them, for example "Hex: Linken's blocks it". Items you mark under "Enemy bought" add their own answers, for example Butterfly → Monkey King Bar. Where there are enough matches, the extra win rate seen with the item against those heroes is added.</p>
+</details>
+
+<h2 id="review">Match review</h2>
+<details><summary>Why does a match review not load?</summary>
+<p>Match data comes from OpenDota, so the match must be public and OpenDota must have it. Very recent matches can take a few minutes to appear.</p>
+</details>
+<details><summary>Why are timings, skills or talents missing from a review?</summary>
+<p>OpenDota has to read the replay first. Itemancer asks for that by itself; press <b>Review</b> again after 5–10 minutes.</p>
+</details>
+
+<h2 id="live">Live game</h2>
+<details><summary>My game does not show up on the Live tab</summary>
 <p><b>With the PC helper (Windows):</b></p>
 <ol>
 <li>Make sure the helper is running, then open its <a href="http://127.0.0.1:3713/">status page</a> on that PC. It should say it found Dota.</li>
@@ -41,23 +113,16 @@
 <details><summary>Should I keep my config file private?</summary>
 <p>Yes. It holds the key for your pairing code. If you shared it, get a new file: that makes a new code and the old one stops getting your games.</p>
 </details>
-
-<h2>Builds and data</h2>
-<details><summary>Where do the builds come from?</summary>
-<p>Public match statistics from <a href="https://stratz.com" target="_blank" rel="noopener">STRATZ</a> for the current patch, refreshed every 6 hours. Recent full matches are added every 2 hours. Game rules come from Valve's own game files, and some mechanics notes from <a href="https://liquipedia.net/dota2/" target="_blank" rel="noopener">Liquipedia</a> (CC-BY-SA).</p>
-</details>
-<details><summary>What do the counter items and their reasons mean?</summary>
-<p>Each enemy's abilities point to items that answer them, for example "Hex: Linken's blocks it". Items you mark under "Enemy bought" add their own answers, for example Butterfly → Monkey King Bar. Where there are enough matches, the extra win rate seen with the item against those heroes is added.</p>
-</details>
-<details><summary>Why does a match review not load?</summary>
-<p>Match data comes from OpenDota, so the match must be public and OpenDota must have it. Very recent matches can take a few minutes to appear.</p>
+<details><summary>I do not hear the spoken tips</summary>
+<p>Turn on <b>Spoken tips</b> on the Draft builds page while a game is running, and check the volume of that phone or computer. The page must stay open and in front: phones stop it in the background.</p>
 </details>
 
-<h2>Other</h2>
+<h2 id="other">Other</h2>
 <details><summary>Does it cost anything? Is there an account?</summary>
 <p>It is free, with no account, no ads and no analytics. See <a href="privacy.html">Privacy</a> for what is stored.</p>
 </details>
 <details><summary>I found a bug or have an idea</summary>
 <p>Open an issue at <a href="https://github.com/itemancer/itemancer.github.io/issues">github.com/itemancer/itemancer.github.io/issues</a>. Not affiliated with Valve.</p>
 </details>
+<script>const open1=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}};addEventListener("hashchange",open1);open1();</script>
 </body></html>
