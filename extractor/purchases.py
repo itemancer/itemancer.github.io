@@ -2,7 +2,7 @@
 
 Winners finish expensive items because they are ahead, so item win rates mix up the item and the
 lead. Comparing players with the same gold at the moment of buying separates the two. For that, each
-stored guide match (draft.py) gets its purchases and net worth from STRATZ, FILL_BATCH single-match
+stored guide match (draft.py) gets its purchases and net worth from STRATZ, BATCH single-match
 lookups per request, newest first, up to REQUESTS_PER_RUN requests a run.
 
 Stored in state/purchases/<day the match started, UTC>.json.gz. One file per day keeps each far below
@@ -17,8 +17,10 @@ import json
 import os
 import time
 
-BATCH = 10
-REQUESTS_PER_RUN = 150     # 1,500 matches a run, about 10 min
+BATCH = 5                  # bigger requests make STRATZ fail now and then ("Error trying to resolve field")
+REQUESTS_PER_RUN = 300     # 1,500 matches a run
+MAX_SECONDS = 15 * 60      # stop here: the job itself has 45 min for everything
+MAX_FAILURES = 3           # in a row
 TRIES = 2
 MIN_COST = 1000
 STEP = 5                   # minutes between stored net worth values
@@ -90,27 +92,40 @@ def prune(days, matches):
     return changed
 
 
-def collect(matches, days, item_cost, stratz, sleep, wait, requests=REQUESTS_PER_RUN):
-    """Ask for up to requests x BATCH matches. Returns (added, failed requests, changed days)."""
-    todo, added, failed, changed = missing(matches, days), 0, 0, set()
+def collect(matches, days, item_cost, stratz, sleep, wait, requests=REQUESTS_PER_RUN, clock=time.monotonic):
+    """Ask for up to requests x BATCH matches. Returns (added, failed requests, changed days).
+
+    One failed request is normal (STRATZ cannot resolve a match): its matches count one try once a later
+    request works, so they do not block the queue. MAX_FAILURES in a row = rate limit or outage: stop."""
+    todo, added, failed, changed, row, stop = missing(matches, days), 0, 0, set(), [], clock() + MAX_SECONDS
+
+    def tried(k, players=None):
+        d = day(matches[k])
+        store = days.setdefault(d, {})
+        store[str(k)] = players or store.get(str(k), 0) + 1
+        changed.add(d)
+
     for start in range(0, min(len(todo), requests * BATCH), BATCH):
+        if clock() > stop:
+            break
         ids = todo[start:start + BATCH]
-        sleep(wait * 2)
+        sleep(wait)
         try:
             got = {str(m["id"]): parse(m, item_cost) for m in stratz(query(ids)).values() if m and m.get("id")}
         except RuntimeError as err:
             failed += 1
+            row.append(ids)
             print(f"  purchases failed: {str(err)[:200]}")
-            if failed >= 3:      # rate limit or a STRATZ outage: try again next run
+            if len(row) >= MAX_FAILURES:
                 break
             continue
+        for k in [k for batch in row for k in batch]:
+            tried(k)
+        row = []
         for k in ids:
-            d = day(matches[k])
-            store = days.setdefault(d, {})
             players = got.get(str(k))
-            store[str(k)] = players or store.get(str(k), 0) + 1
+            tried(k, players)
             added += bool(players)
-            changed.add(d)
     return added, failed, changed
 
 

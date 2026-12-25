@@ -43,6 +43,24 @@ class PurchasesTests(unittest.TestCase):
         matches = {i: {"t": i} for i in range(100)}
         self.assertEqual(P.collect(matches, {}, COST, down, lambda s: None, 0), (0, 3, set()))
 
+    def test_one_failure_moves_on_and_does_not_block_the_queue(self):
+        matches, days, n = {i: {"t": i} for i in range(1, 21)}, {}, []
+
+        def flaky(q):
+            n.append(q)
+            if len(n) == 1:
+                raise RuntimeError("Error trying to resolve field 'stats'")
+            return {"m0": answer(int(q.split("match(id: ")[1].split(")")[0]))}
+        added, failed, _ = P.collect(matches, days, COST, flaky, lambda s: None, 0)
+        self.assertEqual((added, failed, len(n)), (3, 1, 4))
+        self.assertEqual([days["1970-01-01"][str(i)] for i in (20, 16)], [1, 1])               # the failed batch: one try used
+
+    def test_collect_stops_at_the_time_limit(self):
+        now = iter([0, 1, P.MAX_SECONDS + 1])
+        asked = []
+        P.collect({i: {"t": i} for i in range(50)}, {}, COST, lambda q: asked.append(q) or {}, lambda s: None, 0, clock=lambda: next(now))
+        self.assertEqual(len(asked), 1)
+
     def test_save_load_prune(self):
         days = {"2026-12-24": {"1": [[7, [], [6]]], "2": 1}, "2026-12-25": {"3": 1}}
         with tempfile.TemporaryDirectory() as d:
