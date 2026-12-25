@@ -118,6 +118,20 @@ test('counters: short reason that covers most enemies, details per enemy', () =>
   // every reason in the data has a short version of its own
   const known = ['Hard to catch', 'Physical damage', 'Tanky, heals or regenerates', 'X: healing; Spirit Vessel or Skadi cuts it', 'X: a basic dispel removes it', 'X: illusions or summons; area damage clears them', "X: Linken's blocks it",
     'X: invisibility; detection reveals it', 'X: passive; Silver Edge breaks it', 'X: evasion; true strike ignores it', 'Magic burst', 'Stuns and disables', 'Debuff immunity; physical damage and piercing stuns still land', 'Blocks one spell; pop it with a cheap targeted item first',
-    'Illusions; area damage clears them', 'Healing; Spirit Vessel or Skadi cuts it', 'Ghost form; a dispel on them ends it', 'Evasion; true strike ignores it', 'Invisibility; detection reveals it', 'Reflects targeted spells; dispel it before casting'];
+    'Illusions; area damage clears them', 'Healing; Spirit Vessel or Skadi cuts it', 'Ghost form; a dispel on them ends it', 'Evasion; true strike ignores it', 'Invisibility; detection reveals it', 'Reflects targeted spells; dispel it before casting',
+    "Targeted control; Linken's Sphere blocks it", 'Silence or root; a basic dispel removes it', 'Cuts your healing; a basic dispel removes it', 'Regenerates health; Spirit Vessel or Skadi cuts it', 'Returns your damage; Black King Bar stops it'];
+  assert.equal(shortReason('Cuts your healing; a basic dispel removes it'), 'Removes their healing cut');
+  assert.equal(shortReason('Regenerates health; Spirit Vessel or Skadi cuts it'), 'Cuts their healing');
   for (const r of known) assert.notEqual(shortReason(r), r.split(';')[0], r);
+});
+
+test('counters: the best answer to an item you tapped is always in the list', () => {
+  const { counterPicks } = require('../../docs/shared.js');
+  const row = (item, who) => [item, { why: new Map([['r', new Set([who])]]) }];
+  const all = [...'ABCDEFGHIJ'].map((x) => row(x, 'Axe')).concat([row('Abyssal', 'Black King Bar'), row('Second', 'Black King Bar')]);
+  const p = counterPicks(all, ['Black King Bar']);
+  assert.deepEqual(p.map((x) => x[0]), ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'Abyssal']);
+  assert.deepEqual(p.filter((x) => x[2].length).map((x) => [x[0], x[2]]), [['Abyssal', ['Black King Bar']]]);
+  assert.equal(counterPicks(all, []).length, 8);
+  assert.equal(counterPicks(all, ['Yasha']).length, 8);
 });

@@ -119,7 +119,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .pt .nm{font-size:13px;font-weight:600;line-height:1.2}.pt .mn{font-size:12px;color:var(--muted)}
 .pt.ctr>img{outline:2px solid #e0b040;outline-offset:1px;border-radius:6px}.pt .vs{display:block;font-family:inherit;font-size:12px;font-weight:600;color:var(--gold)}.vf{width:30px;height:17px;object-fit:cover;border-radius:3px;vertical-align:-3px}
 .pt .or{font:inherit;color:var(--text);cursor:pointer;margin-top:4px;width:78px}.pt .or:hover{border-color:var(--gold)}.pt .or:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.pt .or .ot{font-size:12px;color:var(--gold)}.pt .or>img{width:46px;aspect-ratio:88/64;border-radius:4px;object-fit:cover}.pt .or .nm{font-size:12px;font-weight:400}
-.ct{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.ct:first-child{border-top:0}.ct .ci{width:48px;aspect-ratio:88/64;object-fit:cover;border-radius:6px}.ct b{display:block;font-size:14px}.ct span{font-size:13px;color:var(--muted)}
+.ct{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.ct:first-child{border-top:0}.ct.seen{box-shadow:inset 3px 0 var(--gold);padding-left:10px}.ct.seen span{color:var(--gold)}.ct .ci{width:48px;aspect-ratio:88/64;object-fit:cover;border-radius:6px}.ct b{display:block;font-size:14px}.ct span{font-size:13px;color:var(--muted)}
 .cf{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:168px}.cf img{width:36px;height:21px;object-fit:cover;border-radius:3px}.ct.more{display:none}.all .ct.more{display:grid}.all #countersMore{display:none}
 .palso{display:flex;flex-wrap:wrap;align-items:center}
 .mini{display:inline-flex;align-items:center;gap:5px;margin:3px 10px 3px 0;font-size:13px;vertical-align:middle}.mini img{width:26px;height:19px;border-radius:3px;object-fit:cover;background:#222b35}.mini .s{font-size:11px;color:var(--muted)}
@@ -145,7 +145,7 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 .upd{margin:6px 0 10px;padding:8px 10px;border-radius:8px;background:#3a2c10;border:1px solid #f2a33a;color:#ffe3b0;font-size:13px}.upd a{color:#ffd27a}
 .bought{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 10px}.bought select{height:30px;border-radius:8px;border:1px solid var(--line2);background:#182028;color:var(--text);font:inherit;font-size:12px;padding:0 6px}
 .lkt{display:flex;gap:6px;align-items:center;font-size:13px;margin:0 0 6px}.lkt select{height:28px;border-radius:8px;border:1px solid var(--line2);background:#182028;color:var(--text);font:inherit;font-size:12px}#likelyWhen[hidden]{display:none}
-#likelyBox{margin:0 0 12px;padding:10px;border:1px solid var(--line);border-radius:10px}#likelyBox[hidden]{display:none}#likelyRows p{margin:0;font-size:12px}
+#likelyBox{margin:0 0 12px;padding:10px;border:1px solid var(--line);border-radius:10px}#likelyBox[hidden]{display:none}#likelyRows p,#likelyHint{margin:0;font-size:12px}#likelyHint{margin-top:8px}
 .lkr{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;padding:4px 0}.lkh{width:36px;height:20px;object-fit:cover;border-radius:3px}.lkr>div{display:flex;flex-wrap:wrap;gap:5px;font-size:12px}.lkr .chip,.lk{height:28px;padding:0 8px;display:inline-flex;align-items:center;gap:4px;font-size:12px}.lk{padding:0 4px;color:var(--muted)}.lkr .chip img,.lk img{width:20px;height:15px;border-radius:2px}html.app .lkr .chip{height:34px}
 .bought .chip{height:28px;padding:0 8px;display:inline-flex;align-items:center;gap:4px}.bought .chip img{width:20px;height:15px;border-radius:2px}
 .chip[aria-pressed="true"],.chip[data-on]{border-color:var(--gold);color:var(--gold2);background:#3a2c14}
@@ -272,7 +272,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
     <section class="card">
       <h2>Counters for this draft<span class="pill cpill" id="confCounters" hidden></span></h2>
       <div class="bought"><select id="boughtAdd" aria-label="Item an enemy bought"><option value="">+ Enemy bought…</option></select><span id="boughtChips"></span></div>
-      <div id="likelyBox" hidden><div class="lkt"><b>Enemies likely have</b> <span id="likelyNow" class="muted"></span><label id="likelyWhen">at <select id="likelyAt" aria-label="Minute of the game"><option value="15">15 min</option><option value="25" selected>25 min</option><option value="35">35 min</option></select></label></div><div id="likelyRows"></div></div>
+      <div id="likelyBox" hidden><div class="lkt"><b>Enemies likely have</b> <span id="likelyNow" class="muted"></span><label id="likelyWhen">at <select id="likelyAt" aria-label="Minute of the game"><option value="15">15 min</option><option value="25" selected>25 min</option><option value="35">35 min</option></select></label></div><div id="likelyRows"></div><p class="muted" id="likelyHint">Seen a framed item on them? Tap it: its best answer gets a gold line below. No frame = no special counter.</p></div>
       <div id="counters"></div>
       <p class="muted" style="font-size:12px;margin:10px 0 0">From game rules: what stops their spells. The build shows what winners on your hero buy, so an item can be here and not there. Hover or tap an item for the details.</p>
     </section>
@@ -359,7 +359,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
   <div class="hgrid" id="pickGrid"></div>
 </dialog>
 
-<script src="shared.js?v=13"></script>
+<script src="shared.js?v=14"></script>
 <script src="plan.js?v=5"></script>
 <script src="tip.js?v=2"></script>
 <script>
@@ -689,19 +689,21 @@ function renderCounters() {
   $('likelyWhen').hidden = !!now; $('likelyNow').textContent = now ? `at ${mmss(Math.max(0, now.clock || 0))}` : '';
   const chip = (x) => {
     const img = itemImg(x.name), known = D.itemRules.has(x.name), on = (state.bought || []).includes(x.name), text = `${img ? `<img src="${esc(img)}" alt="">` : ''}${esc(x.name)} ${on ? '✓' : pct(x.p, 0)}`;
-    return known ? `<button class="chip" data-likely="${esc(x.name)}" aria-pressed="${on}" ${tipAttr({ t: x.name, i: img, r: [['Chance they have it', on ? 'confirmed' : pct(x.p, 0)]], n: on ? 'Tap to undo.' : 'Tap it when you see it on them.' })}>${text}</button>`
+    return known ? `<button class="chip" data-likely="${esc(x.name)}" aria-pressed="${on}" ${tipAttr({ t: x.name, i: img, r: [['Chance they have it', on ? 'you saw it' : pct(x.p, 0)], ['Answer', D.itemRules.get(x.name).map((r) => r.item).join(', ')]], n: on ? 'Tap to undo.' : 'Tap it when you see it on them.', w: 1 })}>${text}</button>`
       : `<span class="lk" ${tipAttr({ t: x.name, i: img, r: [['Chance they have it', pct(x.p, 0)]], n: 'No special item answers this one.' })}>${text}</span>`;
   };
+  $('likelyHint').hidden = !likely.length;
   $('likelyRows').innerHTML = t < 8 && now ? '<p class="muted">Shows from minute 8.</p>'
     : by.map((e) => `<div class="lkr"><img class="lkh" src="${esc(heroImg(e.hero))}" alt="${esc(e.hero)}" ${tipAttr({ t: e.hero })}><div>${e.items.map(chip).join('') || '<span class="muted">nothing sure yet</span>'}</div></div>`).join('');
   // Counters: role rules for each enemy + data from matches with these picks
-  const top = counterScores(hero, pos, allies, enemies, b, D, state.bought || [], likely.filter((x) => x.p >= LIKELY_COUNTS));
+  const top = counterPicks(counterScores(hero, pos, allies, enemies, b, D, state.bought || [], likely.filter((x) => x.p >= LIKELY_COUNTS), 99), state.bought || []);
   { const rows = top.flatMap(([, s]) => s.conf || []); setConf('confCounters', top.length ? (rows.length ? weakest(rows) : 'Game rules') : null); }
   const face = (n) => { const h = D.heroImg[n], i = h ? heroImg(n) : itemImg(n.replace(/ \(likely\)$/, '')); return i ? `<img src="${esc(i)}" alt="${esc(n)}">` : ''; };
-  $('counters').innerHTML = top.length ? top.map(([item, s], i) => {
+  const hidden = top.filter(([, , seen], i) => i >= COUNTERS_FIRST && !seen.length).length;
+  $('counters').innerHTML = top.length ? top.map(([item, s, seen], i) => {
     const v = counterView(s), note = s.data > 0 ? `Wins ${pct(s.data)} more often in these matchups.` : '';
-    return `<div class="ct${i >= COUNTERS_FIRST ? ' more' : ''}" ${tipAttr({ t: item, i: itemImg(item), r: v.who, n: note, w: 1 })}>${itemImg(item) ? `<img class="ci" src="${esc(itemImg(item))}" alt="">` : ''}<div><b>${esc(item)}</b><span>${esc(v.text)}</span></div><div class="cf">${v.who.map(([n]) => face(n)).join('')}</div></div>`;
-  }).join('') + (top.length > COUNTERS_FIRST ? `<button class="use" id="countersMore">Show ${top.length - COUNTERS_FIRST} more</button>` : '') : '<p class="muted" style="margin:0">Add enemies above to see counter items.</p>';
+    return `<div class="ct${i >= COUNTERS_FIRST && !seen.length ? ' more' : ''}${seen.length ? ' seen' : ''}" ${tipAttr({ t: item, i: itemImg(item), r: v.who, n: note, w: 1 })}>${itemImg(item) ? `<img class="ci" src="${esc(itemImg(item))}" alt="">` : ''}<div><b>${esc(item)}</b><span>${seen.length ? `Answers ${esc(seen.join(', '))}` : esc(v.text)}</span></div><div class="cf">${v.who.map(([n]) => face(n)).join('')}</div></div>`;
+  }).join('') + (hidden ? `<button class="use" id="countersMore">Show ${hidden} more</button>` : '') : '<p class="muted" style="margin:0">Add enemies above to see counter items.</p>';
 
 }
 $('likelyAt').addEventListener('change', renderCounters);

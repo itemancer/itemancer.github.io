@@ -117,8 +117,32 @@ ITEM_EFFECT_COUNTERS = {
     "illusions": ("Illusions; area damage clears them", ["mjollnir", "shivas_guard"]),
     "invisibility": ("Invisibility; detection reveals it", ["dust", "ward_sentry", "gem"]),
 }
+# Same, for what an item does to you: (test on its facts, reason, counters). Every line rests on Valve's text or a
+# Liquipedia field: spell_block (Linken's), debuff_dispel (a basic dispel removes it; Manta, Lotus Orb and BKB have
+# one), "restoration" (Skadi and Spirit Vessel cut regeneration too), BKB's "immunity to reflected damage".
+# Silence and root leave your items usable; hex, stun and cyclone do not, so only Linken's answers those.
+CONTROL = {"silence", "root", "hex", "stun", "cyclone"}
+SELF_DISPELS = ["manta", "lotus_orb", "black_king_bar"]
+
+
+def _active(f):
+    return f.get("lp_active") or {}
+
+
+ITEM_TRAIT_COUNTERS = [
+    (lambda f, text: f.get("targets_enemy_unit") and _active(f).get("spell_block") == "yes" and CONTROL & set(f.get("disables") or []),
+     "Targeted control; Linken's Sphere blocks it", ["sphere"]),
+    (lambda f, text: _active(f).get("debuff_dispel") == "basic" and {"silence", "root"} & set(f.get("disables") or []),
+     "Silence or root; a basic dispel removes it", SELF_DISPELS),
+    (lambda f, text: _active(f).get("debuff_dispel") == "basic" and "reduces health restoration" in text,
+     "Cuts your healing; a basic dispel removes it", SELF_DISPELS[:2]),
+    (lambda f, text: "health regeneration is increased" in text,
+     "Regenerates health; Spirit Vessel or Skadi cuts it", ["spirit_vessel", "skadi"]),
+    (lambda f, text: "return all incoming damage" in text,
+     "Returns your damage; Black King Bar stops it", ["black_king_bar"]),
+]
 MIN_ENEMY_ITEM_COST = 1500   # the picker lists real threats, not components
-NOT_ENEMY_THREATS = {"spirit_vessel"}   # a counter item itself
+NOT_HEALERS = {"spirit_vessel"}   # heals too, but enemies buy it to cut healing
 # Item text is stricter than ability text: "+health regen" stats are not healing, and items that
 # pierce evasion (Maelstrom, Mjollnir, MKB) mention it without giving it.
 ITEM_TEXT_CHECK = {
@@ -133,20 +157,23 @@ def item_counter_rows(kb, raw_items):
     rows = []
     for key, f in kb["items"].items():
         short = key[5:] if key.startswith("item_") else key
-        if (short not in raw_items or short in NOT_ENEMY_THREATS or not f.get("purchasable")
+        if (short not in raw_items or not f.get("purchasable")
                 or (f.get("cost") or 0) < MIN_ENEMY_ITEM_COST):
             continue
         text = (f.get("description") or "").lower()
         name = raw_items[short].get("dname") or f.get("name") or short
-        seen = set()
+        found = []   # (reason, counter items)
         for effect in f.get("effects") or []:
-            if effect not in ITEM_EFFECT_COUNTERS:
+            if effect not in ITEM_EFFECT_COUNTERS or (effect == "heal" and short in NOT_HEALERS):
                 continue
             if effect in ITEM_TEXT_CHECK and not ITEM_TEXT_CHECK[effect].search(text):
                 continue
             if effect == "evasion" and EVASION_PIERCING.search(text):
                 continue
-            reason, counters_ = ITEM_EFFECT_COUNTERS[effect]
+            found.append(ITEM_EFFECT_COUNTERS[effect])
+        found += [(reason, counters_) for test, reason, counters_ in ITEM_TRAIT_COUNTERS if test(f, text)]
+        seen = set()
+        for reason, counters_ in found:
             for c in counters_:
                 if c in raw_items and c != short and c not in seen:
                     seen.add(c)

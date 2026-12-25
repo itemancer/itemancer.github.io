@@ -75,8 +75,28 @@ class ItemCountersTests(unittest.TestCase):
             by.setdefault(r["enemy_item"], []).append(r["item"])
         self.assertEqual(by["Butterfly"], ["Bloodthorn", "Monkey King Bar"])   # stat evasion, no text
         self.assertEqual(by["Satanic"], ["Eye of Skadi", "Spirit Vessel"])     # one row per counter
-        for name in ("Mjollnir", "Heart of Tarrasque", "Spirit Vessel", "Iron Branch"):
-            self.assertNotIn(name, by)                                         # pierces / regen stat / a counter / cheap
+        self.assertEqual(by["Heart of Tarrasque"], ["Eye of Skadi", "Spirit Vessel"])   # its regeneration, not a heal
+        for name in ("Mjollnir", "Spirit Vessel", "Iron Branch"):
+            self.assertNotIn(name, by)                                         # pierces / heals allies only here / cheap
+
+    def test_rules_for_what_an_item_does_to_you(self):
+        raw = {k: {"dname": k} for k in ("orchid", "sheepstick", "gungir", "basher", "spirit_vessel", "blade_mail", "skadi",
+                                         "sphere", "manta", "lotus_orb", "black_king_bar", "rod_of_atos")}
+        def item(disables=(), target=True, block="yes", dispel="basic", text="", effects=()):
+            return {"purchasable": True, "cost": 3000, "effects": list(effects), "description": text, "disables": list(disables),
+                    "targets_enemy_unit": target, "lp_active": {"spell_block": block, "debuff_dispel": dispel}}
+        rows = C.item_counter_rows({"items": {
+            "item_orchid": item(["silence"]), "item_sheepstick": item(["hex", "silence_later"], dispel="strong"),
+            "item_gungir": item(["root"], target=False), "item_basher": item(["stun"], target=False, block=None, dispel="strong"),
+            "item_spirit_vessel": item(text="reduces health restoration by . heals allies", block="no", effects=["heal"]),
+            "item_blade_mail": {"purchasable": True, "cost": 2300, "effects": [], "description": "return all incoming damage"},
+            "item_skadi": item(text="lower health restoration", target=False, block=None, dispel="none")}}, raw)
+        by = {}
+        for r in rows:
+            by.setdefault(r["enemy_item"], []).append(r["item"])
+        self.assertEqual(by, {"orchid": ["black_king_bar", "lotus_orb", "manta", "sphere"], "sheepstick": ["sphere"],
+                              "gungir": ["black_king_bar", "lotus_orb", "manta"], "spirit_vessel": ["lotus_orb", "manta"],
+                              "blade_mail": ["black_king_bar"]})
 
 
 class HealPatternTests(unittest.TestCase):

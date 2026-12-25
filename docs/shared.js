@@ -21,8 +21,8 @@ function parseCSV(text) {
 const pick = (s) => `${s.hero} (${s.pos})`;
 // Counter items for a draft: rules for each enemy (abilities and roles) + items the enemies bought
 // (bought: item names, rules in T.itemRules; likely: [{ name, p }], counted by their chance) + 20 x positive counter_score from matches.
-// Returns the top 8 as [item, {pts, why: Map(reason -> Set(heroes)), data, conf: [row confidences]}]. Also used by the match review.
-function counterScores(hero, pos, allies, enemies, b, T = D, bought = [], likely = []) {   // T: tables with rules, vsEnemy, withAlly (the page's D by default)
+// Returns the top n (8) as [item, {pts, why: Map(reason -> Set(heroes)), data, conf: [row confidences]}]. Also used by the match review.
+function counterScores(hero, pos, allies, enemies, b, T = D, bought = [], likely = [], n = 8) {   // T: tables with rules, vsEnemy, withAlly (the page's D by default)
   const score = new Map();
   const add = (item, pts, why) => { const s = score.get(item) || { pts: 0, why: new Map(), data: 0 }; s.pts += pts; if (why) { const [r, who] = why; (s.why.get(r) || s.why.set(r, new Set()).get(r)).add(who); } score.set(item, s); return s; };
   for (const e of enemies) for (const r of T.rules.get(pick(e)) || []) { const s = add(r.item, +r.rule_weight, null); for (const why of r.reason.split(/, (?=[A-Z])/)) (s.why.get(why) || s.why.set(why, new Set()).get(why)).add(e.hero); }
@@ -34,13 +34,21 @@ function counterScores(hero, pos, allies, enemies, b, T = D, bought = [], likely
       if (v > 0) { const it = add(r.item, v * 20, null); it.data += v; (it.conf ||= []).push(r.confidence); }   // conf: confidence of each match-data row behind it
     }
   }
-  const top = [...score.entries()].sort((a, b) => b[1].pts - a[1].pts || b[1].data - a[1].data).slice(0, 8);
+  const top = [...score.entries()].sort((a, b) => b[1].pts - a[1].pts || b[1].data - a[1].data).slice(0, n);
   return top;
 }
+// The rows to show from a full, sorted counterScores list: the best 8, and always the best answer to each item you
+// tapped as seen on an enemy (it takes the place of the lowest other row). Returns [item, s, tapped items it answers].
+function counterPicks(all, bought, n = 8) {
+  const must = new Map();
+  for (const b of bought) { const best = all.find(([, s]) => [...s.why.values()].some((w) => w.has(b))); if (best) must.set(best[0], [...(must.get(best[0]) || []), b]); }
+  let room = n - must.size;
+  return all.filter(([item]) => must.has(item) || room-- > 0).map(([item, s]) => [item, s, must.get(item) || []]);
+}
 // A counter reason in a few words, for the Counters card. The full reason is in its tooltip.
-const SHORT_REASONS = [[/BKB blocks/, 'Blocks their spells'], [/Linken's blocks/, 'Blocks one targeted spell'], [/^Magic (damage|burst)/, 'Against magic damage'],
+const SHORT_REASONS = [[/BKB blocks/, 'Blocks their spells'], [/Linken's (Sphere )?blocks/, 'Blocks one targeted spell'], [/^Magic (damage|burst)/, 'Against magic damage'],
   [/^Physical damage/, 'Against physical damage'], [/^Hard to catch/, 'Holds heroes that are hard to catch'], [/^Jumps on you/, 'For heroes that jump on you'],
-  [/healing; |^Healing/, 'Cuts their healing'], [/^Tanky/, 'Against tanky, healing heroes'], [/basic dispel removes/, 'Removes their spell effects'],
+  [/^Returns your damage/, 'Stops the damage they return'], [/^Cuts your healing/, 'Removes their healing cut'], [/healing; |^Healing|^Regenerates/, 'Cuts their healing'], [/^Tanky/, 'Against tanky, healing heroes'], [/basic dispel removes/, 'Removes their spell effects'],
   [/llusions/, 'Clears illusions and summons'], [/nvisibility/, 'Reveals invisible heroes'], [/Silver Edge breaks/, 'Turns off their passives'],
   [/vasion/, 'Hits through evasion'], [/^Stuns/, 'Against stuns'], [/^Debuff immunity/, 'Still works on Black King Bar'],
   [/^Blocks one spell/, "Removes Linken's Sphere first"], [/^Ghost form/, 'Ends ghost form'], [/^Reflects/, 'Removes Lotus Orb first']];
@@ -139,4 +147,4 @@ async function openData(path, get = fetch) {
   throw new Error(last ? 'error ' + last : 'no connection');
 }
 
-if (typeof module !== 'undefined') module.exports = { shortReason, counterView, openData, searchHeroes, cleanDraft, esc, pct, signed, parseCSV, pick, counterScores, index, bothKeys, firstBy, mmss, isBoots, lateItems, neutralFor, neutralOrder };
+if (typeof module !== 'undefined') module.exports = { shortReason, counterView, counterPicks, openData, searchHeroes, cleanDraft, esc, pct, signed, parseCSV, pick, counterScores, index, bothKeys, firstBy, mmss, isBoots, lateItems, neutralFor, neutralOrder };
