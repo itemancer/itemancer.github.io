@@ -118,4 +118,85 @@ function heroBarGuesses(rgba, W, H) {
   return { rad: rad.slice(0, 24), dire: dire.slice(0, 24) };
 }
 
-if (typeof module !== 'undefined') module.exports = { heroBarGuesses, colourBars, barRows, BAR_GAP };
+// --- Find the hero bar from the player colours ---
+// Dota draws a strip above each portrait in a fixed colour per player, always in this order.
+// Ten such strips at the layout's spacing appear nowhere else, so they give the bar's place and
+// size in any picture: a window, a cropped picture, two monitors, any screen size.
+const PLAYER_COLOURS = [[52, 118, 255], [103, 255, 192], [192, 0, 192], [243, 240, 12], [255, 108, 0],
+  [254, 135, 195], [162, 181, 72], [102, 217, 247], [0, 132, 34], [165, 106, 0]];
+// Portrait slots at 1440p, x from the middle of the game, y from its top. strip = bottom edge of the colour strip.
+const BAR_LAYOUTS = {
+  ingame: { rad: -554, dire: 137, step: 82.4, w: 82, t: 4, b: 50, strip: 5 },
+  strategy: { rad: -997, dire: 182, step: 165, w: 150, t: 8, b: 95, strip: 7 },
+};
+const slotX = (L, i) => (i < 5 ? L.rad + L.step * i : L.dire + L.step * (i - 5));
+
+// 5 bits per channel -> player number 1-10, or 0. Brightness is ignored, so a strip blended with
+// the dark line under it (small pictures) still counts.
+let colourLut = null;
+function playerLut() {
+  if (colourLut) return colourLut;
+  const refs = PLAYER_COLOURS.map((c) => c.map((v) => v / Math.max(...c)));
+  colourLut = new Uint8Array(32768);
+  for (let i = 0; i < 32768; i++) {
+    const c = [i >> 10, (i >> 5) & 31, i & 31].map((v) => v * 8 + 4), m = Math.max(...c);
+    if (m < 60) continue;
+    let best = 0.2, at = 0;
+    refs.forEach((r, k) => { const d = Math.hypot(c[0] / m - r[0], c[1] / m - r[1], c[2] / m - r[2]); if (d < best && m > 0.4 * Math.max(...PLAYER_COLOURS[k])) { best = d; at = k + 1; } });
+    colourLut[i] = at;
+  }
+  return colourLut;
+}
+
+// Best hero bar in the picture: { layout, scale, cx, top, votes } or null. scale 1 = 1440p,
+// cx = middle of the game, top = top edge of the game, all in pixels of this picture.
+function findColourBar(rgba, W, H, minVotes = 6) {
+  const lut = playerLut(), minLen = 7;
+  let best = null;
+  for (let y = 0; y < H; y++) {
+    const runs = [];
+    let cur = 0, start = 0;
+    for (let x = 0, p = y * W * 4; x <= W; x++, p += 4) {
+      const k = x < W ? lut[((rgba[p] >> 3) << 10) | ((rgba[p + 1] >> 3) << 5) | (rgba[p + 2] >> 3)] : 0;
+      if (k === cur) continue;
+      if (cur && x - start >= minLen) runs.push({ k: cur - 1, m: (start + x) / 2, n: x - start });
+      cur = k; start = x;
+    }
+    if (runs.length < minVotes || new Set(runs.map((r) => r.k)).size < minVotes) continue;
+    if (runs.length > 150) { runs.sort((a, b) => b.n - a.n); runs.length = 150; }
+    for (const a of runs) for (const b of runs) {
+      if (b.k <= a.k || b.m <= a.m) continue;
+      for (const [layout, L] of Object.entries(BAR_LAYOUTS)) {
+        const at = (i) => slotX(L, i) + L.w / 2;
+        const s = (b.m - a.m) / (at(b.k) - at(a.k)), len = L.w * s;
+        if (a.n < 0.45 * len || a.n > 1.15 * len || b.n < 0.45 * len || b.n > 1.15 * len) continue;
+        const cx = a.m - at(a.k) * s, hit = new Map();
+        for (const r of runs) {
+          const e = Math.abs(r.m - (cx + at(r.k) * s));
+          if (e < 0.15 * len && r.n > 0.45 * len && r.n < 1.15 * len && !(hit.get(r.k)?.e <= e)) hit.set(r.k, { e, m: r.m });
+        }
+        if (hit.size < minVotes || hit.size < (best?.votes || 0)) continue;
+        // straight line through the strips found: x = cx + scale * layout x
+        const ks = [...hit.keys()], n = ks.length;
+        const mu = ks.reduce((t, k) => t + at(k), 0) / n, mx = ks.reduce((t, k) => t + hit.get(k).m, 0) / n;
+        let num = 0, den = 0; for (const k of ks) { num += (at(k) - mu) * (hit.get(k).m - mx); den += (at(k) - mu) ** 2; }
+        const scale = num / den, c = mx - scale * mu;
+        const err = ks.reduce((t, k) => t + Math.abs(hit.get(k).m - c - scale * at(k)), 0) / n / len;
+        // same bar one row lower: keep its lowest row, that is the strip's bottom edge
+        const lower = best && best.layout === layout && y - best.y <= 2 && Math.abs(best.scale - scale) < 0.03 * scale;
+        if (!best || n > best.votes || (n === best.votes && (lower ? y > best.y || err < best.err : err < best.err)))
+          best = { layout, scale, cx: c, votes: n, y, err };
+      }
+    }
+  }
+  if (!best) return null;
+  return { layout: best.layout, scale: best.scale, cx: best.cx, votes: best.votes, top: best.y + 1 - BAR_LAYOUTS[best.layout].strip * best.scale };
+}
+
+// The 10 portrait boxes [x, y, w, h] for a bar found above.
+function barBoxes({ layout, scale: s, cx, top }) {
+  const L = BAR_LAYOUTS[layout];
+  return [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => [cx + slotX(L, i) * s, top + L.t * s, L.w * s, (L.b - L.t) * s]);
+}
+
+if (typeof module !== 'undefined') module.exports = { heroBarGuesses, colourBars, barRows, BAR_GAP, findColourBar, barBoxes, BAR_LAYOUTS, PLAYER_COLOURS };

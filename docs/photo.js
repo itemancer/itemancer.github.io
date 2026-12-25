@@ -6,12 +6,9 @@
 (() => {
   const FW = 24, FH = 12;                     // compare at 24x12 pixels
   const BOX = [0.12, 0.08, 0.88, 0.72];       // part of a portrait used (skips edges and bottom icons)
+  const FLAT = 2;                              // spread below this is a plain area, not a picture: don't blow it up
   const SURE = 0.5, GAP = 0.1;                 // below this score or margin, ask the user to check (calibrated for Lab features: 113/127 sure, 0 wrong on a phone photo)
-  // Top-bar slots at 1440p, relative to the screen centre; scaled by screen height.
-  const LAYOUTS = {
-    ingame: { rad: -554, dire: 137, step: 82.4, w: 82, t: 4, b: 50 },
-    strategy: { rad: -997, dire: 182, step: 165, w: 150, t: 8, b: 95 },
-  };
+  const LAYOUTS = BAR_LAYOUTS;                // top-bar slots, in photo-bar.js
   const small = Object.assign(document.createElement('canvas'), { width: FW, height: FH });
   const sctx = small.getContext('2d', { willReadFrequently: true });
   sctx.imageSmoothingEnabled = true; sctx.imageSmoothingQuality = 'high';
@@ -38,7 +35,7 @@
     for (let k = 0; k < c; k++) {
       let m = 0; for (let i = k; i < v.length; i += c) m += v[i]; m /= n;
       let q = 0; for (let i = k; i < v.length; i += c) { v[i] -= m; q += v[i] * v[i]; }
-      q = Math.sqrt(q / n) + 1e-3; for (let i = k; i < v.length; i += c) v[i] /= q;
+      q = Math.max(FLAT, Math.sqrt(q / n)); for (let i = k; i < v.length; i += c) v[i] /= q;
     }
     let s = 0; for (const x of v) s += x * x; s = Math.sqrt(s) || 1;
     for (let i = 0; i < v.length; i++) v[i] /= s;
@@ -66,17 +63,11 @@
     return refs;
   }
 
-  function slots(W, H, L) {
-    const s = H / 1440, c = W / 2;
-    return ['rad', 'dire'].flatMap((side) => [0, 1, 2, 3, 4].map((i) => {
-      const x0 = c + (L[side] + L.step * i) * s;
-      return [x0, L.t * s, L.w * s, (L.b - L.t) * s];
-    }));
-  }
-
   const STEPS = {   // how far to look around each slot: a screenshot lines up, a photo doesn't
     exact: { dx: [-0.04, 0, 0.04], dy: [-0.04, 0, 0.04], z: [0.94, 1, 1.06] },
+    bar: { dx: [-0.08, -0.04, 0, 0.04, 0.08], dy: [-0.1, -0.05, 0, 0.05, 0.1], z: [0.94, 1, 1.06] },
     loose: { dx: [-0.16, -0.08, 0, 0.08, 0.16], dy: [-0.36, -0.24, -0.12, 0, 0.12, 0.24, 0.36], z: [0.85, 1, 1.15] },
+    one: { dx: [0], dy: [0], z: [1] },
     rank: { dx: [0], dy: [-0.2, 0, 0.2], z: [1] },   // quick look, to compare guessed bar positions
   };
   function matchSlot(img, [x0, y0, w, h], steps = STEPS.exact) {
@@ -94,7 +85,7 @@
     const [[hero, score], [, second]] = ranked;
     // features of the plain centre crop, saved if the user corrects this slot
     const a = [x0 + BOX[0] * w, y0 + BOX[1] * h, (BOX[2] - BOX[0]) * w, (BOX[3] - BOX[1]) * h];
-    return { hero, score, sure: score >= SURE && score - second >= GAP, byHero, c: feat(img, ...a, false), g: feat(img, ...a, true) };
+    return { hero, score, gray, sure: score >= SURE && score - second >= GAP, byHero, c: feat(img, ...a, false), g: feat(img, ...a, true) };
   }
 
   // --- Learned portraits (custom skins): stored in this browser only ---
@@ -142,13 +133,17 @@
     for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } }
     return d[b.length];
   }
-  async function myHeroName(img) {
-    const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height, s = H / 1440, c = W / 2;
-    const w = await ocr();
+  async function myHeroName(img, frame) {
+    const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
+    const { scale: s, cx: c, top, layout } = frame || { scale: H / 1440, cx: W / 2, top: 0 };
+    const left = Math.abs(c - W / 2) < 0.02 * W ? 0 : c - 1280 * s;   // left edge of the game (a window is taken as 16:9)
     const regions = [
-      textCrop(img, 300 * s, 205 * s, 800 * s, 70 * s, 1),           // strategy: "ENTERING BATTLE AS <HERO>"
-      textCrop(img, c - 560 * s, 1218 * s, 180 * s, 32 * s, 3),     // in game: name above your portrait
-    ];
+      ['strategy', left + 300 * s, top + 205 * s, 800 * s, 70 * s, 1],   // "ENTERING BATTLE AS <HERO>"
+      ['ingame', c - 560 * s, top + 1218 * s, 180 * s, 32 * s, 3],       // name above your portrait
+    ].filter(([l, x, y, rw, rh]) => (!layout || l === layout) && x >= 0 && y >= 0 && x + rw <= W && y + rh <= H)
+      .map(([, x, y, rw, rh, z]) => textCrop(img, x, y, rw, rh, z * Math.max(1, 1 / s)));
+    if (!regions.length) return null;   // that part of the screen is not in the picture
+    const w = await ocr();
     for (const r of regions) { const hit = closest((await w.recognize(r)).data.text); if (hit) return hit; }
     return null;
   }
@@ -199,19 +194,67 @@
     return best && best.boxes;
   }
 
+  // Pixels of a part of the picture (all of it by default).
+  function pixels(img, [x, y, w, h]) {
+    const c = Object.assign(document.createElement('canvas'), { width: Math.round(w), height: Math.round(h) });
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, x, y, w, h, 0, 0, c.width, c.height);
+    return g.getImageData(0, 0, c.width, c.height).data;
+  }
+
+  // Bar whose colour strips were cut off (a tight crop, or a box the user drew): the bar fills most
+  // of the width and its top is near the top, so try the sizes and places that fit. Returns the best
+  // place for each layout.
+  function fitBar([bx, by, bw], img) {
+    const score = (bar, slotsToTry) => { const b = barBoxes(bar); // a grey area looks a little like many dead heroes, so grey counts for less
+      return slotsToTry.reduce((t, i) => { const m = matchSlot(img, b[i], STEPS.one); return t + m.score * (m.gray ? 0.6 : 1); }, 0); };
+    const all = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], best = [];
+    for (const [layout, L] of Object.entries(LAYOUTS)) {
+      const left = L.rad, width = L.dire + 4 * L.step + L.w - left, list = [];
+      const at = (scale, x, cut) => ({ layout, scale, cx: x - left * scale, top: by - (L.t + cut * (L.b - L.t)) * scale });
+      for (let f = 1.03; f >= 0.84; f -= 0.01) {
+        const scale = bw * f / width, room = bw * (1 - f), step = 0.12 * L.w * scale;
+        for (let x = Math.min(0, room); x <= Math.max(0, room) + 1e-6; x += step) for (const cut of [-0.12, 0, 0.12]) {
+          const bar = at(scale, bx + x, cut);
+          list.push({ bar, s: score(bar, [0, 4, 5, 9]) });
+        }
+      }
+      list.sort((a, b) => b.s - a.s);
+      const top = list.slice(0, 10).map(({ bar }) => ({ bar, s: score(bar, all) })).sort((a, b) => b.s - a.s)[0];
+      // small steps around the best one: a 1% size error moves the last hero by a tenth of its width
+      for (let size = 0.08; size > 0.01; size /= 2) for (const [ds, dx, dy] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) {
+        const w = L.w * top.bar.scale, scale = top.bar.scale * (1 + ds * size / 7);
+        const bar = { layout, scale, cx: top.bar.cx + dx * size * w, top: top.bar.top + dy * size * w / 2 };
+        const v = score(bar, all); if (v > top.s) { top.s = v; top.bar = bar; }
+      }
+      best.push(top);
+    }
+    return best.map((t) => t.bar);
+  }
+
+  // Where the hero bar is, tried from surest to slowest:
+  // 1. the ten player colours (any size, any place)  2. full-screen layout
+  // 3. a crop of just the bar  4. health bars, for a phone photo of the monitor
   async function detect(img, box) {
     await loadRefs();
     const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
     let out = null;
-    const tryBoxes = (layout, boxes, steps) => {
-      if (!boxes || boxes.some(([x, , w]) => x < 0 || x + w > W)) return;
+    const strip = W > 5 * H;   // no screen is this wide: a crop of the bar
+    const good = () => out && out.total / 10 >= 0.6;
+    const tryBoxes = (layout, boxes, steps, frame = null) => {
+      if (!boxes || boxes.some(([x, , w]) => x < -0.3 * w || x + 0.7 * w > W)) return;
       const found = unique(boxes.map((bx) => ({ ...matchSlot(img, bx, steps), box: bx })));
       const total = found.reduce((t, f) => t + f.score, 0);
-      if (!out || total > out.total) out = { layout, total, found };
+      if (!out || total > out.total) out = { layout, total, found, frame };
     };
-    for (const [layout, L] of Object.entries(LAYOUTS)) tryBoxes(layout, box ? slotsInBox(L, box) : slots(W, H, L), box ? STEPS.loose : STEPS.exact);
-    // A screenshot lines up with the layout; a photo usually doesn't (score below 0.6 a hero)
-    if (!box && (!out || out.total / 10 < 0.6)) tryBoxes('photo', fromHealthBars(img, W, H), STEPS.loose);
+    const tryBar = (bar, steps) => bar && tryBoxes(bar.layout, barBoxes(bar), steps, bar);
+    const area = box ? [Math.max(0, box[0]), Math.max(0, box[1]), Math.min(W - box[0], box[2]), Math.min(H - box[1], box[3])] : [0, 0, W, H];
+    const bar = findColourBar(pixels(img, area), Math.round(area[2]), Math.round(area[3]));
+    if (bar) tryBar({ ...bar, cx: bar.cx + area[0], top: bar.top + area[1] }, STEPS.bar);
+    if (!box && !strip && !good()) for (const layout of Object.keys(LAYOUTS)) tryBar({ layout, scale: H / 1440, cx: W / 2, top: 0 }, STEPS.exact);
+    if (!good() && (box || strip)) for (const b of fitBar(area, img)) tryBar(b, STEPS.loose);
+    if (box) for (const [layout, L] of Object.entries(LAYOUTS)) { if (!good()) tryBoxes(layout, slotsInBox(L, box), STEPS.loose); }
+    else if (!strip && !good()) tryBoxes('photo', fromHealthBars(img, W, H), STEPS.loose);
     return out;
   }
 
@@ -342,7 +385,7 @@
   async function markMe(img, res) {
     // Your hero: from the PC helper if it is paired and in a game (exact), else read the name (OCR).
     let name = (window.liveHero && window.liveHero()) || null;
-    if (!name) { try { name = await myHeroName(img); } catch { /* OCR unavailable offline: user marks Me */ } }
+    if (!name) { try { name = await myHeroName(img, res.frame); } catch { /* OCR unavailable offline: user marks Me */ } }
     if (!name || current !== res || !dlg.open) return;
     // your slot: where your hero scores best, preferring slots not already sure of another hero
     let at = -1, top = -9;

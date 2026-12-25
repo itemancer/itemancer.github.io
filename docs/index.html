@@ -37,7 +37,7 @@ main{max-width:1440px;margin:0 auto;padding:20px 28px 28px;display:flex;flex-dir
 .team{flex:1 1 520px;padding:14px;border-radius:12px}
 .team.ours{background:#13211c;border:1px solid #24443a}
 .team.theirs{background:#241616;border:1px solid #4a2626}
-.vs{display:flex;align-items:center;font:700 16px 'Space Grotesk',sans-serif;color:#6b7785}
+.vs{display:flex;align-items:center;font:700 16px 'Space Grotesk',sans-serif;color:var(--dim)}
 .label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
 .ours .label{color:var(--ally)}.theirs .label{color:var(--foe)}
 .slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
@@ -156,6 +156,11 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 .or .adv{font-size:11px;font-weight:600}
 .rank{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .rank select{height:36px;border-radius:8px;border:1px solid var(--line2);background:#182028;color:var(--text);font:inherit;padding:0 10px}
+/* Keep room for the draft and the build until the data is in, so the page does not jump */
+html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{min-height:155px}html:not(.app) .loading #phases{min-height:640px}
+@media (max-width:1200px){html:not(.app) .loading #ours{min-height:212px}html:not(.app) .loading #theirs{min-height:194px}}
+@media (max-width:900px){html:not(.app) .loading #ours{min-height:187px}html:not(.app) .loading #theirs{min-height:165px}}
+@media (max-width:600px){html:not(.app) .loading #ours{min-height:156px}html:not(.app) .loading #theirs{min-height:138px}}
 @media (max-width:900px){
  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
  .items{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -191,7 +196,7 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 }
 </style>
 </head>
-<body>
+<body class="loading">
 <header>
   <div class="brand">
     <img src="icon-192.png" width="32" height="32" alt="" style="border-radius:7px">
@@ -209,9 +214,9 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 
 <main>
   <div id="buildView" class="view">
-  <div class="photobar"><button class="chip" id="photoBtn">🖼️ Fill from screenshot</button><button class="chip" id="photoCamBtn" hidden>📷 Take photo</button><span class="muted">or paste one (Ctrl+V). It stays on your device.</span><input type="file" id="photoFile" accept="image/*" hidden><input type="file" id="photoCam" accept="image/*" capture="environment" hidden></div>
+  <div class="photobar"><button class="chip" id="photoBtn">🖼️ Fill from screenshot</button><button class="chip" id="photoCamBtn" hidden>📷 Take photo</button><span class="muted">or paste one (Ctrl+V). Any size works: full screen, a window or just the hero bar. It stays on your device.</span><input type="file" id="photoFile" accept="image/*" hidden><input type="file" id="photoCam" accept="image/*" capture="environment" hidden></div>
   <details class="ptips"><summary>Tips for a good photo</summary><ul>
-    <li>On the PC a screenshot works best: Steam's F12, or Win+Shift+S. Paste it here with Ctrl+V.</li>
+    <li>On the PC a screenshot works best: Steam's F12, or Win+Shift+S. Paste it here with Ctrl+V. It can be the full screen, a window, or just the top bar, as long as all 10 heroes and the colored lines above them are in it.</li>
     <li>With a phone: hold it straight in front of the screen, not at an angle, and keep the whole top bar (all 10 heroes) in the picture.</li>
     <li>Turn off desk lamps or lights that reflect on the screen, and wait for the camera to focus.</li>
     <li>Best moments: the strategy screen before the horn, or early in the game when no one is dead (dead heroes turn grey and are harder to read).</li>
@@ -523,6 +528,7 @@ function buildRowFor(hero, pos) {
 }
 
 function renderAll() {
+  document.body.classList.remove('loading');
   const { hero, pos } = state.you;
   const { all, rb, b } = buildRowFor(hero, pos);
   const R = state.rank && D.rank[state.rank];
@@ -752,10 +758,10 @@ document.addEventListener('click', (ev) => {
   if (c) { state.bought = state.bought.filter((n) => n !== c.dataset.bought); renderBought(); refresh(); }
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-load().catch((e) => { $('status').textContent = 'Could not load the data. Refresh to try again. (' + e.message + ')'; });
+load().catch((e) => { document.body.classList.remove('loading'); $('status').textContent = 'Could not load the data. Refresh to try again. (' + e.message + ')'; });
 </script>
-<script src="photo-bar.js?v=1"></script>
-<script src="photo.js?v=6"></script>
+<script src="photo-bar.js?v=2"></script>
+<script src="photo.js?v=7"></script>
 <script src="review-core.js?v=7"></script>
 <script src="review.js?v=12"></script>
 <script src="live-core.js?v=18"></script>
