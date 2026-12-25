@@ -503,7 +503,6 @@ function rowsOf(table, rank = '') { const out = []; for (const [k, t] of H) if (
 function rebuild() {
   D.build = rowsOf('build');
   D.itemLift = new Map(rowsOf('item').map((r) => [`${r.hero}|${r.pos}|${r.item}`, +r.lift]));
-  D.choiceDraft = index([...rowsOf('talent_vs_draft'), ...rowsOf('skill_vs_draft')], (r) => `${r.hero}|${r.pos}|${r.rel}|${r.pick}`);
   D.neutral = index(rowsOf('neutral'), (r) => `${r.hero}|${r.pos}`);
   D.timing = new Map(rowsOf('item_timing').map((r) => [`${r.hero}|${r.pos}|${r.item}`, r]));
   D.skillOrder = firstBy(rowsOf('skill_order'), (r) => `${r.hero}|${r.pos}`);
@@ -609,22 +608,14 @@ function renderAll() {
     `<tbody><tr class="nhead"><td colspan="5"><b>Tier ${esc(t)}</b> <span class="muted">${TIER_MIN[t] != null ? 'from ' + TIER_MIN[t] + ' min' : ''}</span></td></tr>${block('Artifact', g.artifact)}${block('Enchantment', g.enchantment)}</tbody>`).join('')}</table>`;
 
   // Skills and talents
-  // Draft lift for skills/talents: sum over picks of (choice win rate - other choices), exact pick else "any"
-  const draftLift = new Map(); let draftGames = 0;
-  for (const [list, rel] of [[enemies, 'enemy'], [allies, 'ally']]) for (const x of list) {
-    const rows = D.choiceDraft.get(`${hero}|${pos}|${rel}|${pick(x)}`) || D.choiceDraft.get(`${hero}|${pos}|${rel}|${x.hero} (any)`) || [];
-    for (const r of rows) { const k = `${r.kind}|${r.choice}`; draftLift.set(k, (draftLift.get(k) || 0) + +r.lift_vs_usual); draftGames++; }
-  }
   const so = D.skillOrder.get(`${hero}|${pos}`);
-  const maxFirst = [...draftLift].filter(([k]) => k.startsWith('max first|')).sort((x, y) => y[1] - x[1])[0];
   // Ability icons (out/ability_icons.json from the extractor); the name shows when there is no icon
   const icons = (D.abilityIcons || {})[hero] || {};
   const sk = (name, label) => { const key = icons[name];
     return `<span class="sk" title="${esc(name)}">${key ? `<img src="${CDN}/apps/dota2/images/dota_react/abilities/${esc(key)}.png" alt="${esc(name)}">` : `<span class="nm">${esc(name)}</span>`}<span>${esc(label)}</span></span>`; };
   const prio = b ? b.skill_priority.split(' > ').filter(Boolean).map((x) => { const m = x.match(/^(.*) \(max (\d+)\)$/); return m ? sk(m[1], 'max ' + m[2]) : sk(x, ''); }) : [];
   $('skills').innerHTML = (prio.length ? `<div class="skrow">${prio.join('<span class="skarrow">›</span>')}</div>` : '–')
-    + (so ? `<div class="muted" style="font-size:12px;margin-top:8px">Most common first 10 levels in won games</div><div class="skrow">${so.order.split(' > ').map((n, i) => sk(n, String(i + 1))).join('')}</div>` : '')
-    + (enemies.length + allies.length ? `<div class="muted" style="font-size:12px;margin-top:8px">This draft</div><div>${maxFirst && maxFirst[1] > 0 ? `<div class="skrow" style="align-items:center">${sk(maxFirst[0].split('|')[1], 'max first')}<span style="font-size:13px">Winners max it first ${signed(maxFirst[1]).replace('+', '')} more often than usual against these heroes</span></div>` : maxFirst ? 'Winners max skills in the usual order against these heroes.' : 'Not enough games with these heroes yet.'}</div>` : '');
+    + (so ? `<div class="muted" style="font-size:12px;margin-top:8px">Most common first 10 levels in won games</div><div class="skrow">${so.order.split(' > ').map((n, i) => sk(n, String(i + 1))).join('')}</div>` : '');
 
   // Talents: both options per tier
   const tal = (R && R.talents.get(`${hero}|${pos}`)) || D.talents.get(`${hero}|${pos}`) || [];

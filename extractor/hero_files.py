@@ -12,8 +12,7 @@ import re
 
 # table -> column holding the hero the row belongs to
 BASE = {"build": "hero", "talent": "hero", "item": "hero", "item_vs_enemy": "hero",
-        "item_with_ally": "hero", "talent_vs_draft": "hero", "skill_vs_draft": "hero",
-        "skill_order": "hero", "neutral": "hero", "final": "hero", "draft_buys": "hero", "item_timing": "hero", "matchup": "hero", "ally": "hero", "rule_counters": "enemy_hero"}
+        "item_with_ally": "hero", "skill_order": "hero", "neutral": "hero", "final": "hero", "draft_buys": "hero", "item_timing": "hero", "matchup": "hero", "ally": "hero", "rule_counters": "enemy_hero"}
 BRACKET = {"build": "hero", "talent": "hero", "item_timing": "hero", "matchup": "hero", "ally": "hero"}
 
 
