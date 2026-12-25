@@ -57,9 +57,9 @@ main{max-width:1440px;margin:0 auto;padding:20px 28px 28px;display:flex;flex-dir
 .slot .hn{font-size:12px;font-weight:600;line-height:1.2;min-height:15px;overflow-wrap:anywhere}
 .slot .you-tag{font-size:11px;color:var(--gold2);font-weight:600}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.card{padding:16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.card{padding:16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}.card.kpi{padding:10px 14px}
 .kpi .k{font-size:12px;color:var(--muted)}
-.kpi .v{font:700 28px 'Space Grotesk',sans-serif;margin-top:4px}
+.kpi .v{font:700 20px 'Space Grotesk',sans-serif;margin-top:2px}
 .kpi .n{font-size:12px;color:var(--muted);margin-top:2px}
 .items{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
 .item{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
@@ -67,9 +67,6 @@ main{max-width:1440px;margin:0 auto;padding:20px 28px 28px;display:flex;flex-dir
 .item .nm{font-size:12px;font-weight:600;line-height:1.2}
 .item .mn{font-size:11px;color:var(--muted)}
 .or{margin-top:2px;padding:6px 4px;border-radius:8px;border:1px dashed #6b5a2f;background:#211c10;width:100%;display:flex;flex-direction:column;align-items:center;gap:3px}
-.or .ot{font-size:10px;letter-spacing:.08em;color:var(--gold)}
-.or img{width:60%;aspect-ratio:88/64;border-radius:4px}
-.or .nm{font-size:11px}
 .row2{display:flex;flex-wrap:wrap;gap:20px}
 .row2>.card{flex:2 1 340px;min-width:0}.row2>.card.wide{flex:3 1 540px}
 .row2+.row2{margin-top:20px}
@@ -77,7 +74,6 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 th{color:var(--muted);font-weight:500;text-align:left;padding:6px 0}
 td{padding:8px 6px 8px 0;border-top:1px solid var(--line);vertical-align:top}
 td.num{text-align:right;color:var(--gold2);white-space:nowrap}
-td .why{color:#c3cad2}
 .ic{width:28px;height:20px;border-radius:4px;object-fit:cover;vertical-align:middle;margin-right:8px;background:#222b35}
 .tier{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch;padding:6px 0;border-top:1px solid var(--line)}
 .tier>b{color:var(--gold2);align-self:center}
@@ -114,21 +110,24 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .rvmatch{display:flex;flex-wrap:wrap;gap:6px}.rvmatch .chip{height:auto;padding:6px 10px;text-align:left;font-size:12px;line-height:1.35}
 .lvitems{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.lvitems .it{display:flex;flex-direction:column;align-items:center;width:52px;font-size:11px;text-align:center;color:var(--muted)}.lvitems img{width:44px;height:32px;border-radius:5px;object-fit:cover;background:#0f151b}
 .lvcore .rvpoint.done{color:var(--muted)}.lvcore .late{color:#f3a99c}.lvcore .due{color:#f2c46d}
-.pt.lv-done img,.mini.lv-done img{outline:2px solid #3fae7d;outline-offset:-2px}.pt.lv-next>img{outline:3px solid var(--gold);outline-offset:-3px}.pt.lv-late img{outline:2px solid #f3a99c;outline-offset:-2px}
-.pt.lv-dropped{opacity:.4}.lvb{font-size:11px;font-weight:600;line-height:1.2}.lvb.done{color:#7fe0b8}.lvb.next{color:var(--gold)}.lvb.late{color:#f3a99c}.mini .lvb{margin-left:2px}
+.pt.lv-done>img{outline:2px solid #3fae7d;outline-offset:-2px}.pt.lv-next>img{outline:3px solid var(--gold);outline-offset:-3px}
 .phase{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
 .phase:first-child{border-top:0;padding-top:2px}
 .phase .pl{font-size:13px;font-weight:600;line-height:1.3}.phase .pl span{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.ptiles{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
-.pt{width:72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
-.pt img,.pt .ph{width:72px;aspect-ratio:88/64;border-radius:8px;background:#222b35;object-fit:cover}
-.pt .nm{font-size:12px;font-weight:600;line-height:1.2}.pt .mn{font-size:11px;color:var(--muted)}
-.pt.ctr>img{outline:2px solid #e0b040;outline-offset:1px;border-radius:6px}.pt .vs{display:block;font-family:inherit;font-size:11px;font-weight:700;color:#e0b040;overflow-wrap:anywhere}
-.pt .or{width:100%}.pt .or img{width:60%;border-radius:4px}
+.tl{display:flex;flex-wrap:wrap;gap:16px 14px;margin:14px 0 12px}.tgl{font-size:12px;color:var(--muted);margin:0 0 9px}.tgi{display:flex;flex-wrap:wrap;row-gap:14px}
+.pt{position:relative;width:84px;padding:9px 3px 0;border-top:2px solid var(--line2);display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.pt::before{content:"";position:absolute;top:-6px;width:10px;height:10px;border-radius:50%;background:#465463}.pt.lv-done::before{background:#3fae7d}.pt.lv-next::before{background:var(--gold)}
+.pt .mi{font-size:13px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}.pt.lv-done .mi{color:#7fe0b8}
+.pt>img,.pt>.ph{width:72px;aspect-ratio:88/64;border-radius:8px;background:#222b35;object-fit:cover}
+.pt .nm{font-size:13px;font-weight:600;line-height:1.2}.pt .mn{font-size:12px;color:var(--muted)}
+.pt.ctr>img{outline:2px solid #e0b040;outline-offset:1px;border-radius:6px}.pt .vs{display:block;font-family:inherit;font-size:12px;font-weight:600;color:var(--gold)}.vf{width:30px;height:17px;object-fit:cover;border-radius:3px;vertical-align:-3px}
+.pt .or{font:inherit;color:var(--text);cursor:pointer;margin-top:4px;width:78px}.pt .or:hover{border-color:var(--gold)}.pt .or:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.pt .or .ot{font-size:12px;color:var(--gold)}.pt .or>img{width:46px;aspect-ratio:88/64;border-radius:4px;object-fit:cover}.pt .or .nm{font-size:12px;font-weight:400}
+.ct{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.ct:first-child{border-top:0}.ct .ci{width:48px;aspect-ratio:88/64;object-fit:cover;border-radius:6px}.ct b{display:block;font-size:14px}.ct span{font-size:13px;color:var(--muted)}
+.cf{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:168px}.cf img{width:36px;height:21px;object-fit:cover;border-radius:3px}.ct.more{display:none}.all .ct.more{display:grid}.all #countersMore{display:none}
 .palso{display:flex;flex-wrap:wrap;align-items:center}
 .mini{display:inline-flex;align-items:center;gap:5px;margin:3px 10px 3px 0;font-size:13px;vertical-align:middle}.mini img{width:26px;height:19px;border-radius:3px;object-fit:cover;background:#222b35}.mini .s{font-size:11px;color:var(--muted)}
 .sk{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:0 6px 6px 0;font-size:11px;color:var(--muted);vertical-align:top;min-width:36px}.sk img{width:28px;height:28px;border-radius:6px;background:#222b35}.sk .nm{color:var(--text,#e6e9ec);font-size:11px}.skrow{display:flex;flex-wrap:wrap;align-items:flex-start}.skarrow{align-self:center;margin:0 6px 18px 0;color:var(--muted)}
-html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{width:58px} html.app .pt img,html.app .pt .ph{width:58px}
+html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{width:78px} html.app .tl{gap:14px 0} html.app .cf{max-width:122px}
 .rvpoint{padding:8px 0;border-top:1px solid var(--line);font-size:13px}.rvpoint b{font-weight:600}
 .rvbench{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 .rvbench div{padding:10px;border-radius:8px;background:#1b232c;font-size:12px}.rvbench strong{display:block;font:700 20px 'Space Grotesk',sans-serif}
@@ -159,9 +158,9 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 .hcell:hover,.hcell:focus-visible{border-color:var(--gold)}
 .hcell[disabled]{opacity:.35;cursor:not-allowed}
 #tip{position:fixed;z-index:60;width:max-content;max-width:250px;padding:10px 12px;border-radius:10px;background:#0b0f14;border:1px solid #6b5a2f;box-shadow:0 8px 24px #000a;font-size:13px;pointer-events:none}#tip[hidden]{display:none}
-#tip .tt{display:flex;align-items:center;gap:8px;font-size:14px}#tip .tt img{width:34px;height:25px;object-fit:cover;border-radius:4px}#tip .tr{display:flex;justify-content:space-between;gap:18px;margin-top:6px}#tip .tr span{color:var(--muted)}#tip .tr b{font-variant-numeric:tabular-nums;white-space:nowrap}#tip b.up{color:#7fe0b8}#tip b.down{color:#f3a99c}#tip p{margin:6px 0 0;color:var(--gold)}
+#tip .tt{display:flex;align-items:center;gap:8px;font-size:14px}#tip .tt img{width:34px;height:25px;object-fit:cover;border-radius:4px}#tip .tr{display:flex;justify-content:space-between;gap:18px;margin-top:6px}#tip .tr span{color:var(--muted)}#tip .tr b{font-variant-numeric:tabular-nums;white-space:nowrap}#tip.w{max-width:320px}#tip.w .tr b{white-space:normal;text-align:right;font-weight:500}#tip b.up{color:#7fe0b8}#tip b.down{color:#f3a99c}#tip p{margin:6px 0 0;color:var(--gold)}
 .tag.win{background:#16302a;color:#7fe0b8}
-.use{font:inherit;font-size:12px;white-space:nowrap;color:var(--gold);background:none;border:1px solid currentColor;border-radius:999px;padding:3px 9px;min-height:26px;cursor:pointer}.use:focus-visible{outline:2px solid var(--gold);outline-offset:2px}html.app .pt .or img{width:60%}html.app .use{padding:5px 12px;min-height:32px}
+.use{font:inherit;font-size:12px;white-space:nowrap;color:var(--gold);background:none;border:1px solid currentColor;border-radius:999px;padding:3px 9px;min-height:26px;cursor:pointer}.use:focus-visible{outline:2px solid var(--gold);outline-offset:2px}html.app .use{padding:5px 12px;min-height:32px}
 #styles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}#styles[hidden]{display:none}#styleBtns{display:flex;flex-wrap:wrap;gap:8px}#styleWhy{margin:8px 0;font-size:13px;color:var(--gold)}#styleWhy:empty{display:none}
 #paceLine{margin:8px 0;padding:8px 12px;border-radius:8px;border:1px solid #2f6b57;background:#14271f;font-size:13px}#paceLine.behind{border-color:#5d4418;background:#2a2113}
 .rank{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
@@ -171,7 +170,7 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 #neutrals{overflow-x:auto}
 .busy .kpis,.busy .row2,.busy #tiles{opacity:.35}
 /* Keep room for the draft and the build until the data is in, so the page does not jump */
-html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{min-height:155px}.loading #phases{min-height:640px}.loading #updated{min-width:222px}
+html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{min-height:155px}.loading #phases{min-height:330px}.loading #updated{min-width:222px}
 @media (max-width:1200px){html:not(.app) .loading #ours{min-height:212px}html:not(.app) .loading #theirs{min-height:194px}}
 @media (max-width:900px){html:not(.app) .loading #ours{min-height:187px}html:not(.app) .loading #theirs{min-height:165px}}
 @media (max-width:600px){html.app .loading #ours,html.app .loading #theirs{min-height:calc(20vw + 55px)}}
@@ -198,7 +197,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
  html.app .slot select{height:30px;font-size:12px;padding:0 4px;text-align:center}
  html.app .card{padding:12px;border-radius:10px}
  html.app .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- html.app .kpi .v{font-size:22px}
+ html.app .kpi .v{font-size:19px}
  html.app .items{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scroll-snap-type:x mandatory}
  html.app .item{flex:0 0 84px;scroll-snap-align:start}
  html.app .row2{gap:14px}
@@ -262,33 +261,31 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
     <div class="card kpi"><div class="k" id="kWrLabel">Win rate</div><div class="v" id="kWr">–</div><div class="n" id="kWrN"></div></div>
     <div class="card kpi"><div class="k">Draft win chance</div><div class="v" id="kDraft">–</div><div class="n" id="kDraftN"></div></div>
     <div class="card kpi"><div class="k">Plays this position</div><div class="v" id="kPos">–</div><div class="n" id="kPosN"></div></div>
-    <div class="card kpi"><div class="k" id="kEarlyK">Best mid-game item</div><div class="v" id="kEarly" style="font-size:22px">–</div><div class="n" id="kEarlyN"></div></div>
+    <div class="card kpi"><div class="k" id="kEarlyK">Best mid-game item</div><div class="v" id="kEarly">–</div><div class="n" id="kEarlyN"></div></div>
   </section>
 
   <div class="row2">
     <section class="card wide" id="buildCard">
       <h2>Recommended build · in buy order<span class="pill cpill" id="confBuild" hidden></span></h2>
-      <p class="muted" style="margin:-6px 0 10px;font-size:12px">The build that fits this draft and your gold. Each item shows when you can usually afford it. In a live game it follows your own gold.</p>
+      <p class="muted" style="margin:-6px 0 10px;font-size:12px">The minute is when your hero can usually afford it. In a live game it follows your own gold. Hover or tap an item for the price.</p>
       <div id="styles" hidden><span class="muted">Build style</span> <span id="styleBtns"></span></div>
       <p id="styleWhy" aria-live="polite"></p>
       <p id="paceLine" hidden></p>
       <div id="phases"></div>
+      <div class="phase"><div class="pl">Skills<span>max first</span></div><div id="skills"></div></div>
     </section>
     <section class="card">
       <h2>Counters for this draft<span class="pill cpill" id="confCounters" hidden></span></h2>
       <div class="bought"><select id="boughtAdd" aria-label="Item an enemy bought"><option value="">+ Enemy bought…</option></select><span id="boughtChips"></span></div>
       <div id="likelyBox" hidden><div class="lkt"><b>Enemies likely have</b> <span id="likelyNow" class="muted"></span><label id="likelyWhen">at <select id="likelyAt" aria-label="Minute of the game"><option value="15">15 min</option><option value="25" selected>25 min</option><option value="35">35 min</option></select></label></div><div id="likelyRows"></div></div>
-      <table><thead><tr><th>Item</th><th>Why</th><th style="text-align:right">Score</th></tr></thead><tbody id="counters"></tbody></table>
-      <p class="muted" style="font-size:12px;margin:10px 0 0">Score = what the enemy heroes' abilities and roles call for + the enemy items you marked or that are likely (65% or more) + extra win rate seen with this item against these picks. This list comes from game rules: what stops their spells. The build shows what winners on your hero buy, so an item can be here and not there.</p>
+      <div id="counters"></div>
+      <p class="muted" style="font-size:12px;margin:10px 0 0">From game rules: what stops their spells. The build shows what winners on your hero buy, so an item can be here and not there. Hover or tap an item for the details.</p>
     </section>
   </div>
 
   <div class="row2">
     <section class="card wide">
-      <h2>Skills and talents<span class="pill cpill" id="confSkills" hidden></span></h2>
-      <div class="muted" style="font-size:12px">Skill priority</div>
-      <div id="skills" style="margin:4px 0 14px;line-height:1.5"></div>
-      <div class="muted" style="font-size:12px">Talents</div>
+      <h2>Talents<span class="pill cpill" id="confSkills" hidden></span></h2>
       <div id="talents"></div>
     </section>
     <section class="card" id="neutralCard" hidden>
@@ -367,9 +364,9 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
   <div class="hgrid" id="pickGrid"></div>
 </dialog>
 
-<script src="shared.js?v=12"></script>
+<script src="shared.js?v=13"></script>
 <script src="plan.js?v=5"></script>
-<script src="tip.js?v=1"></script>
+<script src="tip.js?v=2"></script>
 <script>
 const DATA = 'data/', CONST = 'data/const/';   // published with the site; openData (shared.js) knows the backup address
 const CDN = 'https://cdn.cloudflare.steamstatic.com';
@@ -615,7 +612,7 @@ function renderAll() {
     return `<span class="sk" title="${esc(name)}">${key ? `<img src="${CDN}/apps/dota2/images/dota_react/abilities/${esc(key)}.png" alt="${esc(name)}">` : `<span class="nm">${esc(name)}</span>`}<span>${esc(label)}</span></span>`; };
   const prio = b ? b.skill_priority.split(' > ').filter(Boolean).map((x) => { const m = x.match(/^(.*) \(max (\d+)\)$/); return m ? sk(m[1], 'max ' + m[2]) : sk(x, ''); }) : [];
   $('skills').innerHTML = (prio.length ? `<div class="skrow">${prio.join('<span class="skarrow">›</span>')}</div>` : '–')
-    + (so ? `<div class="muted" style="font-size:12px;margin-top:8px">Most common first 10 levels in won games</div><div class="skrow">${so.order.split(' > ').map((n, i) => sk(n, String(i + 1))).join('')}</div>` : '');
+    + (so ? `<div class="muted" style="font-size:12px;margin-top:8px">First 10 levels in most won games</div><div class="skrow">${so.order.split(' > ').map((n, i) => sk(n, String(i + 1))).join('')}</div>` : '');
 
   // Talents: both options per tier
   const tal = (R && R.talents.get(`${hero}|${pos}`)) || D.talents.get(`${hero}|${pos}`) || [];
@@ -667,10 +664,11 @@ function renderMid() {
   $('kEarlyK').textContent = `Best ${late ? 'late' : 'mid-game'} item${now && own.some(D.plan.big) ? ' left' : ''}`;
   $('kEarly').textContent = best ? itemName(best.item) : '–';
   $('kEarlyN').innerHTML = !best ? `No big item is common between ${range[0]} and ${range[1]} min`
-    : `<span class="${best.extra >= 0 ? 'up' : 'down'}">${signed(best.extra)}</span> wins against other items bought around ${Math.round(best.minute)} min`;
+    : `<span class="${best.extra >= 0 ? 'up' : 'down'}">${signed(best.extra)}</span> wins vs other items at ${Math.round(best.minute)} min`;
 }
 
 // Counters, with the items the enemies likely own at this minute of the live game (or the minute you choose)
+const COUNTERS_FIRST = 6;     // the rest is behind "Show more"
 const LIKELY_COUNTS = 0.65;   // from this chance on, the counters list reckons with the item by itself
 function renderCounters() {
   const { hero, pos } = state.you, { b } = buildRowFor(hero, pos);
@@ -696,15 +694,15 @@ function renderCounters() {
   // Counters: role rules for each enemy + data from matches with these picks
   const top = counterScores(hero, pos, allies, enemies, b, D, state.bought || [], likely.filter((x) => x.p >= LIKELY_COUNTS));
   { const rows = top.flatMap(([, s]) => s.conf || []); setConf('confCounters', top.length ? (rows.length ? weakest(rows) : 'Game rules') : null); }
-  $('counters').innerHTML = top.length ? top.map(([item, s]) => {
-    const why = [...s.why].sort((a, b) => b[1].size - a[1].size).map(([r, who]) => `${r}: ${[...who].join(', ')}`);
-    if (s.data > 0) why.push(`wins ${pct(s.data)} more often in these matchups`);
-    const img = itemImg(item);
-    return `<tr><td>${img ? `<img class="ic" src="${img}" alt="">` : ''}<b>${esc(item)}</b></td><td class="why">${esc(why.join('; '))}</td><td class="num">${s.pts.toFixed(1)}</td></tr>`;
-  }).join('') : '<tr><td colspan="3" class="muted">Add enemies above to see counter items.</td></tr>';
+  const face = (n) => { const h = D.heroImg[n], i = h ? heroImg(n) : itemImg(n.replace(/ \(likely\)$/, '')); return i ? `<img src="${esc(i)}" alt="${esc(n)}">` : ''; };
+  $('counters').innerHTML = top.length ? top.map(([item, s], i) => {
+    const v = counterView(s), note = s.data > 0 ? `Wins ${pct(s.data)} more often in these matchups.` : '';
+    return `<div class="ct${i >= COUNTERS_FIRST ? ' more' : ''}" ${tipAttr({ t: item, i: itemImg(item), r: v.who, n: note, w: 1 })}>${itemImg(item) ? `<img class="ci" src="${esc(itemImg(item))}" alt="">` : ''}<div><b>${esc(item)}</b><span>${esc(v.text)}</span></div><div class="cf">${v.who.map(([n]) => face(n)).join('')}</div></div>`;
+  }).join('') + (top.length > COUNTERS_FIRST ? `<button class="use" id="countersMore">Show ${top.length - COUNTERS_FIRST} more</button>` : '') : '<p class="muted" style="margin:0">Add enemies above to see counter items.</p>';
 
 }
 $('likelyAt').addEventListener('change', renderCounters);
+$('counters').addEventListener('click', (ev) => { if (ev.target.id === 'countersMore') $('counters').classList.add('all'); });
 $('likelyRows').addEventListener('click', (ev) => {
   const n = ev.target.closest('[data-likely]')?.dataset.likely; if (!n) return;
   state.bought = (state.bought || []).includes(n) ? state.bought.filter((x) => x !== n) : [...(state.bought || []), n];
@@ -766,52 +764,50 @@ function renderPlan() {
     $('paceLine').classList.toggle('behind', p.live.t >= 8 && off <= -5);
   }
 
-  const voc = new Map(p.h.voc.map(([k, s, m]) => [k, { s, m }])), about = (m) => `~${Math.round(m)} min`;
+  const voc = new Map(p.h.voc.map(([k, s, m]) => [k, { s, m }]));
   const pic = (k) => (itemImg(n(k)) ? `<img src="${esc(itemImg(n(k)))}" alt="">` : '<div class="ph"></div>');
-  const tile = (k, lines, { cls = '', tip = [], after = '' } = {}) => {
+  const gold = (g) => Math.round(g).toLocaleString() + ' gold';
+  const tile = (k, when, { cls = '', tip = [], after = '' } = {}) => {
     const v = voc.get(k), tk = `${hero}|${pos}|${n(k)}`, tm = (state.rank && D.rankTiming[state.rank]?.get(tk)) || D.timing.get(tk);
     // Finish minute against win rate (STRATZ), only when later finishes win clearly less
     const late = tm && tm.win_after !== '' && +tm.win_by_aim - +tm.win_after >= 0.03 && +tm.games_after >= Math.max(100, 0.05 * +tm.games);
-    const rows = [v && ['Winners who end with it', share(v.s)], v && ['Usual time', Math.round(v.m) + ' min'], ...tip,
-      late && [`Done by ${tm.aim_by} min`, `${share(+tm.win_by_aim)} won`, 'up'], late && ['Done later', `${share(+tm.win_after)} won`, 'down']].filter(Boolean);
-    // The draft's effect and the deadline matter most; the usual time is already near the minute on the tile
-    const pick = rows.length > 3 ? rows.filter(([l]) => l !== 'Usual time') : rows;
-    return `<div class="pt ${cls}" data-item="${esc(n(k))}" ${rows.length ? tipAttr({ t: n(k), i: itemImg(n(k)), r: pick }) : ''}>${pic(k)}<div class="nm">${esc(n(k))}</div>${lines.map((l) => `<div class="mn">${esc(l)}</div>`).join('')}${after}</div>`;
+    const rows = [...tip, v && ['Winners who end with it', share(v.s)], late && [`Done by ${tm.aim_by} min`, `${share(+tm.win_by_aim)} won`, 'up'], late && ['Done later', `${share(+tm.win_after)} won`, 'down']].filter(Boolean);
+    return `<div class="pt ${cls}" data-item="${esc(n(k))}" ${tipAttr({ t: n(k), i: itemImg(n(k)), r: rows })}><div class="mi">${esc(when)}</div>${pic(k)}<div class="nm">${esc(n(k))}</div>${after}</div>`;
   };
+  const mins = (m) => `${Math.round(m)} min`, vsFace = (h) => `<img class="vf" src="${esc(heroImg(h))}" alt="${esc(h)}">`;
   const step = (s) => {
-    const next = p.live && s === p.steps[0], why = [];
+    const next = p.live && s === p.steps[0], tip = [[p.live ? 'Still to pay' : 'Price', gold(s.need)]];
     let after = '';
-    if (s.instead) { after += `<div class="vs">vs ${esc(s.instead.vs)}</div><div class="mn">instead of ${esc(n(s.instead.item))}</div>`; why.push(['Usual → this draft', `${share(s.instead.usual)} → ${share(s.instead.here)}`, 'up']); }
-    if (s.chosen) after += `<div class="mn">your choice</div><button class="use" data-undo="${esc(s.chosen)}" aria-label="Go back to ${esc(n(s.chosen))}">Undo</button>`;
-    if (next) after += `<span class="lvb next">Next</span>`;
-    if (s.or) after += `<div class="or" ${tipAttr({ t: n(s.or.item), i: itemImg(n(s.or.item)), r: [['Usually bought next', share(s.or.usual)], ['Against this draft', share(s.or.here), 'up'], ['Because of', s.or.vs]] })}><span class="ot">OR</span>${pic(s.or.item)}<div class="nm">${esc(n(s.or.item))}</div><div class="vs">vs ${esc(s.or.vs)}</div><button class="use" data-swap="${esc(s.item)}" data-to="${esc(s.or.item)}" aria-label="Use ${esc(n(s.or.item))} instead of ${esc(n(s.item))}">Use</button></div>`;
-    return tile(s.item, [s.now ? 'now' : about(s.min), `${Math.round(s.need).toLocaleString()} gold`, ...(s.via ? [`first ${n(s.via[0])}, ${s.via[1] <= (p.live?.t ?? -1) ? 'now' : about(s.via[1])}`] : [])],
-      { cls: (next ? 'lv-next' : '') + (s.instead ? ' ctr' : ''), tip: why, after });
+    if (s.via) tip.push(['Buy first', `${n(s.via[0])}, ${s.via[1] <= (p.live?.t ?? -1) ? 'now' : mins(s.via[1])}`]);
+    if (next) after += `<div class="mn">${gold(s.need)}</div>`;
+    if (s.instead) { after += `<div class="vs">for ${vsFace(s.instead.vs)}</div>`; tip.push(['Takes the place of', n(s.instead.item)]); }
+    if (s.chosen) after += `<button class="use" data-undo="${esc(s.chosen)}" aria-label="Go back to ${esc(n(s.chosen))}">Undo</button>`;
+    if (s.or) after += `<button class="or" data-swap="${esc(s.item)}" data-to="${esc(s.or.item)}" aria-label="Use ${esc(n(s.or.item))} instead of ${esc(n(s.item))}, against ${esc(s.or.vs)}" ${tipAttr({ t: n(s.or.item), i: itemImg(n(s.or.item)), r: [['Usually bought next', share(s.or.usual)], ['Against this draft', share(s.or.here), 'up'], ['Because of', s.or.vs]], n: 'Click to put it in the plan.' })}><span class="ot">or ${vsFace(s.or.vs)}</span>${pic(s.or.item)}<span class="nm">${esc(n(s.or.item))}</span></button>`;
+    return tile(s.item, s.now ? 'now' : mins(s.min), { cls: (next ? 'lv-next' : '') + (s.instead ? ' ctr' : ''), tip, after });
   };
-  const row = (label, sub, body) => (body ? `<div class="phase"><div class="pl">${label}<span>${sub}</span></div><div class="ptiles">${body}</div></div>` : '');
+  const small = ([k, m]) => tile(k, mins(m), { tip: [['Price', gold(D.plan.cost(k))]] });
+  const row = (label, body) => (body ? `<div class="tg"><div class="tgl">${label}</div><div class="tgi">${body}</div></div>` : '');
   const chips = (list) => list.map(([name, extra = '']) => { const m = name.match(/^(.*?)(?: x(\d+))?$/), img = itemImg(m[1]);
     return `<span class="mini" data-item="${esc(m[1])}">${img ? `<img src="${esc(img)}" alt="">` : ''}<span>${esc(m[1])}${m[2] ? ' ×' + m[2] : ''}</span>${extra}</span>`; }).join('');
   const line = (label, sub, body) => (body ? `<div class="phase"><div class="pl">${label}<span>${sub}</span></div><div class="palso">${body}</div></div>` : '');
   const names = (s) => (s || '').split(', ').filter(Boolean).map((x) => [x]);
 
-  const rows = [];
+  const groups = [], rows = [];
   if (p.live) {
     // Built items you hold; loose parts and consumables stay out
     const done = [...new Set(p.live.own)].filter((k) => voc.has(k) || D.plan.big(k) || p.h.start.some(([x]) => x === k) || (D.plan.parts(k).length && D.plan.cost(k) >= 400))
       .sort((x, y) => (now.bought?.[x] ?? -1) - (now.bought?.[y] ?? -1));
     const ready = p.steps.filter((s) => s.now), rest = p.steps.filter((s) => !s.now);
-    if (p.live.t < 1) rows.push(line('Start', 'buy at 0:00', chips(names(b.starting_items))));
-    rows.push(row('Bought', 'so far', done.map((k) => tile(k, [], { cls: 'lv-done', after: `<span class="lvb done">✓ ${now.bought && now.bought[k] != null ? mmss(now.bought[k]) : 'bought'}</span>` })).join('')));
-    rows.push(row('Buy now', 'you have the gold', ready.map(step).join('')));
-    rows.push(row(ready.length ? 'After that' : 'Next', ready.length ? 'at your pace' : 'save gold for it', rest.map(step).join('')));
+    groups.push(row('Bought', done.map((k) => tile(k, `✓ ${now.bought && now.bought[k] != null ? mmss(now.bought[k]) : 'bought'}`, { cls: 'lv-done' })).join('')));
+    groups.push(row('Buy now: you have the gold', ready.map(step).join('')));
+    groups.push(row(ready.length ? 'After that' : 'Next: save gold for it', rest.map(step).join('')));
     if (!p.steps.length) rows.push('<p class="muted">No more big items to suggest for this build.</p>');
   } else {
     const at = (lo, hi) => p.steps.filter((s) => s.min >= lo && s.min < hi).map(step).join('');
-    rows.push(line('Start', 'buy at 0:00', chips(names(b.starting_items))));
-    rows.push(row('Early', '0–15 min', p.h.start.map(([k, m]) => tile(k, [about(m), `${D.plan.cost(k).toLocaleString()} gold`])).join('') + at(0, 15)));
-    rows.push(row('Mid', '15–30 min', at(15, 30)));
-    rows.push(row('Late', '30+ min', at(30, 999)));
+    groups.push(row('Early', p.h.start.map(small).join('') + at(0, 15)), row('Mid', at(15, 30)), row('Late', at(30, 999)));
   }
+  rows.unshift(`<div class="tl">${groups.join('')}</div>`);
+  if (!p.live || p.live.t < 1) rows.push(line('Start', 'buy at 0:00', chips(names(b.starting_items))));
   // Also good: situational items and late items, none already in the plan
   const shown = new Set([...p.steps.flatMap((s) => [s.item, s.or?.item, s.instead?.item]), ...(p.live ? p.live.own : []), ...p.h.start.map(([k]) => k)].filter(Boolean).map(n));
   const seen = new Set(), also = [...names(b.situational_items).map(([x]) => x).filter((x) => !shown.has(x)), ...lateItems(rowsOf('item'), hero, pos, shown).map((x) => x.item)].filter((x) => !seen.has(x) && seen.add(x));

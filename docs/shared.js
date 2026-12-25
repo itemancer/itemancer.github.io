@@ -37,6 +37,27 @@ function counterScores(hero, pos, allies, enemies, b, T = D, bought = [], likely
   const top = [...score.entries()].sort((a, b) => b[1].pts - a[1].pts || b[1].data - a[1].data).slice(0, 8);
   return top;
 }
+// A counter reason in a few words, for the Counters card. The full reason is in its tooltip.
+const SHORT_REASONS = [[/BKB blocks/, 'Blocks their spells'], [/Linken's blocks/, 'Blocks one targeted spell'], [/^Magic (damage|burst)/, 'Against magic damage'],
+  [/^Physical damage/, 'Against physical damage'], [/^Hard to catch/, 'Holds heroes that are hard to catch'], [/^Jumps on you/, 'For heroes that jump on you'],
+  [/healing; |^Healing/, 'Cuts their healing'], [/^Tanky/, 'Against tanky, healing heroes'], [/basic dispel removes/, 'Removes their spell effects'],
+  [/llusions/, 'Clears illusions and summons'], [/nvisibility/, 'Reveals invisible heroes'], [/Silver Edge breaks/, 'Turns off their passives'],
+  [/vasion/, 'Hits through evasion'], [/^Stuns/, 'Against stuns'], [/^Debuff immunity/, 'Still works on Black King Bar'],
+  [/^Blocks one spell/, "Removes Linken's Sphere first"], [/^Ghost form/, 'Ends ghost form'], [/^Reflects/, 'Removes Lotus Orb first']];
+const shortReason = (r) => (SHORT_REASONS.find(([re]) => re.test(r)) || [0, r.split(';')[0]])[1];
+// s: one entry of counterScores. Returns { text: what the item does for most of them, who: [[hero or item, detail]] }.
+function counterView(s) {
+  const kinds = new Map(), who = new Map();
+  for (const [r, names] of s.why) {
+    const k = shortReason(r), spell = r.match(/^(.*?): /) || r.match(/^\w+ damage from (.*)$/);
+    for (const n of names) {
+      (kinds.get(k) || kinds.set(k, new Set()).get(k)).add(n);
+      (who.get(n) || who.set(n, new Set()).get(n)).add(spell ? spell[1] : r.split(';')[0].replace(/^[A-Z]/, (c) => c.toLowerCase()));
+    }
+  }
+  const text = [...kinds].sort((a, b) => b[1].size - a[1].size)[0]?.[0] || 'Wins more in these matchups';
+  return { text, who: [...who].map(([n, d]) => [n, [...d].join(', ')]) };
+}
 function index(rows, keyFn) { const m = new Map(); for (const r of rows) { const k = keyFn(r); (m.get(k) || m.set(k, []).get(k)).push(r); } return m; }
 function bothKeys(rows, key) { const m = firstBy(rows, (r) => `${r.hero}|${r[key]}`); for (const r of rows) { const k = `${r.hero}|${r[key].replace(/ \(\d\)$/, '')}`; if (!m.has(k)) m.set(k, r); } return m; }
 function firstBy(rows, keyFn) { const m = new Map(); for (const r of rows) { const k = keyFn(r); if (!m.has(k)) m.set(k, r); } return m; }
@@ -118,4 +139,4 @@ async function openData(path, get = fetch) {
   throw new Error(last ? 'error ' + last : 'no connection');
 }
 
-if (typeof module !== 'undefined') module.exports = { openData, searchHeroes, cleanDraft, esc, pct, signed, parseCSV, pick, counterScores, index, bothKeys, firstBy, mmss, isBoots, lateItems, neutralFor, neutralOrder };
+if (typeof module !== 'undefined') module.exports = { shortReason, counterView, openData, searchHeroes, cleanDraft, esc, pct, signed, parseCSV, pick, counterScores, index, bothKeys, firstBy, mmss, isBoots, lateItems, neutralFor, neutralOrder };

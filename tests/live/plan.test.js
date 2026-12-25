@@ -107,3 +107,17 @@ test('best mid-game item: any big one of minutes 15 to 30, against others of its
   assert.equal(P.bestMid([...rows, r('skadi', 80, 0.3)], [], [30, 60]).item, 'butterfly');
   assert.ok(P.bestMid([r('skadi', 55, 0.3)], [], [30, 60]).extra < 0.15);                // past the last known minute: the last value
 });
+
+test('counters: short reason that covers most enemies, details per enemy', () => {
+  const { counterView, shortReason } = require('../../docs/shared.js');
+  const why = new Map([['Jumps on you', new Set(['Tiny'])], ['Avalanche: BKB blocks it', new Set(['Tiny'])], ['Lightning Bolt and Nimbus: BKB blocks it', new Set(['Zeus'])], ['Magic damage from Toss', new Set(['Tiny'])]]);
+  const v = counterView({ why });
+  assert.equal(v.text, 'Blocks their spells');
+  assert.deepEqual(v.who, [['Tiny', 'jumps on you, Avalanche, Toss'], ['Zeus', 'Lightning Bolt and Nimbus']]);
+  assert.equal(counterView({ why: new Map() }).text, 'Wins more in these matchups');
+  // every reason in the data has a short version of its own
+  const known = ['Hard to catch', 'Physical damage', 'Tanky, heals or regenerates', 'X: healing; Spirit Vessel or Skadi cuts it', 'X: a basic dispel removes it', 'X: illusions or summons; area damage clears them', "X: Linken's blocks it",
+    'X: invisibility; detection reveals it', 'X: passive; Silver Edge breaks it', 'X: evasion; true strike ignores it', 'Magic burst', 'Stuns and disables', 'Debuff immunity; physical damage and piercing stuns still land', 'Blocks one spell; pop it with a cheap targeted item first',
+    'Illusions; area damage clears them', 'Healing; Spirit Vessel or Skadi cuts it', 'Ghost form; a dispel on them ends it', 'Evasion; true strike ignores it', 'Invisibility; detection reveals it', 'Reflects targeted spells; dispel it before casting'];
+  for (const r of known) assert.notEqual(shortReason(r), r.split(';')[0], r);
+});
