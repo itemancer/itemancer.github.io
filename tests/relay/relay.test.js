@@ -147,6 +147,18 @@ test('GSI straight from Dota: trimmed like the helper, bought times kept, parse 
   assert.equal((await end()).parse, null);
 });
 
+test('two bot games in a row: no match number, items of the first are not carried into the second', async () => {
+  const { call } = await load();
+  const { code, key } = await (await call('POST', '/pair')).json();
+  const gsi = (clock, item) => call('POST', '/gsi/' + code, { body: JSON.stringify({ auth: { token: key }, map: { matchid: '0', clock_time: clock, game_state: 'DOTA_GAMERULES_STATE_GAME_IN_PROGRESS' },
+    player: {}, hero: { name: 'npc_dota_hero_axe', level: 1 }, items: { slot0: { name: item } } }) });
+  const bought = async () => (await (await call('GET', '/state/' + code)).json()).state.bought;
+  await gsi(900, 'item_blink'); await gsi(960, 'item_blade_mail');
+  assert.deepEqual(await bought(), { blink: 900, blade_mail: 960 });
+  await gsi(5, 'item_tango');
+  assert.deepEqual(await bought(), { tango: 5 });
+});
+
 test('GSI config version: /gsi/<code>/<n> is stored as cfgv, old files (no n) count as 1', async () => {
   const { call } = await load();
   const { code, key } = await (await call('POST', '/pair')).json();

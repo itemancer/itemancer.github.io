@@ -6,7 +6,7 @@
 // writeHash, refresh, showView, loadHeroData, reviewMatchFor.
 (() => {
   const RELAY = 'https://dota2-live-relay.dota2-live.workers.dev';
-  const lv = { code: null, timer: null, last: null, pos: {}, loadedHero: '', speak: false, prevAdvice: null, said: new Set(), saidMatch: null, wake: null };
+  const lv = { code: null, timer: null, last: null, pos: {}, loadedHero: '', speak: false, prevAdvice: null, said: new Set(), saidIn: null, wake: null };
   try {
     lv.code = localStorage.getItem('liveCode'); lv.pos = JSON.parse(localStorage.getItem('livePos') || '{}');
     lv.speak = localStorage.getItem('liveSpeak') === '1';
@@ -69,7 +69,8 @@
     } catch (e) { /* not allowed now */ }
   }
   function speakTips(s, a) {
-    if (s.match_id !== lv.saidMatch) { lv.saidMatch = s.match_id; lv.said = new Set(); lv.prevAdvice = null; }
+    if (!sameGame(lv.saidIn, s)) { lv.said = new Set(); lv.prevAdvice = null; }
+    lv.saidIn = s;
     if (lv.speak) { for (const line of spokenTips(lv.prevAdvice, a, lv.said)) say(line); }
     else spokenTips(lv.prevAdvice, a, lv.said);   // still mark them said, so turning tips on mid-game does not read out old news
     lv.prevAdvice = a;
@@ -101,6 +102,8 @@
     if (!r.ok) { msg('The Live service has a problem. Trying again by itself.'); return schedule(SLOW_MS); }
     const data = await r.json();
     lv.last = data; lv.low = data.low || null;
+    // Items "bought" later than now are from the bot game before this one (older helpers keep them)
+    for (const [k, t] of Object.entries(data.state?.bought || {})) if (t > (data.state.clock || 0) + 60) delete data.state.bought[k];
     showLimit(limitText(lv.low, false));
     const age = data.state ? Date.now() - data.t : null;
     msg(!data.state ? 'Connected. Waiting for a game: start Dota (with the helper running, or with the config file in place).'
@@ -155,10 +158,10 @@
       <p style="margin:0">${esc(stale && s.phase === 'playing' ? 'Last seen in game' : PHASE[s.phase] || s.phase)}${s.phase === 'playing' || s.phase === 'postgame' ? ` · ${mmss(s.clock)}` : ''}${s.level ? ` · level ${s.level}` : ''} · ${s.kda.join('/')} · ${s.lh}/${s.dn} last hits · ${s.gpm} GPM</p>
       <div class="lvitems">${(s.items || []).filter(Boolean).map(item).join('')}${(s.backpack || []).filter(Boolean).map(item).join('')}</div>
       ${s.neutral || s.enchant ? `<p class="muted" style="margin:4px 0 0;font-size:13px">Neutral: ${esc(D.itemByKey[s.neutral] || s.neutral || 'none')}${s.enchant ? ' · enchantment: ' + esc(D.itemByKey[s.enchant] || s.enchant) : ' · enchantment: not reported by Dota'}</p>` : ''}
-      ${hero && !stale ? `<p style="margin:12px 0 0"><button class="chip" id="lvDraft" aria-pressed="true">Open ${esc(hero)} in Draft builds</button> <span class="muted" style="font-size:13px">next items and spoken tips are there</span></p>` : ''}
+      ${hero && !stale && s.phase !== 'postgame' ? `<p style="margin:12px 0 0"><button class="chip" id="lvDraft" aria-pressed="true">Open ${esc(hero)} in Draft builds</button> <span class="muted" style="font-size:13px">next items and spoken tips are there</span></p>` : ''}
       </div>
-      ${s.phase === 'postgame' && s.match_id ? `<div class="card"><h2>Game over</h2><p class="muted" style="font-size:13px">OpenDota was asked to parse this match; full timings usually appear in 5–10 minutes.</p>
-        <button class="chip" id="lvReview" aria-pressed="true">Review match ${esc(s.match_id)}</button></div>` : ''}`;
+      ${s.phase !== 'postgame' ? '' : gameOver(s).review ? `<div class="card"><h2>Game over</h2><p class="muted" style="font-size:13px">OpenDota was asked to parse this match; full timings usually appear in 5–10 minutes.</p>
+        <button class="chip" data-livereview aria-pressed="true">Review match ${esc(s.match_id)}</button></div>` : `<div class="card"><p style="margin:0">${esc(gameOver(s).text)}</p></div>`}`;
     renderBuildLive(a);
     if (state.you.hero === hero) { renderPlan(); renderCounters(); }   // the cards follow your gold, items and the clock
   }
@@ -171,7 +174,8 @@
     if (!a) a = liveAdvice(s, liveTables(hero, s), livePos(hero));
     $('lcTitle').innerHTML = `Live game · <img src="${esc(heroImg(hero))}" alt="" style="width:36px;height:20px;border-radius:4px;vertical-align:middle;margin:0 4px">${esc(hero)} · pos ${esc(a.pos)}`;
     $('lcLine').textContent = `${PHASE[s.phase] || s.phase}${s.phase === 'playing' || s.phase === 'postgame' ? ' · ' + mmss(s.clock) : ''} · updated ${Math.max(0, Math.round((Date.now() - lv.last.t) / 1000))} s ago`;
-    $('lcNext').textContent = s.phase === 'postgame' ? 'Game over. The Live tab has a button to review this match.' : nextItemText(a);
+    $('lcNext').textContent = s.phase === 'postgame' ? gameOver(s).text : nextItemText(a);
+    $('lcReview').hidden = !(s.phase === 'postgame' && gameOver(s).review);
     { const t = s.phase === 'postgame' ? '' : thenText(a); $('lcThen').hidden = !t; $('lcThen').innerHTML = t ? `<b>Then:</b> ${esc(t)}` : ''; }
     { const n = noticeHTML(s); $('lcUpd').hidden = !n; $('lcUpd').innerHTML = n; }
     const t = a.talent, nt = a.neutral, extra = [];
@@ -194,7 +198,7 @@
       state.you = { hero, pos: lv.pos[hero] || defaultPos(hero, D) };
       writeHash(); showView('build'); await refresh();
     }
-    if (ev.target.id === 'lvReview' && s) reviewMatchFor(s.match_id, hero);
+    if (ev.target.closest('[data-livereview]') && s) reviewMatchFor(s.match_id, hero);
     if (ev.target.closest('[data-view="live"]')) { if (lv.code) $('lvCode').value = lv.code; }
   });
 

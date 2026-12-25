@@ -147,8 +147,8 @@ func toState(p *gsiPayload, prev *State) State {
 			s.Enchant = name
 		}
 	}
-	// Remember when each item first appeared (only in a running game, same match)
-	if prev != nil && prev.MatchID == s.MatchID {
+	// Remember when each item first appeared (only in a running game, same game)
+	if sameGame(prev, s) {
 		for k, v := range prev.Bought {
 			s.Bought[k] = v
 		}
@@ -164,6 +164,12 @@ func toState(p *gsiPayload, prev *State) State {
 		s.Bought = nil
 	}
 	return s
+}
+
+// sameGame: is this still the game of the last update? Bot and practice games have no match number, so
+// another hero or a clock that went back also means a new game (same rule as relay/src/gsi.js).
+func sameGame(prev *State, s State) bool {
+	return prev != nil && prev.MatchID == s.MatchID && (prev.Hero == "" || s.Hero == "" || prev.Hero == s.Hero) && s.Clock >= prev.Clock-60
 }
 
 // consumed: items used up on the hero that never sit in a slot. Aghanim's Shard shows only as

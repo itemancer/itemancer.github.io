@@ -154,3 +154,20 @@ test('daily limit text: nothing on a normal day, hours left when low, clear when
   assert.match(limitText({ hours: 5, reset }, true, now), /^Live is full for today\. It is back at .*Draft builds still work\.$/);
   assert.equal(limitText({ hours: 5, reset }, false, reset + 1), '');   // a new day
 });
+
+test('game over: a match with a number can be reviewed, a bot game says why not', () => {
+  const { gameOver } = require('../../docs/live-core.js');
+  assert.deepEqual(gameOver({ match_id: '9' }), { review: true, text: 'Game over.' });
+  assert.equal(gameOver({}).review, false);
+  assert.match(gameOver({}).text, /Bot and practice games cannot be reviewed/);
+});
+
+test('two bot games in a row: no match number, still told apart', () => {
+  const { sameGame } = require('../../docs/live-core.js');
+  const g = (hero, clock, match_id) => ({ hero, clock, ...(match_id && { match_id }) });
+  assert.ok(sameGame(g('axe', 600), g('axe', 615)));
+  assert.ok(!sameGame(g('axe', 1964), g('axe', -30)));       // same hero, the clock went back
+  assert.ok(!sameGame(g('axe', 600), g('lion', 615)));
+  assert.ok(!sameGame(g('axe', 600, '1'), g('axe', 615, '2')));
+  assert.ok(!sameGame(null, g('axe', 0)));
+});

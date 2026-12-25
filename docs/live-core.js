@@ -126,6 +126,17 @@ function nextItemText(a) {
 }
 function thenText(a) { const t = a.then; return t ? `${t.item} ${around(t)}${t.via ? `, starting with ${t.via.item}` : ''}` : ''; }
 
+// Still the same game as the last update? Bot and practice games have no match number, so another hero or a
+// clock that went back also means a new game (same rule as relay/src/gsi.js).
+function sameGame(prev, s) {
+  return !!prev && prev.match_id === s.match_id && !(prev.hero && s.hero && prev.hero !== s.hero) && (s.clock || 0) >= (prev.clock || 0) - 60;
+}
+// The game is over: what to say, and whether there is anything to review
+function gameOver(s) {
+  return s.match_id ? { review: true, text: 'Game over.' }
+    : { review: false, text: 'Game over. Bot and practice games cannot be reviewed: Dota gives them no match number.' };
+}
+
 // Update notices. CFG_VERSION: the config file version new downloads carry (in the uri, /gsi/<code>/<n>);
 // raise it when gsiConfigText changes. HELPER_LATEST: the newest helper in the Microsoft Store; raise it
 // only once the Store has approved that version. NAG_UNVERSIONED: helpers before 0.1.12 send no version;
@@ -215,4 +226,4 @@ function limitText(low, full, now = Date.now()) {
   return `Live is busy today: ${h < 1 ? 'less than an hour' : `about ${h} hour${h === 1 ? '' : 's'}`} of play left, shared by everyone. Resets at ${at}.`;
 }
 
-if (typeof module !== 'undefined') module.exports = { limitText, updateNotice, CFG_VERSION, defaultPos, liveAdvice, nextItemText, thenText, gsiConfigText, spokenTips, makeRoom, needsSlot, sellable, talentTip, neutralTip };
+if (typeof module !== 'undefined') module.exports = { sameGame, gameOver, limitText, updateNotice, CFG_VERSION, defaultPos, liveAdvice, nextItemText, thenText, gsiConfigText, spokenTips, makeRoom, needsSlot, sellable, talentTip, neutralTip };

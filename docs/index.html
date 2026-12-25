@@ -249,6 +249,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
     <p id="lcLimit" class="upd" role="status" hidden></p>
     <h3 id="lcNext" style="margin:6px 0 4px;font-size:16px"></h3>
     <p id="lcThen" style="margin:0 0 4px" hidden></p>
+    <p id="lcReview" style="margin:8px 0 4px" hidden><button class="chip" data-livereview aria-pressed="true">Review this match</button> <span class="muted" style="font-size:13px">full timings appear 5–10 minutes after the game</span></p>
     <div id="lcExtra" style="font-size:13px;margin:0 0 6px"></div>
     <p class="muted" style="margin:4px 0 0;font-size:12px">Your progress shows on the recommended build below: ✓ bought, gold border = next.</p>
     <p style="margin:12px 0 0;font-size:14px"><label><input type="checkbox" id="lvSpeak"> Spoken tips</label> <span class="muted" style="font-size:13px">says your next item, the talent to take one level early, and which neutral and enchantment to craft when each tier opens; keeps the screen on during a game</span></p>
@@ -884,8 +885,8 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').inn
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=8"></script>
-<script src="review.js?v=13"></script>
-<script src="live-core.js?v=20"></script>
-<script src="live.js?v=25"></script>
+<script src="review.js?v=14"></script>
+<script src="live-core.js?v=21"></script>
+<script src="live.js?v=26"></script>
 </body>
 </html>

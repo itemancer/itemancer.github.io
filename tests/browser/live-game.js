@@ -1,0 +1,19 @@
+// Two made-up bot games in a row through the real page: hero pick, lane, items, game over, menu, next game.
+// Not part of the automatic tests (needs Chrome and Playwright). Run it before changing anything in Live:
+//   tools/site_data.sh && (cd docs && python3 -m http.server 8765) &
+//   node tests/browser/live-game.js        prints each moment; look for PAGE ERROR and BAD TEXT
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});const c=await b.newContext({viewport:{width:1280,height:900},serviceWorkers:'block'});const p=await c.newPage();p.on('pageerror',e=>console.log('PAGE ERROR',e.message));let st=null;
+await c.route(/dota2-live-relay/,r=>r.fulfill({contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({t:Date.now()-3000,state:st})}));await c.route(/steamstatic|fonts\.|cdnjs|raw\.github|google/,r=>r.abort());await c.addInitScript(()=>{localStorage.setItem('liveCode','ABCDEFGH');localStorage.setItem('liveSpeak','1');window.SAID=[];Object.defineProperty(window,'speechSynthesis',{value:{speak:u=>SAID.push(u.text),cancel(){}}});window.SpeechSynthesisUtterance=function(t){this.text=t}});
+await p.goto('http://localhost:8765/');await p.waitForSelector('#phases .pt');
+const base={v:1,kda:[0,0,0],lh:0,dn:0,gpm:0,xpm:0,items:['','','','','',''],backpack:['','',''],neutral:'',abilities:{},talents:[],src:'cfg',cfgv:9,team:'radiant'},WK='npc_dota_hero_skeleton_king';
+const pad=a=>[...a,'','','','','',''].slice(0,6);let B={};const G=(clock,gold,items,phase='playing',hero=WK,level=5)=>{for(const i of items)if(!(i in B))B[i]=clock;return{...base,phase,clock,gold,items:pad(items),hero,level,bought:{...B}}};
+const go=async(lab,s)=>{st=s;await p.evaluate(()=>{SAID.length=0;document.dispatchEvent(new Event('visibilitychange'))});await p.waitForTimeout(450);const r=await p.evaluate(()=>({card:!liveCard.hidden,line:lcLine.innerText,next:lcNext.innerText,then:lcThen.hidden?'':lcThen.innerText,pace:paceLine.hidden?'':paceLine.innerText,rows:[...document.querySelectorAll('#phases .pl')].map(x=>x.childNodes[0].textContent).join(),likely:likelyNow.textContent,sw:!lcSwitch.hidden,said:SAID.join(' ')}));console.log(`\n[${lab}] ${r.card?r.line:'no live card'}\n  ${r.next} ${r.then}\n  ${r.pace}\n  rows: ${r.rows} | likely ${r.likely} | switch button ${r.sw}\n  said: ${r.said}`);const t=await p.evaluate(()=>liveCard.innerText+buildCard.innerText+likelyBox.innerText);if(/undefined|NaN|null|Infinity/.test(t))console.log('  BAD TEXT',t.match(/.{20}(undefined|NaN|null|Infinity).{20}/)?.[0])};
+await go('picking, no hero',{...base,phase:'picking',clock:0,gold:0,hero:''});
+await go('strategy',{...base,phase:'strategy',clock:0,gold:600,hero:WK,level:1});
+await p.click('#lcShow').catch(()=>console.log('no show button'));await p.evaluate(async()=>{state.you.pos='3';state.enemies=['Anti-Mage','Lina','Axe','Tiny','Lion'].map((hero,i)=>({hero,pos:String(i+1)}));renderSlots();await refresh()});
+await go('horn -60',G(-60,600,[],'pregame',WK,1));await go('4 min',G(240,700,['bracer']));await go('9 min',G(540,900,['bracer','magic_wand','phase_boots'],'playing',WK,8));
+await go('16 min',G(960,2600,['bracer','magic_wand','phase_boots'],'playing',WK,11));await go('24 min, unusual item',G(1440,300,['magic_wand','phase_boots','radiance','cloak'],'playing',WK,15));
+await go('32 min',G(1930,4700,['magic_wand','phase_boots','radiance','blink'],'playing',WK,19));await go('game over',G(1964,4900,['magic_wand','phase_boots','radiance','blink'],'postgame',WK,20));
+await go('left to menu',{...base,phase:'none',clock:0,gold:0,hero:''});B={};
+await go('2nd bot game, old helper keeps old times',{...G(65,150,['tango'],'playing',WK,1),bought:{blink:1500,radiance:1200,tango:-80}});await go('2nd game 5 min',G(300,900,['bracer','magic_wand']));
+await b.close()})();

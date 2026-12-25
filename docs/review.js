@@ -31,7 +31,7 @@
       const r = await fetch(OD + 'matches/' + id).catch(() => null);
       if (!r || r.status === 429) return notes.push(`${id}: OpenDota is busy, try again in a minute.`);
       const m = r.ok ? await r.json() : null;
-      if (!m || !m.players || m.players.length !== 10) return notes.push(`${id}: no data (wrong ID, private or too new).`);
+      if (!m || !m.players || m.players.length !== 10) return notes.push(`${id}: OpenDota does not have it. If the game just ended, try again in 5 minutes. Bot, practice and private games never show up there.`);
       if (!m.duration || m.players.some((p) => !p.hero_id)) return notes.push(`${id}: OpenDota does not have the full details yet. Try again shortly.`);
       if (!m.players[0].purchase_log) notes.push(`${id}: not parsed yet, so only final items and totals. ` + await requestParse(id));
       rv.matches.set(id, { m, pos: guessPositions(m.players), unparsed: !m.players[0].purchase_log });

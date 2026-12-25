@@ -355,3 +355,13 @@ func TestPutStateSendsHelperVersion(t *testing.T) {
 		t.Fatalf("helper_version = %v, want 0.1.12", got["helper_version"])
 	}
 }
+
+func TestTwoBotGamesInARow(t *testing.T) {
+	prev := &State{Hero: "npc_dota_hero_axe", Clock: 1964, Bought: map[string]int{"blink": 900}}
+	if sameGame(prev, State{Hero: "npc_dota_hero_axe", Clock: -30}) || sameGame(prev, State{Hero: "npc_dota_hero_lion", Clock: 1970}) {
+		t.Fatal("a new bot game was taken for the old one")
+	}
+	if !sameGame(prev, State{Hero: "npc_dota_hero_axe", Clock: 1970}) || !sameGame(prev, State{Clock: 1970}) {
+		t.Fatal("the same game was taken for a new one")
+	}
+}

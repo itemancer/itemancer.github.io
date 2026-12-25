@@ -15,6 +15,12 @@ const PHASES = {
 const num = (v) => (Number.isFinite(+v) ? Math.trunc(+v) : 0);
 const itemName = (it) => { const n = (it && it.name) || ''; return n === 'empty' ? '' : n.replace(/^item_/, ''); };
 
+// Still the game of the last update? Bot and practice games have no match number, so another hero or a
+// clock that went back also means a new game.
+function sameGame(prev, s) {
+  return !!prev && prev.match_id === s.match_id && !(prev.hero && s.hero && prev.hero !== s.hero) && s.clock >= prev.clock - 60;
+}
+
 // p: GSI payload; prev: the state stored last time (carries "bought" times), or null.
 export function toState(p, prev) {
   const map = p.map || {}, pl = p.player || {}, hero = p.hero || null;
@@ -41,8 +47,8 @@ export function toState(p, prev) {
     // The neutral enchantment: its own slot (neutral1) if Dota sends one; any enhancement_* item counts
     if ((slot === 'neutral1' || itemName(it).startsWith('enhancement_')) && itemName(it)) s.enchant = itemName(it);
   }
-  // When each item first appeared (only in a running game, same match)
-  const bought = prev && prev.match_id === s.match_id && prev.bought ? { ...prev.bought } : {};
+  // When each item first appeared (only in a running game, same game)
+  const bought = sameGame(prev, s) && prev.bought ? { ...prev.bought } : {};
   if (s.phase === 'playing' || s.phase === 'pregame') {
     // Used-up items never sit in a slot: Aghanim's Shard is only hero.aghanims_shard, and a scepter
     // buff with no Aghanim's Scepter in the slots is Aghanim's Blessing (same rule as helper/state.go)
