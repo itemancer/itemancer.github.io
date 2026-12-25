@@ -160,6 +160,7 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 .hcell[disabled]{opacity:.35;cursor:not-allowed}
 #tip{position:fixed;z-index:60;width:max-content;max-width:250px;padding:10px 12px;border-radius:10px;background:#0b0f14;border:1px solid #6b5a2f;box-shadow:0 8px 24px #000a;font-size:13px;pointer-events:none}#tip[hidden]{display:none}
 #tip .tt{display:flex;align-items:center;gap:8px;font-size:14px}#tip .tt img{width:34px;height:25px;object-fit:cover;border-radius:4px}#tip .tr{display:flex;justify-content:space-between;gap:18px;margin-top:6px}#tip .tr span{color:var(--muted)}#tip .tr b{font-variant-numeric:tabular-nums;white-space:nowrap}#tip b.up{color:#7fe0b8}#tip b.down{color:#f3a99c}#tip p{margin:6px 0 0;color:var(--gold)}
+.tag.win{background:#16302a;color:#7fe0b8}
 .use{font:inherit;font-size:12px;white-space:nowrap;color:var(--gold);background:none;border:1px solid currentColor;border-radius:999px;padding:3px 9px;min-height:26px;cursor:pointer}.use:focus-visible{outline:2px solid var(--gold);outline-offset:2px}html.app .pt .or img{width:60%}html.app .use{padding:5px 12px;min-height:32px}
 #styles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}#styles[hidden]{display:none}#styleBtns{display:flex;flex-wrap:wrap;gap:8px}#styleWhy{margin:8px 0;font-size:13px;color:var(--gold)}#styleWhy:empty{display:none}
 #paceLine{margin:8px 0;padding:8px 12px;border-radius:8px;border:1px solid #2f6b57;background:#14271f;font-size:13px}#paceLine.behind{border-color:#5d4418;background:#2a2113}
@@ -614,7 +615,6 @@ function renderAll() {
     const rows = D.choiceDraft.get(`${hero}|${pos}|${rel}|${pick(x)}`) || D.choiceDraft.get(`${hero}|${pos}|${rel}|${x.hero} (any)`) || [];
     for (const r of rows) { const k = `${r.kind}|${r.choice}`; draftLift.set(k, (draftLift.get(k) || 0) + +r.lift_vs_usual); draftGames++; }
   }
-  const dl = (kind, choice) => draftLift.has(`${kind}|${choice}`) ? draftLift.get(`${kind}|${choice}`) : null;
   const so = D.skillOrder.get(`${hero}|${pos}`);
   const maxFirst = [...draftLift].filter(([k]) => k.startsWith('max first|')).sort((x, y) => y[1] - x[1])[0];
   // Ability icons (out/ability_icons.json from the extractor); the name shows when there is no icon
@@ -626,7 +626,7 @@ function renderAll() {
     + (so ? `<div class="muted" style="font-size:12px;margin-top:8px">Most common first 10 levels in won games</div><div class="skrow">${so.order.split(' > ').map((n, i) => sk(n, String(i + 1))).join('')}</div>` : '')
     + (enemies.length + allies.length ? `<div class="muted" style="font-size:12px;margin-top:8px">This draft</div><div>${maxFirst && maxFirst[1] > 0 ? `<div class="skrow" style="align-items:center">${sk(maxFirst[0].split('|')[1], 'max first')}<span style="font-size:13px">Winners max it first ${signed(maxFirst[1]).replace('+', '')} more often than usual against these heroes</span></div>` : maxFirst ? 'Winners max skills in the usual order against these heroes.' : 'Not enough games with these heroes yet.'}</div>` : '');
 
-  // Talents: both options per tier; lift = win rate minus the other option's
+  // Talents: both options per tier
   const tal = (R && R.talents.get(`${hero}|${pos}`)) || D.talents.get(`${hero}|${pos}`) || [];
   const tiers = [...new Set(tal.map((t) => t.tier))].sort((x, y) => y - x);
   setConf('confSkills', weakest(tiers.map((t) => tal.filter((x) => x.tier === t && +x.games > 0).sort((x, y) => +y.games - +x.games)[0]?.confidence)));
@@ -635,15 +635,17 @@ function renderAll() {
     const opts = tal.filter((t) => t.tier === tier).sort((x, y) => +y.games - +x.games).slice(0, 2);
     const known = opts.filter((o) => +o.games > 0);
     const full = known.length === 2;
-    const bestWr = Math.max(...known.map((o) => +o.win_rate));
+    // Green = wins clearly more. The draft is left out on purpose: tested on 16,000 talent picks of winners
+    // (Dec 2026), which heroes were in the game did not change the talent they took.
+    const gap = full ? Math.abs(known[0].win_rate - known[1].win_rate) : 0, clear = gap >= TALENT_GAP;
+    const top = full && clear ? known.reduce((x, y) => (+y.win_rate > +x.win_rate ? y : x)) : null;
     return `<div class="tier"><b>${tier}</b>${opts.map((o) => {
       if (!(+o.games > 0)) return `<div class="topt"><div>${esc(o.talent)}</div><div class="s">No stats from STRATZ yet (new talent this patch)</div></div>`;
-      const others = known.filter((x) => x !== o), lift = others.length ? +o.win_rate - Math.max(...others.map((x) => +x.win_rate)) : 0;
-      const best = full && +o.win_rate === bestWr;
-      return `<div class="topt${best ? ' best' : ''}"><div>${esc(o.talent)}${full && o === opts[0] ? ' <span class="tag">Most picked</span>' : ''}</div>
-        <div class="s">${full ? `Picked ${pct(+o.pick_rate_in_tier, 0)}` : 'Pick share unknown'} · wins ${pct(+o.win_rate)} · ${others.length ? `<span class="${lift >= 0 ? 'up' : 'down'}">${signed(lift)} vs other</span>` : 'no stats for the other option'} · ${esc(o.confidence)}</div>${enemies.length + allies.length ? `<div class="s">This draft: ${dl('talent ' + tier, o.talent) === null ? 'not enough games yet' : `winners pick it <span class="${dl('talent ' + tier, o.talent) >= 0 ? 'up' : 'down'}">${signed(dl('talent ' + tier, o.talent))}</span> vs usual`}</div>` : ''}</div>`;
+      const tags = [o === top && `<span class="tag win">Wins ${signed(gap)} more</span>`.replace('+', ''), full && o === opts[0] && '<span class="tag">Most picked</span>'].filter(Boolean).join(' ');
+      return `<div class="topt${o === top ? ' best' : ''}"><div>${esc(o.talent)} ${tags}</div>
+        <div class="s">Wins ${pct(+o.win_rate)}${full ? ` · picked ${pct(+o.pick_rate_in_tier, 0)}` : ''} · ${esc(o.confidence)}${full && !clear ? ' · about equal' : ''}</div></div>`;
     }).join('')}${opts.length === 1 ? '<div class="topt muted" style="font-size:12px;align-self:center">Other option: no data from STRATZ yet</div>' : ''}</div>`;
-  }).join('') + (tiers.includes('10') ? '' : '<p class="muted" style="font-size:12px;margin:8px 0 0">Level 10: STRATZ has no level-10 talent data for this hero right now.</p>') + '<p class="muted" style="font-size:12px;margin:8px 0 0">Lift = this talent\u2019s win rate minus the other choice in the same tier. Talents are often picked because the game is already going well or badly, so treat lift as a hint, not proof.</p>' : '–';
+  }).join('') + (tiers.includes('10') ? '' : '<p class="muted" style="font-size:12px;margin:8px 0 0">Level 10: STRATZ has no level-10 talent data for this hero right now.</p>') + '<p class="muted" style="font-size:12px;margin:8px 0 0">Green = wins clearly more than the other choice. No green = about equal. Talents are often picked because the game is already going well or badly, so take it as a hint.</p>' : '–';
 
   // Matchups + draft win chance (log-odds: base + every pairing's change)
   const lookup1 = (table, s) => table.get(`${hero}|${pick(s)}`) || table.get(`${hero}|${s.hero}`);
@@ -717,6 +719,8 @@ $('likelyRows').addEventListener('click', (ev) => {
   renderBought(); renderCounters();
   document.querySelector(`[data-likely="${CSS.escape(n)}"]`)?.focus({ preventScroll: true });
 });
+
+const TALENT_GAP = 0.005;   // win rates closer than this are called about equal
 
 // ---- Recommended build (docs/plan.js): fits together, fits this draft, and shows when the gold covers it.
 // During a live game (live.js, window.liveNow) it follows your real gold and items.
