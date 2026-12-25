@@ -115,7 +115,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .rvmatch{display:flex;flex-wrap:wrap;gap:6px}.rvmatch .chip{height:auto;padding:6px 10px;text-align:left;font-size:12px;line-height:1.35}
 .lvitems{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.lvitems .it{display:flex;flex-direction:column;align-items:center;width:52px;font-size:11px;text-align:center;color:var(--muted)}.lvitems img{width:44px;height:32px;border-radius:5px;object-fit:cover;background:#0f151b}
 .lvcore .rvpoint.done{color:var(--muted)}.lvcore .late{color:#f3a99c}.lvcore .due{color:#f2c46d}
-.pt.lv-done img,.mini.lv-done img{outline:2px solid #3fae7d;outline-offset:-2px}.pt.lv-next img{outline:3px solid var(--gold);outline-offset:-3px}.pt.lv-late img{outline:2px solid #f3a99c;outline-offset:-2px}
+.pt.lv-done img,.mini.lv-done img{outline:2px solid #3fae7d;outline-offset:-2px}.pt.lv-next>img{outline:3px solid var(--gold);outline-offset:-3px}.pt.lv-late img{outline:2px solid #f3a99c;outline-offset:-2px}
 .pt.lv-dropped{opacity:.4}.lvb{font-size:11px;font-weight:600;line-height:1.2}.lvb.done{color:#7fe0b8}.lvb.next{color:var(--gold)}.lvb.late{color:#f3a99c}.mini .lvb{margin-left:2px}
 .phase{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
 .phase:first-child{border-top:0;padding-top:2px}
@@ -124,15 +124,12 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .pt{width:72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
 .pt img,.pt .ph{width:72px;aspect-ratio:88/64;border-radius:8px;background:#222b35;object-fit:cover}
 .pt .nm{font-size:12px;font-weight:600;line-height:1.2}.pt .mn{font-size:11px;color:var(--muted)}
-.pt.ctr img{outline:2px solid #e0b040;outline-offset:1px;border-radius:6px}.pt .vs{font-size:11px;font-weight:700;color:#e0b040;overflow-wrap:anywhere}
-.pt .aim{font-size:10px;white-space:nowrap;letter-spacing:-.2px;color:var(--good,#4caf50)}
-.pt .upg{font-size:11px;color:var(--gold);line-height:1.2}
-.pt.sold img{opacity:.45}.pt.sold .nm{color:var(--muted)}
-.pt .or{width:100%}
+.pt.ctr>img{outline:2px solid #e0b040;outline-offset:1px;border-radius:6px}.pt .vs{display:block;font-family:inherit;font-size:11px;font-weight:700;color:#e0b040;overflow-wrap:anywhere}
+.pt .or{width:100%}.pt .or img{width:60%;border-radius:4px}
 .palso{display:flex;flex-wrap:wrap;align-items:center}
 .mini{display:inline-flex;align-items:center;gap:5px;margin:3px 10px 3px 0;font-size:13px;vertical-align:middle}.mini img{width:26px;height:19px;border-radius:3px;object-fit:cover;background:#222b35}.mini .s{font-size:11px;color:var(--muted)}
 .sk{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:0 6px 6px 0;font-size:11px;color:var(--muted);vertical-align:top;min-width:36px}.sk img{width:28px;height:28px;border-radius:6px;background:#222b35}.sk .nm{color:var(--text,#e6e9ec);font-size:11px}.skrow{display:flex;flex-wrap:wrap;align-items:flex-start}.skarrow{align-self:center;margin:0 6px 18px 0;color:var(--muted)}
-html.app .pt .aim{white-space:normal} html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{width:58px} html.app .pt img,html.app .pt .ph{width:58px}
+html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{width:58px} html.app .pt img,html.app .pt .ph{width:58px}
 .rvpoint{padding:8px 0;border-top:1px solid var(--line);font-size:13px}.rvpoint b{font-weight:600}
 .rvbench{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 .rvbench div{padding:10px;border-radius:8px;background:#1b232c;font-size:12px}.rvbench strong{display:block;font:700 20px 'Space Grotesk',sans-serif}
@@ -159,7 +156,9 @@ html.app .pt .aim{white-space:normal} html.app .phase{grid-template-columns:58px
 .hcell img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
 .hcell:hover,.hcell:focus-visible{border-color:var(--gold)}
 .hcell[disabled]{opacity:.35;cursor:not-allowed}
-.or .adv{font-size:11px;font-weight:600}
+.use{font:inherit;font-size:12px;white-space:nowrap;color:var(--gold);background:none;border:1px solid currentColor;border-radius:999px;padding:3px 9px;min-height:26px;cursor:pointer}.use:focus-visible{outline:2px solid var(--gold);outline-offset:2px}html.app .use{padding:5px 12px;min-height:32px}
+#styles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}#styles[hidden]{display:none}#styleBtns{display:flex;flex-wrap:wrap;gap:8px}#styleWhy{margin:8px 0;font-size:13px;color:var(--gold)}#styleWhy:empty{display:none}
+#paceLine{margin:8px 0;padding:8px 12px;border-radius:8px;border:1px solid #2f6b57;background:#14271f;font-size:13px}#paceLine.behind{border-color:#5d4418;background:#2a2113}
 .rank{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .rank select{height:36px;border-radius:8px;border:1px solid var(--line2);background:#182028;color:var(--text);font:inherit;padding:0 10px}
 /* Teams on two rows: "VS" goes between them, not beside the first */
@@ -184,7 +183,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
  html.app .pills{gap:6px;font-size:12px}html.app .pill{padding:4px 10px}
  html.app .rank{width:100%}html.app .rank select{flex:1}
  html.app main{padding:12px 12px 20px;gap:14px}
- html.app .draft{gap:8px}html.app .vs{display:none}
+ html.app .draft{gap:8px}html.app .draft>.vs{display:none}
  html.app .team{flex-basis:100%;padding:10px}html.app .label{margin-bottom:6px}
  html.app .slots{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
  html.app .slot{padding:4px;gap:4px;border-radius:8px}
@@ -246,6 +245,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
     <p id="lcUpd" class="upd" role="status" hidden></p>
     <p id="lcLimit" class="upd" role="status" hidden></p>
     <h3 id="lcNext" style="margin:6px 0 4px;font-size:16px"></h3>
+    <p id="lcThen" style="margin:0 0 4px" hidden></p>
     <div id="lcExtra" style="font-size:13px;margin:0 0 6px"></div>
     <p class="muted" style="margin:4px 0 0;font-size:12px">Your progress shows on the recommended build below: ✓ bought, gold border = next.</p>
     <p style="margin:12px 0 0;font-size:14px"><label><input type="checkbox" id="lvSpeak"> Spoken tips</label> <span class="muted" style="font-size:13px">says your next item, the talent to take one level early, and which neutral and enchantment to craft when each tier opens; keeps the screen on during a game</span></p>
@@ -260,16 +260,19 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
   </section>
 
   <div class="row2">
-    <section class="card wide">
+    <section class="card wide" id="buildCard">
       <h2>Recommended build · in buy order<span class="pill cpill" id="confBuild" hidden></span></h2>
-      <p class="muted" style="margin:-6px 0 10px;font-size:12px">In buy order, by game phase. "buy ~" = when it is usually bought. "done by" = finish it by then, later loses more. A gold frame marks an item winners buy much more often against these enemies. An arrow shows what an item is later built into. Faded items are usually sold to free a slot. Gold "OR" items counter this draft and win more than the item they replace.</p>
+      <p class="muted" style="margin:-6px 0 10px;font-size:12px">The build that fits this draft and your gold. Each item shows when you can usually afford it. In a live game it follows your own gold.</p>
+      <div id="styles" hidden><span class="muted">Build style</span> <span id="styleBtns"></span></div>
+      <p id="styleWhy" aria-live="polite"></p>
+      <p id="paceLine" hidden></p>
       <div id="phases"></div>
     </section>
     <section class="card">
       <h2>Counters for this draft<span class="pill cpill" id="confCounters" hidden></span></h2>
       <div class="bought"><select id="boughtAdd" aria-label="Item an enemy bought"><option value="">+ Enemy bought…</option></select><span id="boughtChips"></span></div>
       <table><thead><tr><th>Item</th><th>Why</th><th style="text-align:right">Score</th></tr></thead><tbody id="counters"></tbody></table>
-      <p class="muted" style="font-size:12px;margin:10px 0 0">Score = what the enemy heroes' abilities and roles call for + the enemy items you marked + extra win rate seen with this item against these picks.</p>
+      <p class="muted" style="font-size:12px;margin:10px 0 0">Score = what the enemy heroes' abilities and roles call for + the enemy items you marked + extra win rate seen with this item against these picks. This list comes from game rules: what stops their spells. The build shows what winners on your hero buy, so an item can be here and not there.</p>
     </section>
   </div>
 
@@ -357,7 +360,8 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
   <div class="hgrid" id="pickGrid"></div>
 </dialog>
 
-<script src="shared.js?v=10"></script>
+<script src="shared.js?v=11"></script>
+<script src="plan.js?v=1"></script>
 <script>
 const DATA = 'data/', CONST = 'data/const/';   // published with the site; openData (shared.js) knows the backup address
 const CDN = 'https://cdn.cloudflare.steamstatic.com';
@@ -479,7 +483,7 @@ const failed = new Set();   // "hero|rank" whose file could not be downloaded; t
 async function loadHeroFile(n, r = '') {
   try {
     const f = await openData(DATA + 'hero/' + slugOf(n) + (r ? '_' + r : '') + '.json');
-    const t = {}; for (const [k, v] of Object.entries(f ? await f.json() : {})) t[k] = parseCSV(v);
+    const t = {}; for (const [k, v] of Object.entries(f ? await f.json() : {})) t[k] = k === 'plan' ? JSON.parse(v) : parseCSV(v);
     H.set(n + '|' + r, t); failed.delete(n + '|' + r);
   } catch (e) { failed.add(n + '|' + r); }
 }
@@ -495,8 +499,6 @@ function rebuild() {
   D.itemLift = new Map(rowsOf('item').map((r) => [`${r.hero}|${r.pos}|${r.item}`, +r.lift]));
   D.choiceDraft = index([...rowsOf('talent_vs_draft'), ...rowsOf('skill_vs_draft')], (r) => `${r.hero}|${r.pos}|${r.rel}|${r.pick}`);
   D.neutral = index(rowsOf('neutral'), (r) => `${r.hero}|${r.pos}`);
-  D.final = index(rowsOf('final'), (r) => `${r.hero}|${r.pos}`);
-  D.draftBuys = index(rowsOf('draft_buys'), (r) => `${r.hero}|${r.pos}`);
   D.timing = new Map(rowsOf('item_timing').map((r) => [`${r.hero}|${r.pos}|${r.item}`, r]));
   D.skillOrder = firstBy(rowsOf('skill_order'), (r) => `${r.hero}|${r.pos}`);
   D.talents = index(rowsOf('talent'), (r) => `${r.hero}|${r.pos}`);
@@ -560,13 +562,13 @@ function renderAll() {
   const rankName = $('rank').selectedOptions[0]?.text || '';
   const allies = state.allies.filter((s) => s.hero), enemies = state.enemies.filter((s) => s.hero);
   $('status').textContent = state.rank && all && !rb ? `No ${rankName} data for ${hero} pos ${pos} yet. Showing all ranks.` : b ? '' : (hero ? `No build data for ${hero} at pos ${pos || '?'} this week. Try another position.` : 'Pick your hero to start.');
-  // Few items: STRATZ has too few games of this hero at this position. Say it, instead of a tiny "complete" build
-  const count = b ? Object.keys(b).filter((k) => /^item_\d+$/.test(k) && b[k]).length : 0, thin = b && count < 6;
-  if (thin && !$('status').textContent) $('status').textContent = `This build is short: only ${count} item${count === 1 ? ' has' : 's have'} enough games for ${hero} pos ${pos} this week.${D.mainPos[hero] && D.mainPos[hero] !== pos ? ` ${hero} is played most at pos ${D.mainPos[hero]}.` : ''}`;
+  // Few stored wins at this position: say it, the build is a rough guide
+  const wins = H.get(hero + '|')?.plan?.pos[pos]?.n;
+  if (b && wins < 100 && !$('status').textContent) $('status').textContent = `Only ${wins} win${wins === 1 ? '' : 's'} of ${hero} pos ${pos} in our data, so this build is a rough guide.${D.mainPos[hero] && D.mainPos[hero] !== pos ? ` ${hero} is played most at pos ${D.mainPos[hero]}.` : ''}`;
   const lost = picked().filter((n) => failed.has(n + '|') || (state.rank && failed.has(n + '|' + state.rank)));
   if (lost.length) $('status').innerHTML = `Could not download the data for ${esc(lost.join(', '))}. ${b ? 'Some tips are missing.' : 'This is a connection problem, not a missing build.'} <button class="chip" id="retryData">Try again</button>`;
 
-  setConf('confBuild', b && (thin ? 'Low' : b.build_confidence));
+  if (!b) setConf('confBuild', null);
   $('kWrLabel').textContent = b ? `Win rate (pos ${pos})` : 'Win rate';
   $('kWr').textContent = b ? pct(+b.win_rate) : '–';
   $('kWrN').textContent = b ? `${(+b.games).toLocaleString()} games this week${rb ? ' · ' + rankName : ''}` : '';
@@ -666,91 +668,122 @@ function renderAll() {
     return `<tr><td>${img ? `<img class="ic" src="${img}" alt="">` : ''}<b>${esc(item)}</b></td><td class="why">${esc(why.join('; '))}</td><td class="num">${s.pts.toFixed(1)}</td></tr>`;
   }).join('') : '<tr><td colspan="3" class="muted">Add enemies above to see counter items.</td></tr>';
 
-  // Items 1..N (every item a real share of games buys; older data has 10), with an "OR" swap from the
-  // counters list. A counter item replaces the later build item (20+ min) closest to it in gold cost.
-  // First the items winners buy much more often against these enemies: they join the main row (gold frame).
-  const buys = draftBuys(D.draftBuys.get(`${hero}|${pos}`), enemies, D.itemInto), buyOf = new Map(buys.map((x) => [x.item, x]));
-  const row = withDraftBuys(b, buys);
-  D.cardRow = { key: `${hero}|${pos}`, row };   // for live tips
-  const slots = b ? Object.keys(row).filter((k) => /^item_\d+$/.test(k)).length : 0;
-  const build = b ? Array.from({ length: slots }, (_, n) => {
-    const raw = row['item_' + (n + 1)] || ''; const m = raw.match(/^(.*) \((\d+)m\)$/);
-    return raw ? { name: m ? m[1] : raw, min: m ? +m[2] : null } : null;
-  }) : [];
-  const swaps = new Map(), names = new Set(build.filter(Boolean).map((x) => x.name));
-  for (const [item, sc] of top.filter(([item]) => !names.has(item) && (D.itemCost[item] || 0) >= 1500).slice(0, 6)) {
-    let best = null;
-    build.forEach((x, i) => {
-      if (!x || swaps.has(i) || x.min < 20 || buyOf.has(x.name)) return;
-      const c = D.itemCost[x.name] || 0, diff = Math.abs(c - D.itemCost[item]);
-      if (c >= 2000 && diff <= 0.4 * c && (!best || diff < best.diff)) best = { i, diff };
-    });
-    if (best) {
-      const l = (name) => D.itemLift.get(`${hero}|${pos}|${name}`);
-      const a = l(item), r = l(build[best.i].name);
-      const adv = a !== undefined && r !== undefined ? a - r : null;
-      if (adv !== null && adv > 0) swaps.set(best.i, { item, why: [...sc.why.keys()].slice(0, 2).join(', '), adv });
-    }
-  }
-  D.cardSwaps = { key: `${hero}|${pos}`, map: new Map([...swaps].map(([i, sw]) => [build[i].name, sw.item])) };   // for live tips
-  // Build card by game phase. Kept = the item, or anything built from it, is in the final 6 slots
-  // (final table, kept_share), divided by how often the item is bought, so late items most games
-  // never reach are not called sold. Upgrade = what it is usually built into.
-  const fin = D.final.get(`${hero}|${pos}`) || [];
-  const finBy = new Map(fin.map((r) => [r.item, r]));
-  const pickOf = new Map(rowsOf('item').filter((r) => r.hero === hero && String(r.pos) === String(pos)).map((r) => [r.item, +r.pick_rate]));
-  const fate = (name) => {
-    const r = finBy.get(name), pr = pickOf.get(name);
-    if (!fin.length || !('kept_share' in fin[0]) || !pr) return {};   // older data without upgrade counts: say nothing
-    const kept = r ? Math.min(1, +r.kept_share / pr) : 0;
-    if (r && r.upgrade && kept >= 0.4) return { upgrade: r.upgrade, kept };
-    return kept < 0.35 ? { sold: true, kept } : { kept };
-  };
-  const inFinal = (n) => finBy.has(n);
-  const tile = (x, i) => {
-    const img = itemImg(x.name), sw = swaps.get(i), f = buyOf.has(x.name) && !inFinal(x.name) ? {} : fate(x.name), ct = buyOf.get(x.name);
-    // Timing (STRATZ, finish minute vs win rate): show "by N min" only when later finishes win clearly less
-    // Finish-by target: the selected rank's when it has one, else all ranks
-    const tk = `${hero}|${pos}|${x.name}`, tm = (state.rank && D.rankTiming[state.rank]?.get(tk)) || D.timing.get(tk);
-    const late = tm && tm.win_after !== '' && +tm.win_by_aim - +tm.win_after >= 0.03 && +tm.games_after >= Math.max(100, 0.05 * +tm.games);
-    const aim = late ? `<div class="aim">done by ${tm.aim_by} min</div>` : '';
-    // One tooltip for the whole tile (picture, name, both times, upgrade note); the OR box keeps its own
-    const tip = [x.name,
-      ct ? `Counters this draft: ${pct(ct.share, 0)} of winners have it against ${ct.vs.join(', ')} (${pct(ct.usual, 0)} normally).` : '',
-      x.min !== null ? `Buy: usually bought at ${x.min} min.` : '',
-      late ? `Finish by ${tm.aim_by} min: ${pct(+tm.win_by_aim, 0)} of those games are won, ${pct(+tm.win_after, 0)} when finished later (${(+tm.games).toLocaleString()} games, STRATZ).` : '',
-      f.upgrade ? `Usually built into ${f.upgrade} later.` : f.sold ? `Kept to the end in only ${pct(f.kept, 0)} of games: usually sold later.` : ''].filter(Boolean).join('\n');
-    const or = sw ? `<div class="or" data-or="${esc(sw.item)}" title="${esc('Counters this draft: ' + sw.why + '. Win rate change vs ' + x.name + ': ' + signed(sw.adv) + ' (lift of this item minus lift of ' + x.name + ' for this hero and position)')}"><span class="ot">OR</span>${itemImg(sw.item) ? `<img src="${itemImg(sw.item)}" alt="">` : ''}<span class="nm">${esc(sw.item)}</span><span class="adv up">${signed(sw.adv)} win rate</span></div>` : '';
-    const note = f.upgrade ? `<div class="upg" title="Most games that buy it end with it built into ${esc(f.upgrade)}">→ ${esc(f.upgrade)}</div>`
-      : f.sold ? `<div class="mn" title="Kept to the end in ${pct(f.kept, 0)} of games that buy it">sell later</div>` : '';
-    const vs = ct ? `<div class="vs">vs ${esc(ct.vs[0])}${ct.vs.length > 1 ? ' +' + (ct.vs.length - 1) : ''}</div>` : '';
-    return `<div class="pt${ct ? ' ctr' : f.sold ? ' sold' : ''}" data-item="${esc(x.name)}" title="${esc(tip)}">${img ? `<img src="${esc(img)}" alt="">` : '<div class="ph"></div>'}<div class="nm">${esc(x.name)}</div><div class="mn">${x.min !== null ? 'buy ~' + x.min + ' min' : ''}</div>${vs}${aim}${note}${or}</div>`;
-  };
-  const inBuild = new Set(build.filter(Boolean).map((x) => x.name));
-  const phase = (label, sub, body) => body ? `<div class="phase"><div class="pl">${label}<span>${sub}</span></div><div class="ptiles">${body}</div></div>` : '';
-  const tilesIn = (lo, hi) => build.map((x, i) => (x && (x.min ?? 99) >= lo && (x.min ?? 99) < hi ? tile(x, i) : '')).join('');
-  // Also good: situational items (with their win-rate lift) and late items (Aghanim's first), none already in the build
-  const also = [];
-  for (const n of list(b && b.situational_items)) if (!inBuild.has(n)) { const l = D.itemLift.get(`${hero}|${pos}|${n}`); also.push([n, mini(n, l === undefined ? '' : `<span class="s ${l >= 0 ? 'up' : 'down'}">${signed(l)}</span>`)]); }
-  for (const x of b ? lateItems(rowsOf('item'), hero, pos, inBuild) : []) if (!also.some(([n]) => n === x.item)) also.push([x.item, mini(x.item, `<span class="s">${Math.round(x.avg)} min</span>`)]);
-  // Final 6: what winners finish with, counting upgrades (win_kept_share; held_share for older data).
-  // An item usually built into something shows as that upgrade (Yasha -> Manta), once.
-  const finScore = (r) => (r.win_kept_share !== undefined && r.win_kept_share !== '' ? +r.win_kept_share : +r.held_share);
-  const final6 = [];
-  for (const r of fin.slice().sort((x, y) => finScore(y) - finScore(x))) {
-    const name = r.upgrade && finBy.has(r.upgrade) ? r.upgrade : r.item;
-    if (!final6.some((x) => x.item === name)) final6.push(finBy.get(name) || r);
-    if (final6.length === 6) break;
-  }
-  $('phases').innerHTML = b ? [
-    phase('Start', 'buy at 0:00', list(b.starting_items).map((n) => mini(n)).join('')),
-    phase('Early', '0–15 min', tilesIn(-1, 15)),
-    phase('Mid', '15–30 min', tilesIn(15, 30)),
-    phase('Late', '30+ min', tilesIn(30, 999)),
-    also.length ? `<div class="phase"><div class="pl">Also good<span>if the game calls for it</span></div><div class="palso">${also.map(([, h]) => h).join('')}</div></div>` : '',
-    final6.length ? `<div class="phase"><div class="pl">Final 6<span>what winners finish with</span></div><div class="palso" title="Items winners most often have at the end, counting upgrades (Yasha counts toward Manta) (${(+final6[0].games).toLocaleString()} games)">${final6.map((r) => mini(r.item)).join('')}</div></div>` : '',
-  ].join('') : '';
+  renderPlan();
 }
+
+// ---- Recommended build (docs/plan.js): fits together, fits this draft, and shows when the gold covers it.
+// During a live game (live.js, window.liveNow) it follows your real gold and items.
+const choices = {};   // per hero and position: what you picked with the style buttons and "Use this"
+const choiceOf = (hero, pos) => (choices[`${hero}|${pos}`] ??= { style: null, swap: {} });
+function planFor(hero, pos, enemies, s) {
+  const file = (n) => H.get(n + '|')?.plan, h = file(hero)?.pos[pos];
+  if (!h) return null;
+  const key = `${hero}|${pos}`, choice = choiceOf(hero, pos);
+  const foes = enemies.map((e) => ({ hero: e.hero, shift: file(e.hero)?.shift || {} }));
+  const styles = D.plan.styles(h, foes);
+  let live = null, mine = null, keep = null;
+  if (s) {
+    const held = [...(s.items || []), ...(s.backpack || [])].filter(Boolean), had = Object.keys(s.bought || {});
+    // Eaten or used up, so no longer held: still yours
+    const own = [...held, ...['ultimate_scepter_2', 'aghanims_shard', 'moon_shard'].filter((k) => had.includes(k) && !held.includes(k))];
+    live = { t: Math.max(0, s.clock || 0) / 60, gold: s.gold || 0, own, had };
+    mine = styles.find((x) => own.some((o) => o === x.item || D.plan.deep(o).has(x.item)))?.item || null;
+    if (D.planNext?.key === key + s.match_id) keep = D.planNext.item;
+  }
+  const picked = styles.some((x) => x.item === choice.style) ? choice.style : null;
+  const committed = live && live.own.some(D.plan.big);   // already on a build of your own: no push to the suggested style
+  const style = picked || mine || (styles.length > 1 && !committed ? styles[0].item : null);
+  const p = D.plan.plan(h, foes, { style: styles.length > 1 || picked ? style : null, swap: choice.swap, live, keep });
+  if (s) D.planNext = { key: key + s.match_id, item: p.steps.find((x) => !x.small)?.item || null };
+  return { h, styles, picked, mine, style, live, ...p };
+}
+const itemName = (k) => D.itemByKey[k] || k;
+
+function renderPlan() {
+  const { hero, pos } = state.you, { b } = buildRowFor(hero, pos);
+  const enemies = state.enemies.filter((s) => s.hero), now = window.liveNow && window.liveNow(hero);
+  const p = b ? planFor(hero, pos, enemies, now) : null;
+  $('styles').hidden = !p || p.styles.length < 2;
+  $('paceLine').hidden = !p || !p.live;
+  if (!p) { $('styleWhy').textContent = ''; $('phases').innerHTML = b ? '<p class="muted">The build for this position is not ready yet. Try again in a few hours.</p>' : ''; return; }
+  setConf('confBuild', p.h.n >= 300 ? 'High' : p.h.n >= 100 ? 'Medium' : 'Low');
+  const share = (x) => pct(x, 0), n = itemName, best = p.styles[0];
+
+  if (p.styles.length > 1) {
+    const cur = p.style || best.item, usual = [...p.styles].sort((x, y) => y.usual - x.usual)[0];
+    $('styleBtns').innerHTML = p.styles.map((x, i) => `<button class="chip" data-style="${esc(x.item)}" aria-pressed="${x.item === cur}">${esc(n(x.item))} ${share(x.here)}${i ? '' : ' · suggested'}</button>`).join('');
+    $('styleWhy').textContent = p.picked && p.picked !== best.item ? `You chose ${n(p.picked)}. The plan follows it.`
+      : p.mine && !p.picked ? `You own ${n(p.mine)}, so the plan follows that style.`
+      : enemies.length && best.item !== usual.item ? `This draft changes the pick: ${n(best.item)} goes from ${share(best.usual)} to ${share(best.here)}, mostly because of ${best.vs}.`
+      : `${share(best.here)} of winners build ${n(best.item)}${enemies.length ? ` against this draft (${share(best.usual)} usually)` : ' over the other choice' + (p.styles.length > 2 ? 's' : '')}.`;
+  } else $('styleWhy').textContent = '';
+  if (p.live) {
+    const off = Math.round(100 * (p.worth / Math.max(1, D.plan.gold(p.h, p.live.t)) - 1));
+    $('paceLine').innerHTML = `<b>${Math.round(p.worth).toLocaleString()} gold in items and pocket at ${mmss(Math.max(0, now.clock || 0))}.</b> ${p.live.t < 8 || Math.abs(off) < 5 ? 'About the usual pace.' : `${Math.abs(off)}% ${off > 0 ? 'more than usual, so items come earlier.' : 'less than usual, so items come later.'}`}`;
+    $('paceLine').classList.toggle('behind', p.live.t >= 8 && off <= -5);
+  }
+
+  const voc = new Map(p.h.voc.map(([k, s, m]) => [k, { s, m }])), about = (m) => `~${Math.round(m)} min`;
+  const pic = (k) => (itemImg(n(k)) ? `<img src="${esc(itemImg(n(k)))}" alt="">` : '<div class="ph"></div>');
+  const tile = (k, lines, { cls = '', tip = [], after = '' } = {}) => {
+    const v = voc.get(k), tk = `${hero}|${pos}|${n(k)}`, tm = (state.rank && D.rankTiming[state.rank]?.get(tk)) || D.timing.get(tk);
+    // Finish minute against win rate (STRATZ), only when later finishes win clearly less
+    const late = tm && tm.win_after !== '' && +tm.win_by_aim - +tm.win_after >= 0.03 && +tm.games_after >= Math.max(100, 0.05 * +tm.games);
+    const title = [n(k), v && `${share(v.s)} of winners end the game with it. Usually bought at ${Math.round(v.m)} min.`,
+      late && `Done by ${tm.aim_by} min: ${share(+tm.win_by_aim)} of games won. Later: ${share(+tm.win_after)}.`, ...tip].filter(Boolean).join('\n');
+    return `<div class="pt ${cls}" data-item="${esc(n(k))}" title="${esc(title)}">${pic(k)}<div class="nm">${esc(n(k))}</div>${lines.map((l) => `<div class="mn">${esc(l)}</div>`).join('')}${after}</div>`;
+  };
+  const step = (s) => {
+    const next = p.live && s === p.steps[0], why = [];
+    let after = '';
+    if (s.instead) { after += `<div class="vs">vs ${esc(s.instead.vs)}</div><div class="mn">instead of ${esc(n(s.instead.item))}</div>`; why.push(`This draft changes it: ${share(s.instead.usual)} usually, ${share(s.instead.here)} here.`); }
+    if (s.chosen) after += `<div class="mn">your choice</div><button class="use" data-undo="${esc(s.chosen)}" aria-label="Go back to ${esc(n(s.chosen))}">Undo</button>`;
+    if (next) after += `<span class="lvb next">Next</span>`;
+    if (s.or) after += `<div class="or" title="${esc(`Winners buy ${n(s.or.item)} next in ${share(s.or.here)} of games like this, ${share(s.or.usual)} usually. Mostly because of ${s.or.vs}.`)}"><span class="ot">OR</span>${pic(s.or.item)}<div class="nm">${esc(n(s.or.item))}</div><div class="vs">vs ${esc(s.or.vs)}</div><button class="use" data-swap="${esc(s.item)}" data-to="${esc(s.or.item)}" aria-label="Use ${esc(n(s.or.item))} instead of ${esc(n(s.item))}">Use</button></div>`;
+    return tile(s.item, [s.now ? 'now' : about(s.min), `${Math.round(s.need).toLocaleString()} gold`, ...(s.via ? [`first ${n(s.via[0])}, ${s.via[1] <= (p.live?.t ?? -1) ? 'now' : about(s.via[1])}`] : [])],
+      { cls: (next ? 'lv-next' : '') + (s.instead ? ' ctr' : ''), tip: why, after });
+  };
+  const row = (label, sub, body) => (body ? `<div class="phase"><div class="pl">${label}<span>${sub}</span></div><div class="ptiles">${body}</div></div>` : '');
+  const chips = (list) => list.map(([name, extra = '']) => { const m = name.match(/^(.*?)(?: x(\d+))?$/), img = itemImg(m[1]);
+    return `<span class="mini" data-item="${esc(m[1])}">${img ? `<img src="${esc(img)}" alt="">` : ''}<span>${esc(m[1])}${m[2] ? ' ×' + m[2] : ''}</span>${extra}</span>`; }).join('');
+  const line = (label, sub, body) => (body ? `<div class="phase"><div class="pl">${label}<span>${sub}</span></div><div class="palso">${body}</div></div>` : '');
+  const names = (s) => (s || '').split(', ').filter(Boolean).map((x) => [x]);
+
+  const rows = [];
+  if (p.live) {
+    // Built items you hold; loose parts and consumables stay out
+    const done = [...new Set(p.live.own)].filter((k) => voc.has(k) || D.plan.big(k) || p.h.start.some(([x]) => x === k) || (D.plan.parts(k).length && D.plan.cost(k) >= 400))
+      .sort((x, y) => (now.bought?.[x] ?? -1) - (now.bought?.[y] ?? -1));
+    const ready = p.steps.filter((s) => s.now), rest = p.steps.filter((s) => !s.now);
+    if (p.live.t < 1) rows.push(line('Start', 'buy at 0:00', chips(names(b.starting_items))));
+    rows.push(row('Bought', 'so far', done.map((k) => tile(k, [], { cls: 'lv-done', after: `<span class="lvb done">✓ ${now.bought && now.bought[k] != null ? mmss(now.bought[k]) : 'bought'}</span>` })).join('')));
+    rows.push(row('Buy now', 'you have the gold', ready.map(step).join('')));
+    rows.push(row(ready.length ? 'After that' : 'Next', ready.length ? 'at your pace' : 'save gold for it', rest.map(step).join('')));
+    if (!p.steps.length) rows.push('<p class="muted">No more big items to suggest for this build.</p>');
+  } else {
+    const at = (lo, hi) => p.steps.filter((s) => s.min >= lo && s.min < hi).map(step).join('');
+    rows.push(line('Start', 'buy at 0:00', chips(names(b.starting_items))));
+    rows.push(row('Early', '0–15 min', p.h.start.map(([k, m]) => tile(k, [about(m), `${D.plan.cost(k).toLocaleString()} gold`])).join('') + at(0, 15)));
+    rows.push(row('Mid', '15–30 min', at(15, 30)));
+    rows.push(row('Late', '30+ min', at(30, 999)));
+  }
+  // Also good: situational items (with their win-rate lift) and late items, none already in the plan
+  const shown = new Set([...p.steps.flatMap((s) => [s.item, s.or?.item, s.instead?.item]), ...(p.live ? p.live.own : []), ...p.h.start.map(([k]) => k)].filter(Boolean).map(n));
+  const also = names(b.situational_items).filter(([x]) => !shown.has(x)).map(([x]) => { const l = D.itemLift.get(`${hero}|${pos}|${x}`); return [x, l === undefined ? '' : `<span class="s ${l >= 0 ? 'up' : 'down'}">${signed(l)}</span>`]; });
+  for (const x of lateItems(rowsOf('item'), hero, pos, shown)) if (!also.some(([y]) => y === x.item)) also.push([x.item, `<span class="s">${Math.round(x.avg)} min</span>`]);
+  rows.push(line('Also good', 'if the game calls for it', chips(also)));
+  $('phases').innerHTML = rows.join('');
+}
+$('buildCard').addEventListener('click', (ev) => {
+  const t = ev.target.closest('[data-style],[data-swap],[data-undo]'); if (!t) return;
+  const { style, swap, to, undo } = t.dataset, choice = choiceOf(state.you.hero, state.you.pos);
+  if (style) { choice.style = style; choice.swap = {}; } else if (swap) choice.swap[swap] = to; else delete choice.swap[undo];
+  if (D.planNext) D.planNext.item = null;
+  renderPlan();
+  if (window.liveRedraw) window.liveRedraw();
+  const back = style ? `[data-style="${CSS.escape(style)}"]` : swap ? `[data-undo="${CSS.escape(swap)}"]` : `[data-swap="${CSS.escape(undo)}"]`;
+  document.querySelector('#buildCard ' + back)?.focus({ preventScroll: true });
+});
 
 
 // Links can hold anything: keep real heroes and positions only
@@ -774,6 +807,7 @@ async function load() {
   D.posShare = {}; for (const r of heroPos) (D.posShare[r.hero] ??= {})[r.pos] = +r.position_share;
   D.mainPos = {}; for (const r of [...heroPos].sort((a, b) => b.position_share - a.position_share)) D.mainPos[r.hero] ??= r.pos;
   D.heroImg = {}; D.heroAttr = {}; D.heroById = {}; for (const h of Object.values(heroes || {})) { D.heroImg[h.localized_name] = h.img; D.heroAttr[h.localized_name] = h.primary_attr; D.heroById[h.id] = h.localized_name; (D.heroByNpc ??= {})[h.name] = h.localized_name; }
+  D.plan = planner(items || {});
   D.itemImg = {}; D.itemCost = {}; D.itemByKey = {}; D.itemById = {}; for (const [key, it] of Object.entries(items || {})) if (it.dname) { if (it.img) D.itemImg[it.dname] = it.img; D.itemCost[it.dname] = +it.cost || 0; D.itemByKey[key] = it.dname; if (it.id) D.itemById[it.id] = it.dname; }
   // itemInto: item -> items built from it (Maelstrom -> Mjollnir), so review counts an upgraded item as bought
   D.itemInto = {}; for (const it of Object.values(items || {})) for (const c of it.components || []) { const n = D.itemByKey[c]; if (n && it.dname) (D.itemInto[n] ??= []).push(it.dname); }
@@ -814,7 +848,7 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').inn
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=8"></script>
 <script src="review.js?v=13"></script>
-<script src="live-core.js?v=19"></script>
-<script src="live.js?v=23"></script>
+<script src="live-core.js?v=20"></script>
+<script src="live.js?v=24"></script>
 </body>
 </html>

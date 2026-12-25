@@ -128,19 +128,22 @@
   const STORE = 'https://apps.microsoft.com/detail/9NLFTQNZGB4B';
   const noticeHTML = (s) => { const n = updateNotice(s); return n ? esc(n.text) + (n.kind === 'helper' ? ` <a href="${STORE}" target="_blank" rel="noopener">Open the Store page</a>` : '') : ''; };
 
-  // Tables for live advice: the same build row and "OR" swaps as the Draft builds card
-  const liveTables = (hero) => {
+  // Tables for live advice, with the plan the Recommended build card shows (planFor in index.html)
+  const liveTables = (hero, s) => {
     const pos = String(livePos(hero) || defaultPos(hero, D));
-    const sw = D.cardSwaps && D.cardSwaps.key === `${hero}|${pos}` ? D.cardSwaps.map : null;
-    return { ...D, ...reviewTables(rowsOf), buildRow: D.cardRow && D.cardRow.key === `${hero}|${pos}` && D.cardRow.row ? D.cardRow.row : buildRowFor(hero, pos).b, swaps: sw };
+    const playing = s && ['pregame', 'playing'].includes(s.phase);
+    return { ...D, ...reviewTables(rowsOf), plan: hero ? planFor(hero, pos, state.you.hero === hero ? state.enemies.filter((e) => e.hero) : [], playing ? s : null) : null };
   };
+  // The live game for the card on Draft builds: only when it shows the hero you are playing
+  window.liveNow = (hero) => { const s = liveState(); return s && liveHeroName(s) === hero && ['pregame', 'playing'].includes(s.phase) ? s : null; };
+  window.liveRedraw = () => renderBuildLive();
 
   async function render() {
     const s = lv.last && lv.last.state;
-    if (!s) { $('lvGame').innerHTML = ''; renderBuildLive(); return; }
+    if (!s) { $('lvGame').innerHTML = ''; renderBuildLive(); if (state.you.hero) renderPlan(); return; }
     const hero = liveHeroName(s);
     if (hero && hero !== lv.loadedHero) { await loadHeroData([hero]); if (H.has(hero + '|')) lv.loadedHero = hero; }
-    const a = liveAdvice(s, liveTables(hero), livePos(hero));
+    const a = liveAdvice(s, liveTables(hero, s), livePos(hero));
     const stale = isStale(lv.last);
     if (hero && !stale) speakTips(s, a); else keepAwake(false);
     const item = (k) => { const n = D.itemByKey[k] || k; return `<div class="it"><img src="${esc(itemImg(n))}" alt="">${esc(n)}${s.bought && s.bought[k] != null ? `<br>${mmss(s.bought[k])}` : ''}</div>`; };
@@ -157,17 +160,19 @@
       ${s.phase === 'postgame' && s.match_id ? `<div class="card"><h2>Game over</h2><p class="muted" style="font-size:13px">OpenDota was asked to parse this match; full timings usually appear in 5–10 minutes.</p>
         <button class="chip" id="lvReview" aria-pressed="true">Review match ${esc(s.match_id)}</button></div>` : ''}`;
     renderBuildLive(a);
+    if (state.you.hero === hero) renderPlan();   // the card follows your gold and items
   }
 
   // Draft builds: the live card (next item for the whole game, items done, spoken tips)
   function renderBuildLive(a) {
     const s = liveState(), hero = liveHeroName(s);
     $('liveCard').hidden = !(s && hero);
-    if (!s || !hero) { decorateBuild(null, ''); return; }
-    if (!a) a = liveAdvice(s, liveTables(hero), livePos(hero));
+    if (!s || !hero) return;
+    if (!a) a = liveAdvice(s, liveTables(hero, s), livePos(hero));
     $('lcTitle').innerHTML = `Live game · <img src="${esc(heroImg(hero))}" alt="" style="width:36px;height:20px;border-radius:4px;vertical-align:middle;margin:0 4px">${esc(hero)} · pos ${esc(a.pos)}`;
     $('lcLine').textContent = `${PHASE[s.phase] || s.phase}${s.phase === 'playing' || s.phase === 'postgame' ? ' · ' + mmss(s.clock) : ''} · updated ${Math.max(0, Math.round((Date.now() - lv.last.t) / 1000))} s ago`;
     $('lcNext').textContent = s.phase === 'postgame' ? 'Game over. The Live tab has a button to review this match.' : nextItemText(a);
+    { const t = s.phase === 'postgame' ? '' : thenText(a); $('lcThen').hidden = !t; $('lcThen').innerHTML = t ? `<b>Then:</b> ${esc(t)}` : ''; }
     { const n = noticeHTML(s); $('lcUpd').hidden = !n; $('lcUpd').innerHTML = n; }
     const t = a.talent, nt = a.neutral, extra = [];
     if (t) extra.push(`<b>Level ${t.tier} talent:</b> take ${esc(t.talent)}`);
@@ -175,36 +180,10 @@
     if (nt && !nt.picked && (nt.artifact || nt.enchant)) extra.push(`<b>Tier ${nt.tier} neutral, when you craft:</b> ${[nt.artifact && esc(nt.artifact) + (nt.second ? ', then ' + esc(nt.second) : ''), nt.enchant && 'enchant ' + esc(nt.enchant)].filter(Boolean).join(' + ')}` +
       (nt.have ? ` <span class="muted">· you have ${esc(nt.have)}${nt.haveEnch ? ' + ' + esc(nt.haveEnch) : ''}${nt.rank === 'best' ? ' (best)' : ''}</span>` : ''));
     $('lcExtra').innerHTML = extra.map((x) => `<div class="rvpoint" style="border:0;padding:3px 0">${x}</div>`).join('');
-    decorateBuild(a, hero);
     const same = state.you.hero === hero;
     if (same && state.you.pos && lv.pos[hero] !== state.you.pos) { lv.pos[hero] = state.you.pos; save(); }
     $('lcSwitch').hidden = same;
     $('lcSwitch').innerHTML = same ? '' : `<button class="chip" id="lcShow" aria-pressed="true">Show the ${esc(hero)} build</button> <span class="muted" style="font-size:13px">you are looking at ${esc(state.you.hero || 'no hero')}</span>`;
-  }
-  // Live progress on the recommended build: ✓ and time on bought items, gold border on the next one,
-  // faded items whose time has passed. Only when the build shown is the live hero.
-  function decorateBuild(a, hero) {
-    for (const el of document.querySelectorAll('#phases [data-item]')) {
-      el.classList.remove('lv-done', 'lv-next', 'lv-late', 'lv-due', 'lv-dropped');
-      for (const b of el.querySelectorAll('.lvb')) b.remove();
-    }
-    for (const el of document.querySelectorAll('#phases [data-or]')) el.classList.remove('lv-done');
-    if (!a || state.you.hero !== hero) return;
-    const bought = (x) => `✓ ${x.into ? 'in ' + x.into : x.at != null ? mmss(x.at) : 'bought'}`;
-    for (const c of a.core) {
-      // The OR item keeps its own ✓ and time, inside its OR box
-      if (c.or && c.or.done) for (const el of document.querySelectorAll(`#phases [data-or="${CSS.escape(c.or.item)}"]`)) {
-        el.classList.add('lv-done'); el.insertAdjacentHTML('beforeend', `<span class="lvb done">${esc(bought(c.or))}</span>`);
-      }
-      if (c.byOr) continue;   // only the OR item was bought: the main item gets no ✓
-      const label = c.state === 'done' ? bought(c)
-        : c === a.next ? (c.state === 'late' ? 'Next · late' : 'Next') : c.state === 'late' ? 'Late' : '';
-      const cls = c.state === 'done' ? 'done' : c === a.next ? 'next' : c.state === 'late' ? 'late' : '';
-      for (const el of document.querySelectorAll(`#phases [data-item="${CSS.escape(c.item)}"]`)) {
-        el.classList.add(c.state === 'done' ? 'lv-done' : c === a.next ? 'lv-next' : 'lv-' + c.state);
-        if (label) el.insertAdjacentHTML(el.classList.contains('mini') ? 'beforeend' : 'beforeend', `<span class="lvb ${cls}">${esc(label)}</span>`);
-      }
-    }
   }
   // Re-draw the live card when the Draft builds page re-draws (hero or position changed)
   if (typeof renderAll === 'function') { const base = renderAll; renderAll = function () { base(); try { renderBuildLive(); } catch (e) { /* data not ready */ } }; }

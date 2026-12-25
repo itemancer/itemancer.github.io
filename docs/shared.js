@@ -36,36 +36,6 @@ function counterScores(hero, pos, allies, enemies, b, T = D, bought = []) {   //
   const top = [...score.entries()].sort((a, b) => b[1].pts - a[1].pts || b[1].data - a[1].data).slice(0, 8);
   return top;
 }
-// Items winners buy much more often against these enemies (draft_buys table, see extractor/draft.py).
-// rows: this hero and position's rows. Returns [{ item, min, share, usual, vs: [enemy, ...] }], biggest rise first:
-// share = usual share moved by 0.75 x the sum of the enemies' shifts (tested: 45.7% predicted, 45.0% real).
-// An item is left out when something built from it is listed too (Shadow Blade -> Silver Edge).
-const BUY_SHARE = 0.25, BUY_RISE = 0.10, BUY_MAX = 3;
-function draftBuys(rows, enemies, itemInto = {}) {
-  const foes = new Set(enemies.map((e) => e.hero)), by = new Map();
-  for (const r of rows || []) if (foes.has(r.enemy_hero)) (by.get(r.item) || by.set(r.item, []).get(r.item)).push(r);
-  const out = [];
-  for (const [item, rs] of by) {
-    const usual = +rs[0].usual_share, z = Math.log(usual / (1 - usual)) + 0.75 * rs.reduce((a, r) => a + +r.shift, 0);
-    const share = 1 / (1 + Math.exp(-z));
-    if (share >= BUY_SHARE && share - usual >= BUY_RISE) out.push({ item, min: rs[0].avg_minute === '' ? null : Math.round(+rs[0].avg_minute), share, usual, vs: rs.sort((a, b) => +b.shift - +a.shift).map((r) => r.enemy_hero) });
-  }
-  const listed = new Set(out.map((x) => x.item));
-  const bigger = (n, seen = new Set()) => (itemInto[n] || []).some((u) => !seen.has(u) && seen.add(u) && (listed.has(u) || bigger(u, seen)));
-  return out.filter((x) => !bigger(x.item)).sort((a, b) => (b.share - b.usual) - (a.share - a.usual)).slice(0, BUY_MAX);
-}
-// A build row with those items added at their minute, for the card and the live tips. Ones already in it stay put.
-function withDraftBuys(b, buys) {
-  if (!b || !buys.length) return b;
-  const keys = Object.keys(b).filter((k) => /^item_\d+$/.test(k)), name = (x) => x.replace(/ \(\d+m\)$/, '');
-  const minute = (x) => { const m = x.match(/ \((\d+)m\)$/); return m ? +m[1] : 999; };
-  const items = keys.sort((x, y) => x.slice(5) - y.slice(5)).map((k) => b[k]).filter(Boolean), have = new Set(items.map(name));
-  for (const x of buys) if (!have.has(x.item)) items.push(x.min === null ? x.item : `${x.item} (${x.min}m)`);
-  const sorted = items.map((x, i) => ({ x, i })).sort((p, q) => minute(p.x) - minute(q.x) || p.i - q.i).map((p) => p.x);
-  const row = { ...b };
-  for (let i = 0; i < Math.max(keys.length, sorted.length); i++) row['item_' + (i + 1)] = sorted[i] || '';
-  return row;
-}
 function index(rows, keyFn) { const m = new Map(); for (const r of rows) { const k = keyFn(r); (m.get(k) || m.set(k, []).get(k)).push(r); } return m; }
 function bothKeys(rows, key) { const m = firstBy(rows, (r) => `${r.hero}|${r[key]}`); for (const r of rows) { const k = `${r.hero}|${r[key].replace(/ \(\d\)$/, '')}`; if (!m.has(k)) m.set(k, r); } return m; }
 function firstBy(rows, keyFn) { const m = new Map(); for (const r of rows) { const k = keyFn(r); if (!m.has(k)) m.set(k, r); } return m; }
@@ -147,4 +117,4 @@ async function openData(path, get = fetch) {
   throw new Error(last ? 'error ' + last : 'no connection');
 }
 
-if (typeof module !== 'undefined') module.exports = { openData, searchHeroes, cleanDraft, esc, pct, signed, parseCSV, pick, counterScores, index, bothKeys, firstBy, mmss, isBoots, lateItems, neutralFor, neutralOrder, draftBuys, withDraftBuys };
+if (typeof module !== 'undefined') module.exports = { openData, searchHeroes, cleanDraft, esc, pct, signed, parseCSV, pick, counterScores, index, bothKeys, firstBy, mmss, isBoots, lateItems, neutralFor, neutralOrder };

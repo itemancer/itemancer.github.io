@@ -34,7 +34,9 @@ Not affiliated with or endorsed by Valve.
 4. **Dashboard** (`docs/index.html`, GitHub Pages): one static page. The files it needs are copied
    from the `data` branch into the site at every publish (`tools/site_data.sh`), and the site is
    published again after each data update. The `data` branch address is only a backup. The page works
-   out the draft win chance, counters and "OR" item swaps in the browser. No server, no database.
+   out the draft win chance, counters and the recommended build in the browser. The build
+   (`docs/plan.js`, numbers from `extractor/plan.py`) fits together, fits the draft and is paid for
+   by the usual gold, or by your own gold in a live game. No server, no database.
 
 ## Published tables (`data` branch, `out/` folder)
 
