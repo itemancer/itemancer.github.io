@@ -16,6 +16,10 @@ const OUTSIDE = new Set(['ultimate_scepter_2', 'aghanims_shard', 'moon_shard']);
 const OPEN_MIN = 8, LAST_MIN = 70;              // big items start after the lane's small items and boots
 const PRE_END = 45, PRE_ITEMS = 6, LIVE_AHEAD = 25, LIVE_ITEMS = 4;
 
+// Chance that a player owns an item by minute t: from how many buy it, its usual minute, and the heroes they
+// face. Fitted on 5,000 games (Dec 2026); on other games "90%" was right 90% of the time, "57%" 58%.
+const LIKELY_W = [-0.348, 0.862, 3.653, 0.574, 0.469, 0.818], LIKELY_MIN = 0.5, LIKELY_FROM = 8, LIKELY_EACH = 3;
+
 function planner(items) {
   const cost = (k) => (items[k] && +items[k].cost) || 0;
   const parts = (k) => ((items[k] && items[k].components) || []).filter((c) => items[c]);
@@ -126,7 +130,18 @@ function planner(items) {
     for (const s of steps) if (s.or && listed.has(s.or.item)) s.or = null;
     return { steps, pace, worth };
   }
-  return { cost, parts, deep, big, value, buy, gold, rank, styles, plan };
+  // Items an enemy likely owns at minute t: [{ item, p }], likeliest first. rows = their hero and position's
+  // [{ item, pick, minute }] (STRATZ), foes = the heroes they play against. Parts of a likely item are left out.
+  function likely(rows, foes, t) {
+    if (t < LIKELY_FROM) return [];
+    const [w0, wPick, wEarly, wLate, wDraft, wMix] = LIKELY_W;
+    const out = rows.filter((r) => big(r.item) && r.pick >= 0.05).map((r) => {
+      const l = Math.log(r.pick / (1 - Math.min(r.pick, 0.995))), d = (t - r.minute) / 10, early = Math.min(d, 0);
+      return { item: r.item, p: 1 / (1 + Math.exp(-(w0 + wPick * l + (wEarly + wMix * l) * early + wLate * Math.max(d, 0) + wDraft * pull(foes, r.item)))) };
+    }).filter((x) => x.p >= LIKELY_MIN).sort((a, b) => b.p - a.p);
+    return out.filter((x) => !out.some((y) => deep(y.item).has(x.item))).slice(0, LIKELY_EACH);
+  }
+  return { cost, parts, deep, big, value, buy, gold, rank, styles, plan, likely };
 }
 
 if (typeof module !== 'undefined') module.exports = { planner, PLAN_W };

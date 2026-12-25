@@ -70,3 +70,22 @@ test('live: the item named as next stays when another one is nearly as good', ()
   assert.equal(P.rank(h, own, [], 20, 1, null, b[1])[0][1], Math.log(a[0] / b[0]) < 0.5 ? b[1] : a[1]);
   assert.equal(P.plan(h, [], { live, keep: P.plan(h, [], { live }).steps[0].item }).steps[0].item, a[1]);
 });
+
+test('likely enemy items: more with time, parts give way to the finished item, the draft counts, none early', () => {
+  const rows = [{ item: 'yasha', pick: 0.6, minute: 18 }, { item: 'manta', pick: 0.6, minute: 24 }, { item: 'bfury', pick: 0.8, minute: 15 }, { item: 'monkey_king_bar', pick: 0.4, minute: 33 }, { item: 'power_treads', pick: 0.9, minute: 8 }];
+  const at = (t, foes = []) => P.likely(rows, foes, t).map((x) => x.item), p = (t, k, foes = []) => P.likely(rows, foes, t).find((x) => x.item === k)?.p || 0;
+  assert.deepEqual(at(5), []);
+  assert.deepEqual(at(22), ['bfury', 'yasha']);
+  assert.deepEqual(at(35).slice(0, 2), ['bfury', 'manta']);           // Yasha is inside Manta
+  assert.ok(p(35, 'bfury') > p(16, 'bfury'));
+  assert.ok(p(45, 'monkey_king_bar', foe('Phantom Assassin')) > p(45, 'monkey_king_bar'));
+});
+
+test('counters: a likely enemy item counts by its chance, a confirmed one fully and once', () => {
+  const { counterScores } = require('../../docs/shared.js');
+  const T = { rules: new Map(), itemRules: new Map([['Butterfly', [{ item: 'Monkey King Bar', weight: '1.5', reason: 'Evasion' }]]]), vsEnemy: new Map(), withAlly: new Map() };
+  const s = (bought, likely) => counterScores('Juggernaut', '1', [], [], null, T, bought, likely)[0]?.[1];
+  assert.equal(s([], [{ name: 'Butterfly', p: 0.8 }]).pts, 1.5 * 0.8);
+  assert.deepEqual([...s([], [{ name: 'Butterfly', p: 0.8 }]).why.get('Evasion')], ['Butterfly (likely)']);
+  assert.equal(s(['Butterfly'], [{ name: 'Butterfly', p: 0.8 }]).pts, 1.5);
+});

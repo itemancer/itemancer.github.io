@@ -149,6 +149,9 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 .chip{height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:#182028;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
 .upd{margin:6px 0 10px;padding:8px 10px;border-radius:8px;background:#3a2c10;border:1px solid #f2a33a;color:#ffe3b0;font-size:13px}.upd a{color:#ffd27a}
 .bought{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 10px}.bought select{height:30px;border-radius:8px;border:1px solid var(--line2);background:#182028;color:var(--text);font:inherit;font-size:12px;padding:0 6px}
+.lkt{display:flex;gap:6px;align-items:center;font-size:13px;margin:0 0 6px}.lkt select{height:28px;border-radius:8px;border:1px solid var(--line2);background:#182028;color:var(--text);font:inherit;font-size:12px}#likelyWhen[hidden]{display:none}
+#likelyBox{margin:0 0 12px;padding:10px;border:1px solid var(--line);border-radius:10px}#likelyBox[hidden]{display:none}#likelyRows p{margin:0;font-size:12px}
+.lkr{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;padding:4px 0}.lkh{width:36px;height:20px;object-fit:cover;border-radius:3px}.lkr>div{display:flex;flex-wrap:wrap;gap:5px;font-size:12px}.lkr .chip,.lk{height:28px;padding:0 8px;display:inline-flex;align-items:center;gap:4px;font-size:12px}.lk{padding:0 4px;color:var(--muted)}.lkr .chip img,.lk img{width:20px;height:15px;border-radius:2px}html.app .lkr .chip{height:34px}
 .bought .chip{height:28px;padding:0 8px;display:inline-flex;align-items:center;gap:4px}.bought .chip img{width:20px;height:15px;border-radius:2px}
 .chip[aria-pressed="true"],.chip[data-on]{border-color:var(--gold);color:var(--gold2);background:#3a2c14}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;overflow:auto;max-height:62vh}
@@ -271,8 +274,9 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
     <section class="card">
       <h2>Counters for this draft<span class="pill cpill" id="confCounters" hidden></span></h2>
       <div class="bought"><select id="boughtAdd" aria-label="Item an enemy bought"><option value="">+ Enemy bought…</option></select><span id="boughtChips"></span></div>
+      <div id="likelyBox" hidden><div class="lkt"><b>Enemies likely have</b> <span id="likelyNow" class="muted"></span><label id="likelyWhen">at <select id="likelyAt" aria-label="Minute of the game"><option value="15">15 min</option><option value="25" selected>25 min</option><option value="35">35 min</option></select></label></div><div id="likelyRows"></div></div>
       <table><thead><tr><th>Item</th><th>Why</th><th style="text-align:right">Score</th></tr></thead><tbody id="counters"></tbody></table>
-      <p class="muted" style="font-size:12px;margin:10px 0 0">Score = what the enemy heroes' abilities and roles call for + the enemy items you marked + extra win rate seen with this item against these picks. This list comes from game rules: what stops their spells. The build shows what winners on your hero buy, so an item can be here and not there.</p>
+      <p class="muted" style="font-size:12px;margin:10px 0 0">Score = what the enemy heroes' abilities and roles call for + the enemy items you marked or that are likely (65% or more) + extra win rate seen with this item against these picks. This list comes from game rules: what stops their spells. The build shows what winners on your hero buy, so an item can be here and not there.</p>
     </section>
   </div>
 
@@ -360,8 +364,8 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
   <div class="hgrid" id="pickGrid"></div>
 </dialog>
 
-<script src="shared.js?v=11"></script>
-<script src="plan.js?v=1"></script>
+<script src="shared.js?v=12"></script>
+<script src="plan.js?v=2"></script>
 <script>
 const DATA = 'data/', CONST = 'data/const/';   // published with the site; openData (shared.js) knows the backup address
 const CDN = 'https://cdn.cloudflare.steamstatic.com';
@@ -658,8 +662,35 @@ function renderAll() {
   $('kDraft').textContent = logit === null ? '–' : pct(logistic(logit));
   $('kDraftN').textContent = logit === null ? '' : `${known} of ${allies.length + enemies.length} pairings have data`;
 
+  renderCounters();
+  renderPlan();
+}
+
+// Counters, with the items the enemies likely own at this minute of the live game (or the minute you choose)
+const LIKELY_COUNTS = 0.65;   // from this chance on, the counters list reckons with the item by itself
+function renderCounters() {
+  const { hero, pos } = state.you, { b } = buildRowFor(hero, pos);
+  const allies = state.allies.filter((s) => s.hero), enemies = state.enemies.filter((s) => s.hero);
+  const now = window.liveNow && window.liveNow(hero), t = now ? Math.max(0, now.clock || 0) / 60 : +$('likelyAt').value;
+  const shift = (n) => H.get(n + '|')?.plan?.shift || {}, us = [state.you, ...allies].filter((s) => s.hero).map((s) => ({ hero: s.hero, shift: shift(s.hero) }));
+  const by = enemies.map((e) => {
+    const rows = (H.get(e.hero + '|')?.item || []).filter((r) => r.pos === e.pos).map((r) => ({ item: D.keyByName[r.item], pick: +r.pick_rate, minute: +r.avg_minute }));
+    return { hero: e.hero, items: D.plan.likely(rows.filter((r) => r.item), us, t).map((x) => ({ name: itemName(x.item), p: x.p })) };
+  });
+  const best = new Map();
+  for (const x of by.flatMap((e) => e.items)) if (!(best.get(x.name) >= x.p)) best.set(x.name, x.p);
+  const likely = [...best].map(([name, p]) => ({ name, p }));
+  $('likelyBox').hidden = !enemies.length;
+  $('likelyWhen').hidden = !!now; $('likelyNow').textContent = now ? `at ${mmss(Math.max(0, now.clock || 0))}` : '';
+  const chip = (x) => {
+    const img = itemImg(x.name), known = D.itemRules.has(x.name), on = (state.bought || []).includes(x.name), text = `${img ? `<img src="${esc(img)}" alt="">` : ''}${esc(x.name)} ${on ? '✓' : pct(x.p, 0)}`;
+    return known ? `<button class="chip" data-likely="${esc(x.name)}" aria-pressed="${on}" title="${on ? 'You confirmed it. Tap to undo.' : 'Tap when you see it: its counters then count fully.'}">${text}</button>`
+      : `<span class="lk" title="No special item answers this one">${text}</span>`;
+  };
+  $('likelyRows').innerHTML = t < 8 && now ? '<p class="muted">Shows from minute 8.</p>'
+    : by.map((e) => `<div class="lkr"><img class="lkh" src="${esc(heroImg(e.hero))}" alt="${esc(e.hero)}" title="${esc(e.hero)}"><div>${e.items.map(chip).join('') || '<span class="muted">nothing sure yet</span>'}</div></div>`).join('');
   // Counters: role rules for each enemy + data from matches with these picks
-  const top = counterScores(hero, pos, allies, enemies, b, D, state.bought || []);
+  const top = counterScores(hero, pos, allies, enemies, b, D, state.bought || [], likely.filter((x) => x.p >= LIKELY_COUNTS));
   { const rows = top.flatMap(([, s]) => s.conf || []); setConf('confCounters', top.length ? (rows.length ? weakest(rows) : 'Game rules') : null); }
   $('counters').innerHTML = top.length ? top.map(([item, s]) => {
     const why = [...s.why].sort((a, b) => b[1].size - a[1].size).map(([r, who]) => `${r}: ${[...who].join(', ')}`);
@@ -668,8 +699,14 @@ function renderAll() {
     return `<tr><td>${img ? `<img class="ic" src="${img}" alt="">` : ''}<b>${esc(item)}</b></td><td class="why">${esc(why.join('; '))}</td><td class="num">${s.pts.toFixed(1)}</td></tr>`;
   }).join('') : '<tr><td colspan="3" class="muted">Add enemies above to see counter items.</td></tr>';
 
-  renderPlan();
 }
+$('likelyAt').addEventListener('change', renderCounters);
+$('likelyRows').addEventListener('click', (ev) => {
+  const n = ev.target.closest('[data-likely]')?.dataset.likely; if (!n) return;
+  state.bought = (state.bought || []).includes(n) ? state.bought.filter((x) => x !== n) : [...(state.bought || []), n];
+  renderBought(); renderCounters();
+  document.querySelector(`[data-likely="${CSS.escape(n)}"]`)?.focus({ preventScroll: true });
+});
 
 // ---- Recommended build (docs/plan.js): fits together, fits this draft, and shows when the gold covers it.
 // During a live game (live.js, window.liveNow) it follows your real gold and items.
@@ -808,7 +845,7 @@ async function load() {
   D.mainPos = {}; for (const r of [...heroPos].sort((a, b) => b.position_share - a.position_share)) D.mainPos[r.hero] ??= r.pos;
   D.heroImg = {}; D.heroAttr = {}; D.heroById = {}; for (const h of Object.values(heroes || {})) { D.heroImg[h.localized_name] = h.img; D.heroAttr[h.localized_name] = h.primary_attr; D.heroById[h.id] = h.localized_name; (D.heroByNpc ??= {})[h.name] = h.localized_name; }
   D.plan = planner(items || {});
-  D.itemImg = {}; D.itemCost = {}; D.itemByKey = {}; D.itemById = {}; for (const [key, it] of Object.entries(items || {})) if (it.dname) { if (it.img) D.itemImg[it.dname] = it.img; D.itemCost[it.dname] = +it.cost || 0; D.itemByKey[key] = it.dname; if (it.id) D.itemById[it.id] = it.dname; }
+  D.itemImg = {}; D.itemCost = {}; D.itemByKey = {}; D.keyByName = {}; D.itemById = {}; for (const [key, it] of Object.entries(items || {})) if (it.dname) { if (it.img) D.itemImg[it.dname] = it.img; D.itemCost[it.dname] = +it.cost || 0; D.itemByKey[key] = it.dname; D.keyByName[it.dname] ??= key; if (it.id) D.itemById[it.id] = it.dname; }
   // itemInto: item -> items built from it (Maelstrom -> Mjollnir), so review counts an upgraded item as bought
   D.itemInto = {}; for (const it of Object.values(items || {})) for (const c of it.components || []) { const n = D.itemByKey[c]; if (n && it.dname) (D.itemInto[n] ??= []).push(it.dname); }
   fixDraft();
@@ -849,6 +886,6 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').inn
 <script src="review-core.js?v=8"></script>
 <script src="review.js?v=13"></script>
 <script src="live-core.js?v=20"></script>
-<script src="live.js?v=24"></script>
+<script src="live.js?v=25"></script>
 </body>
 </html>
