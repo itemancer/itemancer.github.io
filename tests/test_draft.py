@@ -270,6 +270,13 @@ class EnchantTests(unittest.TestCase):
             {"heroId": 1, "position": "POSITION_1", "neutral0Id": 7}]}}, lambda s: None, 0, 10**9)
         self.assertEqual(p[0][5][0][1], "chipped_vest")
 
+    def test_compact_keeps_the_skill_order_of_every_player(self):
+        m = {"start_time": 100, "duration": 1500, "radiant_win": True, "players": [
+            {"hero_id": 1, "player_slot": 0, "item_neutral2": 1585, "ability_upgrades_arr": [5003, 5004, 5003]},
+            {"hero_id": 2, "player_slot": 128, "item_neutral2": 0, "ability_upgrades_arr": [5010]},
+            {"hero_id": 3, "player_slot": 129, "item_neutral2": 0, "ability_upgrades_arr": None}]}
+        self.assertEqual(self.enchant.compact(m)["p"], [[1, 1, 1585, 0, 0, [], [5003, 5004, 5003]], [2, 0, 0, 0, 0, [], [5010]]])
+
     def test_compact_keeps_players_with_an_enchantment(self):
         m = {"start_time": 100, "duration": 1800, "radiant_win": True,
              "players": [{"hero_id": 1, "player_slot": 0, "item_neutral2": 1585},

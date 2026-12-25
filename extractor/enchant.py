@@ -14,8 +14,8 @@ none, so fill() asks STRATZ for it, together with positions and artifacts.
 
 Stored per match id: t start, d seconds, rw radiant won, tb 1 = Turbo / 0 = not
 (missing = unknown), x = STRATZ lookups done (LOOKED = answered),
-p players [hero, radiant, enchantment, artifact or 0, position or 0, history]
-(older rows have only the first three; matches stored before Dec 25 2026 have no history).
+p players [hero, radiant, enchantment, artifact or 0, position or 0, history, skills]
+(older rows have only the first three; matches stored before Dec 25 2026 have no history or skills).
 history: every neutral item the player crafted, in order: [second, artifact name, enchantment name]
 (OpenDota's neutral_item_history). The end-of-game fields say nothing about tier 1: hardly any game ends there.
 """
@@ -81,15 +81,21 @@ def history(player):
             for h in player.get("neutral_item_history") or [] if h.get("item_neutral") or h.get("item_neutral_enhancement")]
 
 
+def skills(player):
+    """Ability ids in the order the player learned them, talents included; empty when it is missing.
+    Winners' orders also come from STRATZ guides (draft.py); these add the losers, to compare the two."""
+    return [a for a in player.get("ability_upgrades_arr") or [] if a]
+
+
 def compact(match):
     """OpenDota match -> the stored shape (see the top of this file); position comes later from STRATZ."""
     players = []
     for p in match.get("players") or []:
         hero, enchant = p.get("hero_id"), p.get("item_neutral2") or 0
-        past = history(p)
-        if hero and (enchant or past):
+        past, learned = history(p), skills(p)
+        if hero and (enchant or past or learned):
             players.append([hero, 1 if (p.get("player_slot") or 0) < 128 else 0, enchant, p.get("item_neutral") or 0, 0]
-                           + ([past] if past else []))
+                           + ([past, learned] if learned else [past] if past else []))
     out = {"t": match.get("start_time") or 0, "d": match.get("duration") or 0,
            "rw": 1 if match.get("radiant_win") else 0, "p": players}
     if match.get("game_mode") is not None:
