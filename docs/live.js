@@ -167,7 +167,7 @@
     if (!a) a = liveAdvice(s, liveTables(hero), livePos(hero));
     $('lcTitle').innerHTML = `Live game · <img src="${esc(heroImg(hero))}" alt="" style="width:36px;height:20px;border-radius:4px;vertical-align:middle;margin:0 4px">${esc(hero)} · pos ${esc(a.pos)}`;
     $('lcLine').textContent = `${PHASE[s.phase] || s.phase}${s.phase === 'playing' || s.phase === 'postgame' ? ' · ' + mmss(s.clock) : ''} · updated ${Math.max(0, Math.round((Date.now() - lv.last.t) / 1000))} s ago`;
-    $('lcNext').textContent = nextItemText(a);
+    $('lcNext').textContent = s.phase === 'postgame' ? 'Game over. The Live tab has a button to review this match.' : nextItemText(a);
     { const n = noticeHTML(s); $('lcUpd').hidden = !n; $('lcUpd').innerHTML = n; }
     const t = a.talent, nt = a.neutral, extra = [];
     if (t) extra.push(`<b>Level ${t.tier} talent:</b> take ${esc(t.talent)}`);

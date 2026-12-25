@@ -325,6 +325,7 @@
       show(img, current);
       markMe(img, current);
     } catch (e) {
+      useBtn.hidden = true;
       msg('Could not read this picture. Try a PNG or JPG.');
     } finally { URL.revokeObjectURL(url); }
   }

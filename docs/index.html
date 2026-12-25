@@ -102,7 +102,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .view{display:flex;flex-direction:column;gap:20px}.view[hidden]{display:none}
 .views{display:flex;gap:6px}
 .rvform{display:flex;gap:8px;flex-wrap:wrap}.rvform input{flex:1 1 240px;height:40px;border-radius:8px;border:1px solid var(--line2);background:#0f151b;color:var(--text);font:inherit;padding:0 12px}
-.rvteams{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.rvteams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
 .rvrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
 .rvrow img{width:46px;height:26px;border-radius:5px;object-fit:cover}.rvrow .nm{flex:1;min-width:0}.rvrow .nm small{display:block;color:var(--muted)}
 .rvrow.on{background:rgba(242,165,65,.08)}.rvrow select{height:30px;background:#1b232c;color:var(--text);border:1px solid var(--line2);border-radius:6px}
@@ -126,7 +126,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .palso{display:flex;flex-wrap:wrap;align-items:center}
 .mini{display:inline-flex;align-items:center;gap:5px;margin:3px 10px 3px 0;font-size:13px;vertical-align:middle}.mini img{width:26px;height:19px;border-radius:3px;object-fit:cover;background:#222b35}.mini .s{font-size:11px;color:var(--muted)}
 .sk{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:0 6px 6px 0;font-size:11px;color:var(--muted);vertical-align:top;min-width:36px}.sk img{width:28px;height:28px;border-radius:6px;background:#222b35}.sk .nm{color:var(--text,#e6e9ec);font-size:11px}.skrow{display:flex;flex-wrap:wrap;align-items:flex-start}.skarrow{align-self:center;margin:0 6px 18px 0;color:var(--muted)}
-html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{width:58px} html.app .pt img,html.app .pt .ph{width:58px}
+html.app .pt .aim{white-space:normal} html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{width:58px} html.app .pt img,html.app .pt .ph{width:58px}
 .rvpoint{padding:8px 0;border-top:1px solid var(--line);font-size:13px}.rvpoint b{font-weight:600}
 .rvbench{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 .rvbench div{padding:10px;border-radius:8px;background:#1b232c;font-size:12px}.rvbench strong{display:block;font:700 20px 'Space Grotesk',sans-serif}
@@ -147,7 +147,7 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 .upd{margin:6px 0 10px;padding:8px 10px;border-radius:8px;background:#3a2c10;border:1px solid #f2a33a;color:#ffe3b0;font-size:13px}.upd a{color:#ffd27a}
 .bought{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 10px}.bought select{height:30px;border-radius:8px;border:1px solid var(--line2);background:#182028;color:var(--text);font:inherit;font-size:12px;padding:0 6px}
 .bought .chip{height:28px;padding:0 8px;display:inline-flex;align-items:center;gap:4px}.bought .chip img{width:20px;height:15px;border-radius:2px}
-.chip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2);background:#3a2c14}
+.chip[aria-pressed="true"],.chip[data-on]{border-color:var(--gold);color:var(--gold2);background:#3a2c14}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;overflow:auto;max-height:62vh}
 .hcell{border:1px solid var(--line2);background:#182028;border-radius:8px;padding:4px;cursor:pointer;color:var(--text);font:inherit;font-size:11px;display:flex;flex-direction:column;gap:4px;align-items:center}
 .hcell img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
@@ -156,6 +156,10 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 .or .adv{font-size:11px;font-weight:600}
 .rank{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .rank select{height:36px;border-radius:8px;border:1px solid var(--line2);background:#182028;color:var(--text);font:inherit;padding:0 10px}
+/* Teams on two rows: "VS" goes between them, not beside the first */
+@media (max-width:1164px){.draft>.vs{width:100%;justify-content:center}}
+#neutrals{overflow-x:auto}
+.busy .kpis,.busy .row2,.busy #tiles{opacity:.35}
 /* Keep room for the draft and the build until the data is in, so the page does not jump */
 html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{min-height:155px}html:not(.app) .loading #phases{min-height:640px}
 @media (max-width:1200px){html:not(.app) .loading #ours{min-height:212px}html:not(.app) .loading #theirs{min-height:194px}}
@@ -291,7 +295,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
       <p class="muted" style="margin:-6px 0 14px;font-size:13px">Connect once and your game shows here. Next items and spoken tips appear on <b>Draft builds</b>, updated every 15 seconds, for the whole game.</p>
       <p style="margin:0 0 8px;font-size:15px"><b>1. Set up Dota on your PC</b> <span class="muted" style="font-size:13px">once, about 2 minutes</span></p>
       <p style="margin:0 0 6px;font-size:14px"><b>Windows:</b> get the free PC helper. It sets Dota up for you, with no files to copy.</p>
-      <a class="chip" href="https://apps.microsoft.com/detail/9NLFTQNZGB4B" target="_blank" rel="noopener" aria-pressed="true" style="display:inline-flex;align-items:center;text-decoration:none">Get the helper (Microsoft Store)</a>
+      <a class="chip" href="https://apps.microsoft.com/detail/9NLFTQNZGB4B" target="_blank" rel="noopener" data-on style="display:inline-flex;align-items:center;text-decoration:none">Get the helper (Microsoft Store)</a>
       <ol class="muted" style="font-size:13px;margin:10px 0 0;padding-left:20px">
         <li>Start the helper. It shows your pairing code and a QR code.</li>
         <li><b>Fully restart Dota:</b> exit the game completely (not just leave the match), then start it again.</li>
@@ -347,7 +351,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
   <div class="hgrid" id="pickGrid"></div>
 </dialog>
 
-<script src="shared.js?v=9"></script>
+<script src="shared.js?v=10"></script>
 <script>
 const DATA = 'data/', CONST = 'data/const/';   // published with the site; openData (shared.js) knows the backup address
 const CDN = 'https://cdn.cloudflare.steamstatic.com';
@@ -388,7 +392,7 @@ function slotHTML(side, i, s, you) {
     <button class="pickbtn" data-pick="${side}:${i}">${esc(s.hero) || 'Pick hero…'}</button>
     <select aria-label="${side} position ${i + 1}" data-side="${side}" data-i="${i}" data-f="pos">${pos}</select>
     ${you ? '<span class="you-tag">You</span>' : ''}
-    ${side === 'enemy' && s.hero && s.pos ? `<span class="threat" title="Role tags the counter rules use for this hero. Wrong? It can be fixed in extractor/role_overrides.json">Threats: ${esc(threats(s)) || 'none'}</span>` : ''}
+    ${side === 'enemy' && s.hero && s.pos ? `<span class="threat" title="What this hero brings to a fight. The counter items answer these.">Threats: ${esc(threats(s)) || 'none'}</span>` : ''}
   </div>`;
 }
 function renderSlots() {
@@ -436,9 +440,9 @@ window.openHeroPicker = (current, taken, cb) => {
 $('picker').addEventListener('close', () => { pickCb = null; $('pickClear').hidden = false; });
 const slotOf = (key) => { const [side, i] = key.split(':'); return side === 'you' ? state.you : (side === 'ally' ? state.allies : state.enemies)[+i]; };
 function renderPicker() {
-  const q = $('pickSearch').value.trim().toLowerCase();
+  const q = $('pickSearch').value;
   const taken = pickCb ? pickTaken : new Set([state.you, ...state.allies, ...state.enemies].map((x) => x.hero).filter(Boolean));
-  $('pickGrid').innerHTML = D.heroNames.filter((n) => (!q || n.toLowerCase().includes(q)) && (!pickAttr || D.heroAttr[n] === pickAttr)).map((n) => {
+  $('pickGrid').innerHTML = searchHeroes(D.heroNames, q).filter((n) => (!pickAttr || D.heroAttr[n] === pickAttr)).map((n) => {
     const mine = pickCb ? n === pickCurrent : slotOf(pickTarget).hero === n, dis = taken.has(n) && !mine;
     return `<button class="hcell" data-hero="${esc(n)}"${dis ? ' disabled' : ''}>${heroImg(n) ? `<img src="${heroImg(n)}" alt="" loading="lazy">` : ''}<span>${esc(n)}</span></button>`;
   }).join('') || '<p class="muted">No hero matches.</p>';
@@ -503,7 +507,15 @@ function rebuild() {
 let refreshing = 0;
 async function refresh() {
   const n = ++refreshing;
+  // Until the new hero's data is in, the cards still show the last hero: say so and dim them
+  const wait = setTimeout(() => {
+    const miss = picked().filter((h) => !H.has(h + '|') || (state.rank && !H.has(h + '|' + state.rank)));
+    if (n !== refreshing || !miss.length) return;
+    $('status').textContent = `Loading ${miss.join(', ')}…`; $('buildView').classList.add('busy');
+  }, 200);
   await ensureData();
+  clearTimeout(wait);
+  if (n === refreshing) $('buildView').classList.remove('busy');
   if (n === refreshing) { renderSlots(); renderAll(); }
 }
 async function setRank(r) {
@@ -542,10 +554,13 @@ function renderAll() {
   const rankName = $('rank').selectedOptions[0]?.text || '';
   const allies = state.allies.filter((s) => s.hero), enemies = state.enemies.filter((s) => s.hero);
   $('status').textContent = state.rank && all && !rb ? `No ${rankName} data for ${hero} pos ${pos} yet. Showing all ranks.` : b ? '' : (hero ? `No build data for ${hero} at pos ${pos || '?'} this week. Try another position.` : 'Pick your hero to start.');
+  // Few items: STRATZ has too few games of this hero at this position. Say it, instead of a tiny "complete" build
+  const count = b ? Object.keys(b).filter((k) => /^item_\d+$/.test(k) && b[k]).length : 0, thin = b && count < 6;
+  if (thin && !$('status').textContent) $('status').textContent = `This build is short: only ${count} item${count === 1 ? ' has' : 's have'} enough games for ${hero} pos ${pos} this week.${D.mainPos[hero] && D.mainPos[hero] !== pos ? ` ${hero} is played most at pos ${D.mainPos[hero]}.` : ''}`;
   const lost = picked().filter((n) => failed.has(n + '|') || (state.rank && failed.has(n + '|' + state.rank)));
   if (lost.length) $('status').innerHTML = `Could not download the data for ${esc(lost.join(', '))}. ${b ? 'Some tips are missing.' : 'This is a connection problem, not a missing build.'} <button class="chip" id="retryData">Try again</button>`;
 
-  setConf('confBuild', b && b.build_confidence);
+  setConf('confBuild', b && (thin ? 'Low' : b.build_confidence));
   $('kWrLabel').textContent = b ? `Win rate (pos ${pos})` : 'Win rate';
   $('kWr').textContent = b ? pct(+b.win_rate) : '–';
   $('kWrN').textContent = b ? `${(+b.games).toLocaleString()} games this week${rb ? ' · ' + rankName : ''}` : '';
@@ -614,7 +629,7 @@ function renderAll() {
       if (!(+o.games > 0)) return `<div class="topt"><div>${esc(o.talent)}</div><div class="s">No stats from STRATZ yet (new talent this patch)</div></div>`;
       const others = known.filter((x) => x !== o), lift = others.length ? +o.win_rate - Math.max(...others.map((x) => +x.win_rate)) : 0;
       const best = full && +o.win_rate === bestWr;
-      return `<div class="topt${best ? ' best' : ''}"><div>${esc(o.talent)}${full && o === opts[0] ? '<span class="tag">Most picked</span>' : ''}</div>
+      return `<div class="topt${best ? ' best' : ''}"><div>${esc(o.talent)}${full && o === opts[0] ? ' <span class="tag">Most picked</span>' : ''}</div>
         <div class="s">${full ? `Picked ${pct(+o.pick_rate_in_tier, 0)}` : 'Pick share unknown'} · wins ${pct(+o.win_rate)} · ${others.length ? `<span class="${lift >= 0 ? 'up' : 'down'}">${signed(lift)} vs other</span>` : 'no stats for the other option'} · ${esc(o.confidence)}</div>${enemies.length + allies.length ? `<div class="s">This draft: ${dl('talent ' + tier, o.talent) === null ? 'not enough games yet' : `winners pick it <span class="${dl('talent ' + tier, o.talent) >= 0 ? 'up' : 'down'}">${signed(dl('talent ' + tier, o.talent))}</span> vs usual`}</div>` : ''}</div>`;
     }).join('')}${opts.length === 1 ? '<div class="topt muted" style="font-size:12px;align-self:center">Other option: no data from STRATZ yet</div>' : ''}</div>`;
   }).join('') + (tiers.includes('10') ? '' : '<p class="muted" style="font-size:12px;margin:8px 0 0">Level 10: STRATZ has no level-10 talent data for this hero right now.</p>') + '<p class="muted" style="font-size:12px;margin:8px 0 0">Lift = this talent\u2019s win rate minus the other choice in the same tier. Talents are often picked because the game is already going well or badly, so treat lift as a hint, not proof.</p>' : '–';
@@ -732,6 +747,13 @@ function renderAll() {
 }
 
 
+// Links can hold anything: keep real heroes and positions only
+function fixDraft() {
+  const [you, ...rest] = cleanDraft([state.you, ...state.allies, ...state.enemies], D.heroNames);
+  state.you = you; state.allies = rest.slice(0, 4); state.enemies = rest.slice(4);
+  for (const s of [state.you, ...state.allies, ...state.enemies]) if (s.hero && !s.pos) s.pos = freePos(s, s.hero);
+  if (![...$('rank').options].some((o) => o.value === state.rank)) state.rank = '';
+}
 async function load() {
   readHash();
   const [heroPos, run, heroes, items, abilityIcons, itemCounters] = await Promise.all([
@@ -749,6 +771,7 @@ async function load() {
   D.itemImg = {}; D.itemCost = {}; D.itemByKey = {}; D.itemById = {}; for (const [key, it] of Object.entries(items || {})) if (it.dname) { if (it.img) D.itemImg[it.dname] = it.img; D.itemCost[it.dname] = +it.cost || 0; D.itemByKey[key] = it.dname; if (it.id) D.itemById[it.id] = it.dname; }
   // itemInto: item -> items built from it (Maelstrom -> Mjollnir), so review counts an upgraded item as bought
   D.itemInto = {}; for (const it of Object.values(items || {})) for (const c of it.components || []) { const n = D.itemByKey[c]; if (n && it.dname) (D.itemInto[n] ??= []).push(it.dname); }
+  fixDraft();
   rebuild();
   $('patch').textContent = run?.patch || '?';
   $('updated').textContent = run ? 'Updated ' + new Date(run.run_utc).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'Update time unknown';
@@ -767,6 +790,12 @@ document.addEventListener('click', (ev) => {
   const c = ev.target.closest('[data-bought]');
   if (c) { state.bought = state.bought.filter((n) => n !== c.dataset.bought); renderBought(); refresh(); }
 });
+// A link opened in this same tab changes only the part after #: load that draft too
+addEventListener('hashchange', () => {
+  if (!D.heroNames || !/[#&]h=/.test(location.hash)) return;
+  state.you = { hero: '', pos: '' }; for (const l of [state.allies, state.enemies]) l.forEach((x, i) => { l[i] = { hero: '', pos: '' }; });
+  readHash(); fixDraft(); renderSlots(); setRank(state.rank);
+});
 document.addEventListener('click', (ev) => {
   if (ev.target.id !== 'retryData') return;
   if (!D.heroNames) return location.reload();   // the first load failed: start over
@@ -776,10 +805,10 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 load().catch((e) => { document.body.classList.remove('loading'); $('status').innerHTML = `Could not load the build data (${esc(e.message)}). Check your connection. <button class="chip" id="retryData">Try again</button>`; });
 </script>
 <script src="photo-bar.js?v=2"></script>
-<script src="photo.js?v=8"></script>
+<script src="photo.js?v=9"></script>
 <script src="review-core.js?v=8"></script>
 <script src="review.js?v=13"></script>
 <script src="live-core.js?v=19"></script>
-<script src="live.js?v=22"></script>
+<script src="live.js?v=23"></script>
 </body>
 </html>

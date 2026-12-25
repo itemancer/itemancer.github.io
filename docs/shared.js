@@ -98,6 +98,37 @@ function neutralFor(table, hero, pos) {
 const neutralScore = (r) => (r.kind === 'enchantment' ? (+r.games || 0) * (+r.win_rate || 0) : +r.lift_vs_tier);
 const neutralOrder = (x, y) => neutralScore(y) - neutralScore(x);
 
+// --- Hero search ---
+// Finds heroes by name ("anti mage", "natures"), by first letters ("wk", "qop") and by common nicknames.
+const HERO_NICKS = { abba: 'Abaddon', bara: 'Spirit Breaker', bs: 'Bloodseeker', bm: 'Beastmaster', cw: 'Clockwerk', es: 'Earthshaker', ember: 'Ember Spirit',
+  furion: "Nature's Prophet", invo: 'Invoker', kotl: 'Keeper of the Light', ls: 'Lifestealer', naix: 'Lifestealer', magnataur: 'Magnus', nevermore: 'Shadow Fiend',
+  od: 'Outworld Devourer', outworld: 'Outworld Devourer', pitlord: 'Underlord', rhasta: 'Shadow Shaman', skeleton: 'Wraith King', snek: 'Medusa', tb: 'Terrorblade',
+  traxex: 'Drow Ranger', tree: 'Treant Protector', ts: 'Timbersaw', wisp: 'Io', wr: 'Windranger', zuus: 'Zeus' };
+const letters = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, '');
+// Matching heroes, best first: name starts with it, first letters or nickname, then anywhere in the name
+function searchHeroes(names, query) {
+  const q = letters(query);
+  if (!q) return names;
+  const rank = (n) => {
+    const all = letters(n), first = n.toLowerCase().split(/[^a-z0-9']+/).map((w) => w[0]).join('');
+    if (HERO_NICKS[q] === n) return -1;
+    if (first === q) return 0;
+    return all.startsWith(q) ? 1 : n.toLowerCase().split(/[^a-z0-9']+/).some((w) => letters(w).startsWith(q)) ? 2 : all.includes(q) ? 3 : 9;
+  };
+  return names.map((n) => [rank(n), n]).filter(([r]) => r < 9).sort((a, b) => a[0] - b[0]).map(([, n]) => n);
+}
+
+// A draft from a link, made safe: hero names in any case, unknown heroes and repeats removed, positions 1-5 or none.
+function cleanDraft(list, names) {
+  const known = new Map(names.map((n) => [n.toLowerCase(), n])), seen = new Set();
+  return list.map(({ hero, pos }) => {
+    const n = known.get(String(hero || '').trim().toLowerCase());
+    if (!n || seen.has(n)) return { hero: '', pos: '' };
+    seen.add(n);
+    return { hero: n, pos: /^[1-5]$/.test(pos) ? pos : '' };
+  });
+}
+
 // --- Loading data files ---
 // Every file is published with the site (tools/site_data.sh). If the site cannot give one, the
 // original address is tried. Returns the response, or null when the file does not exist; throws when
@@ -116,4 +147,4 @@ async function openData(path, get = fetch) {
   throw new Error(last ? 'error ' + last : 'no connection');
 }
 
-if (typeof module !== 'undefined') module.exports = { openData, esc, pct, signed, parseCSV, pick, counterScores, index, bothKeys, firstBy, mmss, isBoots, lateItems, neutralFor, neutralOrder, draftBuys, withDraftBuys };
+if (typeof module !== 'undefined') module.exports = { openData, searchHeroes, cleanDraft, esc, pct, signed, parseCSV, pick, counterScores, index, bothKeys, firstBy, mmss, isBoots, lateItems, neutralFor, neutralOrder, draftBuys, withDraftBuys };

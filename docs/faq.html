@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FAQ – Itemancer</title><link rel="icon" href="icon-192.png">
 <style>body{font:16px/1.55 system-ui,sans-serif;background:#0e1217;color:#e6e9ec;max-width:720px;margin:32px auto;padding:0 18px}h1{font-size:24px}h2{font-size:18px;margin-top:28px}a{color:#f2a541}code{background:#1b232c;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}details{border-top:1px solid #26303a;padding:10px 0}summary{cursor:pointer;font-weight:600}details p,details ul,details ol{margin:8px 0 0}</style></head>
-<body>
+<body><main>
 <p><a href="./">← Back to Itemancer</a></p>
 <h1>FAQ</h1>
 <p><a href="#draft">Draft</a> · <a href="#builds">Builds</a> · <a href="#review">Match review</a> · <a href="#live">Live game</a> · <a href="#other">Other</a></p>
@@ -61,7 +61,7 @@
 <p>It shows builds from games at that rank. There are fewer games per rank, so if your hero has too few, the page says so and shows all ranks.</p>
 </details>
 <details><summary>What does Confidence mean?</summary>
-<p>How sure the win rates are. High: within about 2 points. Medium: within about 4. Low: further off, because there are few games for that hero and position. A card shows the lowest level among its main items.</p>
+<p>How sure the win rates are. High: within about 2 points. Medium: within about 4. Low: further off, because there are few games for that hero and position. A card shows the lowest level among its main items. A build with fewer than 6 items is always Low.</p>
 </details>
 <details><summary>Where do the builds come from?</summary>
 <p>Public match statistics from <a href="https://stratz.com" target="_blank" rel="noopener">STRATZ</a> for the current patch, refreshed every 6 hours. Recent full matches are added every 2 hours. Game rules come from Valve's own game files, and some mechanics notes from <a href="https://liquipedia.net/dota2/" target="_blank" rel="noopener">Liquipedia</a> (CC-BY-SA).</p>
@@ -127,5 +127,5 @@
 <details><summary>I found a bug or have an idea</summary>
 <p>Open an issue at <a href="https://github.com/itemancer/itemancer.github.io/issues">github.com/itemancer/itemancer.github.io/issues</a>. Not affiliated with Valve.</p>
 </details>
-<script>const open1=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}};addEventListener("hashchange",open1);open1();</script>
+</main><script>const open1=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}};addEventListener("hashchange",open1);open1();</script>
 </body></html>
