@@ -357,7 +357,7 @@ class AnalyticsTests(unittest.TestCase):
 
 
 class RunTests(unittest.TestCase):
-    """Whole run with STRATZ faked: tables written, failures handled."""
+    """Whole run with STRATZ faked and no downloads (the game files come back empty): tables written, failures handled."""
 
     def fake_stratz(self, fail_heroes=()):
         def answer(query):
@@ -382,6 +382,7 @@ class RunTests(unittest.TestCase):
         env.update(kw.pop("env", {}))
         with mock.patch.dict(os.environ, env), \
              mock.patch.object(run.sources, "load_constants", return_value=CONST_RAW), \
+             mock.patch.object(run.sources, "get_text", return_value=None), \
              mock.patch.object(run.sources, "stratz", side_effect=self.fake_stratz(**kw)):
             run.main()
         with open(os.path.join(tmp, "last_run.json"), encoding="utf-8") as f:
