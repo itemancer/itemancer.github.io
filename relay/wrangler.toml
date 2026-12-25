@@ -9,9 +9,18 @@ keep_vars = true
 name = "PAIRS"
 class_name = "Pair"
 
+# Counts today's requests, to warn players before the shared free limit runs out (src/meter.js)
+[[durable_objects.bindings]]
+name = "METER"
+class_name = "Meter"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Pair"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Meter"]
 
 # Starts the data workflows on time (GitHub's own schedules stay as a backup).
 # Must match CRON_WORKFLOWS in src/index.js. Times are UTC.

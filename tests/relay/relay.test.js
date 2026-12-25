@@ -9,6 +9,7 @@ class FakeStorage {
   async get(k) { return this.m.get(k); }
   async put(k, v) { if (typeof k === 'object') for (const [a, b] of Object.entries(k)) this.m.set(a, b); else this.m.set(k, v); }
   async setAlarm(t) { this.alarm = t; }
+  async getAlarm() { return this.alarm; }
   async deleteAll() { this.m.clear(); }
 }
 async function load() {
@@ -163,3 +164,55 @@ async function sha(text) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
+
+test('after Cloudflare clears its memory, the once-a-minute save still comes due', async () => {
+  const { mod, call, objects } = await load();
+  const { code, key } = await (await call('POST', '/pair')).json();
+  await call('PUT', '/state/' + code, { key, body: '{"hero":"Lion","clock":10}' });
+  const storage = objects.get(code).ctx.storage;
+  storage.m.set('rec', { ...storage.m.get('rec'), t: Date.now() - 61 * 1000 });   // saved 61 s ago
+  objects.set(code, new mod.Pair({ storage }));                                    // memory gone
+  let alarms = 0; const set = storage.setAlarm.bind(storage); storage.setAlarm = (t) => { alarms++; return set(t); };
+  await call('PUT', '/state/' + code, { key, body: '{"hero":"Lion","clock":71}' });
+  assert.equal(JSON.parse(storage.m.get('rec').state).clock, 71);
+  assert.equal(alarms, 0);   // the 6-hour alarm is not set again on every wake-up
+});
+
+test('daily limit: nothing is said until under 20% is left, then the hours left and the reset time', async () => {
+  const { lowNote, dayOf } = await import(path.join(__dirname, '..', '..', 'relay', 'src', 'meter.js'));
+  const now = Date.UTC(2026, 11, 25, 15, 0), day = dayOf(now);
+  assert.equal(lowNote({ day, used: 80000 }, now), null);
+  assert.deepEqual(lowNote({ day, used: 80800 }, now), { hours: 40, reset: Date.UTC(2026, 11, 26) });
+  assert.equal(lowNote({ day, used: 120000 }, now).hours, 0);
+  assert.equal(lowNote({ day: day - 1, used: 99000 }, now), null);   // yesterday's count
+});
+
+test('daily limit: 1 in 50 requests adds 50 to the counter, and the count starts again each day', async () => {
+  const m = await import(path.join(__dirname, '..', '..', 'relay', 'src', 'meter.js'));
+  const meter = new m.Meter({ storage: new FakeStorage() }), jobs = [];
+  const env = { METER: { idFromName: (n) => n, get: () => ({ fetch: (u) => meter.fetch(new Request(u)) }) } }, ctx = { waitUntil: (p) => jobs.push(p) };
+  const now = Date.now(); m.seen.askedAt = now;
+  for (let i = 0; i < 100; i++) { m.count(env, ctx, now, i / 100); await Promise.all(jobs); }   // 0.00 and 0.01 are under 1/50
+  assert.equal(jobs.length, 2);
+  assert.equal(m.seen.known.used, 100);
+  await meter.ctx.storage.put('used', { day: m.dayOf(now) - 1, used: 90000 });
+  assert.equal((await (await meter.fetch(new Request('https://do/?add=50'))).json()).used, 50);
+  m.seen.known = null; m.seen.askedAt = 0;
+});
+
+test('daily limit: a low count reaches the page, and a used-up limit is a clear answer', async () => {
+  const { mod, call } = await load();
+  const m = await import(path.join(__dirname, '..', '..', 'relay', 'src', 'meter.js'));
+  const { code } = await (await call('POST', '/pair')).json();
+  assert.equal((await (await call('GET', '/state/' + code)).json()).low, undefined);
+  m.seen.known = { day: m.dayOf(Date.now()), used: 90400 };
+  assert.equal((await (await call('GET', '/state/' + code)).json()).low.hours, 20);
+  m.seen.known = null;
+  const env = (msg) => ({ PAIRS: { idFromName: (n) => n, get: () => ({ fetch: async () => { throw new Error(msg); } }) } });
+  const ask = (msg) => mod.default.fetch(new Request('https://relay.test/state/ABCDEFGH', { headers: { Origin: 'https://itemancer.github.io' } }), env(msg));
+  const full = await ask('Exceeded allowed volume of requests in Durable Objects free tier.');
+  assert.equal(full.status, 429);
+  assert.equal(full.headers.get('Access-Control-Allow-Origin'), 'https://itemancer.github.io');
+  const b = await full.json(); assert.ok(b.full && b.reset > Date.now());
+  assert.equal((await ask('internal error')).status, 503);
+});

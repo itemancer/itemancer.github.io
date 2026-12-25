@@ -280,4 +280,15 @@ function spokenTips(prev, a, said) {
   return out;
 }
 
-if (typeof module !== 'undefined') module.exports = { updateNotice, CFG_VERSION, defaultPos, liveAdvice, nextItemText, showUntil, gsiConfigText, spokenTips, makeRoom, needsSlot, sellable, talentTip, neutralTip };
+// The shared daily free limit of the Live service. low = { hours, reset } from the relay when under 20%
+// is left (else nothing is shown); full = the limit is used up. Times are in the reader's own time zone.
+function limitText(low, full, now = Date.now()) {
+  if (!full && !(low && low.reset > now)) return '';
+  const reset = low && low.reset > now ? low.reset : (Math.floor(now / 86400000) + 1) * 86400000;   // 00:00 UTC
+  const at = new Date(reset).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  if (full) return `Live is full for today. It is back at ${at}. Draft builds still work.`;
+  const h = low.hours >= 10 ? 5 * Math.round(low.hours / 5) : low.hours;
+  return `Live is busy today: ${h < 1 ? 'less than an hour' : `about ${h} hour${h === 1 ? '' : 's'}`} of play left, shared by everyone. Resets at ${at}.`;
+}
+
+if (typeof module !== 'undefined') module.exports = { limitText, updateNotice, CFG_VERSION, defaultPos, liveAdvice, nextItemText, showUntil, gsiConfigText, spokenTips, makeRoom, needsSlot, sellable, talentTip, neutralTip };

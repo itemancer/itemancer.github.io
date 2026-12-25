@@ -1,5 +1,5 @@
 // Live tab: pairs with the PC helper by code (or makes a GSI config file so Dota sends to the
-// relay itself) and polls the relay once a minute for the latest game state. The Live tab shows only
+// relay itself) and polls the relay every 15 s during a game for the latest game state. The Live tab shows only
 // the game status; the next item for the whole game and spoken tips show on Draft builds (#liveCard).
 // Logic is in live-core.js (tested).
 // Uses from the page: $, esc, D, rowsOf, itemImg, heroImg, mmss, reviewTables, state,
@@ -81,14 +81,27 @@
   function schedule(ms) { clearTimeout(lv.timer); if (!document.hidden && lv.code) lv.timer = setTimeout(poll, ms); }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && lv.code) poll(); else clearTimeout(lv.timer); });
 
+  // The daily limit line, on the Live tab and on the live card (empty = hidden)
+  function showLimit(text) { for (const id of ['lvLimit', 'lcLimit']) { $(id).textContent = text; $(id).hidden = !text; } }
+  function full() { msg(''); showLimit(limitText(lv.low, true)); schedule(15 * 60 * 1000); }
+
   async function poll() {
     if (!lv.code) return;
     const r = await fetch(`${RELAY}/state/${lv.code}`, { cache: 'no-store' }).catch(() => null);
-    if (!r) { msg('Cannot reach the relay. Check your connection.'); return schedule(SLOW_MS); }
+    if (!r) {
+      // Once the daily limit is used up, Cloudflare answers with a page this site may not read, which looks
+      // like no connection. A plain "is anyone there" request tells the two apart.
+      const there = navigator.onLine !== false && await fetch(RELAY + '/', { mode: 'no-cors', cache: 'no-store' }).then(() => true, () => false);
+      if (!there) { msg('Cannot reach the Live service. Check your connection.'); return schedule(SLOW_MS); }
+      if (lv.low && lv.low.reset > Date.now()) return full();
+      msg(`The Live service is not answering. If its daily limit is used up, it is back at ${new Date((Math.floor(Date.now() / 86400000) + 1) * 86400000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}. Trying again by itself.`); return schedule(SLOW_MS);
+    }
+    if (r.status === 429) { lv.low = { hours: 0, reset: (await r.json().catch(() => ({}))).reset || 0 }; return full(); }
     if (r.status === 404) { msg('This code is unknown or expired (unused for 30 days). Get a new config file in step 1, or use the code the PC helper shows now.'); return; }
-    if (!r.ok) { msg('The relay is busy or over its daily free limit; it resets at 7 PM Toronto time.'); return schedule(SLOW_MS); }
+    if (!r.ok) { msg('The Live service has a problem. Trying again by itself.'); return schedule(SLOW_MS); }
     const data = await r.json();
-    lv.last = data;
+    lv.last = data; lv.low = data.low || null;
+    showLimit(limitText(lv.low, false));
     const age = data.state ? Date.now() - data.t : null;
     msg(!data.state ? 'Connected. Waiting for a game: start Dota (with the helper running, or with the config file in place).'
       : isStale(data) ? `Connected. Waiting for your next game (last update ${ago(age)} ago).`

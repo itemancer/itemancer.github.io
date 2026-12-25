@@ -250,3 +250,14 @@ test('neutral order: artifacts by win rate gain, enchantments by what winners to
   assert.deepEqual(names([r('enchantment', 'Brawny', 100, 0.6, 0.05), r('enchantment', 'Alert', 400, 0.5, -0.01)]), ['Alert', 'Brawny']);   // 200 wins, 60 wins
   assert.deepEqual(names([r('artifact', 'Popular', 400, 0.5, -0.01), r('artifact', 'Strong', 100, 0.6, 0.05)]), ['Strong', 'Popular']);
 });
+
+test('daily limit text: nothing on a normal day, hours left when low, clear when full', () => {
+  const { limitText } = require('../../docs/live-core.js');
+  const now = Date.UTC(2026, 11, 25, 15, 0), reset = Date.UTC(2026, 11, 26);
+  assert.equal(limitText(null, false, now), '');
+  assert.match(limitText({ hours: 38, reset }, false, now), /about 40 hours of play left, shared by everyone/);
+  assert.match(limitText({ hours: 1, reset }, false, now), /about 1 hour of play/);
+  assert.match(limitText({ hours: 0, reset }, false, now), /less than an hour of play/);
+  assert.match(limitText({ hours: 5, reset }, true, now), /^Live is full for today\. It is back at .*Draft builds still work\.$/);
+  assert.equal(limitText({ hours: 5, reset }, false, reset + 1), '');   // a new day
+});

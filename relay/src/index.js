@@ -6,7 +6,9 @@
 //
 //   POST /pair             -> { code, key }      new pairing (helper, once)
 //   PUT  /state/<code>     body: state JSON      helper update; header "Authorization: Bearer <key>"
-//   GET  /state/<code>     -> { v, t, state }    phone read; 404 if unknown or expired
+//   GET  /state/<code>     -> { v, t, state }    phone read; 404 if unknown or expired. Also low: { hours, reset }
+//                          when under 20% of the shared daily free limit is left (meter.js)
+//   429 { full: true, reset }                    the daily free limit is used up; reset = when it starts again
 //   POST /gsi/<code>[/<n>] body: Dota's GSI payload, key in auth.token; n = config file version. For players without the
 //                          helper: the site gives them a GSI config file pointing here. The relay
 //                          trims the payload like the helper does and stores the same state.
@@ -14,6 +16,8 @@
 // The key is a random secret only the helper holds; the code is what the user types or scans.
 
 import { toState } from './gsi.js';
+import { Meter, count, lowNote, resetAt, seen } from './meter.js';
+export { Meter };
 
 const ALLOWED_ORIGINS = ['https://itemancer.github.io', 'https://abhishek1897p.github.io'];   // old address kept while it redirects
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';   // no 0/O, 1/I/L
@@ -68,54 +72,69 @@ export default {
   },
 
   async fetch(req, env, ctx) {
-    const url = new URL(req.url);
-    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
-    if (url.pathname === '/' ) return json({ ok: true, service: 'dota2-live-relay' }, 200, req);
-
-    if (url.pathname === '/pair' && req.method === 'POST') {
-      for (let i = 0; i < 5; i++) {
-        const code = randomCode(), key = randomKey();
-        const stub = env.PAIRS.get(env.PAIRS.idFromName(code));
-        const r = await stub.fetch('https://do/init', { method: 'POST', body: JSON.stringify({ keyHash: await sha256(key) }) });
-        if (r.status === 201) return json({ code, key }, 201, req);
-      }
-      return json({ error: 'try again' }, 503, req);
+    count(env, ctx);
+    try {
+      return await handle(req, env, ctx);
+    } catch (e) {
+      // Cloudflare refuses the storage objects once the free limit is used up
+      if (/free tier|exceeded/i.test(String(e && e.message))) return json({ error: 'daily limit', full: true, reset: resetAt(Date.now()) }, 429, req);
+      console.log('error', String(e && e.message));
+      return json({ error: 'not available right now' }, 503, req);
     }
-
-    // /gsi/<code>/<n>: n = config file version (files from before versions have none = 1)
-    const g = url.pathname.match(/^\/gsi\/([A-Z2-9]{8})(?:\/(\d{1,3}))?$/);
-    if (g && req.method === 'POST') {
-      const body = await req.text();
-      if (body.length > MAX_GSI) return json({ error: 'too large' }, 413, req);
-      let payload;
-      try { payload = JSON.parse(body); } catch { return json({ error: 'bad json' }, 400, req); }
-      const key = String((payload.auth && payload.auth.token) || '');
-      delete payload.auth;
-      const stub = env.PAIRS.get(env.PAIRS.idFromName(g[1]));
-      const r = await stub.fetch('https://do/gsi', { method: 'POST', body: JSON.stringify({ keyHash: await sha256(key), payload, cfgv: +(g[2] || 1) }) });
-      if (r.status !== 200) return new Response(null, { status: r.status });
-      const { parse } = await r.json();
-      // Game over: ask OpenDota to parse the match (what the helper does), once per match
-      if (parse && ctx) ctx.waitUntil(fetch(`https://api.opendota.com/api/request/${parse}`, { method: 'POST' }).catch(() => {}));
-      return new Response(null, { status: 200 });
-    }
-
-    const m = url.pathname.match(/^\/state\/([A-Z2-9]{8})$/);
-    if (!m) return json({ error: 'not found' }, 404, req);
-    const stub = env.PAIRS.get(env.PAIRS.idFromName(m[1]));
-    if (req.method === 'GET') return withCors(await stub.fetch('https://do/state'), req);
-    if (req.method === 'PUT') {
-      const len = +(req.headers.get('Content-Length') || 0);
-      if (len > MAX_BODY) return json({ error: 'too large' }, 413, req);
-      const body = await req.text();
-      if (body.length > MAX_BODY) return json({ error: 'too large' }, 413, req);
-      try { JSON.parse(body); } catch { return json({ error: 'bad json' }, 400, req); }
-      const key = (req.headers.get('Authorization') || '').replace(/^Bearer /, '');
-      return stub.fetch('https://do/state', { method: 'PUT', body: JSON.stringify({ keyHash: await sha256(key), state: body }) });
-    }
-    return json({ error: 'method not allowed' }, 405, req);
   },
 };
+
+async function handle(req, env, ctx) {
+  const url = new URL(req.url);
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
+  if (url.pathname === '/' ) return json({ ok: true, service: 'dota2-live-relay' }, 200, req);
+
+  if (url.pathname === '/pair' && req.method === 'POST') {
+    for (let i = 0; i < 5; i++) {
+      const code = randomCode(), key = randomKey();
+      const stub = env.PAIRS.get(env.PAIRS.idFromName(code));
+      const r = await stub.fetch('https://do/init', { method: 'POST', body: JSON.stringify({ keyHash: await sha256(key) }) });
+      if (r.status === 201) return json({ code, key }, 201, req);
+    }
+    return json({ error: 'try again' }, 503, req);
+  }
+
+  // /gsi/<code>/<n>: n = config file version (files from before versions have none = 1)
+  const g = url.pathname.match(/^\/gsi\/([A-Z2-9]{8})(?:\/(\d{1,3}))?$/);
+  if (g && req.method === 'POST') {
+    const body = await req.text();
+    if (body.length > MAX_GSI) return json({ error: 'too large' }, 413, req);
+    let payload;
+    try { payload = JSON.parse(body); } catch { return json({ error: 'bad json' }, 400, req); }
+    const key = String((payload.auth && payload.auth.token) || '');
+    delete payload.auth;
+    const stub = env.PAIRS.get(env.PAIRS.idFromName(g[1]));
+    const r = await stub.fetch('https://do/gsi', { method: 'POST', body: JSON.stringify({ keyHash: await sha256(key), payload, cfgv: +(g[2] || 1) }) });
+    if (r.status !== 200) return new Response(null, { status: r.status });
+    const { parse } = await r.json();
+    // Game over: ask OpenDota to parse the match (what the helper does), once per match
+    if (parse && ctx) ctx.waitUntil(fetch(`https://api.opendota.com/api/request/${parse}`, { method: 'POST' }).catch(() => {}));
+    return new Response(null, { status: 200 });
+  }
+
+  const m = url.pathname.match(/^\/state\/([A-Z2-9]{8})$/);
+  if (!m) return json({ error: 'not found' }, 404, req);
+  const stub = env.PAIRS.get(env.PAIRS.idFromName(m[1]));
+  if (req.method === 'GET') {
+    const res = await stub.fetch('https://do/state'), low = lowNote(seen.known, Date.now());
+    return low && res.status === 200 ? json({ ...await res.json(), low }, 200, req) : withCors(res, req);
+  }
+  if (req.method === 'PUT') {
+    const len = +(req.headers.get('Content-Length') || 0);
+    if (len > MAX_BODY) return json({ error: 'too large' }, 413, req);
+    const body = await req.text();
+    if (body.length > MAX_BODY) return json({ error: 'too large' }, 413, req);
+    try { JSON.parse(body); } catch { return json({ error: 'bad json' }, 400, req); }
+    const key = (req.headers.get('Authorization') || '').replace(/^Bearer /, '');
+    return stub.fetch('https://do/state', { method: 'PUT', body: JSON.stringify({ keyHash: await sha256(key), state: body }) });
+  }
+  return json({ error: 'method not allowed' }, 405, req);
+}
 
 async function withCors(res, req) {
   const h = new Headers(res.headers);
@@ -148,7 +167,10 @@ export class Pair {
       const rec = await s.get('rec');
       this.rec = rec || { v: (await s.get('v')) || 0, t: (await s.get('t')) || 0, state: (await s.get('state')) || null };
       this.savedSig = this.rec.state ? signature(this.rec.state) : null;
-      this.savedAt = rec ? Date.now() : 0;   // an old-style record gets rewritten on the next update
+      // Cloudflare clears this object's memory after 10 quiet seconds, and Dota sends every 15, so this
+      // runs often: take the times from storage, or the once-a-minute save would never come due.
+      this.savedAt = rec ? rec.t || 0 : 0;   // an old-style record gets rewritten on the next update
+      this.alarmAt = (await s.getAlarm()) || 0;
     }
   }
 

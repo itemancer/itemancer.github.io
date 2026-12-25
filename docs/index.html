@@ -234,6 +234,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
     <h2 id="lcTitle">Live game</h2>
     <p id="lcLine" class="muted" style="margin:-4px 0 8px;font-size:13px"></p>
     <p id="lcUpd" class="upd" role="status" hidden></p>
+    <p id="lcLimit" class="upd" role="status" hidden></p>
     <h3 id="lcNext" style="margin:6px 0 4px;font-size:16px"></h3>
     <div id="lcExtra" style="font-size:13px;margin:0 0 6px"></div>
     <p class="muted" style="margin:4px 0 0;font-size:12px">Your progress shows on the recommended build below: ✓ bought, gold border = next.</p>
@@ -310,6 +311,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
       <form id="lvForm" class="rvform"><input id="lvCode" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="Pairing code, e.g. ABCD2345" aria-label="Pairing code"><button class="chip" aria-pressed="true">Connect</button></form>
       <div id="lvQrBox" hidden style="margin:12px 0 0"><p class="muted" style="margin:0 0 6px;font-size:13px">Or scan this with your phone camera to open it already connected:</p><div id="lvQr" style="background:#fff;padding:8px;display:inline-block;border-radius:6px"></div></div>
       <p id="lvMsg" class="muted" role="status" style="margin:10px 0 0;font-size:13px"></p>
+      <p id="lvLimit" class="upd" role="status" hidden></p>
     </div>
     <div id="lvGame"></div>
   </section>
@@ -765,7 +767,7 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').tex
 <script src="photo.js?v=8"></script>
 <script src="review-core.js?v=7"></script>
 <script src="review.js?v=12"></script>
-<script src="live-core.js?v=18"></script>
-<script src="live.js?v=20"></script>
+<script src="live-core.js?v=19"></script>
+<script src="live.js?v=21"></script>
 </body>
 </html>
