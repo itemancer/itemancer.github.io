@@ -27,6 +27,12 @@ test('before a game: every item is paid for by the usual gold, in order, none tw
   }
 });
 
+test('a loose part is never a goal of its own', () => {
+  const part = { ...h, voc: [...h.voc, ['hyperstone', 0.98, 12]], coh: [...h.coh.map((r) => [...r, 0]), Array(h.voc.length + 1).fill(0)] };
+  assert.equal(items.hyperstone.qual, 'secret_shop');
+  assert.ok(!P.rank(part, [], [], 12, 1).some(([, k]) => k === 'hyperstone'));
+});
+
 test('styles add up to 100% and move with the draft', () => {
   const st = P.styles(h, foes);
   assert.ok(Math.abs(st.reduce((s, x) => s + x.here, 0) - 1) < 1e-9);

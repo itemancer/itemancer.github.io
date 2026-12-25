@@ -22,7 +22,10 @@ from statistics import median
 MIN_COST = 2000             # a "big" item; from MADE_MIN_COST when it is built from parts (Mask of Madness)
 MADE_MIN_COST = 1600
 BASIC_BOOTS = {"power_treads", "phase_boots", "arcane_boots", "tranquil_boots"}
-NOT_BIG = BASIC_BOOTS | {"travel_boots_2", "ultimate_scepter_2", "aghanims_shard", "moon_shard"}
+NOT_BIG = BASIC_BOOTS | {"travel_boots_2", "ultimate_scepter_2", "aghanims_shard", "moon_shard",
+                         # loose parts: winners who end with one ran out of time before the real item
+                         "ultimate_orb", "reaver", "hyperstone", "eagle", "mystic_staff", "relic", "demon_edge"}
+DAGONS = {"dagon_2", "dagon_3", "dagon_4", "dagon_5"}
 MIN_SHARE, MIN_WINNERS = 0.02, 5   # an item joins when this many winners end with it
 THIN = 100                  # with fewer winners, items also join by their STRATZ pick rate
 THIN_PICK = 0.03
@@ -81,7 +84,10 @@ def plans(matches, const, item_rows, curve_rows):
     """hero name -> {"shift": {item: log-odds}, "pos": {"1": {n, gold, start, voc, coh, st, via}}}."""
     key, cost, into = const.item_key, const.item_cost, const.item_into
     made = {u for ups in into.values() for u in ups}
-    big = {i for i in const.build_item if key.get(i) not in NOT_BIG
+    # Dagon levels 2-5 are separate items in the data: count them as Dagon
+    dagon = next((i for i, k in key.items() if k == "dagon"), None)
+    same = {i: dagon for i, k in key.items() if dagon and k in DAGONS}
+    big = {i for i in const.build_item if key.get(i) not in NOT_BIG and i not in same
            and (cost.get(i, 0) >= MIN_COST or (cost.get(i, 0) >= MADE_MIN_COST and i in made))}
     n, has, both, faced, seen = Counter(), Counter(), Counter(), defaultdict(Counter), defaultdict(Counter)
     won = defaultdict(list)                       # (hero, pos) -> the big items of each winner
@@ -92,7 +98,7 @@ def plans(matches, const, item_rows, curve_rows):
         for h, p, side, win, final, *_ in m["p"]:
             if not win or not final:
                 continue
-            hp, got = (h, p), sorted({i for i in final if i in big})
+            hp, got = (h, p), sorted({same.get(i, i) for i in final} & big)
             n[hp] += 1
             won[hp].append(got)
             for a in got:

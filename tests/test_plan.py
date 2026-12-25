@@ -51,6 +51,15 @@ class PlanTests(unittest.TestCase):
         st = plan.plans(m, C, ITEMS, CURVE)["Juggernaut"]["pos"]["1"]["st"]
         self.assertEqual(st, [["bfury", 0.75], ["mjollnir", 0.25]])
 
+    def test_dagon_levels_are_one_item(self):
+        c = types.SimpleNamespace(**{**vars(C), "item_key": {**C.item_key, 9: "dagon", 10: "dagon_5"}, "item_cost": {**C.item_cost, 9: 2850, 10: 7400},
+                                     "build_item": C.build_item | {9, 10}, "item_into": C.item_into})
+        m = matches()
+        for n, x in enumerate(m.values()):
+            x["p"][0][4] = [9 if n % 2 else 10]
+        voc = plan.plans(m, c, ITEMS, CURVE)["Juggernaut"]["pos"]["1"]["voc"]
+        self.assertEqual([v[0] for v in voc if "dagon" in v[0]], ["dagon"])
+
     def test_enemy_shift_up_and_down(self):
         self.assertGreater(self.out["Phantom Assassin"]["shift"]["monkey_king_bar"], 0.1)
         self.assertLess(self.out["Zeus"]["shift"]["monkey_king_bar"], -0.1)

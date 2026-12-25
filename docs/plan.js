@@ -27,6 +27,7 @@ function planner(items) {
   const deep = (k) => memo[k] || (memo[k] = new Set(parts(k).flatMap((c) => [c, ...deep(c)])));   // every part, at any depth
   const upBoots = (k) => !BASIC_BOOTS.has(k) && [...deep(k)].some((c) => BASIC_BOOTS.has(c));   // boots built from boots: Travel Boots, Guardian Greaves...
   const big = (k) => !BASIC_BOOTS.has(k) && !k.startsWith('recipe') && (cost(k) >= 2000 || (cost(k) >= 1600 && parts(k).length > 0));   // as in extractor/plan.py
+  const loose = (k) => !!items[k] && items[k].qual === 'secret_shop';   // a part to buy on the way (Hyperstone), never a goal
   const value = (own) => own.reduce((s, k) => s + cost(k), 0);
 
   // Gold still needed for item k, and what you own after it: parts you hold are used up
@@ -56,7 +57,7 @@ function planner(items) {
     if (aim && (!at.has(aim) || own.includes(aim) || own.some((o) => deep(o).has(aim)))) aim = null;
     const held = own.concat(aim || []).filter((k) => at.has(k));
     h.voc.forEach(([k, share, minute], i) => {
-      if (own.includes(k) || own.some((o) => deep(o).has(k)) || (upBoots(k) && own.some(upBoots))) return;
+      if (loose(k) || own.includes(k) || own.some((o) => deep(o).has(k)) || (upBoots(k) && own.some(upBoots))) return;
       const wait = minute - t, early = Math.max(0, wait - 3) / 6, w = PLAN_W;
       out.push([w.share * Math.log(share / (1 - share)) + w.fits * held.reduce((s, o) => s + h.coh[i][at.get(o)], 0) + (k === aim ? AIM : 0) + (k === keep ? KEEP : 0)
         + w.draft * pull(enemies, k) + (w.early + w.goldEarly * r) * early + w.late * Math.max(0, 3 - wait) / 6
@@ -135,7 +136,7 @@ function planner(items) {
   function likely(rows, foes, t) {
     if (t < LIKELY_FROM) return [];
     const [w0, wPick, wEarly, wLate, wDraft, wMix] = LIKELY_W;
-    const out = rows.filter((r) => big(r.item) && r.pick >= 0.05).map((r) => {
+    const out = rows.filter((r) => big(r.item) && !loose(r.item) && r.pick >= 0.05).map((r) => {
       const l = Math.log(r.pick / (1 - Math.min(r.pick, 0.995))), d = (t - r.minute) / 10, early = Math.min(d, 0);
       return { item: r.item, p: 1 / (1 + Math.exp(-(w0 + wPick * l + (wEarly + wMix * l) * early + wLate * Math.max(d, 0) + wDraft * pull(foes, r.item)))) };
     }).filter((x) => x.p >= LIKELY_MIN).sort((a, b) => b.p - a.p);
