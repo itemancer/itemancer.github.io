@@ -142,7 +142,7 @@ ITEM_TRAIT_COUNTERS = [
      "Returns your damage; Black King Bar stops it", ["black_king_bar"]),
 ]
 MIN_ENEMY_ITEM_COST = 1500   # the picker lists real threats, not components
-NOT_HEALERS = {"spirit_vessel"}   # heals too, but enemies buy it to cut healing
+NOT_HEALERS = {"spirit_vessel", "arcane_blink"}   # one buys it to cut healing, the other heals 250 once per blink
 # Item text is stricter than ability text: "+health regen" stats are not healing, and items that
 # pierce evasion (Maelstrom, Mjollnir, MKB) mention it without giving it.
 ITEM_TEXT_CHECK = {

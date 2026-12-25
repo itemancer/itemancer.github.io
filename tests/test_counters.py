@@ -79,6 +79,11 @@ class ItemCountersTests(unittest.TestCase):
         for name in ("Mjollnir", "Spirit Vessel", "Iron Branch"):
             self.assertNotIn(name, by)                                         # pierces / heals allies only here / cheap
 
+    def test_arcane_blink_is_not_a_healing_item(self):
+        raw = {k: {"dname": k} for k in ("arcane_blink", "spirit_vessel", "skadi")}
+        f = {"purchasable": True, "cost": 6800, "effects": ["heal", "teleport"], "description": "after teleportation, you restore health and mana"}
+        self.assertEqual(C.item_counter_rows({"items": {"item_arcane_blink": f}}, raw), [])
+
     def test_rules_for_what_an_item_does_to_you(self):
         raw = {k: {"dname": k} for k in ("orchid", "sheepstick", "gungir", "basher", "spirit_vessel", "blade_mail", "skadi",
                                          "sphere", "manta", "lotus_orb", "black_king_bar", "rod_of_atos")}
