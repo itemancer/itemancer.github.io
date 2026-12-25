@@ -348,7 +348,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
     <div id="rvResult" class="view"></div>
   </section>
 
-  <footer>Stats powered by STRATZ · Game mechanics notes from <a href="https://liquipedia.net/dota2/" target="_blank" rel="noopener">Liquipedia</a> (CC-BY-SA) · Not affiliated with Valve · Data from public matches of the last week, refreshed every 6 hours. <a href="https://github.com/itemancer/itemancer.github.io">Source</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></footer>
+  <footer>Stats powered by STRATZ · Game mechanics notes from <a href="https://liquipedia.net/dota2/" target="_blank" rel="noopener">Liquipedia</a> (CC-BY-SA) · Not affiliated with Valve · <span id="dataNote">Data from public matches.</span> <a href="https://github.com/itemancer/itemancer.github.io">Source</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></footer>
 </main>
 
 <dialog id="photoDlg" aria-labelledby="photoTitle">
@@ -368,7 +368,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
 </dialog>
 
 <script src="shared.js?v=12"></script>
-<script src="plan.js?v=4"></script>
+<script src="plan.js?v=5"></script>
 <script src="tip.js?v=1"></script>
 <script>
 const DATA = 'data/', CONST = 'data/const/';   // published with the site; openData (shared.js) knows the backup address
@@ -658,14 +658,15 @@ function renderAll() {
   renderPlan();
 }
 
-// "Best mid-game item": of every big item bought in minutes 15 to 30. In a live game, the best one you do not own yet.
+// "Best mid-game item": of every big item bought in minutes 15 to 30. In a live game, the best one you do not own yet,
+// and from minute 30 the best late one.
 function renderMid() {
   const { hero, pos } = state.you, now = window.liveNow && window.liveNow(hero);
   const rows = (H.get(hero + '|')?.item || []).filter((r) => r.pos === pos).map((r) => ({ item: D.keyByName[r.item], pick: +r.pick_rate, minute: +r.avg_minute, lift: +r.lift }));
-  const own = now ? [...now.items, ...now.backpack].filter(Boolean) : [], best = D.plan.bestMid(rows, own);
-  $('kEarlyK').textContent = now && own.some(D.plan.big) ? 'Best mid-game item left' : 'Best mid-game item';
+  const own = now ? [...now.items, ...now.backpack].filter(Boolean) : [], late = !!now && (now.clock || 0) >= 60 * LATE[0], range = late ? LATE : MID, best = D.plan.bestMid(rows, own, range);
+  $('kEarlyK').textContent = `Best ${late ? 'late' : 'mid-game'} item${now && own.some(D.plan.big) ? ' left' : ''}`;
   $('kEarly').textContent = best ? itemName(best.item) : '–';
-  $('kEarlyN').innerHTML = !best ? `No big item is common between ${MID[0]} and ${MID[1]} min`
+  $('kEarlyN').innerHTML = !best ? `No big item is common between ${range[0]} and ${range[1]} min`
     : `<span class="${best.extra >= 0 ? 'up' : 'down'}">${signed(best.extra)}</span> wins against other items bought around ${Math.round(best.minute)} min`;
 }
 
@@ -857,6 +858,7 @@ async function load() {
   D.itemImg = {}; D.itemCost = {}; D.itemByKey = {}; D.keyByName = {}; D.itemById = {}; for (const [key, it] of Object.entries(items || {})) if (it.dname) { if (it.img) D.itemImg[it.dname] = it.img; D.itemCost[it.dname] = +it.cost || 0; D.itemByKey[key] = it.dname; D.keyByName[it.dname] ??= key; if (it.id) D.itemById[it.id] = it.dname; }
   // itemInto: item -> items built from it (Maelstrom -> Mjollnir), so review counts an upgraded item as bought
   D.itemInto = {}; for (const it of Object.values(items || {})) for (const c of it.components || []) { const n = D.itemByKey[c]; if (n && it.dname) (D.itemInto[n] ??= []).push(it.dname); }
+  if (run) $('dataNote').textContent = `Win rates, talents and item times: public matches of the last week, checked every 6 hours. Builds: ${run.guide_matches_stored ? (+run.guide_matches_stored).toLocaleString() + ' ' : ''}full matches of patch ${run.patch}, new ones every 2 hours.`;
   fixDraft();
   rebuild();
   $('patch').textContent = run?.patch || '?';

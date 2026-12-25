@@ -103,4 +103,7 @@ test('best mid-game item: any big one of minutes 15 to 30, against others of its
   assert.ok(P.bestMid(rows).extra < 0.08);                                               // the usual gain of that minute is taken off
   assert.equal(P.bestMid(rows, ['swift_blink']).item, 'bfury');                          // Blink is inside Swift Blink; Battle Fury beats its minute, Manta does not
   assert.equal(P.bestMid([r('butterfly', 31, 0.3)]), null);
+  assert.equal(P.bestMid(rows, ['butterfly'], [30, 60]), null);                          // late game: its own window
+  assert.equal(P.bestMid([...rows, r('skadi', 80, 0.3)], [], [30, 60]).item, 'butterfly');
+  assert.ok(P.bestMid([r('skadi', 55, 0.3)], [], [30, 60]).extra < 0.15);                // past the last known minute: the last value
 });
