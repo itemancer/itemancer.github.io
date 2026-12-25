@@ -221,48 +221,6 @@ def hero_pos_rows(stats, const):
     return rows
 
 
-MIN_NEUTRAL_GAMES = 30
-
-
-def neutral_rows(hero, pos, rows, const, tiers=None):
-    """rows: heroStats.itemNeutral for one hero and position.
-    tiers: item id -> neutral tier (1-4), from STRATZ constants; may be empty.
-
-    Each item is compared with all neutral items of its tier and kind
-    (artifact or enchantment) for this hero and position, so the answer is
-    "which one to take when it is offered", not "late items win more".
-    Games are those where the item was equipped, when STRATZ has that.
-    """
-    tiers = tiers or {}
-    picked = []
-    for r in rows:
-        item = r.get("itemId")
-        name = const.item_name.get(item)
-        g = r.get("equippedMatchCount") or r.get("matchCount") or 0
-        w = r.get("equippedMatchWinCount") if r.get("equippedMatchCount") else r.get("winCount")
-        if not name or not g:
-            continue
-        kind = "enchantment" if const.item_key.get(item, "").startswith("enhancement") else "artifact"
-        picked.append((tiers.get(item, ""), kind, item, name, g, w or 0))
-    group = defaultdict(lambda: [0, 0])
-    for tier, kind, _, _, g, w in picked:
-        group[(tier, kind)][0] += g
-        group[(tier, kind)][1] += w
-    out = []
-    for tier, kind, item, name, g, w in picked:
-        gg, gw = group[(tier, kind)]
-        if g < MIN_NEUTRAL_GAMES:
-            continue
-        tier_wr = gw / gg
-        out.append({"hero_id": hero, "hero": const.hero_name.get(hero, hero), "pos": pos,
-                    "tier": tier, "kind": kind, "item_id": item, "item": name,
-                    "games": g, "win_rate": round(w / g, 4), "share_in_tier": round(g / gg, 4),
-                    "lift_vs_tier": round(smoothed(w, g, tier_wr) - tier_wr, 4),
-                    "confidence": confidence(w, g)})
-    out.sort(key=lambda r: (str(r["tier"]), r["kind"], -r["lift_vs_tier"]))
-    return out
-
-
 def is_boots(name):
     """Finished boots by name: Phase Boots, Power Treads, Guardian Greaves, ...
     (plain Boots of Speed is a component, not a boots choice)."""
@@ -356,8 +314,15 @@ def skill_rows(hero, pos, max_levels, min_levels, const):
     return rows
 
 
+SECOND_TALENT_LEVEL = 27   # from here a hero gets the talents it skipped
+
+
 def talent_rows(hero, pos, min_levels, const):
     """Talent picks per tier (10/15/20/25, tiers from dotaconstants).
+
+    Picks at level 27 and later are left out: those are the options the hero skipped, which every hero gets in a
+    very long game. Counting them made the less picked talent look better (Dec 2026: 34% of the level-10 records
+    in STRATZ against 24% of winners' real first choices).
 
     STRATZ has no stats yet for talents added in recent patches (ids around
     1500-1950). A tier with only one option in the data gets the missing
@@ -366,7 +331,7 @@ def talent_rows(hero, pos, min_levels, const):
     picks = defaultdict(lambda: [0, 0])
     for r in min_levels:
         a = r.get("abilityId")
-        if const.tier_of(hero, a):
+        if const.tier_of(hero, a) and (r.get("level") or 0) < SECOND_TALENT_LEVEL:
             picks[a][0] += r.get("matchCount") or 0
             picks[a][1] += r.get("winCount") or 0
     tiered = [(const.tier_of(hero, a), a, g, w) for a, (g, w) in picks.items() if g]

@@ -85,9 +85,9 @@ function neutralFor(table, hero, pos) {
   const ownKeys = new Set(own.map(key));
   return [...own, ...any.filter((r) => !ownKeys.has(key(r)))];
 }
-// Best first within a tier: artifacts by win rate gain, enchantments by what winners took most (games won with
-// it). Held-out test, Dec 2026: win rate order and a trained model picked no better; this matched 50% of winners, not 34%.
-const neutralScore = (r) => (r.kind === 'enchantment' ? (+r.games || 0) * (+r.win_rate || 0) : +r.lift_vs_tier);
+// Best first within a tier: the extractor's "score" (draft.neutral_rows for artifacts, enchant.rows for enchantments).
+// Rows without one (data from before Dec 25 2026): artifacts by win rate change, enchantments by games won.
+const neutralScore = (r) => (r.score ? +r.score : r.kind === 'enchantment' ? (+r.games || 0) * (+r.win_rate || 0) : +r.lift_vs_tier);
 const neutralOrder = (x, y) => neutralScore(y) - neutralScore(x);
 
 // --- Hero search ---

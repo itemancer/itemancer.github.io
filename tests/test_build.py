@@ -165,30 +165,6 @@ class BuildTests(unittest.TestCase):
         row = build.build_summary_row(self.hero_pos[0], [], [], [], starting="Tango")
         self.assertEqual(row["starting_items"], "Tango")
 
-    def neutral_const(self):
-        raw = json.loads(json.dumps(CONST_RAW))
-        raw["item_ids"].update({"1": "art_a", "2": "art_b", "3": "art_c", "4": "enhancement_vast", "5": "enhancement_quickened"})
-        for k in ("art_a", "art_b", "art_c", "enhancement_vast", "enhancement_quickened"):
-            raw["items"][k] = {"dname": k.replace("_", " ").title(), "cost": 0}
-        return build.Constants(raw)
-
-    def test_neutral_items_compared_within_tier_and_kind(self):
-        rows = [{"itemId": 1, "matchCount": 2000, "winCount": 1000, "equippedMatchCount": 1000, "equippedMatchWinCount": 600},
-                {"itemId": 2, "matchCount": 1000, "winCount": 450},
-                {"itemId": 3, "matchCount": 10, "winCount": 9},          # too few games: hidden, still in the tier average
-                {"itemId": 4, "matchCount": 500, "winCount": 250},
-                {"itemId": 5, "matchCount": 500, "winCount": 300},
-                {"itemId": 999, "matchCount": 500, "winCount": 300}]     # unknown id: skipped
-        out = build.neutral_rows(1, 1, rows, self.neutral_const(), {1: 1, 2: 1, 3: 1, 4: 1, 5: 1})
-        by = {r["item"]: r for r in out}
-        self.assertEqual(set(by), {"Art A", "Art B", "Enhancement Vast", "Enhancement Quickened"})
-        self.assertEqual(by["Art A"]["games"], 1000)                     # equipped games when known
-        self.assertEqual(by["Enhancement Vast"]["kind"], "enchantment")
-        self.assertGreater(by["Art A"]["lift_vs_tier"], 0)
-        self.assertLess(by["Art B"]["lift_vs_tier"], 0)
-        self.assertAlmostEqual(by["Art A"]["share_in_tier"], 1000 / 2010, places=3)
-        self.assertEqual(out[0]["item"], "Art A")                        # best first within tier and kind
-
     def test_guides_retry_without_the_neutral_field(self):
         sent = []
         def fake(q):
@@ -218,6 +194,17 @@ class BuildTests(unittest.TestCase):
                 self.assertTrue(all(t["pick_rate_in_tier"] is None for t in opts))
                 continue
             self.assertAlmostEqual(sum(t["pick_rate_in_tier"] for t in opts), 1.0, places=3)
+
+    def test_talents_taken_from_level_27_are_not_a_choice(self):
+        c = build.Constants.__new__(build.Constants)
+        c.hero_talent_tier = {(1, 11): 10, (1, 12): 10}
+        c.talent_tier, c.talent_heroes, c.hero_talent_list = {11: 10, 12: 10}, {1}, {}
+        c.hero_name, c.ability_name = {1: "Hero"}, {11: "Usual", 12: "Skipped"}
+        rows = build.talent_rows(1, 1, [{"abilityId": 11, "level": 10, "matchCount": 800, "winCount": 400},
+                                        {"abilityId": 12, "level": 10, "matchCount": 200, "winCount": 100},
+                                        {"abilityId": 12, "level": 27, "matchCount": 200, "winCount": 150}], c)
+        by = {r["talent"]: r for r in rows}
+        self.assertEqual((by["Skipped"]["games"], by["Skipped"]["win_rate"], by["Skipped"]["pick_rate_in_tier"]), (200, 0.5, 0.2))
 
     def test_missing_talent_option_is_filled_in_without_rates(self):
         # STRATZ reports only one level-15 option (id 11); dotaconstants lists 11 and 12.

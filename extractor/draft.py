@@ -21,7 +21,7 @@ import json
 import math
 import os
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import build
 from match_details import DETAIL_FIELDS
@@ -129,8 +129,19 @@ def neutral_tiers(text):
     return out
 
 
+NEUTRAL_SHRINK = 30       # winners' picks a hero (and a position) needs before its own share counts half
+NEUTRAL_LIFT_GAMES = 200  # games an artifact needs before its all-heroes win rate change counts half
+NEUTRAL_LIFT_WEIGHT = 20  # how much that win rate change moves the order
+NEUTRAL_KEEP = 6          # artifacts kept per tier for a position (pos "any" keeps them all)
+
+
 def neutral_rows(matches, const, tiers):
-    """Neutral item rows per hero and position from stored guide matches.
+    """Artifacts per hero, position and tier from stored guide matches, best first ("score").
+
+    score = share of this hero's winners who hold the artifact * exp(20 * its win rate change over all heroes).
+    A hero with few games leans on its position. Test on 122,853 picks of newer games (Dec 2026): the top 3 held
+    58% of the winners' artifacts and the first one won 1.5% more than the tier; ordering by the hero's own win
+    rate change (before) held 39% and won 0.8% more, because a hero has only a few hundred games per artifact.
 
     tiers: {item key: tier} from neutral_tiers. The guide heroes themselves
     are skipped (their games are always wins), like in the draft tables."""
@@ -141,27 +152,59 @@ def neutral_rows(matches, const, tiers):
         if guides is None:
             continue
         for h, p, _side, win, _items, *rest in m["p"]:
-            neutral = rest[0] if rest else 0
-            if h in guides or neutral not in by_id:
-                continue
-            counts[(h, p, neutral)][0] += 1
-            counts[(h, p, neutral)][1] += win
-    per_pos = defaultdict(list)
-    pooled = defaultdict(lambda: [0, 0])
+            item = rest[0] if rest else 0
+            if h not in guides and item in by_id:
+                for key in ((h, p, item), (h, "any", item)):
+                    counts[key][0] += 1
+                    counts[key][1] += win
+    # Games and wins of each hero, position and tier; winners' picks per position over all heroes
+    group, pos_wins, pos_total = defaultdict(lambda: [0, 0]), Counter(), Counter()
     for (h, p, item), (g, w) in counts.items():
-        per_pos[(h, p)].append({"itemId": item, "matchCount": g, "winCount": w})
-        pooled[(h, item)][0] += g
-        pooled[(h, item)][1] += w
+        group[(h, p, by_id[item])][0] += g
+        group[(h, p, by_id[item])][1] += w
+        pos_wins[(p, item)] += w
+        pos_total[(p, by_id[item])] += w
+    # Win rate change of each artifact over all heroes, against the same hero, position and tier. A hero with
+    # few games in a tier leans on that tier's win rate over all heroes (they differ).
+    by_tier = defaultdict(lambda: [0, 0])
+    for (h, p, tier), (g, w) in group.items():
+        if p == "any":
+            by_tier[tier][0] += g
+            by_tier[tier][1] += w
+    usual = {t: w / g for t, (g, w) in by_tier.items() if g}
+    extra = defaultdict(lambda: [0, 0.0])
+    for (h, p, item), (g, w) in counts.items():
+        if p != "any":
+            tg, tw = group[(h, p, by_id[item])]
+            extra[item][0] += g
+            extra[item][1] += w - g * build.smoothed(tw, tg, usual[by_id[item]])
+    lift_all = {i: x / (g + NEUTRAL_LIFT_GAMES) for i, (g, x) in extra.items()}
+    pool = defaultdict(list)
+    for item, tier in by_id.items():
+        pool[tier].append(item)
     rows = []
-    for (h, p), items in sorted(per_pos.items()):
-        rows += build.neutral_rows(h, p, items, const, by_id)
-    # All positions together (pos "any"): the page uses these for a tier until the hero's own
-    # position has rows for it. Games that end holding a tier-1 or tier-4 artifact are few.
-    per_hero = defaultdict(list)
-    for (h, item), (g, w) in pooled.items():
-        per_hero[h].append({"itemId": item, "matchCount": g, "winCount": w})
-    for h, items in sorted(per_hero.items()):
-        rows += build.neutral_rows(h, "any", items, const, by_id)
+    for h, p in sorted({(h, p) for h, p, _ in counts}, key=str):
+        for tier in sorted(pool):
+            tg, tw = group.get((h, p, tier), (0, 0))
+            hero_wins = group.get((h, "any", tier), (0, 0))[1]
+            ranked = []
+            for item in pool[tier]:
+                if item not in lift_all:
+                    continue
+                g, w = counts.get((h, p, item), (0, 0))
+                share = (pos_wins[(p, item)] + 1) / (pos_total[(p, tier)] + len(pool[tier]))
+                share = (counts.get((h, "any", item), (0, 0))[1] + NEUTRAL_SHRINK * share) / (hero_wins + NEUTRAL_SHRINK)
+                if p != "any":
+                    share = (w + NEUTRAL_SHRINK * share) / (tw + NEUTRAL_SHRINK)
+                ranked.append((share * math.exp(NEUTRAL_LIFT_WEIGHT * lift_all[item]), share, item, g, w))
+            ranked.sort(key=lambda r: -r[0])
+            for score, share, item, g, w in ranked[:None if p == "any" else NEUTRAL_KEEP]:
+                wr = tw / tg if tg else usual[tier]
+                rows.append({"hero_id": h, "hero": const.hero_name.get(h, h), "pos": p, "tier": tier, "kind": "artifact",
+                             "item_id": item, "item": const.item_name.get(item, item), "games": g,
+                             "win_rate": round(w / g, 4) if g else None, "share_in_tier": round(share, 4),
+                             "lift_vs_tier": round(build.smoothed(w, g, wr) - wr, 4), "lift_all": round(lift_all[item], 4),
+                             "score": round(score, 5), "confidence": "High" if hero_wins >= 300 else "Medium" if hero_wins >= 80 else "Low"})
     return rows
 
 

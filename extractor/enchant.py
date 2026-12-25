@@ -205,7 +205,8 @@ def rows(store, const, starts, offers=None):
         out.append({"hero_id": hero, "hero": const.hero_name.get(hero, hero), "pos": "any",
                     "tier": tier, "kind": "enchantment", "item_id": enchant, "item": const.item_name.get(enchant, enchant),
                     "games": g, "win_rate": round(w / g, 4), "share_in_tier": round(g / gg, 4),
-                    "lift_vs_tier": round(build.smoothed(w, g, tier_wr) - tier_wr, 4),
+                    "lift_vs_tier": round(build.smoothed(w, g, tier_wr) - tier_wr, 4), "lift_all": None,
+                    "score": w,   # what winners took most; the page sorts by it
                     "confidence": build.confidence(w, g)})
     out.sort(key=lambda r: (r["hero"], str(r["tier"]), -r["lift_vs_tier"]))
     return out

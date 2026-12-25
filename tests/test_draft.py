@@ -218,6 +218,21 @@ class NeutralTests(unittest.TestCase):
         self.assertEqual((by["Art A"]["games"], by["Art A"]["tier"]), (40, 1))
         self.assertGreater(by["Art A"]["lift_vs_tier"], 0)
         self.assertLess(by["Art B"]["lift_vs_tier"], 0)
+        self.assertEqual([r["item"] for r in rows if r["pos"] == 1], ["Art A", "Art B"])   # best first
+        self.assertAlmostEqual(sum(r["share_in_tier"] for r in rows if r["pos"] == 1), 1, places=2)
+
+    def test_neutral_order_leans_on_all_heroes_when_a_hero_has_few_games(self):
+        tiers, matches = {"art_a": 1, "art_b": 1}, {}
+        for n in range(400):          # hero 50 on the same position: takes A as often as B, A wins 70%, B 30%
+            a = n % 2 == 0
+            matches[n] = {"t": 0, "g": [99], "p": [[50, 1, 1, int(n % 20 < 14) if a else int(n % 20 < 6), [], 901 if a else 902], [99, 1, 0, 1, []]]}
+        for n in range(3):            # this hero: 3 lost games with A, one won with B
+            matches[1000 + n] = {"t": 0, "g": [99], "p": [[AM, 1, 1, 0, [], 901], [99, 1, 0, 1, []]]}
+        matches[1010] = {"t": 0, "g": [99], "p": [[AM, 1, 1, 1, [], 902], [99, 1, 0, 1, []]]}
+        rows = [r for r in draft.neutral_rows(matches, self.const, tiers) if r["hero_id"] == AM and r["pos"] == 1]
+        self.assertEqual([r["item"] for r in rows], ["Art A", "Art B"])
+        self.assertGreater(rows[0]["lift_all"], 0)
+        self.assertEqual(rows[0]["confidence"], "Low")
 
     def test_old_five_field_players_still_count(self):
         m = {1: {"t": 0, "g": [99], "p": [[AM, 1, 1, 1, [BKB]], [99, 1, 0, 1, []]]}}

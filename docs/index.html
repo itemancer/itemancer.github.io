@@ -75,17 +75,14 @@ th{color:var(--muted);font-weight:500;text-align:left;padding:6px 0}
 td{padding:8px 6px 8px 0;border-top:1px solid var(--line);vertical-align:top}
 td.num{text-align:right;color:var(--gold2);white-space:nowrap}
 .ic{width:28px;height:20px;border-radius:4px;object-fit:cover;vertical-align:middle;margin-right:8px;background:#222b35}
-.tier{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch;padding:6px 0;border-top:1px solid var(--line)}
-.tier>b{color:var(--gold2);align-self:center}
-.nbest td{background:#13261d}
 .nic{width:26px;height:19px;border-radius:4px;object-fit:cover;background:#222b35;display:inline-block;vertical-align:middle}.nic.sm{width:20px;height:15px}.nic.lg{width:44px;height:32px;border-radius:6px}
-.ntab{width:100%;border-collapse:collapse;font-size:13px}.ntab td,.ntab th{padding:4px 6px}.ntab .nhead td{padding-top:12px;border-top:1px solid var(--line)}.ntab .nsub td{font-size:11px;color:var(--muted);padding-top:6px}
-.nbar{width:30%}.nbar span{display:block;height:8px;border-radius:4px}.bup{background:#3fae7d}.bdn{background:#c9604f}
-.ntier{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--line)}.ntier .lbl{font-size:13px}
-.nopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
-.topt{padding:8px 10px;border-radius:8px;background:#1b232c;border:1px solid var(--line2);font-size:13px}
-.topt.best{border-color:#2f6b57;background:#14231e}
-.topt .s{font-size:12px;color:var(--muted);margin-top:3px}
+.tr2{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);gap:10px;align-items:center;margin-top:10px;position:relative}.tr2:first-child{margin-top:0}
+.lv2{width:38px;height:38px;border-radius:50%;border:2px solid var(--line2);background:#12181f;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--gold2);z-index:1}.tr2:not(:first-child) .lv2::before{content:"";position:absolute;width:2px;top:-10px;height:calc(50% - 9px);background:var(--line2);z-index:-1}
+.tl2{height:100%;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:9px 12px;border-radius:10px;background:#1b232c;border:1px solid var(--line2)}.tl2:first-child{text-align:right;align-items:flex-end}.tl2 .tn{font-size:14px;font-weight:600;line-height:1.25}.tl2 .s{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:0 8px}.tl2:first-child .s{justify-content:flex-end}
+.tl2.best{border-color:#2f6b57;background:#14231e}.tl2.none{opacity:.7}.tr2.next .lv2{border-color:var(--gold);box-shadow:0 0 0 3px #f2a93b33}.tr2.got{opacity:.5}.tr2.got .lv2{border-color:#3fae7d;color:#7fe0b8}
+#neutrals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.nt{padding:10px 12px;border:1px solid var(--line);border-radius:10px}.nt.on{border-color:var(--gold)}.nth{font-size:14px;margin-bottom:8px}.nth .muted{font-size:12px}.nt.on .nth .muted{color:var(--gold)}
+.nrow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:12px}.nrow + .nrow{margin-top:10px}.nl{color:var(--muted);font-size:11px;padding-top:9px}.nrow>.muted{padding-top:8px}.nps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.np{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0}.np img,.np .noimg{width:46px;height:34px;object-fit:cover;border-radius:6px;background:#222b35}.np.first img{outline:2px solid #3fae7d;outline-offset:1px}.np.have img{outline:2px solid var(--gold);outline-offset:1px}.np .nm{font-size:11px;font-weight:600;line-height:1.2}.np .ns{font-size:11px;color:var(--muted);line-height:1.2}
 .tag{font-size:11px;padding:1px 6px;border-radius:999px;background:#2b3541;color:var(--text);margin-left:4px;white-space:nowrap}
 .tiles{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
 .tile{padding:10px 6px;border-radius:8px;text-align:center}
@@ -167,7 +164,6 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 .rank select{height:36px;border-radius:8px;border:1px solid var(--line2);background:#182028;color:var(--text);font:inherit;padding:0 10px}
 /* Teams on two rows: "VS" goes between them, not beside the first */
 @media (max-width:1164px){.draft>.vs{width:100%;justify-content:center}}
-#neutrals{overflow-x:auto}
 .busy .kpis,.busy .row2,.busy #tiles{opacity:.35}
 /* Keep room for the draft and the build until the data is in, so the page does not jump */
 html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{min-height:155px}.loading #phases{min-height:330px}.loading #updated{min-width:222px}
@@ -202,8 +198,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
  html.app .item{flex:0 0 84px;scroll-snap-align:start}
  html.app .row2{gap:14px}
  html.app table{font-size:12px}html.app .ic{width:24px;height:17px}
- html.app .tier{grid-template-columns:24px minmax(0,1fr);} html.app .ntier{grid-template-columns:64px minmax(0,1fr)} html.app .nopts{grid-template-columns:1fr}
- html.app .tier .topt + .topt{grid-column:2}
+ html.app .tr2{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:7px} html.app #talentCard{order:-1} html.app #neutrals{grid-template-columns:minmax(0,1fr)} html.app .nt{padding:10px 8px} html.app .nrow{grid-template-columns:minmax(0,1fr);gap:5px} html.app .nl{padding:0} html.app .nps{gap:3px} html.app .lv2{width:34px;height:34px;font-size:13px} html.app .tl2{padding:8px 9px} html.app .tl2 .tn{font-size:13px}
  html.app .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
  html.app .hgrid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
 }
@@ -284,14 +279,14 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
   </div>
 
   <div class="row2">
-    <section class="card wide">
+    <section class="card wide" id="neutralCard" hidden>
+      <h2>Neutral items · best first<span class="pill cpill" id="confNeutral" hidden></span></h2>
+      <p class="muted" style="margin:-6px 0 12px;font-size:12px">The game offers you only some of them. Take the one furthest left. The % is how often your hero keeps it to the end. The order also counts how much it wins on all heroes.</p>
+      <div id="neutrals"></div>
+    </section>
+    <section class="card" id="talentCard">
       <h2>Talents<span class="pill cpill" id="confSkills" hidden></span></h2>
       <div id="talents"></div>
-    </section>
-    <section class="card" id="neutralCard" hidden>
-      <h2>Neutral items · take the top one offered<span class="pill cpill" id="confNeutral" hidden></span></h2>
-      <p class="muted" style="margin:-6px 0 12px;font-size:12px">Each tier: one artifact (the ability) and one enchantment (the stats). Artifacts: best win rate first. Enchantments: what winners take most first. Win rate change is against the other choices of the same tier for this hero. Tiers without enough games for this position use all positions until they fill in. Hover or tap a line for details.</p>
-      <div id="neutrals"></div>
     </section>
   </div>
 
@@ -582,27 +577,7 @@ function renderAll() {
   const mini = (name, extra = '') => { const m = name.match(/^(.*?)(?: x(\d+))?$/), n = m[1], img = itemImg(n);
     return `<span class="mini" data-item="${esc(n)}">${img ? `<img src="${esc(img)}" alt="">` : ''}<span>${esc(n)}${m[2] ? ' ×' + m[2] : ''}</span>${extra}</span>`; };
   const list = (s) => (s || '').split(', ').filter(Boolean);
-  // Neutral items: per tier and kind, best first (rows come sorted from the extractor)
-  // For each tier and kind: this position's rows when it has any, else all positions together (pos "any").
-  // Artifacts come from STRATZ guide matches; enchantments only exist for all positions (OpenDota).
-  const neu = neutralFor(D.neutral, hero, pos);
-  $('neutralCard').hidden = !neu.length;
-  { const firsts = new Map(); for (const r of neu) if (!firsts.has(`${r.tier}|${r.kind}`)) firsts.set(`${r.tier}|${r.kind}`, r.confidence); setConf('confNeutral', weakest([...firsts.values()])); }
-  // Neutral items: per tier, artifacts then enchantments, best first, each with a win-rate bar.
-  const TIER_MIN = { 1: 0, 2: 15, 3: 30, 4: 50 };
-  const byTier = new Map();
-  for (const r of neu) { const t = r.tier || '?'; if (!byTier.has(t)) byTier.set(t, { artifact: [], enchantment: [] }); byTier.get(t)[r.kind === 'enchantment' ? 'enchantment' : 'artifact'].push(r); }
-  const tiersSorted = [...byTier].sort(([a], [b]) => String(a).localeCompare(String(b)));
-  const lift = (r) => `<span class="${+r.lift_vs_tier >= 0 ? 'up' : 'down'}">${signed(+r.lift_vs_tier)}</span>`;
-  const tipOf = (r) => tipAttr({ t: r.item, i: itemImg(r.item), r: [['Win rate', pct(+r.win_rate, 0)], ['Games', (+r.games).toLocaleString()], ['Confidence', r.confidence, r.confidence === 'High' ? 'up' : r.confidence === 'Low' ? 'down' : '']] });
-  const nimg = (r) => { const u = itemImg(r.item); return u ? `<img class="nic" src="${esc(u)}" alt="">` : '<span class="nic"></span>'; };
-  const max = Math.max(0.01, ...neu.map((r) => Math.abs(+r.lift_vs_tier)));
-  const line = (r, i) => `<tr ${tipOf(r)}${i === 0 && (r.kind === 'enchantment' || +r.lift_vs_tier > 0) ? ' class="nbest"' : ''}><td>${nimg(r)}</td><td>${esc(r.item)}</td><td class="nbar"><span style="width:${Math.max(3, Math.round(Math.abs(+r.lift_vs_tier) / max * 100))}%" class="${+r.lift_vs_tier >= 0 ? 'bup' : 'bdn'}"></span></td><td class="num">${lift(r)}</td><td class="num muted">${pct(+r.share_in_tier, 0)}</td></tr>`;
-  const block = (name, rows) => `<tr class="nsub"><td colspan="5">${name}${rows.length && rows[0].pos === 'any' ? ' <span class="muted">(all positions)</span>' : ''}</td></tr>` + (rows.length
-    ? rows.slice().sort(neutralOrder).slice(0, 5).map(line).join('')
-    : '<tr><td colspan="5" class="muted" style="font-size:12px">Not enough games yet</td></tr>');
-  $('neutrals').innerHTML = `<table class="ntab"><thead><tr><th></th><th>Option</th><th>Win rate change</th><th></th><th class="num">Taken</th></tr></thead>${tiersSorted.map(([t, g]) =>
-    `<tbody><tr class="nhead"><td colspan="5"><b>Tier ${esc(t)}</b> <span class="muted">${TIER_MIN[t] != null ? 'from ' + TIER_MIN[t] + ' min' : ''}</span></td></tr>${block('Artifact', g.artifact)}${block('Enchantment', g.enchantment)}</tbody>`).join('')}</table>`;
+  renderNeutrals();
 
   // Skills and talents
   const so = D.skillOrder.get(`${hero}|${pos}`);
@@ -614,26 +589,7 @@ function renderAll() {
   $('skills').innerHTML = (prio.length ? `<div class="skrow">${prio.join('<span class="skarrow">›</span>')}</div>` : '–')
     + (so ? `<div class="muted" style="font-size:12px;margin-top:8px">First 10 levels in most won games</div><div class="skrow">${so.order.split(' > ').map((n, i) => sk(n, String(i + 1))).join('')}</div>` : '');
 
-  // Talents: both options per tier
-  const tal = (R && R.talents.get(`${hero}|${pos}`)) || D.talents.get(`${hero}|${pos}`) || [];
-  const tiers = [...new Set(tal.map((t) => t.tier))].sort((x, y) => y - x);
-  setConf('confSkills', weakest(tiers.map((t) => tal.filter((x) => x.tier === t && +x.games > 0).sort((x, y) => +y.games - +x.games)[0]?.confidence)));
-  $('talents').innerHTML = tiers.length ? tiers.map((tier) => {
-    // games 0 = a talent STRATZ has no stats for yet (new this patch); then the other option's share is blank too
-    const opts = tal.filter((t) => t.tier === tier).sort((x, y) => +y.games - +x.games).slice(0, 2);
-    const known = opts.filter((o) => +o.games > 0);
-    const full = known.length === 2;
-    // Green = wins clearly more. The draft is left out on purpose: tested on 16,000 talent picks of winners
-    // (Dec 2026), which heroes were in the game did not change the talent they took.
-    const gap = full ? Math.abs(known[0].win_rate - known[1].win_rate) : 0, clear = gap >= TALENT_GAP;
-    const top = full && clear ? known.reduce((x, y) => (+y.win_rate > +x.win_rate ? y : x)) : null;
-    return `<div class="tier"><b>${tier}</b>${opts.map((o) => {
-      if (!(+o.games > 0)) return `<div class="topt"><div>${esc(o.talent)}</div><div class="s">No stats from STRATZ yet (new talent this patch)</div></div>`;
-      const tags = [o === top && `<span class="tag win">Wins ${signed(gap)} more</span>`.replace('+', ''), full && o === opts[0] && '<span class="tag">Most picked</span>'].filter(Boolean).join(' ');
-      return `<div class="topt${o === top ? ' best' : ''}"><div>${esc(o.talent)} ${tags}</div>
-        <div class="s">Wins ${pct(+o.win_rate)}${full ? ` · picked ${pct(+o.pick_rate_in_tier, 0)}` : ''} · ${esc(o.confidence)}${full && !clear ? ' · about equal' : ''}</div></div>`;
-    }).join('')}${opts.length === 1 ? '<div class="topt muted" style="font-size:12px;align-self:center">Other option: no data from STRATZ yet</div>' : ''}</div>`;
-  }).join('') + (tiers.includes('10') ? '' : '<p class="muted" style="font-size:12px;margin:8px 0 0">Level 10: STRATZ has no level-10 talent data for this hero right now.</p>') + '<p class="muted" style="font-size:12px;margin:8px 0 0">Green = wins clearly more than the other choice. No green = about equal. Talents are often picked because the game is already going well or badly, so take it as a hint.</p>' : '–';
+  renderTalents();
 
   // Matchups + draft win chance (log-odds: base + every pairing's change)
   const lookup1 = (table, s) => table.get(`${hero}|${pick(s)}`) || table.get(`${hero}|${s.hero}`);
@@ -653,6 +609,53 @@ function renderAll() {
 
   renderCounters();
   renderPlan();
+}
+
+// Neutral items: per tier a row of artifacts and a row of enchantments, best first (neutralFor and neutralOrder in
+// shared.js). In a live game: the tier that is open now first, the finished tiers hidden, a tick on what you hold.
+const NEUTRAL_SHOWN = 5;
+function renderNeutrals() {
+  const { hero, pos } = state.you, now = window.liveNow && window.liveNow(hero);
+  const all = neutralFor(D.neutral, hero, pos);
+  $('neutralCard').hidden = !all.length;
+  const open = now ? openTier(now.clock) : 0, held = now ? [now.neutral, now.enchant].filter(Boolean).map(itemName) : [];
+  const conf = [];
+  const card = (t) => (r, i) => {
+    const more = r.lift_all ? +r.lift_all : 0, u = itemImg(r.item), art = r.kind !== 'enchantment', have = held.includes(r.item) && (art || t === open), g = +r.games || 0;
+    const tip = tipAttr({ t: r.item, i: u, r: [[art ? 'Winners who end with it' : 'Players who end with it', pct(+r.share_in_tier, 0)], r.lift_all && ['Wins, all heroes', Math.abs(more) < .005 ? 'about the same' : `${pct(Math.abs(more))} ${more > 0 ? 'more' : 'less'}`, Math.abs(more) < .005 ? '' : more > 0 ? 'up' : 'down'],
+      g >= 30 && r.win_rate && [`Win rate on ${hero}`, pct(+r.win_rate, 0)], [`Games on ${hero}`, g.toLocaleString()]] });
+    return `<div class="np${i ? '' : ' first'}${have ? ' have' : ''}" ${tip}>${u ? `<img src="${esc(u)}" alt="">` : '<span class="noimg"></span>'}<div class="nm">${have ? '✓ ' : ''}${esc(r.item)}</div><div class="ns">${pct(+r.share_in_tier, 0)}${Math.abs(more) >= .015 ? `<br><span class="${more > 0 ? 'up' : 'down'}">wins ${more > 0 ? 'more' : 'less'}</span>` : ''}</div></div>`; };
+  const row = (t, label, rows) => `<div class="nrow"><span class="nl">${label}</span>${rows.length ? `<div class="nps">${rows.slice(0, NEUTRAL_SHOWN).map(card(t)).join('')}</div>` : '<span class="muted">Not enough games yet</span>'}</div>`;
+  $('neutrals').innerHTML = [1, 2, 3, 4].filter((t) => t >= open).map((t) => {
+    const rows = all.filter((r) => +r.tier === t).sort(neutralOrder), art = rows.filter((r) => r.kind !== 'enchantment'), ench = rows.filter((r) => r.kind === 'enchantment');
+    if (!rows.length) return '';
+    if (art[0] && (t === 2 || t === 3)) conf.push(art[0].confidence);   // most games end in these tiers
+    return `<div class="nt${t === open ? ' on' : ''}"><div class="nth"><b>Tier ${t}</b> <span class="muted">${t === open ? 'open now' : `from ${NEUTRAL_TIER_MIN[t]} min`}${art[0]?.confidence === 'Low' ? ' · few games' : ''}</span></div>${row(t, 'Artifact', art)}${row(t, 'Enchant', ench)}</div>`; }).join('');
+  setConf('confNeutral', weakest(conf));
+}
+
+// Talents: both options per level, the most picked one on the left, level 25 at the top like in the game.
+// Green = wins clearly more. The draft is left out on purpose: tested on 16,000 talent picks of winners
+// (Dec 2026), which heroes were in the game did not change the talent they took.
+// In a live game: a tick on the levels you have taken, gold on the next one. Dota says that a talent of a level is taken, not which name it has.
+function renderTalents() {
+  const { hero, pos } = state.you, R = D.rank && state.rank && D.rank[state.rank], now = window.liveNow && window.liveNow(hero);
+  const tal = (R && R.talents.get(`${hero}|${pos}`)) || D.talents.get(`${hero}|${pos}`) || [];
+  const tiers = [...new Set(tal.map((t) => t.tier))].sort((x, y) => y - x);
+  setConf('confSkills', weakest(tiers.map((t) => tal.filter((x) => x.tier === t && +x.games > 0).sort((x, y) => +y.games - +x.games)[0]?.confidence)));
+  const got = (t) => { const i = TALENT_TIERS.indexOf(+t); return !!now && (now.talents || []).some((x) => x === 2 * i + 1 || x === 2 * i + 2); };
+  const next = now ? [...tiers].reverse().find((t) => !got(t)) : null;
+  $('talents').innerHTML = tiers.length ? tiers.map((tier) => {
+    // games 0 = a talent STRATZ has no stats for yet (new this patch); then the other option's share is blank too
+    const opts = tal.filter((t) => t.tier === tier).sort((x, y) => +y.games - +x.games).slice(0, 2), known = opts.filter((o) => +o.games > 0), full = known.length === 2;
+    const gap = full ? Math.abs(known[0].win_rate - known[1].win_rate) : 0, top = full && gap >= TALENT_GAP ? known.reduce((x, y) => (+y.win_rate > +x.win_rate ? y : x)) : null;
+    const cell = (o) => {
+      if (!o) return '<div class="tl2 none"><div class="s">Other option: no data yet</div></div>';
+      if (!(+o.games > 0)) return `<div class="tl2 none"><div class="tn">${esc(o.talent)}</div><div class="s">New talent, no data yet</div></div>`;
+      const tip = tipAttr({ t: o.talent, r: [['Win rate', pct(+o.win_rate)], full && ['Picked by', pct(+o.pick_rate_in_tier, 0)], ['Games', (+o.games).toLocaleString()], ['Confidence', o.confidence, o.confidence === 'High' ? 'up' : o.confidence === 'Low' ? 'down' : '']] });
+      return `<div class="tl2${o === top ? ' best' : ''}" ${tip}><div class="tn">${esc(o.talent)}</div><div class="s">${o === top ? `<b class="up">Wins ${pct(gap)} more</b>` : full && !top && o === opts[0] ? '<b>About equal</b>' : ''}${full ? `<span>${pct(+o.pick_rate_in_tier, 0)} pick it</span>` : ''}</div></div>`; };
+    return `<div class="tr2${got(tier) ? ' got' : tier === next ? ' next' : ''}">${cell(opts[0])}<div class="lv2">${got(tier) ? '✓' : tier}</div>${cell(opts[1])}</div>`;
+  }).join('') + `<p class="muted" style="font-size:12px;margin:10px 0 0">${tiers.includes('10') ? '' : 'Level 10: no data for this hero right now. '}Green = wins clearly more. About equal = take the one you like. Games that go well or badly also change what people pick, so use it as a hint.</p>` : '–';
 }
 
 // "Best mid-game item": of every big item bought in minutes 15 to 30. In a live game, the best one you do not own yet,
@@ -892,7 +895,7 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').inn
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=8"></script>
 <script src="review.js?v=14"></script>
-<script src="live-core.js?v=21"></script>
-<script src="live.js?v=27"></script>
+<script src="live-core.js?v=22"></script>
+<script src="live.js?v=28"></script>
 </body>
 </html>

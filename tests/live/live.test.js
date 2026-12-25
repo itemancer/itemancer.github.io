@@ -100,7 +100,7 @@ test('neutral: best per tier by clock, and how the held one compares', () => {
   const T2 = { ...T, neutral: new Map([['Lion|4', rows.slice(0, 2)], ['Lion|any', rows.slice(2)]]), itemByKey: { ...T.itemByKey, safety_bubble: 'Safety Bubble', enhancement_nimble: 'Nimble' } };
   const nt = vm.runInContext('neutralTip', ctx)({ clock: 16 * 60, neutral: 'safety_bubble', enchant: 'enhancement_nimble' }, T2, 'Lion', '4');
   assert.equal(nt.tier, 2); assert.equal(nt.artifact, 'Imp Claw'); assert.equal(nt.enchant, 'Nimble');
-  assert.equal(nt.have, 'Safety Bubble'); assert.ok(Math.abs(nt.rank - 0.06) < 1e-9);
+  assert.equal(nt.have, 'Safety Bubble'); assert.equal(nt.second, 'Safety Bubble'); assert.equal(nt.rank, 2);
   assert.equal(nt.picked, true);                                                 // holds a tier 2 artifact: tier done
   const speak = (n) => [...vm.runInContext('spokenTips', ctx)(null, { phase: 'playing', core: [], next: null, talent: null, neutral: n }, new Set())];
   assert.deepEqual(speak(nt), []);
@@ -109,7 +109,7 @@ test('neutral: best per tier by clock, and how the held one compares', () => {
     itemByKey: { ...T2.itemByKey, trusty_shovel: 'Trusty Shovel' } };
   const old = vm.runInContext('neutralTip', ctx)({ clock: 16 * 60, neutral: 'trusty_shovel' }, T3, 'Lion', '4');
   assert.equal(old.picked, false);
-  assert.deepEqual(speak(old), ['Tier 2 neutrals are open. When you craft, look for Imp Claw, and enchant with Nimble.']);
+  assert.deepEqual(speak(old), ['Tier 2 neutrals are open. When you craft, look for Imp Claw, then Safety Bubble, and enchant with Nimble.']);
   assert.equal(vm.runInContext('neutralTip', ctx)({ clock: 16 * 60 }, T3, 'Lion', '4').picked, false);   // nothing held
 });
 
@@ -136,12 +136,14 @@ test('update notices: old config files and old helpers are asked to update, curr
   assert.match(gsiConfigText('https://r', 'ABCD2345', 'k'), new RegExp(`/gsi/ABCD2345/${CFG_VERSION}"`));
 });
 
-test('neutral order: artifacts by win rate gain, enchantments by what winners took most', () => {
+test('neutral order: the score when there is one; older data by win rate gain and games won', () => {
   const { neutralOrder } = require('../../docs/shared.js');
   const r = (kind, item, games, win_rate, lift_vs_tier) => ({ kind, item, games: String(games), win_rate: String(win_rate), lift_vs_tier: String(lift_vs_tier) });
   const names = (rows) => rows.sort(neutralOrder).map((x) => x.item);
   assert.deepEqual(names([r('enchantment', 'Brawny', 100, 0.6, 0.05), r('enchantment', 'Alert', 400, 0.5, -0.01)]), ['Alert', 'Brawny']);   // 200 wins, 60 wins
   assert.deepEqual(names([r('artifact', 'Popular', 400, 0.5, -0.01), r('artifact', 'Strong', 100, 0.6, 0.05)]), ['Strong', 'Popular']);
+  const sc = (item, score, lift_vs_tier) => ({ kind: 'artifact', item, score, lift_vs_tier });
+  assert.deepEqual(names([sc('Rare', '0.05', '0.09'), sc('Usual', '0.31', '-0.01')]), ['Usual', 'Rare']);
 });
 
 test('daily limit text: nothing on a normal day, hours left when low, clear when full', () => {

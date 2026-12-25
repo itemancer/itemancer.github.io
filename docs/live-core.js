@@ -91,26 +91,23 @@ function talentTip(s, T, hero, pos) {
 }
 
 // Neutral items: the tier unlocked by the clock (Valve: 0, 15, 30, 50 min), the best artifact and
-// enchantment for it (neutral table: artifacts by lift, enchantments by what winners took most), and what the player holds.
-// rank: 'best' when the held artifact is the top one, else how much more the top one wins.
+// enchantment for it (order: neutralOrder in shared.js), and what the player holds.
+// rank: place of the held artifact in this tier's list (1 = best), null when it is not in it.
 const NEUTRAL_TIER_MIN = { 1: 0, 2: 15, 3: 30, 4: 50 };
+const openTier = (clock) => Math.max(...Object.entries(NEUTRAL_TIER_MIN).filter(([, m]) => (clock || 0) / 60 >= m).map(([t]) => +t), 1);
 function neutralTip(s, T, hero, pos) {
   if (!T.neutral) return null;
-  const min = (s.clock || 0) / 60;
-  const tier = Math.max(...Object.entries(NEUTRAL_TIER_MIN).filter(([, m]) => min >= m).map(([t]) => +t), 1);
-  const rows = neutralFor(T.neutral, hero, pos).filter((r) => +r.tier === tier);
-  const top = (kind) => rows.filter((r) => (r.kind === 'enchantment') === (kind === 'enchantment')).sort(neutralOrder)[0] || null;
-  const arts = rows.filter((r) => r.kind !== 'enchantment' && +r.lift_vs_tier > 0).sort((a, b) => +b.lift_vs_tier - +a.lift_vs_tier);
-  const art = top('artifact'), ench = top('enchantment');
+  const tier = openTier(s.clock), all = neutralFor(T.neutral, hero, pos);
+  const rows = all.filter((r) => +r.tier === tier).sort(neutralOrder);
+  const arts = rows.filter((r) => r.kind !== 'enchantment'), ench = rows.find((r) => r.kind === 'enchantment');
   const name = (key) => (key && T.itemByKey ? T.itemByKey[key] || key : key || '');
   const have = name(s.neutral), haveEnch = name(s.enchant);
-  const heldRow = rows.find((r) => r.item === have);
   // picked: the player already holds an artifact of this tier (or one whose tier the table does not know),
   // so the tip for this tier is done. An artifact from an older tier keeps the tip up.
-  const anyRow = have ? neutralFor(T.neutral, hero, pos).find((r) => r.item === have) : null;
+  const anyRow = have ? [...all, ...(T.neutral.get(`${hero}|any`) || [])].find((r) => r.item === have) : null;
   const picked = !!have && (!anyRow || +anyRow.tier >= tier);
-  return { tier, picked, artifact: art && +art.lift_vs_tier > 0 ? art.item : null, second: arts[1] ? arts[1].item : null, enchant: ench ? ench.item : null,
-    have, haveEnch, rank: !have || !art ? null : have === art.item ? 'best' : heldRow ? +art.lift_vs_tier - +heldRow.lift_vs_tier : null };
+  return { tier, picked, artifact: arts[0] ? arts[0].item : null, second: arts[1] ? arts[1].item : null, enchant: ench ? ench.item : null,
+    have, haveEnch, rank: arts.findIndex((r) => r.item === have) + 1 || null };
 }
 
 // The lines at the top of the Live card: what to buy next, and what comes after it.
