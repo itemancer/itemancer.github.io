@@ -76,8 +76,8 @@ Raw link pattern:
 
 - **Late items look better than they are.** Games that last long enough to buy a 35-minute
   item are often already being won, so their win rates run high. `build.csv` picks core
-  items by how often they are bought, not by win rate, and `best_early_item` only
-  considers items bought by about minute 25.
+  items by how often they are bought, not by win rate. The page's "Best mid-game item"
+  compares an item only with others bought at the same minute (`bestMid` in `docs/plan.js`).
 - **Matchups are not split by position** in `matchup_*.csv`/`ally_*.csv` (STRATZ only offers
   hero-vs-hero overall). The draft tables are split by position, using `enemy_pick` /
   `ally_pick` labels like "Storm Spirit (2)", plus "Storm Spirit (any)" for all positions.

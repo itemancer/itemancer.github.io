@@ -143,7 +143,7 @@
 
   async function render() {
     const s = lv.last && lv.last.state;
-    if (!s) { $('lvGame').innerHTML = ''; renderBuildLive(); if (state.you.hero) { renderPlan(); renderCounters(); } return; }
+    if (!s) { $('lvGame').innerHTML = ''; renderBuildLive(); if (state.you.hero) { renderPlan(); renderCounters(); renderMid(); } return; }
     const hero = liveHeroName(s);
     if (hero && hero !== lv.loadedHero) { await loadHeroData([hero]); if (H.has(hero + '|')) lv.loadedHero = hero; }
     const a = liveAdvice(s, liveTables(hero, s), livePos(hero));
@@ -163,7 +163,7 @@
       ${s.phase !== 'postgame' ? '' : gameOver(s).review ? `<div class="card"><h2>Game over</h2><p class="muted" style="font-size:13px">OpenDota was asked to parse this match; full timings usually appear in 5–10 minutes.</p>
         <button class="chip" data-livereview aria-pressed="true">Review match ${esc(s.match_id)}</button></div>` : `<div class="card"><p style="margin:0">${esc(gameOver(s).text)}</p></div>`}`;
     renderBuildLive(a);
-    if (state.you.hero === hero) { renderPlan(); renderCounters(); }   // the cards follow your gold, items and the clock
+    if (state.you.hero === hero) { renderPlan(); renderCounters(); renderMid(); }   // the cards follow your gold, items and the clock
   }
 
   // Draft builds: the live card (next item for the whole game, items done, spoken tips)

@@ -95,3 +95,12 @@ test('counters: a likely enemy item counts by its chance, a confirmed one fully 
   assert.deepEqual([...s([], [{ name: 'Butterfly', p: 0.8 }]).why.get('Evasion')], ['Butterfly (likely)']);
   assert.equal(s(['Butterfly'], [{ name: 'Butterfly', p: 0.8 }]).pts, 1.5);
 });
+
+test('best mid-game item: any big one of minutes 15 to 30, against others of its minute, without those you own', () => {
+  const r = (item, minute, lift, pick = 0.5) => ({ item, minute, lift, pick });
+  const rows = [r('bfury', 15, 0.03), r('manta', 24, 0.05), r('blink', 27, 0.08), r('butterfly', 31, 0.3), r('skadi', 25, 0.2, 0.05), r('magic_wand', 16, 0.5)];
+  assert.deepEqual([P.bestMid(rows).item, P.bestMid(rows).minute], ['blink', 27]);      // the 3rd big item can win; 31 min, rare and cheap ones cannot
+  assert.ok(P.bestMid(rows).extra < 0.08);                                               // the usual gain of that minute is taken off
+  assert.equal(P.bestMid(rows, ['swift_blink']).item, 'bfury');                          // Blink is inside Swift Blink; Battle Fury beats its minute, Manta does not
+  assert.equal(P.bestMid([r('butterfly', 31, 0.3)]), null);
+});

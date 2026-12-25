@@ -26,21 +26,6 @@ CONFIDENCE_RANK = {"Low": 0, "Medium": 1, "High": 2}
 
 
 STARTING_GOLD = 600   # every hero's gold at the start (7.42)
-BIG_ITEM_COST = 2500
-MID_GAME = (10, 30)
-MIN_BIG_PICK_RATE = 0.10   # a real part of the build, not a rare pick
-
-
-def best_mid_item(items, item_cost):
-    """The card's "best mid-game item": of the first two big items (2,500+ gold) players finish in
-    the mid game (10-30 min, picked by 10%+ of players), the one with the higher win-rate lift. Late items look better than they
-    are (games that last long enough to buy them are often already won), so they are left out; if no
-    big item lands in the mid game, the first two big items bought at all are used."""
-    big = sorted((r for r in items if (item_cost or {}).get(r["item_id"], 0) >= BIG_ITEM_COST
-                  and float(r.get("pick_rate", 1)) >= MIN_BIG_PICK_RATE),
-                 key=lambda r: r["avg_minute"])
-    mid = [r for r in big if MID_GAME[0] <= r["avg_minute"] <= MID_GAME[1]] or big
-    return max(mid[:2], key=lambda r: r["lift"], default={"item": ""})["item"]
 
 
 class Constants:
@@ -526,7 +511,7 @@ def one_boots(items):
     return [r for r in items if id(r) not in drop]
 
 
-def build_summary_row(base, items, skills, talents, patch="", starting="", item_cost=None):
+def build_summary_row(base, items, skills, talents, patch="", starting=""):
     """One readable row per hero and position: the recommended build.
 
     item_1 .. item_N: every item at least BUILD_MIN_PICK of games buy (at least the BUILD_MIN_ITEMS most
@@ -569,7 +554,6 @@ def build_summary_row(base, items, skills, talents, patch="", starting="", item_
         "base_log_odds": base["base_log_odds"],
         "confidence": base["confidence"],
         "build_confidence": build_confidence,
-        "best_early_item": best_mid_item(items, item_cost),
         "skill_priority": " > ".join(f"{r['ability']} (max {r['max_level']})" for r in skills if r["max_level"]),
         "talents": " | ".join(f"{tier}: {best_talent[tier]['talent']}" for tier in sorted(best_talent)),
     }

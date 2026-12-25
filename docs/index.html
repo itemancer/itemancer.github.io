@@ -261,7 +261,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
     <div class="card kpi"><div class="k" id="kWrLabel">Win rate</div><div class="v" id="kWr">–</div><div class="n" id="kWrN"></div></div>
     <div class="card kpi"><div class="k">Draft win chance</div><div class="v" id="kDraft">–</div><div class="n" id="kDraftN"></div></div>
     <div class="card kpi"><div class="k">Plays this position</div><div class="v" id="kPos">–</div><div class="n" id="kPosN"></div></div>
-    <div class="card kpi"><div class="k">Best mid-game item</div><div class="v" id="kEarly" style="font-size:22px">–</div><div class="n" id="kEarlyN">1st or 2nd big item (2,500+ gold), highest win-rate lift</div></div>
+    <div class="card kpi"><div class="k" id="kEarlyK">Best mid-game item</div><div class="v" id="kEarly" style="font-size:22px">–</div><div class="n" id="kEarlyN"></div></div>
   </section>
 
   <div class="row2">
@@ -367,7 +367,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
 </dialog>
 
 <script src="shared.js?v=12"></script>
-<script src="plan.js?v=3"></script>
+<script src="plan.js?v=4"></script>
 <script src="tip.js?v=1"></script>
 <script>
 const DATA = 'data/', CONST = 'data/const/';   // published with the site; openData (shared.js) knows the backup address
@@ -579,9 +579,7 @@ function renderAll() {
   $('kWrN').textContent = b ? `${(+b.games).toLocaleString()} games this week${rb ? ' · ' + rankName : ''}` : '';
   $('kPos').textContent = b ? pct(+b.position_share, 0) : '–';
   $('kPosN').textContent = b ? `of ${hero} games` : '';
-  $('kEarly').textContent = b ? (b.best_early_item || '–') : '–';
-  { const l = b && b.best_early_item ? D.itemLift.get(`${hero}|${pos}|${b.best_early_item}`) : undefined;
-    $('kEarlyN').innerHTML = l === undefined ? '1st or 2nd big item (2,500+ gold), highest win-rate lift' : `<span class="${l >= 0 ? 'up' : 'down'}">${signed(l)}</span> win rate · 1st or 2nd big item (2,500+ gold)`; }
+  renderMid();
 
   // Small item chips: starting items, situational items, later items (Aghanim's first)
   const mini = (name, extra = '') => { const m = name.match(/^(.*?)(?: x(\d+))?$/), n = m[1], img = itemImg(n);
@@ -665,6 +663,17 @@ function renderAll() {
 
   renderCounters();
   renderPlan();
+}
+
+// "Best mid-game item": of every big item bought in minutes 15 to 30. In a live game, the best one you do not own yet.
+function renderMid() {
+  const { hero, pos } = state.you, now = window.liveNow && window.liveNow(hero);
+  const rows = (H.get(hero + '|')?.item || []).filter((r) => r.pos === pos).map((r) => ({ item: D.keyByName[r.item], pick: +r.pick_rate, minute: +r.avg_minute, lift: +r.lift }));
+  const own = now ? [...now.items, ...now.backpack].filter(Boolean) : [], best = D.plan.bestMid(rows, own);
+  $('kEarlyK').textContent = now && own.some(D.plan.big) ? 'Best mid-game item left' : 'Best mid-game item';
+  $('kEarly').textContent = best ? itemName(best.item) : '–';
+  $('kEarlyN').innerHTML = !best ? `No big item is common between ${MID[0]} and ${MID[1]} min`
+    : `<span class="${best.extra >= 0 ? 'up' : 'down'}">${signed(best.extra)}</span> wins against other items bought around ${Math.round(best.minute)} min`;
 }
 
 // Counters, with the items the enemies likely own at this minute of the live game (or the minute you choose)
@@ -889,6 +898,6 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').inn
 <script src="review-core.js?v=8"></script>
 <script src="review.js?v=14"></script>
 <script src="live-core.js?v=21"></script>
-<script src="live.js?v=26"></script>
+<script src="live.js?v=27"></script>
 </body>
 </html>

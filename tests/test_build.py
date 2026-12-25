@@ -260,19 +260,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn(row["build_confidence"], {"High", "Medium", "Low"})
         self.assertIn("Battle Fury", row["core_items"])
         self.assertTrue(row["skill_priority"].startswith("Blink"))
-        self.assertNotEqual(row["best_early_item"], "Aghanim's Blessing")  # late item bias filtered
         self.assertTrue(row["has_item_data"])
-
-    def test_best_mid_item_is_first_or_second_big_item(self):
-        r = lambda i, n, m, lift, pick=0.5: {"item_id": i, "item": n, "avg_minute": m, "lift": lift, "pick_rate": pick}  # noqa: E731
-        cost = {1: 500, 2: 4100, 3: 2900, 4: 5000, 5: 3000, 6: 4000}
-        items = [r(1, "Orb of Corrosion", 6, 0.09),        # cheap: never the card's item
-                 r(2, "Battle Fury", 15, 0.02), r(3, "Yasha", 19, 0.03), r(4, "Butterfly", 25, 0.08),   # 3rd big: not taken
-                 r(5, "Witch Blade", 12, 0.20, pick=0.02),  # rare pick: left out
-                 r(6, "Skadi", 40, 0.30)]                    # late: left out
-        self.assertEqual(build.best_mid_item(items, cost), "Yasha")
-        self.assertEqual(build.best_mid_item([r(6, "Skadi", 40, 0.3), r(4, "Butterfly", 45, 0.1)], cost), "Skadi")   # none mid: first two big
-        self.assertEqual(build.best_mid_item(items, None), "")
 
     def test_summary_row_without_items_says_so(self):
         am1 = next(r for r in self.hero_pos if r["hero_id"] == 1 and r["pos"] == 1)

@@ -20,6 +20,16 @@ const PRE_END = 45, PRE_ITEMS = 6, LIVE_AHEAD = 25, LIVE_ITEMS = 4;
 // face. Fitted on 5,000 games (Dec 2026); on other games "90%" was right 90% of the time, "57%" 58%.
 const LIKELY_W = [-0.348, 0.862, 3.653, 0.574, 0.469, 0.818], LIKELY_MIN = 0.5, LIKELY_FROM = 8, LIKELY_EACH = 3;
 
+// Win-rate gain of an average big item by the minute it is bought (all heroes, Dec 2026). Late items look good
+// only because the winning side lives to buy them, so an item is compared with others of its own minute.
+const GAIN_BY_MINUTE = [[13.5, 0.009], [16.5, 0.012], [19.5, 0.022], [22.5, 0.039], [25.5, 0.05], [28.5, 0.063], [31.5, 0.089]];
+const MID = [15, 30], MID_PICK = 0.1;           // the mid game, and the share of players who should buy it
+function usualGain(minute) {
+  const g = GAIN_BY_MINUTE, i = Math.max(1, g.findIndex(([m]) => m >= minute));
+  const [a, x] = g[i - 1], [b, y] = g[i];
+  return x + (y - x) * Math.max(0, Math.min(1, (minute - a) / (b - a)));
+}
+
 function planner(items) {
   const cost = (k) => (items[k] && +items[k].cost) || 0;
   const parts = (k) => ((items[k] && items[k].components) || []).filter((c) => items[c]);
@@ -142,7 +152,15 @@ function planner(items) {
     }).filter((x) => x.p >= LIKELY_MIN).sort((a, b) => b.p - a.p);
     return out.filter((x) => !out.some((y) => deep(y.item).has(x.item))).slice(0, LIKELY_EACH);
   }
-  return { cost, parts, deep, big, value, buy, gold, rank, styles, plan, likely };
+  // Best big item of the mid game, of all of them: [{ item, pick, minute, lift }] -> { item, minute, extra }.
+  // extra = wins beyond other items bought at that minute. own = items to leave out (already bought).
+  function bestMid(rows, own = []) {
+    const mid = rows.filter((r) => big(r.item) && !loose(r.item) && r.minute >= MID[0] && r.minute <= MID[1]
+      && !own.some((o) => o === r.item || deep(o).has(r.item))), common = mid.filter((r) => r.pick >= MID_PICK);
+    return (common.length ? common : mid)
+      .map((r) => ({ item: r.item, minute: r.minute, extra: r.lift - usualGain(r.minute) })).sort((a, b) => b.extra - a.extra)[0] || null;
+  }
+  return { cost, parts, deep, big, value, buy, gold, rank, styles, plan, likely, bestMid };
 }
 
-if (typeof module !== 'undefined') module.exports = { planner, PLAN_W };
+if (typeof module !== 'undefined') module.exports = { planner, usualGain, PLAN_W };
