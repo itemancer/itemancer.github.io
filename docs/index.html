@@ -121,6 +121,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .pt .or{font:inherit;color:var(--text);cursor:pointer;margin-top:4px;width:78px}.pt .or:hover{border-color:var(--gold)}.pt .or:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.pt .or .ot{font-size:12px;color:var(--gold)}.pt .or>img{width:46px;aspect-ratio:88/64;border-radius:4px;object-fit:cover}.pt .or .nm{font-size:12px;font-weight:400}
 .ct{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.ct:first-child{border-top:0}.ct.seen{box-shadow:inset 3px 0 var(--gold);padding-left:10px}.ct.seen span{color:var(--gold)}.ct .ci{width:48px;aspect-ratio:88/64;object-fit:cover;border-radius:6px}.ct b{display:block;font-size:14px}.ct span{font-size:13px;color:var(--muted)}
 .cf{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:168px}.cf img{width:36px;height:21px;object-fit:cover;border-radius:3px}.ct.more{display:none}.all .ct.more{display:grid}.all #countersMore{display:none}
+.wy{font-size:11px;line-height:1.25;color:var(--muted);font-weight:400}.ct .cw{display:block;color:#f3a99c;font-size:12px;margin-top:2px}#careful{margin-top:12px;padding:10px 12px;border:1px solid #6b3a34;border-radius:10px;background:#211715;font-size:13px}#careful[hidden]{display:none}.cr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:8px}.cr>img{width:34px;aspect-ratio:88/64;object-fit:cover;border-radius:4px}.cr .muted{font-size:11px}
 .palso{display:flex;flex-wrap:wrap;align-items:center}
 .mini{display:inline-flex;align-items:center;gap:5px;margin:3px 10px 3px 0;font-size:13px;vertical-align:middle}.mini img{width:26px;height:19px;border-radius:3px;object-fit:cover;background:#222b35}.mini .s{font-size:11px;color:var(--muted)}
 .sk{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:0 6px 6px 0;font-size:11px;color:var(--muted);vertical-align:top;min-width:36px}.sk img{width:28px;height:28px;border-radius:6px;background:#222b35}.sk .nm{color:var(--text,#e6e9ec);font-size:11px}.skrow{display:flex;flex-wrap:wrap;align-items:flex-start}.skarrow{align-self:center;margin:0 6px 18px 0;color:var(--muted)}
@@ -274,7 +275,8 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
       <div class="bought"><select id="boughtAdd" aria-label="Item an enemy bought"><option value="">+ Enemy bought…</option></select><span id="boughtChips"></span></div>
       <div id="likelyBox" hidden><div class="lkt"><b>Enemies likely have</b> <span id="likelyNow" class="muted"></span><label id="likelyWhen">at <select id="likelyAt" aria-label="Minute of the game"><option value="15">15 min</option><option value="25" selected>25 min</option><option value="35">35 min</option></select></label></div><div id="likelyRows"></div><p class="muted" id="likelyHint">Seen a framed item on them? Tap it: its best answer gets a gold line below. No frame = no special counter.</p></div>
       <div id="counters"></div>
-      <p class="muted" style="font-size:12px;margin:10px 0 0">From game rules: what stops their spells. The build shows what winners on your hero buy, so an item can be here and not there. Hover or tap an item for the details.</p>
+      <div id="careful" hidden></div>
+      <p class="muted" style="font-size:12px;margin:10px 0 0">The reasons are game facts (Valve, Liquipedia). The order is what winners on your position buy against these heroes. Hover or tap an item for the details.</p>
     </section>
   </div>
 
@@ -360,6 +362,7 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
 </dialog>
 
 <script src="shared.js?v=14"></script>
+<script src="matchups.js?v=1"></script>
 <script src="plan.js?v=5"></script>
 <script src="tip.js?v=2"></script>
 <script>
@@ -481,7 +484,7 @@ const failed = new Set();   // "hero|rank" whose file could not be downloaded; t
 async function loadHeroFile(n, r = '') {
   try {
     const f = await openData(DATA + 'hero/' + slugOf(n) + (r ? '_' + r : '') + '.json');
-    const t = {}; for (const [k, v] of Object.entries(f ? await f.json() : {})) t[k] = k === 'plan' ? JSON.parse(v) : parseCSV(v);
+    const t = {}; for (const [k, v] of Object.entries(f ? await f.json() : {})) t[k] = k === 'plan' || k === 'fit' ? JSON.parse(v) : parseCSV(v);
     H.set(n + '|' + r, t); failed.delete(n + '|' + r);
   } catch (e) { failed.add(n + '|' + r); }
 }
@@ -695,17 +698,41 @@ function renderCounters() {
   $('likelyHint').hidden = !likely.length;
   $('likelyRows').innerHTML = t < 8 && now ? '<p class="muted">Shows from minute 8.</p>'
     : by.map((e) => `<div class="lkr"><img class="lkh" src="${esc(heroImg(e.hero))}" alt="${esc(e.hero)}" ${tipAttr({ t: e.hero })}><div>${e.items.map(chip).join('') || '<span class="muted">nothing sure yet</span>'}</div></div>`).join('');
-  // Counters: role rules for each enemy + data from matches with these picks
-  const top = counterPicks(counterScores(hero, pos, allies, enemies, b, D, state.bought || [], likely.filter((x) => x.p >= LIKELY_COUNTS), 99), state.bought || []);
-  { const rows = top.flatMap(([, s]) => s.conf || []); setConf('confCounters', top.length ? (rows.length ? weakest(rows) : 'Game rules') : null); }
   const face = (n) => { const h = D.heroImg[n], i = h ? heroImg(n) : itemImg(n.replace(/ \(likely\)$/, '')); return i ? `<img src="${esc(i)}" alt="${esc(n)}">` : ''; };
-  const hidden = top.filter(([, , seen], i) => i >= COUNTERS_FIRST && !seen.length).length;
-  $('counters').innerHTML = top.length ? top.map(([item, s, seen], i) => {
-    const v = counterView(s), note = s.data > 0 ? `Wins ${pct(s.data)} more often in these matchups.` : '';
-    return `<div class="ct${i >= COUNTERS_FIRST && !seen.length ? ' more' : ''}${seen.length ? ' seen' : ''}" ${tipAttr({ t: item, i: itemImg(item), r: v.who, n: note, w: 1 })}>${itemImg(item) ? `<img class="ci" src="${esc(itemImg(item))}" alt="">` : ''}<div><b>${esc(item)}</b><span>${seen.length ? `Answers ${esc(seen.join(', '))}` : esc(v.text)}</span></div><div class="cf">${v.who.map(([n]) => face(n)).join('')}</div></div>`;
-  }).join('') + (hidden ? `<button class="use" id="countersMore">Show ${hidden} more</button>` : '') : '<p class="muted" style="margin:0">Add enemies above to see counter items.</p>';
-
+  const row = ({ name, text, faces, tip, note, seen = [], bad }, i) => `<div class="ct${i >= COUNTERS_FIRST && !seen.length ? ' more' : ''}${seen.length ? ' seen' : ''}" ${tipAttr({ t: name, i: itemImg(name), r: tip, n: note, w: 1 })}>${itemImg(name) ? `<img class="ci" src="${esc(itemImg(name))}" alt="">` : ''}<div><b>${esc(name)}</b><span>${seen.length ? `Answers ${esc(seen.join(', '))}` : esc(text)}</span>${bad ? `<span class="cw">${esc(bad)}</span>` : ''}</div><div class="cf">${faces.map(face).join('')}</div></div>`;
+  const me = { pos, fit: fitOf(hero) }, foes = enemies.map((e) => ({ hero: e.hero, pos: e.pos, fit: fitOf(e.hero) })), bought = state.bought || [];
+  let rows, careful = [];
+  if (me.fit && me.fit.u[pos] && foes.some((f) => f.fit)) {
+    // docs/matchups.js: what the enemy heroes do, answered by items that winners on your position buy
+    const all = fitCounters(me, foes), usual = me.fit.u[pos] || {}, tapped = new Map();
+    for (const n of bought) {   // an item you saw on them: the answer that fits your hero best is always listed
+      const best = (D.itemRules.get(n) || []).map((r) => r.item).sort((x, y) => (usual[D.keyByName[y]] || 0) - (usual[D.keyByName[x]] || 0))[0];
+      if (best) tapped.set(best, [...(tapped.get(best) || []), n]);
+    }
+    const list = all.filter((x) => tapped.has(itemName(x.item)) || x.extra >= 0.005 || x.why.some((w) => w.agree) || x.usual >= 0.05);
+    for (const n of tapped.keys()) if (!list.some((x) => itemName(x.item) === n)) list.push({ item: D.keyByName[n], usual: usual[D.keyByName[n]] || 0, share: null, why: [], bad: [] });
+    let room = 8 - tapped.size;
+    const shownBad = (r) => r.lift < 0 && r.what !== 'mute';   // an enemy that blocks all items gets one line under Be careful
+    const need = (r) => (!r.needs ? '' : /^level/.test(r.needs) ? ` from ${r.needs}` : ` with ${r.needs}`);
+    const top = list.filter((x) => tapped.has(itemName(x.item)) || room-- > 0);
+    rows = top.map((x) => { const name = itemName(x.item), bad = x.bad.filter(shownBad)[0], first = x.why.find((w) => !w.needs) || x.why[0];
+      return { name, seen: tapped.get(name), text: first ? first.text + need(first) : '', bad: bad && `But ${bad.text}${need(bad)}`, faces: [...x.why.filter((w) => !w.needs).map((w) => w.hero), ...(tapped.get(name) || [])],
+        tip: x.why.slice(0, 5).map((w) => [w.hero, w.text + need(w)]), note: x.share == null ? '' : `Winners on your position: ${pct(x.usual, 0)} buy it, ${pct(x.share, 0)} against this draft.` }; });
+    const shown = new Set(top.filter((x) => x.bad.some(shownBad)).map((x) => x.item)), p = planFor(hero, pos, enemies, now);
+    careful = fitCareful(me, foes, [...new Set([...(p ? p.steps.flatMap((s) => [s.item, s.or?.item]) : []), ...(now ? now.items : [])])].filter((k) => k && !shown.has(k)),
+      [...new Set([...bought, ...likely.map((x) => x.name)].map((n) => D.keyByName[n]))]).slice(0, 3).map((c) => ({ name: c.item ? itemName(c.item) : '', text: c.text + need(c), hero: c.hero }));
+    setConf('confCounters', 'Winners + game facts');
+  } else {   // no winners on this position yet, or hero files from before Dec 26 2026
+    const top = counterPicks(counterScores(hero, pos, allies, enemies, b, D, bought, likely.filter((x) => x.p >= LIKELY_COUNTS), 99), bought);
+    rows = top.map(([name, s, seen]) => { const v = counterView(s); return { name, seen, text: v.text, faces: v.who.map(([n]) => n), tip: v.who }; });
+    setConf('confCounters', rows.length ? 'Game rules' : null);
+  }
+  const hidden = rows.filter(({ seen = [] }, i) => i >= COUNTERS_FIRST && !seen.length).length;
+  $('counters').innerHTML = (rows.map(row).join('') + (hidden ? `<button class="use" id="countersMore">Show ${hidden} more</button>` : '')) || `<p class="muted" style="margin:0">${enemies.length ? 'No item stands out against this draft.' : 'Add enemies above to see counter items.'}</p>`;
+  $('careful').hidden = !careful.length;
+  $('careful').innerHTML = '<b>Be careful</b>' + careful.map((c) => `<div class="cr">${c.name ? `<img src="${esc(itemImg(c.name))}" alt="">` : face(c.hero)}<span>${c.name ? `<b>${esc(c.name)}</b> ` : ''}${esc(c.text)}</span>${c.hero ? (c.name ? face(c.hero) : '') : '<span class="muted">enemy item</span>'}</div>`).join('');
 }
+const fitOf = (n) => H.get(n + '|')?.fit;
 $('likelyAt').addEventListener('change', renderCounters);
 $('counters').addEventListener('click', (ev) => { if (ev.target.id === 'countersMore') $('counters').classList.add('all'); });
 $('likelyRows').addEventListener('click', (ev) => {
@@ -780,14 +807,15 @@ function renderPlan() {
     return `<div class="pt ${cls}" data-item="${esc(n(k))}" ${tipAttr({ t: n(k), i: itemImg(n(k)), r: rows })}><div class="mi">${esc(when)}</div>${pic(k)}<div class="nm">${esc(n(k))}</div>${after}</div>`;
   };
   const mins = (m) => `${Math.round(m)} min`, vsFace = (h) => `<img class="vf" src="${esc(heroImg(h))}" alt="${esc(h)}">`;
+  const reason = (k, foe) => { const e = enemies.find((x) => x.hero === foe), r = e && fitReasons(FIT_ANSWERS, k, { hero: foe, pos: e.pos, fit: fitOf(foe) }).find((x) => !x.needs); return r ? r.text : ''; };
   const step = (s) => {
     const next = p.live && s === p.steps[0], tip = [[p.live ? 'Still to pay' : 'Price', gold(s.need)]];
     let after = '';
     if (s.via) tip.push(['Buy first', `${n(s.via[0])}, ${s.via[1] <= (p.live?.t ?? -1) ? 'now' : mins(s.via[1])}`]);
     if (next) after += `<div class="mn">${gold(s.need)}</div>`;
-    if (s.instead) { after += `<div class="vs">for ${vsFace(s.instead.vs)}</div>`; tip.push(['Takes the place of', n(s.instead.item)]); }
+    if (s.instead) { after += `<div class="vs">for ${vsFace(s.instead.vs)}</div>`; tip.push(['Takes the place of', n(s.instead.item)]); const why = reason(s.item, s.instead.vs); if (why) { after += `<div class="wy">${esc(why)}</div>`; tip.push(['Why', why]); } }
     if (s.chosen) after += `<button class="use" data-undo="${esc(s.chosen)}" aria-label="Go back to ${esc(n(s.chosen))}">Undo</button>`;
-    if (s.or) after += `<button class="or" data-swap="${esc(s.item)}" data-to="${esc(s.or.item)}" aria-label="Use ${esc(n(s.or.item))} instead of ${esc(n(s.item))}, against ${esc(s.or.vs)}" ${tipAttr({ t: n(s.or.item), i: itemImg(n(s.or.item)), r: [['Usually bought next', share(s.or.usual)], ['Against this draft', share(s.or.here), 'up'], ['Because of', s.or.vs]], n: 'Click to put it in the plan.' })}><span class="ot">or ${vsFace(s.or.vs)}</span>${pic(s.or.item)}<span class="nm">${esc(n(s.or.item))}</span></button>`;
+    if (s.or) after += `<button class="or" data-swap="${esc(s.item)}" data-to="${esc(s.or.item)}" aria-label="Use ${esc(n(s.or.item))} instead of ${esc(n(s.item))}, against ${esc(s.or.vs)}" ${tipAttr({ t: n(s.or.item), i: itemImg(n(s.or.item)), r: [['Usually bought next', share(s.or.usual)], ['Against this draft', share(s.or.here), 'up'], ['Because of', s.or.vs], reason(s.or.item, s.or.vs) && ['Why', reason(s.or.item, s.or.vs)]].filter(Boolean), n: 'Click to put it in the plan.' })}><span class="ot">or ${vsFace(s.or.vs)}</span>${pic(s.or.item)}<span class="nm">${esc(n(s.or.item))}</span>${reason(s.or.item, s.or.vs) ? `<span class="wy">${esc(reason(s.or.item, s.or.vs))}</span>` : ''}</button>`;
     return tile(s.item, s.now ? 'now' : mins(s.min), { cls: (next ? 'lv-next' : '') + (s.instead ? ' ctr' : ''), tip, after });
   };
   const small = ([k, m]) => tile(k, mins(m), { tip: [['Price', gold(D.plan.cost(k))]] });
@@ -895,8 +923,8 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').inn
 </script>
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=9"></script>
-<script src="review-core.js?v=8"></script>
-<script src="review.js?v=14"></script>
+<script src="review-core.js?v=9"></script>
+<script src="review.js?v=15"></script>
 <script src="live-core.js?v=22"></script>
 <script src="live.js?v=28"></script>
 </body>

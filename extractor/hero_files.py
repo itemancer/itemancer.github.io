@@ -55,7 +55,7 @@ def _group(tables, key_cols):
     return per_hero
 
 
-def _dump(path, tables, plan=None):
+def _dump(path, tables, plan=None, fit=None):
     out = {}
     for name, rows in tables.items():
         buf = io.StringIO()
@@ -63,19 +63,22 @@ def _dump(path, tables, plan=None):
         out[name] = buf.getvalue()
     if plan:   # as text, so an older page still open in a browser reads the file without an error
         out["plan"] = json.dumps(plan, separators=(",", ":"))
+    if fit:
+        out["fit"] = json.dumps(fit, separators=(",", ":"), ensure_ascii=False)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"))
 
 
-def write(out_dir, brackets=(), plans=None):
-    """plans (plan.py): hero -> numbers for the Recommended build, stored as JSON text under "plan"."""
+def write(out_dir, brackets=(), plans=None, fits=None):
+    """plans (plan.py): hero -> numbers for the Recommended build, stored as JSON text under "plan".
+    fits (matchups.py): hero -> what it does and which items winners buy against it, under "fit"."""
     hero_dir = os.path.join(out_dir, "hero")
     os.makedirs(hero_dir, exist_ok=True)
     for old in os.listdir(hero_dir):
         os.remove(os.path.join(hero_dir, old))
     count = 0
     for hero, tables in _group(_tables(out_dir, BASE), BASE).items():
-        _dump(os.path.join(hero_dir, f"{slug(hero)}.json"), tables, (plans or {}).get(hero))
+        _dump(os.path.join(hero_dir, f"{slug(hero)}.json"), tables, (plans or {}).get(hero), (fits or {}).get(hero))
         count += 1
     for b in brackets:
         b = b.lower()

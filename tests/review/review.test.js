@@ -9,7 +9,7 @@ const vm = require('node:vm');
 
 // Load the page's scripts into one context, the way the browser shares their globals.
 const ctx = vm.createContext({ console });
-for (const f of ['shared.js', 'review-core.js']) {
+for (const f of ['shared.js', 'matchups.js', 'review-core.js']) {
   const file = path.join(__dirname, '..', '..', 'docs', f);
   vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
 }
@@ -228,4 +228,13 @@ test('counters: items the enemies bought add their counters with the item as the
   assert.equal(s.pts, 1.5);
   assert.deepEqual([...s.why.get('Evasion; true strike ignores it')], ['Butterfly']);
   assert.equal(S.counterScores('Lion', '4', [], [], null, T).length, 0);   // nothing marked: no rows
+});
+
+test('counters by position: only items that winners on this position buy are called skipped', () => {
+  const m = match('9039280243'), P = guessPositions(m.players), me = m.players.find((p) => heroOf(p) === 'Lion');
+  const facts = { f: [['silence', 'Test Silence', null]], u: { 4: { guardian_greaves: 0.3, manta: 0.02 } }, l: { guardian_greaves: 0.6, manta: 0.1 } };
+  const html = text(analyseMatch(m, me.player_slot, P, { ...T, fit: () => facts }, abil).cards.join(''));
+  assert.match(html, /Guardian Greaves : a suggested counter for this draft/);
+  assert.match(html, /Test Silence/);
+  assert.doesNotMatch(html, /Manta Style : a suggested counter/);
 });

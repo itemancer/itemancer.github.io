@@ -186,7 +186,11 @@ function analyseMatch(m, mySlot, P, T, abil) {
     if (onTime.length) note(good, 0.4 + 0.1 * onTime.length, 'Timing', `within 1 min of the pos ${pos} average or earlier: ${onTime.map(esc).join(', ')}`);
     const odd = [...bought.keys()].filter((n) => usual.has(n) && +usual.get(n).lift < -0.02 && (T.itemCost[n] || 0) >= 2000);
     for (const n of odd) pts.push(`<b>${esc(n)}</b>: wins ${signed(+usual.get(n).lift)} less than usual for ${esc(hero)} pos ${pos}. Check if this game needed it.`);
-    const counters = counterScores(hero, pos, allies, enemies, b, T).slice(0, 3);
+    // Only items that at least 15% of winners on this position buy against this draft (docs/matchups.js), so a carry
+    // is not told that a support item was skipped. Older hero files have no such numbers: the general rules.
+    const mine = T.fit && T.fit(hero);
+    const counters = mine ? fitCounters({ pos, fit: mine }, enemies.map((e) => ({ hero: e.hero, pos: e.pos, fit: T.fit(e.hero) }))).filter((x) => x.share >= 0.15 && x.extra >= 0.02).slice(0, 3)
+      .map((x) => [T.itemByKey[x.item], { why: new Map(x.why.map((w) => [w.text, new Set([w.hero])])) }]) : counterScores(hero, pos, allies, enemies, b, T).slice(0, 3);
     const missed = counters.filter(([it]) => !has(it));
     const hit = counters.filter(([it]) => has(it));
     if (hit.length) note(good, 0.5, 'Items', `bought suggested counters: ${hit.map(([it]) => esc(it)).join(', ')}`);

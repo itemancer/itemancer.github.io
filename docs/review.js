@@ -144,7 +144,7 @@
     const me = m.players.find((p) => p.player_slot === rv.me);
     if (!H.has(heroOf(me) + '|')) { $('rvResult').innerHTML = `<p class="muted">Could not download this week\u2019s data for ${esc(heroOf(me))}. Check your connection, then choose the player again.</p>`; return; }
     const abil = me.ability_upgrades_arr ? await abilities() : null;
-    const T = { ...D, ...reviewTables(rowsOf) };
+    const T = { ...D, ...reviewTables(rowsOf), fit: fitOf };
     $('rvResult').innerHTML = analyseMatch(m, rv.me, rv.pos, T, abil).cards.join('');
   }
 

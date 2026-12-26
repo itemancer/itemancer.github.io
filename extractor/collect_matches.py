@@ -20,6 +20,7 @@ import draft  # noqa: E402
 import enchant  # noqa: E402
 import hero_files  # noqa: E402
 import match_details  # noqa: E402
+import matchups  # noqa: E402
 import plan  # noqa: E402
 import purchases  # noqa: E402
 import run  # noqa: E402
@@ -90,7 +91,8 @@ def main():
     for name, rows in timings.tables(matches, details, const, state_dir).items():   # step 3: timing tables
         if rows:
             run.write_csv(os.path.join(out_dir, f"{name}.csv"), rows)
-    hero_files.write(out_dir, run.BRACKETS, plan.from_state(state_dir, matches, const, item_rows))
+    hero_files.write(out_dir, run.BRACKETS, plan.from_state(state_dir, matches, const, item_rows),
+                     matchups.fits(matchups.load_facts(state_dir), matches, const))
 
     report_path = os.path.join(out_dir, "last_run.json")
     report = json.load(open(report_path, encoding="utf-8")) if os.path.exists(report_path) else {}

@@ -26,6 +26,7 @@ import build  # noqa: E402
 import counters  # noqa: E402
 import liquipedia  # noqa: E402
 import liquipedia_kb  # noqa: E402
+import matchups  # noqa: E402
 import draft  # noqa: E402
 import enchant  # noqa: E402
 import knowledge  # noqa: E402
@@ -163,7 +164,7 @@ def write_csv(path, rows, fieldnames=None):
         writer.writerows(rows)
 
 
-def add_liquipedia(kb, raw_constants, patch):
+def add_liquipedia(kb, raw_constants, patch, state_dir=None):
     """Liquipedia facts (liquipedia branch, checked out by extract.yml) into the knowledge base:
     interaction flags, mechanic tags, this patch's hero changes. Missing pages: nothing changes."""
     try:
@@ -173,7 +174,13 @@ def add_liquipedia(kb, raw_constants, patch):
         lp = liquipedia_kb.build(pages, liquipedia.major(patch))
         names = {h["localized_name"]: h["name"] for h in raw_constants["heroes"].values()}
         rep = liquipedia_kb.merge_into(kb, lp, names)
-        return {"liquipedia_pages": len(pages), "liquipedia_abilities_matched": rep["abilities_matched"],
+        facts = {}
+        if state_dir:   # kept in state: the collector has no pages, and a failed run keeps the last ones
+            facts = matchups.build_facts(pages, knowledge.compact(kb), {npc: name for name, npc in names.items()})
+            if len(facts) > 100:
+                matchups.save_facts(facts, state_dir)
+        return {"liquipedia_pages": len(pages), "matchup_heroes": len(facts), "matchup_facts": sum(map(len, facts.values())),
+                "liquipedia_abilities_matched": rep["abilities_matched"],
                 "liquipedia_items_matched": rep["items_matched"], "liquipedia_disagree_count": rep["disagree_count"],
                 "liquipedia_disagree": rep["disagree"][:15], "liquipedia_unmatched": len(rep["unmatched"]),
                 "liquipedia_patch_heroes": sum(1 for h in kb["heroes"].values() if h.get("patch_change"))}
@@ -331,7 +338,7 @@ def main():
     knowledge_info = {}
     try:
         kb = knowledge.build(sources.get_text, const.current_patch)
-        lp_info = add_liquipedia(kb, raw_constants, const.current_patch)   # before checks and counters
+        lp_info = add_liquipedia(kb, raw_constants, const.current_patch, state_dir)   # before checks and counters
         fails = knowledge.check(kb)
         with open(os.path.join(out_dir, "knowledge.json"), "w", encoding="utf-8") as f:
             json.dump(knowledge.compact(kb), f, separators=(",", ":"), sort_keys=True)
@@ -355,7 +362,8 @@ def main():
         print(f"  knowledge skipped: {str(err)[:200]}")
         knowledge_info = {"knowledge_error": str(err)[:200]}
     # Last, so the hero files carry the counter reasons merged just above
-    hero_files.write(out_dir, BRACKETS, plan.from_state(state_dir, matches, const, tables["item"]))
+    hero_files.write(out_dir, BRACKETS, plan.from_state(state_dir, matches, const, tables["item"]),
+                     matchups.fits(matchups.load_facts(state_dir), matches, const))
 
     report = {
         "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
