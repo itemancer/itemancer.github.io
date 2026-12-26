@@ -1,0 +1,2409 @@
+hero_id,hero,pos,tier,talent_id,talent,games,pick_rate_in_tier,win_rate,confidence
+1,Anti-Mage,1,10,1936,+10% Mana Break Mana Burned As Damage,4244,0.9408,0.4597,High
+1,Anti-Mage,1,10,1935,+25% Counterspell Reflected Spell Debuff Duration,267,0.0592,0.4494,Low
+1,Anti-Mage,1,15,6800,+9%/18% Persecutor Min/Max Movement Slow,3002,0.6956,0.471,High
+1,Anti-Mage,1,15,6607,+10% Counterspell Magic Resistance,1314,0.3044,0.4779,Medium
+1,Anti-Mage,1,20,6606,+125 Blink Cast Range,2517,0.7043,0.5165,High
+1,Anti-Mage,1,20,735,+0.8s Mana Void Stun,1057,0.2957,0.5194,Medium
+1,Anti-Mage,1,25,6353,-50s Mana Void Cooldown,1851,0.8252,0.5727,Medium
+1,Anti-Mage,1,25,6012,-1s Blink Cooldown,392,0.1748,0.6454,Low
+1,Anti-Mage,2,10,1936,+10% Mana Break Mana Burned As Damage,175,0.9563,0.5257,Low
+1,Anti-Mage,2,10,1935,+25% Counterspell Reflected Spell Debuff Duration,8,0.0437,0.125,Low
+1,Anti-Mage,2,15,6800,+9%/18% Persecutor Min/Max Movement Slow,109,0.645,0.5963,Low
+1,Anti-Mage,2,15,6607,+10% Counterspell Magic Resistance,60,0.355,0.45,Low
+1,Anti-Mage,2,20,6606,+125 Blink Cast Range,95,0.7252,0.5895,Low
+1,Anti-Mage,2,20,735,+0.8s Mana Void Stun,36,0.2748,0.5833,Low
+1,Anti-Mage,2,25,6353,-50s Mana Void Cooldown,64,0.7805,0.6406,Low
+1,Anti-Mage,2,25,6012,-1s Blink Cooldown,18,0.2195,0.7222,Low
+2,Axe,3,10,9401,+8% Movement Speed per active Battle Hunger,3814,0.8485,0.4798,High
+2,Axe,3,10,1189,+3s Culling Blade Kill Buff Bonus Duration,681,0.1515,0.4787,Medium
+2,Axe,3,15,6102,+8 Battle Hunger Damage Per Second,2819,0.6896,0.531,High
+2,Axe,3,15,974,+10 Berserker's Call Armor,1269,0.3104,0.4744,Medium
+2,Axe,3,20,6991,+40 Counter Helix Damage,2213,0.7082,0.5676,Medium
+2,Axe,3,20,6145,+15 Strength,912,0.2918,0.5888,Medium
+2,Axe,3,25,6608,+70 Berserker's Call AoE,1072,0.7497,0.5933,Medium
+2,Axe,3,25,562,+150 Culling Blade Damage,358,0.2503,0.6732,Low
+3,Bane,4,10,979,+20% Enfeeble Cast Range Reduction,252,0.7304,0.5119,Low
+3,Bane,4,10,720,+125 Brain Sap Cast Range,93,0.2696,0.4946,Low
+3,Bane,4,15,779,+5% Fiend's Grip Max Mana Drain,166,0.6484,0.5723,Low
+3,Bane,4,15,978,+13 Enfeeble Damage Per Second,90,0.3516,0.6,Low
+3,Bane,4,20,476,-3s Nightmare Cooldown,80,0.6107,0.6,Low
+3,Bane,4,20,6141,+30 Movement Speed,51,0.3893,0.6863,Low
+3,Bane,4,25,6609,+3s Fiend's Grip Duration,23,0.7667,0.7391,Low
+3,Bane,4,25,6069,+275 Brain Sap Damage/Heal,7,0.2333,0.7143,Low
+3,Bane,5,10,979,+20% Enfeeble Cast Range Reduction,434,0.7368,0.53,Low
+3,Bane,5,10,720,+125 Brain Sap Cast Range,155,0.2632,0.5161,Low
+3,Bane,5,15,779,+5% Fiend's Grip Max Mana Drain,301,0.6749,0.6279,Low
+3,Bane,5,15,978,+13 Enfeeble Damage Per Second,145,0.3251,0.6138,Low
+3,Bane,5,20,476,-3s Nightmare Cooldown,166,0.6484,0.6867,Low
+3,Bane,5,20,6141,+30 Movement Speed,90,0.3516,0.7444,Low
+3,Bane,5,25,6609,+3s Fiend's Grip Duration,67,0.8933,0.7015,Low
+3,Bane,5,25,6069,+275 Brain Sap Damage/Heal,8,0.1067,0.875,Low
+4,Bloodseeker,1,10,482,+30 Bloodrage Attack Speed,557,0.8131,0.5494,Low
+4,Bloodseeker,1,10,5959,+200 Health,128,0.1869,0.5312,Low
+4,Bloodseeker,1,15,6230,-0.7% Bloodrage Max Health DPS,461,0.7006,0.5488,Low
+4,Bloodseeker,1,15,6356,+100 Blood Rite Damage,197,0.2994,0.5838,Low
+4,Bloodseeker,1,20,6357,+400 Rupture Cast Range,376,0.6836,0.5824,Low
+4,Bloodseeker,1,20,5929,+15 Agility,174,0.3164,0.5862,Low
+4,Bloodseeker,1,25,6809,+15% Max Thirst Move Speed,288,0.8807,0.6215,Low
+4,Bloodseeker,1,25,819,+3.0s Blood Rite Silence Duration,39,0.1193,0.6923,Low
+4,Bloodseeker,2,10,482,+30 Bloodrage Attack Speed,104,0.5746,0.6154,Low
+4,Bloodseeker,2,10,5959,+200 Health,77,0.4254,0.4805,Low
+4,Bloodseeker,2,15,6356,+100 Blood Rite Damage,97,0.5607,0.5361,Low
+4,Bloodseeker,2,15,6230,-0.7% Bloodrage Max Health DPS,76,0.4393,0.5921,Low
+4,Bloodseeker,2,20,6357,+400 Rupture Cast Range,107,0.7589,0.6168,Low
+4,Bloodseeker,2,20,5929,+15 Agility,34,0.2411,0.5,Low
+4,Bloodseeker,2,25,6809,+15% Max Thirst Move Speed,50,0.6667,0.64,Low
+4,Bloodseeker,2,25,819,+3.0s Blood Rite Silence Duration,25,0.3333,0.52,Low
+5,Crystal Maiden,4,10,5959,+200 Health,665,0.7455,0.4992,Medium
+5,Crystal Maiden,4,10,5926,+12 Intelligence,227,0.2545,0.5595,Low
+5,Crystal Maiden,4,15,956,+100 Frostbite Cast Range,484,0.6685,0.5744,Low
+5,Crystal Maiden,4,15,7654,-4.5s Crystal Nova Cooldown,240,0.3315,0.5833,Low
+5,Crystal Maiden,4,20,6520,+45 Freezing Field Damage,396,0.9041,0.6263,Low
+5,Crystal Maiden,4,20,1786,+20% Glacial Guard Mana Spent To Barrier,42,0.0959,0.6667,Low
+5,Crystal Maiden,4,25,6072,+1.0s Frostbite Duration,95,0.6738,0.6526,Low
+5,Crystal Maiden,4,25,6234,+300 Crystal Nova Damage,46,0.3262,0.7391,Low
+5,Crystal Maiden,5,10,5959,+200 Health,2250,0.7745,0.4933,Medium
+5,Crystal Maiden,5,10,5926,+12 Intelligence,655,0.2255,0.4947,Medium
+5,Crystal Maiden,5,15,956,+100 Frostbite Cast Range,1631,0.7144,0.5616,Medium
+5,Crystal Maiden,5,15,7654,-4.5s Crystal Nova Cooldown,652,0.2856,0.5782,Medium
+5,Crystal Maiden,5,20,6520,+45 Freezing Field Damage,1182,0.8874,0.6151,Medium
+5,Crystal Maiden,5,20,1786,+20% Glacial Guard Mana Spent To Barrier,150,0.1126,0.6267,Low
+5,Crystal Maiden,5,25,6072,+1.0s Frostbite Duration,272,0.6817,0.636,Low
+5,Crystal Maiden,5,25,6234,+300 Crystal Nova Damage,127,0.3183,0.6772,Low
+6,Drow Ranger,1,10,6209,+1 Multishot Arrow Per Wave,2100,0.8003,0.4743,Medium
+6,Drow Ranger,1,10,580,-18% Frost Arrows Mana Cost,524,0.1997,0.4656,Low
+6,Drow Ranger,1,15,486,-6s Multishot Cooldown,1541,0.6259,0.4783,Medium
+6,Drow Ranger,1,15,6027,+75 Attack Range,921,0.3741,0.5103,Medium
+6,Drow Ranger,1,20,6202,+25% Multishot Damage,883,0.5291,0.5187,Medium
+6,Drow Ranger,1,20,1088,50% Gust Self Movement Speed,786,0.4709,0.5547,Medium
+6,Drow Ranger,1,25,6280,+8% Marksmanship Chance,593,0.6356,0.6155,Medium
+6,Drow Ranger,1,25,739,+2 Multishot Waves,340,0.3644,0.5794,Low
+7,Earthshaker,2,10,450,+25 Base Damage,4560,0.7447,0.548,High
+7,Earthshaker,2,10,744,+75 Fissure Damage,1563,0.2553,0.4971,Medium
+7,Earthshaker,2,15,858,+50 Aftershock Damage,5661,0.9752,0.5566,High
+7,Earthshaker,2,15,6511,+200 Fissure Range,144,0.0248,0.5208,Low
+7,Earthshaker,2,20,918,+65% Enchant Totem Damage,3325,0.6887,0.6247,High
+7,Earthshaker,2,20,6425,+45 Echo Damage,1503,0.3113,0.5489,Medium
+7,Earthshaker,2,25,6035,-1.5s Enchant Totem Cooldown,1982,0.7284,0.6589,Medium
+7,Earthshaker,2,25,1208,-50% Echo Slam Cooldown,739,0.2716,0.5575,Medium
+7,Earthshaker,3,10,744,+75 Fissure Damage,1115,0.5064,0.4852,Medium
+7,Earthshaker,3,10,450,+25 Base Damage,1087,0.4936,0.5133,Medium
+7,Earthshaker,3,15,858,+50 Aftershock Damage,1904,0.9256,0.5289,Medium
+7,Earthshaker,3,15,6511,+200 Fissure Range,153,0.0744,0.4902,Low
+7,Earthshaker,3,20,6425,+45 Echo Damage,906,0.5528,0.5508,Medium
+7,Earthshaker,3,20,918,+65% Enchant Totem Damage,733,0.4472,0.6153,Medium
+7,Earthshaker,3,25,6035,-1.5s Enchant Totem Cooldown,414,0.5024,0.6135,Low
+7,Earthshaker,3,25,1208,-50% Echo Slam Cooldown,410,0.4976,0.6341,Low
+7,Earthshaker,4,10,744,+75 Fissure Damage,1692,0.9034,0.5378,Medium
+7,Earthshaker,4,10,450,+25 Base Damage,181,0.0966,0.5414,Low
+7,Earthshaker,4,15,858,+50 Aftershock Damage,1088,0.697,0.5744,Medium
+7,Earthshaker,4,15,6511,+200 Fissure Range,473,0.303,0.6216,Low
+7,Earthshaker,4,20,6425,+45 Echo Damage,940,0.8995,0.6245,Medium
+7,Earthshaker,4,20,918,+65% Enchant Totem Damage,105,0.1005,0.6762,Low
+7,Earthshaker,4,25,1208,-50% Echo Slam Cooldown,283,0.7669,0.6219,Low
+7,Earthshaker,4,25,6035,-1.5s Enchant Totem Cooldown,86,0.2331,0.6744,Low
+7,Earthshaker,5,10,744,+75 Fissure Damage,336,0.8796,0.5327,Low
+7,Earthshaker,5,10,450,+25 Base Damage,46,0.1204,0.5652,Low
+7,Earthshaker,5,15,858,+50 Aftershock Damage,226,0.7019,0.5752,Low
+7,Earthshaker,5,15,6511,+200 Fissure Range,96,0.2981,0.6146,Low
+7,Earthshaker,5,20,6425,+45 Echo Damage,192,0.8649,0.625,Low
+7,Earthshaker,5,20,918,+65% Enchant Totem Damage,30,0.1351,0.7667,Low
+7,Earthshaker,5,25,1208,-50% Echo Slam Cooldown,72,0.878,0.7083,Low
+7,Earthshaker,5,25,6035,-1.5s Enchant Totem Cooldown,10,0.122,0.9,Low
+8,Juggernaut,1,10,7021,-1.0s Bladeform Stack Gain Interval,3234,0.9072,0.4926,High
+8,Juggernaut,1,10,628,-12s Healing Ward Cooldown,331,0.0928,0.4471,Low
+8,Juggernaut,1,15,1192,45 Movement Speed During Blade Fury,1956,0.5784,0.5204,Medium
+8,Juggernaut,1,15,1787,-15s Omnislash Cooldown,1426,0.4216,0.4902,Medium
+8,Juggernaut,1,20,7394,+15% Blade Dance Crit Damage,1436,0.6605,0.5362,Medium
+8,Juggernaut,1,20,1150,-3s Blade Fury Cooldown,738,0.3395,0.5732,Medium
+8,Juggernaut,1,25,915,+40% Blade Dance Lifesteal,960,0.7613,0.6219,Medium
+8,Juggernaut,1,25,1013,+1s Omnislash Duration,301,0.2387,0.5615,Low
+9,Mirana,1,10,817,+150 Leap Distance,114,0.8321,0.4649,Low
+9,Mirana,1,10,6397,-2s Starstorm Cooldown,23,0.1679,0.4783,Low
+9,Mirana,1,15,6013,+100 Leap Attack Speed,122,0.9457,0.5,Low
+9,Mirana,1,15,702,Moonlight Shadow gives +20% Evasion,7,0.0543,0.4286,Low
+9,Mirana,1,20,1788,+50 Celestial Quiver Damage,76,0.8352,0.5263,Low
+9,Mirana,1,20,823,+150 Starstorm Damage,15,0.1648,0.6667,Low
+9,Mirana,1,25,6242,+2 Multishot Sacred Arrows,46,0.8519,0.6522,Low
+9,Mirana,1,25,6692,-30s Moonlight Shadow Cooldown,8,0.1481,0.625,Low
+9,Mirana,2,10,817,+150 Leap Distance,129,0.7127,0.5271,Low
+9,Mirana,2,10,6397,-2s Starstorm Cooldown,52,0.2873,0.3654,Low
+9,Mirana,2,15,6013,+100 Leap Attack Speed,148,0.8757,0.5135,Low
+9,Mirana,2,15,702,Moonlight Shadow gives +20% Evasion,21,0.1243,0.5238,Low
+9,Mirana,2,20,823,+150 Starstorm Damage,66,0.55,0.5303,Low
+9,Mirana,2,20,1788,+50 Celestial Quiver Damage,54,0.45,0.6296,Low
+9,Mirana,2,25,6242,+2 Multishot Sacred Arrows,52,0.8667,0.6538,Low
+9,Mirana,2,25,6692,-30s Moonlight Shadow Cooldown,8,0.1333,0.75,Low
+9,Mirana,4,10,6397,-2s Starstorm Cooldown,1037,0.5956,0.5014,Medium
+9,Mirana,4,10,817,+150 Leap Distance,704,0.4044,0.5483,Medium
+9,Mirana,4,15,702,Moonlight Shadow gives +20% Evasion,1146,0.7969,0.589,Medium
+9,Mirana,4,15,6013,+100 Leap Attack Speed,292,0.2031,0.5719,Low
+9,Mirana,4,20,823,+150 Starstorm Damage,871,0.9488,0.6464,Medium
+9,Mirana,4,20,1788,+50 Celestial Quiver Damage,47,0.0512,0.6596,Low
+9,Mirana,4,25,6242,+2 Multishot Sacred Arrows,296,0.9579,0.6588,Low
+9,Mirana,4,25,6692,-30s Moonlight Shadow Cooldown,13,0.0421,0.6923,Low
+9,Mirana,5,10,6397,-2s Starstorm Cooldown,482,0.5637,0.5166,Low
+9,Mirana,5,10,817,+150 Leap Distance,373,0.4363,0.5147,Low
+9,Mirana,5,15,702,Moonlight Shadow gives +20% Evasion,555,0.7917,0.5748,Low
+9,Mirana,5,15,6013,+100 Leap Attack Speed,146,0.2083,0.6301,Low
+9,Mirana,5,20,823,+150 Starstorm Damage,432,0.9536,0.6574,Low
+9,Mirana,5,20,1788,+50 Celestial Quiver Damage,21,0.0464,0.8095,Low
+9,Mirana,5,25,6242,+2 Multishot Sacred Arrows,153,0.9745,0.7124,Low
+9,Mirana,5,25,6692,-30s Moonlight Shadow Cooldown,4,0.0255,0.5,Low
+10,Morphling,1,10,6138,+15% Magic Resistance,1432,0.5112,0.507,Medium
+10,Morphling,1,10,7060,+12s Morph Duration,1369,0.4888,0.5055,Medium
+10,Morphling,1,15,6062,+250 Waveform Range,2249,0.863,0.5305,Medium
+10,Morphling,1,15,6027,+75 Attack Range,357,0.137,0.5518,Low
+10,Morphling,1,20,5929,+15 Agility,1249,0.907,0.5885,Medium
+10,Morphling,1,20,7056,-3s Adaptive Strike Cooldown,128,0.093,0.5781,Low
+10,Morphling,1,25,6383,-40% Waveform Cooldown,558,0.7729,0.6487,Medium
+10,Morphling,1,25,7135,+35 Strength,164,0.2271,0.622,Low
+10,Morphling,2,10,7060,+12s Morph Duration,99,0.6,0.4545,Low
+10,Morphling,2,10,6138,+15% Magic Resistance,66,0.4,0.5152,Low
+10,Morphling,2,15,6062,+250 Waveform Range,141,0.9216,0.5106,Low
+10,Morphling,2,15,6027,+75 Attack Range,12,0.0784,0.5833,Low
+10,Morphling,2,20,5929,+15 Agility,49,0.5833,0.6531,Low
+10,Morphling,2,20,7056,-3s Adaptive Strike Cooldown,35,0.4167,0.5143,Low
+10,Morphling,2,25,6383,-40% Waveform Cooldown,34,0.7391,0.6176,Low
+10,Morphling,2,25,7135,+35 Strength,12,0.2609,0.75,Low
+11,Shadow Fiend,1,10,1789,+2 Feast of Souls Souls Collected Per Hero,485,0.7185,0.4948,Low
+11,Shadow Fiend,1,10,999,+30 Shadowraze Stack Damage,190,0.2815,0.4053,Low
+11,Shadow Fiend,1,15,6875,+1/2% Presence Armor/Resist Reduction,581,0.9008,0.4802,Low
+11,Shadow Fiend,1,15,1922,Feast of Souls Heals 25 HP Per Soul,64,0.0992,0.4688,Low
+11,Shadow Fiend,1,20,6670,+5 Necromastery Max Souls,425,0.9361,0.52,Low
+11,Shadow Fiend,1,20,815,+0.5s Requiem Fear and Slow Duration,29,0.0639,0.4483,Low
+11,Shadow Fiend,1,25,1072,Shadowraze Applies Attack Damage,168,0.7636,0.5357,Low
+11,Shadow Fiend,1,25,1217,Feast of Souls Grants +30% Cast Speed,52,0.2364,0.6154,Low
+11,Shadow Fiend,2,10,999,+30 Shadowraze Stack Damage,2419,0.9205,0.4481,High
+11,Shadow Fiend,2,10,1789,+2 Feast of Souls Souls Collected Per Hero,209,0.0795,0.4211,Low
+11,Shadow Fiend,2,15,6875,+1/2% Presence Armor/Resist Reduction,2342,0.9202,0.4624,Medium
+11,Shadow Fiend,2,15,1922,Feast of Souls Heals 25 HP Per Soul,203,0.0798,0.3941,Low
+11,Shadow Fiend,2,20,815,+0.5s Requiem Fear and Slow Duration,1128,0.5981,0.5062,Medium
+11,Shadow Fiend,2,20,6670,+5 Necromastery Max Souls,758,0.4019,0.4908,Medium
+11,Shadow Fiend,2,25,1217,Feast of Souls Grants +30% Cast Speed,698,0.6616,0.5702,Medium
+11,Shadow Fiend,2,25,1072,Shadowraze Applies Attack Damage,357,0.3384,0.563,Low
+12,Phantom Lancer,1,10,1697,+125 Doppelganger Cast Range,2955,0.9191,0.5208,High
+12,Phantom Lancer,1,10,1536,+1.0s Spirit Lance Slow Duration,260,0.0809,0.5423,Low
+12,Phantom Lancer,1,15,1695,+4% Juxtapose Illusion Trigger Chance,2354,0.7813,0.551,Medium
+12,Phantom Lancer,1,15,1056,+80 Spirit Lance Damage,659,0.2187,0.5372,Medium
+12,Phantom Lancer,1,20,1698,-70% Juxtapose Illusion Damage Taken,1247,0.5059,0.595,Medium
+12,Phantom Lancer,1,20,1696,40% Illusion Spirit Lance Damage,1218,0.4941,0.6338,Medium
+12,Phantom Lancer,1,25,6850,-3s Doppelganger Cooldown,1487,0.9738,0.7041,Medium
+12,Phantom Lancer,1,25,1699,+2s Illusory Armaments Duration,40,0.0262,0.625,Low
+13,Puck,2,10,1057,+35 Illusory Orb Damage,1981,0.7889,0.4972,Medium
+13,Puck,2,10,767,+1.25s Waning Rift Silence Duration,530,0.2111,0.5038,Low
+13,Puck,2,15,407,+60 Waning Rift Damage,2342,0.992,0.5209,Medium
+13,Puck,2,15,348,+2% Puckish Health and Mana Restoration,19,0.008,0.5263,Low
+13,Puck,2,20,6402,-2.0s Waning Rift Cooldown,1622,0.8297,0.5647,Medium
+13,Puck,2,20,1058,+200 Initial/Break Dream Coil Damage,333,0.1703,0.5976,Low
+13,Puck,2,25,1129,+350 Waning Rift Radius/Max Distance,730,0.6822,0.6356,Medium
+13,Puck,2,25,6219,-30s Dream Coil Cooldown,340,0.3178,0.5794,Low
+14,Pudge,2,10,7142,+10% Rot Slow,774,0.5052,0.4664,Medium
+14,Pudge,2,10,5932,+5 Armor,758,0.4948,0.4644,Medium
+14,Pudge,2,15,6565,+8% Spell Lifesteal,858,0.6164,0.4988,Medium
+14,Pudge,2,15,507,+150 Meat Hook Damage,534,0.3836,0.5019,Low
+14,Pudge,2,20,408,+0.75s Dismember Duration,799,0.7538,0.5732,Medium
+14,Pudge,2,20,332,-4s Meat Hook Cooldown,261,0.2462,0.5364,Low
+14,Pudge,2,25,6506,1.5x Dismember Damage/Heal,297,0.5976,0.6128,Low
+14,Pudge,2,25,6023,1.5x Flesh Heap and Meat Shield bonuses,200,0.4024,0.68,Low
+14,Pudge,3,10,5932,+5 Armor,1893,0.6154,0.4696,Medium
+14,Pudge,3,10,7142,+10% Rot Slow,1183,0.3846,0.5055,Medium
+14,Pudge,3,15,6565,+8% Spell Lifesteal,1729,0.628,0.5211,Medium
+14,Pudge,3,15,507,+150 Meat Hook Damage,1024,0.372,0.5176,Medium
+14,Pudge,3,20,408,+0.75s Dismember Duration,1642,0.8206,0.5828,Medium
+14,Pudge,3,20,332,-4s Meat Hook Cooldown,359,0.1794,0.5933,Low
+14,Pudge,3,25,6506,1.5x Dismember Damage/Heal,492,0.5662,0.6809,Low
+14,Pudge,3,25,6023,1.5x Flesh Heap and Meat Shield bonuses,377,0.4338,0.687,Low
+14,Pudge,4,10,5932,+5 Armor,3397,0.6971,0.4598,High
+14,Pudge,4,10,7142,+10% Rot Slow,1476,0.3029,0.4925,Medium
+14,Pudge,4,15,507,+150 Meat Hook Damage,3054,0.8018,0.5396,High
+14,Pudge,4,15,6565,+8% Spell Lifesteal,755,0.1982,0.5536,Medium
+14,Pudge,4,20,408,+0.75s Dismember Duration,1119,0.5063,0.6086,Medium
+14,Pudge,4,20,332,-4s Meat Hook Cooldown,1091,0.4937,0.5875,Medium
+14,Pudge,4,25,6023,1.5x Flesh Heap and Meat Shield bonuses,315,0.5024,0.654,Low
+14,Pudge,4,25,6506,1.5x Dismember Damage/Heal,312,0.4976,0.6058,Low
+14,Pudge,5,10,5932,+5 Armor,2305,0.686,0.4664,Medium
+14,Pudge,5,10,7142,+10% Rot Slow,1055,0.314,0.4938,Medium
+14,Pudge,5,15,507,+150 Meat Hook Damage,2098,0.7932,0.5381,Medium
+14,Pudge,5,15,6565,+8% Spell Lifesteal,547,0.2068,0.5704,Low
+14,Pudge,5,20,408,+0.75s Dismember Duration,789,0.5016,0.6109,Medium
+14,Pudge,5,20,332,-4s Meat Hook Cooldown,784,0.4984,0.5855,Medium
+14,Pudge,5,25,6506,1.5x Dismember Damage/Heal,228,0.5147,0.6228,Low
+14,Pudge,5,25,6023,1.5x Flesh Heap and Meat Shield bonuses,215,0.4853,0.6837,Low
+15,Razor,1,10,5931,+4 Armor,220,0.7261,0.4727,Low
+15,Razor,1,10,6861,+0.75s Plasma Field Slow Duration,83,0.2739,0.4337,Low
+15,Razor,1,15,5928,+12 Strength,179,0.6348,0.4581,Low
+15,Razor,1,15,6028,+6 Static Link Damage Steal,103,0.3652,0.5243,Low
+15,Razor,1,20,6408,-0.1s Eye of the Storm Strike Interval,207,0.8625,0.4976,Low
+15,Razor,1,20,1137,+35% Storm Surge Slow and Damage,33,0.1375,0.5758,Low
+15,Razor,1,25,1065,Static Link Steals Attack Speed,111,0.8605,0.6216,Low
+15,Razor,1,25,1064,Creates A Second Plasma Field Delayed By 0.8s,18,0.1395,0.6667,Low
+15,Razor,2,10,5931,+4 Armor,194,0.6576,0.4536,Low
+15,Razor,2,10,6861,+0.75s Plasma Field Slow Duration,101,0.3424,0.4851,Low
+15,Razor,2,15,5928,+12 Strength,182,0.6477,0.5,Low
+15,Razor,2,15,6028,+6 Static Link Damage Steal,99,0.3523,0.4545,Low
+15,Razor,2,20,6408,-0.1s Eye of the Storm Strike Interval,178,0.7773,0.5506,Low
+15,Razor,2,20,1137,+35% Storm Surge Slow and Damage,51,0.2227,0.451,Low
+15,Razor,2,25,1065,Static Link Steals Attack Speed,98,0.8448,0.602,Low
+15,Razor,2,25,1064,Creates A Second Plasma Field Delayed By 0.8s,18,0.1552,0.6111,Low
+15,Razor,3,10,5931,+4 Armor,743,0.7144,0.4845,Medium
+15,Razor,3,10,6861,+0.75s Plasma Field Slow Duration,297,0.2856,0.532,Low
+15,Razor,3,15,5928,+12 Strength,718,0.7495,0.5348,Medium
+15,Razor,3,15,6028,+6 Static Link Damage Steal,240,0.2505,0.4708,Low
+15,Razor,3,20,6408,-0.1s Eye of the Storm Strike Interval,565,0.8048,0.5894,Low
+15,Razor,3,20,1137,+35% Storm Surge Slow and Damage,137,0.1952,0.5839,Low
+15,Razor,3,25,1065,Static Link Steals Attack Speed,276,0.819,0.6341,Low
+15,Razor,3,25,1064,Creates A Second Plasma Field Delayed By 0.8s,61,0.181,0.6557,Low
+16,Sand King,2,10,6530,+12% Stinger Slow,4464,0.868,0.5464,High
+16,Sand King,2,10,1537,+100 Caustic Finale Radius,679,0.132,0.5096,Medium
+16,Sand King,2,15,6409,+25 Sand Storm Damage Per Second,4535,0.9173,0.5612,High
+16,Sand King,2,15,890,-15s Epicenter Cooldown,409,0.0827,0.5183,Low
+16,Sand King,2,20,498,-3s Burrowstrike Cooldown,4001,0.9456,0.6026,High
+16,Sand King,2,20,6207,+6 Epicenter Pulses,230,0.0544,0.5652,Low
+16,Sand King,2,25,1230,+125 Stinger Damage,2035,0.831,0.656,Medium
+16,Sand King,2,25,475,35% Sand Storm Slow and Blind,414,0.169,0.6473,Low
+16,Sand King,3,10,6530,+12% Stinger Slow,2759,0.8216,0.5034,High
+16,Sand King,3,10,1537,+100 Caustic Finale Radius,599,0.1784,0.5058,Medium
+16,Sand King,3,15,6409,+25 Sand Storm Damage Per Second,2821,0.8891,0.53,High
+16,Sand King,3,15,890,-15s Epicenter Cooldown,352,0.1109,0.4972,Low
+16,Sand King,3,20,498,-3s Burrowstrike Cooldown,2418,0.9268,0.5835,High
+16,Sand King,3,20,6207,+6 Epicenter Pulses,191,0.0732,0.4921,Low
+16,Sand King,3,25,1230,+125 Stinger Damage,980,0.7148,0.6439,Medium
+16,Sand King,3,25,475,35% Sand Storm Slow and Blind,391,0.2852,0.6138,Low
+17,Storm Spirit,2,10,7132,+1.5 Mana Regen,3291,0.8021,0.4965,High
+17,Storm Spirit,2,10,6034,+175 Health,812,0.1979,0.5037,Medium
+17,Storm Spirit,2,15,6916,+60 Static Remnant Damage,3702,0.9541,0.5227,High
+17,Storm Spirit,2,15,1187,+60.0/25.0% Overload Attack/Movement Speed Slow,178,0.0459,0.4775,Low
+17,Storm Spirit,2,20,762,-1.25s Static Remnant Cooldown,1993,0.6215,0.5735,Medium
+17,Storm Spirit,2,20,6167,+0.2s Electric Vortex Duration,1214,0.3785,0.5791,Medium
+17,Storm Spirit,2,25,627,2x Overload Attack Bounce,1223,0.6618,0.6721,Medium
+17,Storm Spirit,2,25,6908,450 Distance Auto Remnant in Ball Lightning,625,0.3382,0.6416,Medium
+18,Sven,1,10,673,+3.5s Warcry Duration,5107,0.7358,0.5428,High
+18,Sven,1,10,1188,+20% God's Strength Slow Resistance,1834,0.2642,0.5267,Medium
+18,Sven,1,15,6911,-12s God's Strength Cooldown,5152,0.763,0.5543,High
+18,Sven,1,15,763,+25% Great Cleave Damage,1600,0.237,0.5356,Medium
+18,Sven,1,20,716,+8 Warcry Armor,4832,0.8079,0.5803,High
+18,Sven,1,20,1790,-25% Storm Hammer Cooldown and Mana Cost,1149,0.1921,0.5936,Medium
+18,Sven,1,25,6910,+50% God's Strength Damage,3236,0.8272,0.6236,High
+18,Sven,1,25,7112,+1s Storm Hammer Stun Duration,676,0.1728,0.6391,Medium
+19,Tiny,1,10,558,+3 Tree Grab Attacks,4428,0.9864,0.5323,High
+19,Tiny,1,10,6934,+150 Avalanche Cast Range,61,0.0136,0.541,Low
+19,Tiny,1,15,6137,+10 Strength,3947,0.9192,0.544,High
+19,Tiny,1,15,6153,+90 Avalanche Damage,347,0.0808,0.5476,Low
+19,Tiny,1,20,718,+60 Tree Grab Base Damage,3677,0.99,0.5619,High
+19,Tiny,1,20,7005,Toss Requires No Target,37,0.01,0.4054,Low
+19,Tiny,1,25,6932,2 Toss Charges,1908,0.887,0.5812,Medium
+19,Tiny,1,25,6933,-8s Avalanche Cooldown,243,0.113,0.5761,Low
+19,Tiny,2,10,6934,+150 Avalanche Cast Range,1265,0.556,0.5099,Medium
+19,Tiny,2,10,558,+3 Tree Grab Attacks,1010,0.444,0.5208,Medium
+19,Tiny,2,15,6153,+90 Avalanche Damage,1212,0.5706,0.547,Medium
+19,Tiny,2,15,6137,+10 Strength,912,0.4294,0.5351,Medium
+19,Tiny,2,20,718,+60 Tree Grab Base Damage,1424,0.8298,0.599,Medium
+19,Tiny,2,20,7005,Toss Requires No Target,292,0.1702,0.6096,Low
+19,Tiny,2,25,6932,2 Toss Charges,713,0.7818,0.6255,Medium
+19,Tiny,2,25,6933,-8s Avalanche Cooldown,199,0.2182,0.6935,Low
+19,Tiny,3,10,558,+3 Tree Grab Attacks,595,0.625,0.4605,Medium
+19,Tiny,3,10,6934,+150 Avalanche Cast Range,357,0.375,0.4426,Low
+19,Tiny,3,15,6137,+10 Strength,475,0.5491,0.5242,Low
+19,Tiny,3,15,6153,+90 Avalanche Damage,390,0.4509,0.4462,Low
+19,Tiny,3,20,718,+60 Tree Grab Base Damage,548,0.8023,0.5383,Low
+19,Tiny,3,20,7005,Toss Requires No Target,135,0.1977,0.5704,Low
+19,Tiny,3,25,6932,2 Toss Charges,256,0.7853,0.6055,Low
+19,Tiny,3,25,6933,-8s Avalanche Cooldown,70,0.2147,0.6857,Low
+19,Tiny,4,10,6934,+150 Avalanche Cast Range,481,0.9215,0.4844,Low
+19,Tiny,4,10,558,+3 Tree Grab Attacks,41,0.0785,0.5122,Low
+19,Tiny,4,15,6153,+90 Avalanche Damage,360,0.8551,0.5639,Low
+19,Tiny,4,15,6137,+10 Strength,61,0.1449,0.459,Low
+19,Tiny,4,20,7005,Toss Requires No Target,193,0.7598,0.5596,Low
+19,Tiny,4,20,718,+60 Tree Grab Base Damage,61,0.2402,0.6066,Low
+19,Tiny,4,25,6932,2 Toss Charges,52,0.65,0.5769,Low
+19,Tiny,4,25,6933,-8s Avalanche Cooldown,28,0.35,0.6786,Low
+20,Vengeful Spirit,1,10,1068,+150 Nether Swap Enemy Damage,545,0.9284,0.5138,Low
+20,Vengeful Spirit,1,10,1067,+100 Magic Missile Cast Range,42,0.0716,0.5238,Low
+20,Vengeful Spirit,1,15,6977,-3 Wave of Terror Armor,544,0.9855,0.5386,Low
+20,Vengeful Spirit,1,15,6310,+0.3s Magic Missile Stun Duration,8,0.0145,0.625,Low
+20,Vengeful Spirit,1,20,1197,Wave Of Terror Steals 25% Of Reduced Damage And Armor,418,0.9929,0.5646,Low
+20,Vengeful Spirit,1,20,6978,-2s Magic Missile Cooldown,3,0.0071,0.6667,Low
+20,Vengeful Spirit,1,25,6237,+16% Vengeance Aura Base Damage Bonus,184,0.8558,0.5815,Low
+20,Vengeful Spirit,1,25,790,-18s Nether Swap Cooldown,31,0.1442,0.7097,Low
+20,Vengeful Spirit,2,10,1068,+150 Nether Swap Enemy Damage,134,0.8481,0.5821,Low
+20,Vengeful Spirit,2,10,1067,+100 Magic Missile Cast Range,24,0.1519,0.375,Low
+20,Vengeful Spirit,2,15,6977,-3 Wave of Terror Armor,143,0.9728,0.5874,Low
+20,Vengeful Spirit,2,15,6310,+0.3s Magic Missile Stun Duration,4,0.0272,0.5,Low
+20,Vengeful Spirit,2,20,1197,Wave Of Terror Steals 25% Of Reduced Damage And Armor,105,0.9545,0.6762,Low
+20,Vengeful Spirit,2,20,6978,-2s Magic Missile Cooldown,5,0.0455,0.6,Low
+20,Vengeful Spirit,2,25,6237,+16% Vengeance Aura Base Damage Bonus,48,0.7869,0.7917,Low
+20,Vengeful Spirit,2,25,790,-18s Nether Swap Cooldown,13,0.2131,0.6154,Low
+20,Vengeful Spirit,3,10,1068,+150 Nether Swap Enemy Damage,367,0.8535,0.5531,Low
+20,Vengeful Spirit,3,10,1067,+100 Magic Missile Cast Range,63,0.1465,0.4444,Low
+20,Vengeful Spirit,3,15,6977,-3 Wave of Terror Armor,370,0.9367,0.5703,Low
+20,Vengeful Spirit,3,15,6310,+0.3s Magic Missile Stun Duration,25,0.0633,0.64,Low
+20,Vengeful Spirit,3,20,1197,Wave Of Terror Steals 25% Of Reduced Damage And Armor,296,0.9518,0.6081,Low
+20,Vengeful Spirit,3,20,6978,-2s Magic Missile Cooldown,15,0.0482,0.6667,Low
+20,Vengeful Spirit,3,25,6237,+16% Vengeance Aura Base Damage Bonus,115,0.7143,0.6261,Low
+20,Vengeful Spirit,3,25,790,-18s Nether Swap Cooldown,46,0.2857,0.587,Low
+20,Vengeful Spirit,4,10,1068,+150 Nether Swap Enemy Damage,387,0.5458,0.5013,Low
+20,Vengeful Spirit,4,10,1067,+100 Magic Missile Cast Range,322,0.4542,0.5342,Low
+20,Vengeful Spirit,4,15,6977,-3 Wave of Terror Armor,354,0.6484,0.5876,Low
+20,Vengeful Spirit,4,15,6310,+0.3s Magic Missile Stun Duration,192,0.3516,0.5573,Low
+20,Vengeful Spirit,4,20,6978,-2s Magic Missile Cooldown,196,0.6689,0.6327,Low
+20,Vengeful Spirit,4,20,1197,Wave Of Terror Steals 25% Of Reduced Damage And Armor,97,0.3311,0.567,Low
+20,Vengeful Spirit,4,25,790,-18s Nether Swap Cooldown,66,0.7857,0.5455,Low
+20,Vengeful Spirit,4,25,6237,+16% Vengeance Aura Base Damage Bonus,18,0.2143,0.6667,Low
+20,Vengeful Spirit,5,10,1068,+150 Nether Swap Enemy Damage,463,0.5525,0.5659,Low
+20,Vengeful Spirit,5,10,1067,+100 Magic Missile Cast Range,375,0.4475,0.5013,Low
+20,Vengeful Spirit,5,15,6977,-3 Wave of Terror Armor,435,0.6829,0.6506,Low
+20,Vengeful Spirit,5,15,6310,+0.3s Magic Missile Stun Duration,202,0.3171,0.5792,Low
+20,Vengeful Spirit,5,20,6978,-2s Magic Missile Cooldown,260,0.7242,0.6692,Low
+20,Vengeful Spirit,5,20,1197,Wave Of Terror Steals 25% Of Reduced Damage And Armor,99,0.2758,0.6566,Low
+20,Vengeful Spirit,5,25,790,-18s Nether Swap Cooldown,75,0.8152,0.6,Low
+20,Vengeful Spirit,5,25,6237,+16% Vengeance Aura Base Damage Bonus,17,0.1848,0.7647,Low
+21,Windranger,1,10,6992,+0.75s Windrun Duration,1468,0.9741,0.5422,Medium
+21,Windranger,1,10,1195,+1s Powershot Slow Duration,39,0.0259,0.4103,Low
+21,Windranger,1,15,6993,+40 Tailwind Max Movespeed,1183,0.8302,0.5587,Medium
+21,Windranger,1,15,6562,-15% Powershot Reduction,242,0.1698,0.5289,Low
+21,Windranger,1,20,7889,-8% Focus Fire Damage Reduction,1106,0.9453,0.5741,Medium
+21,Windranger,1,20,7062,+0.75s Shackleshot Duration,64,0.0547,0.6094,Low
+21,Windranger,1,25,6413,Focus Fire Kills Advance Cooldown by 16s,656,0.9747,0.6098,Medium
+21,Windranger,1,25,7888,Powershot Executes Enemy Heroes Under 16% Max HP,17,0.0253,0.4118,Low
+21,Windranger,2,10,6992,+0.75s Windrun Duration,1420,0.968,0.5211,Medium
+21,Windranger,2,10,1195,+1s Powershot Slow Duration,47,0.032,0.5532,Low
+21,Windranger,2,15,6993,+40 Tailwind Max Movespeed,1045,0.754,0.5493,Medium
+21,Windranger,2,15,6562,-15% Powershot Reduction,341,0.246,0.5073,Low
+21,Windranger,2,20,7889,-8% Focus Fire Damage Reduction,976,0.8921,0.6066,Medium
+21,Windranger,2,20,7062,+0.75s Shackleshot Duration,118,0.1079,0.5169,Low
+21,Windranger,2,25,6413,Focus Fire Kills Advance Cooldown by 16s,517,0.915,0.6518,Low
+21,Windranger,2,25,7888,Powershot Executes Enemy Heroes Under 16% Max HP,48,0.085,0.6042,Low
+21,Windranger,3,10,6992,+0.75s Windrun Duration,1158,0.9407,0.5138,Medium
+21,Windranger,3,10,1195,+1s Powershot Slow Duration,73,0.0593,0.4384,Low
+21,Windranger,3,15,6993,+40 Tailwind Max Movespeed,763,0.6849,0.5439,Medium
+21,Windranger,3,15,6562,-15% Powershot Reduction,351,0.3151,0.5214,Low
+21,Windranger,3,20,7889,-8% Focus Fire Damage Reduction,757,0.8854,0.5852,Medium
+21,Windranger,3,20,7062,+0.75s Shackleshot Duration,98,0.1146,0.449,Low
+21,Windranger,3,25,6413,Focus Fire Kills Advance Cooldown by 16s,373,0.921,0.622,Low
+21,Windranger,3,25,7888,Powershot Executes Enemy Heroes Under 16% Max HP,32,0.079,0.5,Low
+21,Windranger,4,10,6992,+0.75s Windrun Duration,3690,0.8328,0.5355,High
+21,Windranger,4,10,1195,+1s Powershot Slow Duration,741,0.1672,0.4575,Medium
+21,Windranger,4,15,6562,-15% Powershot Reduction,2252,0.619,0.5777,Medium
+21,Windranger,4,15,6993,+40 Tailwind Max Movespeed,1386,0.381,0.5779,Medium
+21,Windranger,4,20,7062,+0.75s Shackleshot Duration,1219,0.5305,0.6226,Medium
+21,Windranger,4,20,7889,-8% Focus Fire Damage Reduction,1079,0.4695,0.6126,Medium
+21,Windranger,4,25,7888,Powershot Executes Enemy Heroes Under 16% Max HP,398,0.5176,0.6332,Low
+21,Windranger,4,25,6413,Focus Fire Kills Advance Cooldown by 16s,371,0.4824,0.6469,Low
+21,Windranger,5,10,6992,+0.75s Windrun Duration,1222,0.8416,0.4656,Medium
+21,Windranger,5,10,1195,+1s Powershot Slow Duration,230,0.1584,0.4739,Low
+21,Windranger,5,15,6562,-15% Powershot Reduction,705,0.6125,0.522,Medium
+21,Windranger,5,15,6993,+40 Tailwind Max Movespeed,446,0.3875,0.5448,Low
+21,Windranger,5,20,7062,+0.75s Shackleshot Duration,370,0.5168,0.573,Low
+21,Windranger,5,20,7889,-8% Focus Fire Damage Reduction,346,0.4832,0.5751,Low
+21,Windranger,5,25,7888,Powershot Executes Enemy Heroes Under 16% Max HP,125,0.523,0.544,Low
+21,Windranger,5,25,6413,Focus Fire Kills Advance Cooldown by 16s,114,0.477,0.6053,Low
+22,Zeus,2,10,5959,+200 Health,921,0.8924,0.418,Medium
+22,Zeus,2,10,6157,+1 Heavenly Jump Target,111,0.1076,0.4234,Low
+22,Zeus,2,15,611,+65 Thundergod's Wrath Damage,804,0.8472,0.4465,Medium
+22,Zeus,2,15,1615,-20% Arc Lightning Mana Cost / Cooldown,145,0.1528,0.4483,Low
+22,Zeus,2,20,6518,+0.5s Lightning Bolt Ministun,461,0.613,0.538,Low
+22,Zeus,2,20,6501,+60 Arc Lightning Damage,291,0.387,0.4605,Low
+22,Zeus,2,25,1791,3 Heavenly Jump Charges,244,0.6387,0.6148,Low
+22,Zeus,2,25,8038,325 AoE Lightning Bolt,138,0.3613,0.5435,Low
+22,Zeus,4,10,5959,+200 Health,1459,0.8623,0.4949,Medium
+22,Zeus,4,10,6157,+1 Heavenly Jump Target,233,0.1377,0.5021,Low
+22,Zeus,4,15,611,+65 Thundergod's Wrath Damage,1195,0.8585,0.564,Medium
+22,Zeus,4,15,1615,-20% Arc Lightning Mana Cost / Cooldown,197,0.1415,0.5178,Low
+22,Zeus,4,20,6518,+0.5s Lightning Bolt Ministun,631,0.6904,0.6418,Medium
+22,Zeus,4,20,6501,+60 Arc Lightning Damage,283,0.3096,0.5548,Low
+22,Zeus,4,25,1791,3 Heavenly Jump Charges,199,0.5994,0.6382,Low
+22,Zeus,4,25,8038,325 AoE Lightning Bolt,133,0.4006,0.6466,Low
+22,Zeus,5,10,5959,+200 Health,649,0.863,0.4761,Medium
+22,Zeus,5,10,6157,+1 Heavenly Jump Target,103,0.137,0.4951,Low
+22,Zeus,5,15,611,+65 Thundergod's Wrath Damage,523,0.849,0.5335,Low
+22,Zeus,5,15,1615,-20% Arc Lightning Mana Cost / Cooldown,93,0.151,0.5269,Low
+22,Zeus,5,20,6518,+0.5s Lightning Bolt Ministun,272,0.701,0.6324,Low
+22,Zeus,5,20,6501,+60 Arc Lightning Damage,116,0.299,0.5431,Low
+22,Zeus,5,25,1791,3 Heavenly Jump Charges,78,0.5909,0.6795,Low
+22,Zeus,5,25,8038,325 AoE Lightning Bolt,54,0.4091,0.7037,Low
+23,Kunkka,2,10,1015,Tidebringer applies 60% slow for 1s,1276,0.8411,0.5078,Medium
+23,Kunkka,2,10,1792,+1s Admiral's Rum Buff Duration,241,0.1589,0.5477,Low
+23,Kunkka,2,15,6385,+80 Tidebringer Damage,798,0.55,0.5125,Medium
+23,Kunkka,2,15,766,+25% Torrent Damage/Knock Up Duration,653,0.45,0.5544,Medium
+23,Kunkka,2,20,6667,+80% Tidebringer Cleave Damage,617,0.5041,0.5462,Medium
+23,Kunkka,2,20,1175,-4s Torrent Cooldown,607,0.4959,0.5881,Medium
+23,Kunkka,2,25,1445,+75 Spell Area of Effect,390,0.6,0.6179,Low
+23,Kunkka,2,25,1793,Tidebringer Ignores 25% Armor,260,0.4,0.5808,Low
+23,Kunkka,3,10,1015,Tidebringer applies 60% slow for 1s,1749,0.809,0.4951,Medium
+23,Kunkka,3,10,1792,+1s Admiral's Rum Buff Duration,413,0.191,0.477,Low
+23,Kunkka,3,15,766,+25% Torrent Damage/Knock Up Duration,1173,0.5818,0.526,Medium
+23,Kunkka,3,15,6385,+80 Tidebringer Damage,843,0.4182,0.4994,Medium
+23,Kunkka,3,20,1175,-4s Torrent Cooldown,1017,0.6408,0.5841,Medium
+23,Kunkka,3,20,6667,+80% Tidebringer Cleave Damage,570,0.3592,0.5246,Low
+23,Kunkka,3,25,1445,+75 Spell Area of Effect,611,0.7676,0.6383,Medium
+23,Kunkka,3,25,1793,Tidebringer Ignores 25% Armor,185,0.2324,0.5892,Low
+25,Lina,2,10,6212,-3s Dragon Slave Cooldown,946,0.7792,0.4524,Medium
+25,Lina,2,10,6509,+100 Light Strike Array Cast Range,268,0.2208,0.4179,Low
+25,Lina,2,15,6388,+110 Light Strike Array Damage,733,0.6314,0.4516,Medium
+25,Lina,2,15,5939,+30 Damage,428,0.3686,0.4766,Low
+25,Lina,2,20,844,-20s Laguna Blade Cooldown,590,0.6057,0.5017,Low
+25,Lina,2,20,6313,+10/1% Fiery Soul Per Stack,384,0.3943,0.526,Low
+25,Lina,2,25,1442,150% Attack Crit On Targets Affected By Slow Burn,344,0.6312,0.6163,Low
+25,Lina,2,25,961,+1s Slow Burn Duration,201,0.3688,0.607,Low
+25,Lina,4,10,6212,-3s Dragon Slave Cooldown,147,0.5213,0.4694,Low
+25,Lina,4,10,6509,+100 Light Strike Array Cast Range,135,0.4787,0.437,Low
+25,Lina,4,15,6388,+110 Light Strike Array Damage,205,0.8723,0.5317,Low
+25,Lina,4,15,5939,+30 Damage,30,0.1277,0.4,Low
+25,Lina,4,20,844,-20s Laguna Blade Cooldown,133,0.8061,0.6015,Low
+25,Lina,4,20,6313,+10/1% Fiery Soul Per Stack,32,0.1939,0.4688,Low
+25,Lina,4,25,961,+1s Slow Burn Duration,42,0.5833,0.5952,Low
+25,Lina,4,25,1442,150% Attack Crit On Targets Affected By Slow Burn,30,0.4167,0.4667,Low
+25,Lina,5,10,6509,+100 Light Strike Array Cast Range,75,0.5137,0.4533,Low
+25,Lina,5,10,6212,-3s Dragon Slave Cooldown,71,0.4863,0.4507,Low
+25,Lina,5,15,6388,+110 Light Strike Array Damage,105,0.8607,0.4952,Low
+25,Lina,5,15,5939,+30 Damage,17,0.1393,0.5294,Low
+25,Lina,5,20,844,-20s Laguna Blade Cooldown,64,0.8101,0.5781,Low
+25,Lina,5,20,6313,+10/1% Fiery Soul Per Stack,15,0.1899,0.7333,Low
+25,Lina,5,25,1442,150% Attack Crit On Targets Affected By Slow Burn,18,0.5143,0.5,Low
+25,Lina,5,25,961,+1s Slow Burn Duration,17,0.4857,0.7059,Low
+26,Lion,2,10,5918,+20 Movement Speed,797,0.9376,0.4542,Medium
+26,Lion,2,10,465,+10% Mana Drain Slow,53,0.0624,0.434,Low
+26,Lion,2,15,401,-2.0s Hex Cooldown,557,0.731,0.4722,Low
+26,Lion,2,15,781,+45 Mana Drain Mana Per Second,205,0.269,0.5854,Low
+26,Lion,2,20,541,+20 Finger of Death Damage Per Kill,538,0.9324,0.6022,Low
+26,Lion,2,20,777,Earth Spike affects a 30 degree cone,39,0.0676,0.5128,Low
+26,Lion,2,25,6678,+250 AoE Hex,206,0.7384,0.6942,Low
+26,Lion,2,25,6389,+600 Earth Spike cast range/travel distance,73,0.2616,0.6164,Low
+26,Lion,4,10,5918,+20 Movement Speed,1936,0.7386,0.5046,Medium
+26,Lion,4,10,465,+10% Mana Drain Slow,685,0.2614,0.5007,Medium
+26,Lion,4,15,401,-2.0s Hex Cooldown,1423,0.6989,0.5727,Medium
+26,Lion,4,15,781,+45 Mana Drain Mana Per Second,613,0.3011,0.5954,Medium
+26,Lion,4,20,777,Earth Spike affects a 30 degree cone,817,0.6825,0.6377,Medium
+26,Lion,4,20,541,+20 Finger of Death Damage Per Kill,380,0.3175,0.6553,Low
+26,Lion,4,25,6389,+600 Earth Spike cast range/travel distance,241,0.6639,0.6598,Low
+26,Lion,4,25,6678,+250 AoE Hex,122,0.3361,0.582,Low
+26,Lion,5,10,5918,+20 Movement Speed,3017,0.7483,0.4919,High
+26,Lion,5,10,465,+10% Mana Drain Slow,1015,0.2517,0.5034,Medium
+26,Lion,5,15,401,-2.0s Hex Cooldown,2206,0.6959,0.5707,Medium
+26,Lion,5,15,781,+45 Mana Drain Mana Per Second,964,0.3041,0.6006,Medium
+26,Lion,5,20,777,Earth Spike affects a 30 degree cone,1329,0.7227,0.6328,Medium
+26,Lion,5,20,541,+20 Finger of Death Damage Per Kill,510,0.2773,0.6373,Low
+26,Lion,5,25,6389,+600 Earth Spike cast range/travel distance,296,0.5908,0.6655,Low
+26,Lion,5,25,6678,+250 AoE Hex,205,0.4092,0.6439,Low
+27,Shadow Shaman,4,10,468,+170 Shackles Total Damage,1033,0.7861,0.547,Medium
+27,Shadow Shaman,4,10,6926,+1.75 Mana Regen,281,0.2139,0.5979,Low
+27,Shadow Shaman,4,15,760,Hex Breaks,725,0.7171,0.6083,Medium
+27,Shadow Shaman,4,15,793,+160 Serpent Wards Attack Range,286,0.2829,0.6294,Low
+27,Shadow Shaman,4,20,6295,+1.5s Shackles Duration,431,0.7431,0.6473,Low
+27,Shadow Shaman,4,20,6052,+50% Serpent Wards Max HP,149,0.2569,0.5839,Low
+27,Shadow Shaman,4,25,6521,+1 Ward Attack Targets,104,0.7482,0.6442,Low
+27,Shadow Shaman,4,25,6502,+250 Ether Shock Damage,35,0.2518,0.4857,Low
+27,Shadow Shaman,5,10,468,+170 Shackles Total Damage,2350,0.8056,0.5421,Medium
+27,Shadow Shaman,5,10,6926,+1.75 Mana Regen,567,0.1944,0.5062,Low
+27,Shadow Shaman,5,15,760,Hex Breaks,1666,0.7421,0.605,Medium
+27,Shadow Shaman,5,15,793,+160 Serpent Wards Attack Range,579,0.2579,0.6511,Medium
+27,Shadow Shaman,5,20,6295,+1.5s Shackles Duration,927,0.7537,0.6699,Medium
+27,Shadow Shaman,5,20,6052,+50% Serpent Wards Max HP,303,0.2463,0.67,Low
+27,Shadow Shaman,5,25,6521,+1 Ward Attack Targets,213,0.7474,0.6995,Low
+27,Shadow Shaman,5,25,6502,+250 Ether Shock Damage,72,0.2526,0.6667,Low
+28,Slardar,2,10,852,+2s Guardian Sprint Duration,199,0.6633,0.4824,Low
+28,Slardar,2,10,6034,+175 Health,101,0.3367,0.5347,Low
+28,Slardar,2,15,504,-3 Corrosive Haze Armor,175,0.6506,0.5771,Low
+28,Slardar,2,15,7871,-1.5s Slithereen Crush Cooldown,94,0.3494,0.5106,Low
+28,Slardar,2,20,6211,+125 Slithereen Crush Damage,201,0.9526,0.6219,Low
+28,Slardar,2,20,695,+16% Seaborn Sentinel Bonus Attack Damage,10,0.0474,0.6,Low
+28,Slardar,2,25,6890,Corrosive Haze Undispellable,70,0.7778,0.6571,Low
+28,Slardar,2,25,6889,+200 Bash of the Deep Damage,20,0.2222,0.85,Low
+28,Slardar,3,10,852,+2s Guardian Sprint Duration,892,0.6295,0.4899,Medium
+28,Slardar,3,10,6034,+175 Health,525,0.3705,0.4762,Low
+28,Slardar,3,15,504,-3 Corrosive Haze Armor,766,0.6197,0.5444,Medium
+28,Slardar,3,15,7871,-1.5s Slithereen Crush Cooldown,470,0.3803,0.5277,Low
+28,Slardar,3,20,6211,+125 Slithereen Crush Damage,908,0.9548,0.6145,Medium
+28,Slardar,3,20,695,+16% Seaborn Sentinel Bonus Attack Damage,43,0.0452,0.5116,Low
+28,Slardar,3,25,6890,Corrosive Haze Undispellable,374,0.7792,0.6631,Low
+28,Slardar,3,25,6889,+200 Bash of the Deep Damage,106,0.2208,0.6887,Low
+29,Tidehunter,3,10,754,+20% Gush Slow,1957,0.7819,0.4706,Medium
+29,Tidehunter,3,10,6946,+10% Anchor Smash Damage Reduction,546,0.2181,0.456,Low
+29,Tidehunter,3,15,6945,+90 Gush Damage,1707,0.754,0.5079,Medium
+29,Tidehunter,3,15,1700,-15s Ravage Cooldown,557,0.246,0.5045,Low
+29,Tidehunter,3,20,6151,-4 Gush Armor,1101,0.632,0.5658,Medium
+29,Tidehunter,3,20,1701,Kraken Shell Cleanse triggers Anchor Smash,641,0.368,0.5788,Medium
+29,Tidehunter,3,25,7978,+1.0s Ravage Stun Duration,698,0.8369,0.6103,Medium
+29,Tidehunter,3,25,964,Anchor Smash affects buildings,136,0.1631,0.7647,Low
+30,Witch Doctor,4,10,6034,+175 Health,773,0.6295,0.5188,Medium
+30,Witch Doctor,4,10,6995,-25% Voodoo Restoration Mana Per Second,455,0.3705,0.4901,Low
+30,Witch Doctor,4,15,555,+4s Maledict Duration,824,0.8918,0.5922,Medium
+30,Witch Doctor,4,15,417,-3.0s Paralyzing Cask Cooldown,100,0.1082,0.6,Low
+30,Witch Doctor,4,20,1794,Maledict bursts deal 75% damage in a 800 AoE ,435,0.8208,0.6184,Low
+30,Witch Doctor,4,20,6298,+1% Target Max Health Voodoo Restoration Heal,95,0.1792,0.7158,Low
+30,Witch Doctor,4,25,6996,+35 Death Ward Damage,89,0.6357,0.6067,Low
+30,Witch Doctor,4,25,6524,+6 Paralyzing Cask Bounces,51,0.3643,0.4902,Low
+30,Witch Doctor,5,10,6034,+175 Health,2759,0.6664,0.5114,High
+30,Witch Doctor,5,10,6995,-25% Voodoo Restoration Mana Per Second,1381,0.3336,0.5344,Medium
+30,Witch Doctor,5,15,555,+4s Maledict Duration,2759,0.8996,0.6013,High
+30,Witch Doctor,5,15,417,-3.0s Paralyzing Cask Cooldown,308,0.1004,0.5682,Low
+30,Witch Doctor,5,20,1794,Maledict bursts deal 75% damage in a 800 AoE ,1353,0.8326,0.6334,Medium
+30,Witch Doctor,5,20,6298,+1% Target Max Health Voodoo Restoration Heal,272,0.1674,0.7243,Low
+30,Witch Doctor,5,25,6996,+35 Death Ward Damage,244,0.6162,0.6475,Low
+30,Witch Doctor,5,25,6524,+6 Paralyzing Cask Bounces,152,0.3838,0.5658,Low
+31,Lich,4,10,530,+125 Frost Blast Radius and Area Damage,840,0.7554,0.5345,Medium
+31,Lich,4,10,775,+10% Frost Shield Damage Reduction,272,0.2446,0.4669,Low
+31,Lich,4,15,6292,+0.3s Sinister Gaze Duration,630,0.6818,0.573,Medium
+31,Lich,4,15,6387,-3.5s Frost Blast Cooldown,294,0.3182,0.5816,Low
+31,Lich,4,20,531,Chain Frost on Death,525,0.9021,0.6286,Low
+31,Lich,4,20,7360,2 Frost Shield Charges,57,0.0979,0.6842,Low
+31,Lich,4,25,318,Chain Frost Unlimited Bounces,125,0.7716,0.72,Low
+31,Lich,4,25,6039,Frost Shield Provides +50 HP Regen,37,0.2284,0.6216,Low
+31,Lich,5,10,530,+125 Frost Blast Radius and Area Damage,2293,0.6876,0.5307,Medium
+31,Lich,5,10,775,+10% Frost Shield Damage Reduction,1042,0.3124,0.523,Medium
+31,Lich,5,15,6292,+0.3s Sinister Gaze Duration,1944,0.7077,0.5844,Medium
+31,Lich,5,15,6387,-3.5s Frost Blast Cooldown,803,0.2923,0.5928,Medium
+31,Lich,5,20,531,Chain Frost on Death,1443,0.8589,0.6514,Medium
+31,Lich,5,20,7360,2 Frost Shield Charges,237,0.1411,0.6329,Low
+31,Lich,5,25,318,Chain Frost Unlimited Bounces,395,0.8128,0.643,Low
+31,Lich,5,25,6039,Frost Shield Provides +50 HP Regen,91,0.1872,0.5385,Low
+32,Riki,1,10,782,+10% Cloak and Dagger Movement Speed,1118,0.6584,0.5367,Medium
+32,Riki,1,10,474,+50 Smoke Screen Radius,580,0.3416,0.4741,Low
+32,Riki,1,15,1702,15% of Riki's Base damage added to Tricks of the Trade,1349,0.8327,0.5226,Medium
+32,Riki,1,15,6865,-3s Smoke Screen Cooldown,271,0.1673,0.5867,Low
+32,Riki,1,20,6330,+0.3 Backstab Multiplier,1117,0.8293,0.5703,Medium
+32,Riki,1,20,6867,-1s Blink Strike Cooldown,230,0.1707,0.5696,Low
+32,Riki,1,25,795,+500 Blink Strike Cast Range,630,0.7491,0.6302,Medium
+32,Riki,1,25,347,-4s Tricks of the Trade Cooldown,211,0.2509,0.564,Low
+32,Riki,2,10,782,+10% Cloak and Dagger Movement Speed,890,0.6473,0.5382,Medium
+32,Riki,2,10,474,+50 Smoke Screen Radius,485,0.3527,0.4969,Low
+32,Riki,2,15,1702,15% of Riki's Base damage added to Tricks of the Trade,950,0.7463,0.5568,Medium
+32,Riki,2,15,6865,-3s Smoke Screen Cooldown,323,0.2537,0.5573,Low
+32,Riki,2,20,6330,+0.3 Backstab Multiplier,753,0.7723,0.5989,Medium
+32,Riki,2,20,6867,-1s Blink Strike Cooldown,222,0.2277,0.6261,Low
+32,Riki,2,25,795,+500 Blink Strike Cast Range,453,0.7652,0.7086,Low
+32,Riki,2,25,347,-4s Tricks of the Trade Cooldown,139,0.2348,0.6259,Low
+32,Riki,3,10,782,+10% Cloak and Dagger Movement Speed,119,0.5021,0.563,Low
+32,Riki,3,10,474,+50 Smoke Screen Radius,118,0.4979,0.4915,Low
+32,Riki,3,15,1702,15% of Riki's Base damage added to Tricks of the Trade,153,0.7116,0.6209,Low
+32,Riki,3,15,6865,-3s Smoke Screen Cooldown,62,0.2884,0.4516,Low
+32,Riki,3,20,6330,+0.3 Backstab Multiplier,123,0.7365,0.6341,Low
+32,Riki,3,20,6867,-1s Blink Strike Cooldown,44,0.2635,0.5909,Low
+32,Riki,3,25,795,+500 Blink Strike Cast Range,67,0.8375,0.7313,Low
+32,Riki,3,25,347,-4s Tricks of the Trade Cooldown,13,0.1625,0.7692,Low
+33,Enigma,3,10,346,+10 Eidolon Attack Speed,477,0.6195,0.5325,Low
+33,Enigma,3,10,461,+40 Black Hole Damage Per Second,293,0.3805,0.4778,Low
+33,Enigma,3,15,5903,+250 Health,607,0.8953,0.5667,Medium
+33,Enigma,3,15,7658,+100 Event Horizon Radius,71,0.1047,0.4085,Low
+33,Enigma,3,20,6649,+25 Eidolon Damage,350,0.7659,0.6286,Low
+33,Enigma,3,20,620,+200 Midnight Pulse Radius,107,0.2341,0.5047,Low
+33,Enigma,3,25,6065,+4 Demonic Summoning Eidolons,122,0.7871,0.7295,Low
+33,Enigma,3,25,6510,+4 Malefice Instances,33,0.2129,0.4545,Low
+33,Enigma,4,10,461,+40 Black Hole Damage Per Second,129,0.7127,0.4651,Low
+33,Enigma,4,10,346,+10 Eidolon Attack Speed,52,0.2873,0.5769,Low
+33,Enigma,4,15,5903,+250 Health,105,0.7292,0.6,Low
+33,Enigma,4,15,7658,+100 Event Horizon Radius,39,0.2708,0.5128,Low
+33,Enigma,4,20,6649,+25 Eidolon Damage,48,0.5217,0.7292,Low
+33,Enigma,4,20,620,+200 Midnight Pulse Radius,44,0.4783,0.6136,Low
+33,Enigma,4,25,6065,+4 Demonic Summoning Eidolons,17,0.6071,0.8235,Low
+33,Enigma,4,25,6510,+4 Malefice Instances,11,0.3929,0.6364,Low
+34,Tinker,2,10,1675,+10% Manacost/Manaloss Reduction,1714,0.957,0.4761,Medium
+34,Tinker,2,10,1266,+1.0s March of the Machines Duration,77,0.043,0.4675,Low
+34,Tinker,2,15,6152,+50 Laser Damage,1234,0.708,0.4878,Medium
+34,Tinker,2,15,1795,+100 Deploy Turrets Tinker Knockback,509,0.292,0.4853,Low
+34,Tinker,2,20,1796,+45 Deploy Turrets Missile Damage,1392,0.9146,0.5539,Medium
+34,Tinker,2,20,413,-0.5s Keen Conveyance Channel Time,130,0.0854,0.4769,Low
+34,Tinker,2,25,1797,-0.25s Time to Rearm,751,0.7078,0.6578,Medium
+34,Tinker,2,25,7898,300 AoE Laser,310,0.2922,0.5774,Low
+35,Sniper,1,10,928,+30 Headshot Damage,413,0.8019,0.4576,Low
+35,Sniper,1,10,7396,+50 Take Aim Passive Attack Range,102,0.1981,0.4608,Low
+35,Sniper,1,15,7892,+45 Attack Speed During Take Aim,365,0.751,0.5014,Low
+35,Sniper,1,15,6305,+150 Assassinate Damage,121,0.249,0.3719,Low
+35,Sniper,1,20,6897,+2s Take Aim Duration,288,0.7721,0.4653,Low
+35,Sniper,1,20,1455,+30% Shrapnel Damage,85,0.2279,0.4588,Low
+35,Sniper,1,25,6896,+50 Max Headshot Knockback Distance,129,0.7088,0.5039,Low
+35,Sniper,1,25,6198,-30s Shrapnel Charge Restore Time,53,0.2912,0.5283,Low
+35,Sniper,2,10,928,+30 Headshot Damage,2629,0.8333,0.4857,High
+35,Sniper,2,10,7396,+50 Take Aim Passive Attack Range,526,0.1667,0.4601,Low
+35,Sniper,2,15,7892,+45 Attack Speed During Take Aim,1607,0.5424,0.509,Medium
+35,Sniper,2,15,6305,+150 Assassinate Damage,1356,0.4576,0.4956,Medium
+35,Sniper,2,20,6897,+2s Take Aim Duration,1496,0.6556,0.5582,Medium
+35,Sniper,2,20,1455,+30% Shrapnel Damage,786,0.3444,0.528,Medium
+35,Sniper,2,25,6896,+50 Max Headshot Knockback Distance,619,0.5497,0.5687,Medium
+35,Sniper,2,25,6198,-30s Shrapnel Charge Restore Time,507,0.4503,0.5996,Low
+35,Sniper,4,10,928,+30 Headshot Damage,315,0.7915,0.454,Low
+35,Sniper,4,10,7396,+50 Take Aim Passive Attack Range,83,0.2085,0.5301,Low
+35,Sniper,4,15,6305,+150 Assassinate Damage,280,0.8805,0.525,Low
+35,Sniper,4,15,7892,+45 Attack Speed During Take Aim,38,0.1195,0.5526,Low
+35,Sniper,4,20,1455,+30% Shrapnel Damage,151,0.8032,0.5563,Low
+35,Sniper,4,20,6897,+2s Take Aim Duration,37,0.1968,0.6757,Low
+35,Sniper,4,25,6198,-30s Shrapnel Charge Restore Time,37,0.74,0.6486,Low
+35,Sniper,4,25,6896,+50 Max Headshot Knockback Distance,13,0.26,0.5385,Low
+35,Sniper,5,10,928,+30 Headshot Damage,119,0.7677,0.4034,Low
+35,Sniper,5,10,7396,+50 Take Aim Passive Attack Range,36,0.2323,0.4722,Low
+35,Sniper,5,15,6305,+150 Assassinate Damage,100,0.8197,0.44,Low
+35,Sniper,5,15,7892,+45 Attack Speed During Take Aim,22,0.1803,0.5909,Low
+35,Sniper,5,20,1455,+30% Shrapnel Damage,53,0.7162,0.5472,Low
+35,Sniper,5,20,6897,+2s Take Aim Duration,21,0.2838,0.5714,Low
+35,Sniper,5,25,6198,-30s Shrapnel Charge Restore Time,24,0.8,0.375,Low
+35,Sniper,5,25,6896,+50 Max Headshot Knockback Distance,6,0.2,0.6667,Low
+36,Necrophos,1,10,1049,+2s Sadist Stack Duration,242,0.7781,0.4835,Low
+36,Necrophos,1,10,820,-2.5s Ghost Shroud Cooldown,69,0.2219,0.4493,Low
+36,Necrophos,1,15,7111,+60 Death Pulse Heal,193,0.637,0.487,Low
+36,Necrophos,1,15,7110,+15% Ghost Shroud Movement Slow,110,0.363,0.4727,Low
+36,Necrophos,1,20,350,+20% Heartstopper Regen Reduction,183,0.7121,0.4754,Low
+36,Necrophos,1,20,1444,+50 Spell Area of Effect,74,0.2879,0.5946,Low
+36,Necrophos,1,25,6010,-2.5s Death Pulse Cooldown,126,0.7925,0.5635,Low
+36,Necrophos,1,25,1798,+0.3 Reaper's Scythe Damage Per Missing HP,33,0.2075,0.5455,Low
+36,Necrophos,2,10,1049,+2s Sadist Stack Duration,1149,0.7515,0.4517,Medium
+36,Necrophos,2,10,820,-2.5s Ghost Shroud Cooldown,380,0.2485,0.3921,Low
+36,Necrophos,2,15,7111,+60 Death Pulse Heal,868,0.6083,0.4459,Medium
+36,Necrophos,2,15,7110,+15% Ghost Shroud Movement Slow,559,0.3917,0.4776,Low
+36,Necrophos,2,20,350,+20% Heartstopper Regen Reduction,831,0.7214,0.5066,Medium
+36,Necrophos,2,20,1444,+50 Spell Area of Effect,321,0.2786,0.5483,Low
+36,Necrophos,2,25,6010,-2.5s Death Pulse Cooldown,452,0.7584,0.6239,Low
+36,Necrophos,2,25,1798,+0.3 Reaper's Scythe Damage Per Missing HP,144,0.2416,0.6111,Low
+36,Necrophos,3,10,1049,+2s Sadist Stack Duration,740,0.6877,0.4554,Medium
+36,Necrophos,3,10,820,-2.5s Ghost Shroud Cooldown,336,0.3123,0.4911,Low
+36,Necrophos,3,15,7111,+60 Death Pulse Heal,647,0.6451,0.4791,Medium
+36,Necrophos,3,15,7110,+15% Ghost Shroud Movement Slow,356,0.3549,0.514,Low
+36,Necrophos,3,20,350,+20% Heartstopper Regen Reduction,539,0.6928,0.538,Low
+36,Necrophos,3,20,1444,+50 Spell Area of Effect,239,0.3072,0.5565,Low
+36,Necrophos,3,25,6010,-2.5s Death Pulse Cooldown,309,0.7649,0.589,Low
+36,Necrophos,3,25,1798,+0.3 Reaper's Scythe Damage Per Missing HP,95,0.2351,0.5895,Low
+37,Warlock,4,10,6982,+4% Fatal Bonds Damage,358,0.8732,0.4665,Low
+37,Warlock,4,10,764,Shadow Word Increases Movespeed by 8%,52,0.1268,0.4615,Low
+37,Warlock,4,15,845,+8 Upheaval Attack Speed per second on Allies,241,0.8197,0.5311,Low
+37,Warlock,4,15,1928,+15 Shadow Word Damage/Heal,53,0.1803,0.4906,Low
+37,Warlock,4,20,6053,25% Damage Resistance for Chaotic Offering Golems,98,0.6533,0.5816,Low
+37,Warlock,4,20,6412,+50 Upheaval Damage,52,0.3467,0.5,Low
+37,Warlock,4,25,6505,Summons a Golem on death,23,0.7188,0.5217,Low
+37,Warlock,4,25,1703,+5 Fatal Bonds Targets,9,0.2812,0.5556,Low
+37,Warlock,5,10,6982,+4% Fatal Bonds Damage,1656,0.8445,0.5133,Medium
+37,Warlock,5,10,764,Shadow Word Increases Movespeed by 8%,305,0.1555,0.5279,Low
+37,Warlock,5,15,845,+8 Upheaval Attack Speed per second on Allies,1157,0.8306,0.5739,Medium
+37,Warlock,5,15,1928,+15 Shadow Word Damage/Heal,236,0.1694,0.6102,Low
+37,Warlock,5,20,6053,25% Damage Resistance for Chaotic Offering Golems,459,0.6913,0.61,Low
+37,Warlock,5,20,6412,+50 Upheaval Damage,205,0.3087,0.6098,Low
+37,Warlock,5,25,6505,Summons a Golem on death,101,0.7426,0.5842,Low
+37,Warlock,5,25,1703,+5 Fatal Bonds Targets,35,0.2574,0.6571,Low
+38,Beastmaster,2,10,901,+1.5% Wild Axes Damage Amp Per Stack,709,0.8986,0.5148,Medium
+38,Beastmaster,2,10,5931,+4 Armor,80,0.1014,0.65,Low
+38,Beastmaster,2,15,6612,+200 Primal Roar Cast Range,614,0.8354,0.5407,Medium
+38,Beastmaster,2,15,506,+15 Movespeed to Beastmaster and his summons,121,0.1646,0.4876,Low
+38,Beastmaster,2,20,613,+300 Health to Beastmaster and his summons,369,0.6709,0.5339,Low
+38,Beastmaster,2,20,6517,+30 Damage to Beastmaster and his summons,181,0.3291,0.5635,Low
+38,Beastmaster,2,25,1007,No Wild Axes Cooldown,136,0.6445,0.5368,Low
+38,Beastmaster,2,25,722,-20s Primal Roar Cooldown,75,0.3555,0.6,Low
+38,Beastmaster,3,10,901,+1.5% Wild Axes Damage Amp Per Stack,2526,0.7979,0.5598,High
+38,Beastmaster,3,10,5931,+4 Armor,640,0.2021,0.5797,Medium
+38,Beastmaster,3,15,6612,+200 Primal Roar Cast Range,2548,0.8649,0.5714,High
+38,Beastmaster,3,15,506,+15 Movespeed to Beastmaster and his summons,398,0.1351,0.6131,Low
+38,Beastmaster,3,20,613,+300 Health to Beastmaster and his summons,1612,0.7589,0.5887,Medium
+38,Beastmaster,3,20,6517,+30 Damage to Beastmaster and his summons,512,0.2411,0.6465,Low
+38,Beastmaster,3,25,1007,No Wild Axes Cooldown,460,0.5808,0.6217,Low
+38,Beastmaster,3,25,722,-20s Primal Roar Cooldown,332,0.4192,0.6566,Low
+38,Beastmaster,4,10,901,+1.5% Wild Axes Damage Amp Per Stack,554,0.7926,0.5415,Low
+38,Beastmaster,4,10,5931,+4 Armor,145,0.2074,0.5172,Low
+38,Beastmaster,4,15,6612,+200 Primal Roar Cast Range,570,0.939,0.5754,Low
+38,Beastmaster,4,15,506,+15 Movespeed to Beastmaster and his summons,37,0.061,0.5946,Low
+38,Beastmaster,4,20,613,+300 Health to Beastmaster and his summons,286,0.8314,0.6119,Low
+38,Beastmaster,4,20,6517,+30 Damage to Beastmaster and his summons,58,0.1686,0.5862,Low
+38,Beastmaster,4,25,722,-20s Primal Roar Cooldown,59,0.5619,0.5763,Low
+38,Beastmaster,4,25,1007,No Wild Axes Cooldown,46,0.4381,0.587,Low
+38,Beastmaster,5,10,901,+1.5% Wild Axes Damage Amp Per Stack,634,0.7433,0.5221,Medium
+38,Beastmaster,5,10,5931,+4 Armor,219,0.2567,0.5845,Low
+38,Beastmaster,5,15,6612,+200 Primal Roar Cast Range,694,0.9586,0.5937,Medium
+38,Beastmaster,5,15,506,+15 Movespeed to Beastmaster and his summons,30,0.0414,0.6,Low
+38,Beastmaster,5,20,613,+300 Health to Beastmaster and his summons,353,0.8568,0.6572,Low
+38,Beastmaster,5,20,6517,+30 Damage to Beastmaster and his summons,59,0.1432,0.7119,Low
+38,Beastmaster,5,25,722,-20s Primal Roar Cooldown,61,0.5214,0.7377,Low
+38,Beastmaster,5,25,1007,No Wild Axes Cooldown,56,0.4786,0.6786,Low
+39,Queen of Pain,2,10,6115,+7 Strength,3878,0.8416,0.4874,High
+39,Queen of Pain,2,10,1279,+35 Attack Speed against Shadow Striked units,730,0.1584,0.4685,Medium
+39,Queen of Pain,2,15,629,-1s Shadow Strike Damage Interval,3321,0.7591,0.4986,High
+39,Queen of Pain,2,15,6164,+35 Damage,1054,0.2409,0.5171,Medium
+39,Queen of Pain,2,20,6856,+100 Scream of Pain Damage,1849,0.5123,0.5765,Medium
+39,Queen of Pain,2,20,590,-40s Sonic Wave Cooldown,1760,0.4877,0.5426,Medium
+39,Queen of Pain,2,25,751,-2s Blink Cooldown,1108,0.551,0.62,Medium
+39,Queen of Pain,2,25,965,+215 Sonic Wave Damage,903,0.449,0.6024,Medium
+39,Queen of Pain,3,10,6115,+7 Strength,164,0.7847,0.4024,Low
+39,Queen of Pain,3,10,1279,+35 Attack Speed against Shadow Striked units,45,0.2153,0.4,Low
+39,Queen of Pain,3,15,629,-1s Shadow Strike Damage Interval,156,0.8,0.4551,Low
+39,Queen of Pain,3,15,6164,+35 Damage,39,0.2,0.2821,Low
+39,Queen of Pain,3,20,590,-40s Sonic Wave Cooldown,93,0.6,0.4624,Low
+39,Queen of Pain,3,20,6856,+100 Scream of Pain Damage,62,0.4,0.5,Low
+39,Queen of Pain,3,25,965,+215 Sonic Wave Damage,43,0.5375,0.5581,Low
+39,Queen of Pain,3,25,751,-2s Blink Cooldown,37,0.4625,0.5676,Low
+39,Queen of Pain,4,10,6115,+7 Strength,321,0.8252,0.4206,Low
+39,Queen of Pain,4,10,1279,+35 Attack Speed against Shadow Striked units,68,0.1748,0.3824,Low
+39,Queen of Pain,4,15,629,-1s Shadow Strike Damage Interval,280,0.8537,0.4643,Low
+39,Queen of Pain,4,15,6164,+35 Damage,48,0.1463,0.4375,Low
+39,Queen of Pain,4,20,590,-40s Sonic Wave Cooldown,156,0.7324,0.5705,Low
+39,Queen of Pain,4,20,6856,+100 Scream of Pain Damage,57,0.2676,0.4737,Low
+39,Queen of Pain,4,25,965,+215 Sonic Wave Damage,63,0.7778,0.5873,Low
+39,Queen of Pain,4,25,751,-2s Blink Cooldown,18,0.2222,0.6667,Low
+40,Venomancer,4,10,859,15% Poison Sting Health Regen Reduction,546,0.5577,0.4432,Low
+40,Venomancer,4,10,6979,-5s Venomous Gale CD,433,0.4423,0.4988,Low
+40,Venomancer,4,15,1799,+75 Noxious Plague Spread Radius,415,0.5461,0.5084,Low
+40,Venomancer,4,15,6532,+10% Poison Sting Slow,345,0.4539,0.5449,Low
+40,Venomancer,4,20,811,-2s Plague Ward Cooldown,258,0.5733,0.5969,Low
+40,Venomancer,4,20,6981,Snakebite Undispellable,192,0.4267,0.4948,Low
+40,Venomancer,4,25,6058,2.5x Plague Ward HP/Damage,104,0.7536,0.6154,Low
+40,Venomancer,4,25,1902,+2% Noxious Plague Max Health Damage,34,0.2464,0.5294,Low
+40,Venomancer,5,10,859,15% Poison Sting Health Regen Reduction,698,0.5764,0.4713,Medium
+40,Venomancer,5,10,6979,-5s Venomous Gale CD,513,0.4236,0.5205,Low
+40,Venomancer,5,15,1799,+75 Noxious Plague Spread Radius,575,0.5971,0.52,Low
+40,Venomancer,5,15,6532,+10% Poison Sting Slow,388,0.4029,0.5722,Low
+40,Venomancer,5,20,811,-2s Plague Ward Cooldown,295,0.5221,0.5932,Low
+40,Venomancer,5,20,6981,Snakebite Undispellable,270,0.4779,0.5593,Low
+40,Venomancer,5,25,6058,2.5x Plague Ward HP/Damage,113,0.7635,0.5487,Low
+40,Venomancer,5,25,1902,+2% Noxious Plague Max Health Damage,35,0.2365,0.6571,Low
+41,Faceless Void,1,10,867,+0.5s Time Walk Backtrack Duration,3280,0.7756,0.4997,High
+41,Faceless Void,1,10,856,+6 Time Dilation DPS Per Cooldown,949,0.2244,0.5174,Medium
+41,Faceless Void,1,15,868,+125 Time Walk Range,2882,0.727,0.5375,High
+41,Faceless Void,1,15,6807,+35 Time Lock Damage,1082,0.273,0.5111,Medium
+41,Faceless Void,1,20,7388,-1.0s Time Walk Cooldown,1631,0.5299,0.6162,Medium
+41,Faceless Void,1,20,6128,+80 Attack Speed during Chronosphere,1447,0.4701,0.5508,Medium
+41,Faceless Void,1,25,7001,+20% Backtrack Chance,1433,0.7663,0.6923,Medium
+41,Faceless Void,1,25,6651,+125 Chronosphere AoE,437,0.2337,0.611,Low
+41,Faceless Void,3,10,856,+6 Time Dilation DPS Per Cooldown,146,0.6518,0.5685,Low
+41,Faceless Void,3,10,867,+0.5s Time Walk Backtrack Duration,78,0.3482,0.5256,Low
+41,Faceless Void,3,15,868,+125 Time Walk Range,166,0.8177,0.5904,Low
+41,Faceless Void,3,15,6807,+35 Time Lock Damage,37,0.1823,0.6216,Low
+41,Faceless Void,3,20,7388,-1.0s Time Walk Cooldown,81,0.587,0.6667,Low
+41,Faceless Void,3,20,6128,+80 Attack Speed during Chronosphere,57,0.413,0.7368,Low
+41,Faceless Void,3,25,7001,+20% Backtrack Chance,54,0.7105,0.8333,Low
+41,Faceless Void,3,25,6651,+125 Chronosphere AoE,22,0.2895,0.6818,Low
+42,Wraith King,1,10,1545,+2s Wraithfire Blast Slow Duration,885,0.6049,0.5288,Medium
+42,Wraith King,1,10,6088,+8% Vampiric Spirit Lifesteal,578,0.3951,0.5588,Low
+42,Wraith King,1,15,5993,+300 Health,1061,0.7611,0.5561,Medium
+42,Wraith King,1,15,809,+0.4s Wraithfire Blast Stun Duration,333,0.2389,0.5526,Low
+42,Wraith King,1,20,6210,+40 Attack Speed,1068,0.8997,0.5861,Medium
+42,Wraith King,1,20,1547,+5 Bone Guard Skeletons Spawned,119,0.1003,0.6218,Low
+42,Wraith King,1,25,741,-2s Mortal Strike Cooldown,532,0.7308,0.6635,Low
+42,Wraith King,1,25,6566,Reincarnation Casts Wraithfire Blast,196,0.2692,0.5561,Low
+42,Wraith King,3,10,1545,+2s Wraithfire Blast Slow Duration,1568,0.7095,0.5166,Medium
+42,Wraith King,3,10,6088,+8% Vampiric Spirit Lifesteal,642,0.2905,0.4969,Medium
+42,Wraith King,3,15,5993,+300 Health,1402,0.7,0.5485,Medium
+42,Wraith King,3,15,809,+0.4s Wraithfire Blast Stun Duration,601,0.3,0.5591,Medium
+42,Wraith King,3,20,6210,+40 Attack Speed,1248,0.7969,0.5994,Medium
+42,Wraith King,3,20,1547,+5 Bone Guard Skeletons Spawned,318,0.2031,0.6226,Low
+42,Wraith King,3,25,741,-2s Mortal Strike Cooldown,455,0.5863,0.7055,Low
+42,Wraith King,3,25,6566,Reincarnation Casts Wraithfire Blast,321,0.4137,0.6168,Low
+43,Death Prophet,2,10,5959,+200 Health,607,0.8671,0.4382,Medium
+43,Death Prophet,2,10,5960,+20 Damage,93,0.1329,0.5161,Low
+43,Death Prophet,2,15,698,-8s Spirit Siphon Replenish Time,566,0.8486,0.4576,Low
+43,Death Prophet,2,15,1458,+125 Silence AoE,101,0.1514,0.4653,Low
+43,Death Prophet,2,20,6191,+6 Exorcism Spirits,350,0.6796,0.5057,Low
+43,Death Prophet,2,20,1284,+110 Crypt Swarm Damage,165,0.3204,0.497,Low
+43,Death Prophet,2,25,6367,+1 Witchcraft Spirit,128,0.5447,0.6016,Low
+43,Death Prophet,2,25,6805,Unslowable During Exorcism,107,0.4553,0.4766,Low
+43,Death Prophet,3,10,5959,+200 Health,567,0.871,0.4709,Low
+43,Death Prophet,3,10,5960,+20 Damage,84,0.129,0.4167,Low
+43,Death Prophet,3,15,698,-8s Spirit Siphon Replenish Time,511,0.8517,0.4814,Low
+43,Death Prophet,3,15,1458,+125 Silence AoE,89,0.1483,0.5281,Low
+43,Death Prophet,3,20,6191,+6 Exorcism Spirits,302,0.6959,0.5596,Low
+43,Death Prophet,3,20,1284,+110 Crypt Swarm Damage,132,0.3041,0.5379,Low
+43,Death Prophet,3,25,6367,+1 Witchcraft Spirit,106,0.5521,0.5377,Low
+43,Death Prophet,3,25,6805,Unslowable During Exorcism,86,0.4479,0.6163,Low
+44,Phantom Assassin,1,10,559,-2.5s Stifling Dagger Cooldown,3024,0.6995,0.5,High
+44,Phantom Assassin,1,10,483,+0.5s Phantom Strike Duration,1299,0.3005,0.4457,Medium
+44,Phantom Assassin,1,15,491,+20% Stifling Dagger Damage,2888,0.7101,0.5194,High
+44,Phantom Assassin,1,15,6848,+15% Immaterial Evasion,1179,0.2899,0.4919,Medium
+44,Phantom Assassin,1,20,490,+200 Phantom Strike Cast Range,2038,0.6189,0.5913,Medium
+44,Phantom Assassin,1,20,1074,+60 Phantom Strike Attack Speed,1255,0.3811,0.5769,Medium
+44,Phantom Assassin,1,25,6192,Triple Strike Stifling Dagger,1664,0.8316,0.6959,Medium
+44,Phantom Assassin,1,25,6847,+10% Coup de Grace chance,337,0.1684,0.6172,Low
+45,Pugna,2,10,6448,-1s Nether Blast Cooldown,146,0.6008,0.4658,Low
+45,Pugna,2,10,5959,+200 Health,97,0.3992,0.433,Low
+45,Pugna,2,15,6859,-3s Life Drain Cooldown,200,0.8929,0.48,Low
+45,Pugna,2,15,1191,+30% Decrepify Movement Speed To Allies,24,0.1071,0.4583,Low
+45,Pugna,2,20,6220,+50 Life Drain Drain Per Second,93,0.6691,0.5054,Low
+45,Pugna,2,20,6541,+1.5s Decrepify Duration,46,0.3309,0.5652,Low
+45,Pugna,2,25,6238,+200 Nether Blast Damage,42,0.7241,0.619,Low
+45,Pugna,2,25,6403,+1.9 Nether Ward Damage Per Mana,16,0.2759,0.8125,Low
+45,Pugna,4,10,5959,+200 Health,411,0.6816,0.5304,Low
+45,Pugna,4,10,6448,-1s Nether Blast Cooldown,192,0.3184,0.5521,Low
+45,Pugna,4,15,6859,-3s Life Drain Cooldown,349,0.7756,0.5931,Low
+45,Pugna,4,15,1191,+30% Decrepify Movement Speed To Allies,101,0.2244,0.604,Low
+45,Pugna,4,20,6220,+50 Life Drain Drain Per Second,193,0.7539,0.6321,Low
+45,Pugna,4,20,6541,+1.5s Decrepify Duration,63,0.2461,0.6032,Low
+45,Pugna,4,25,6403,+1.9 Nether Ward Damage Per Mana,34,0.6182,0.5882,Low
+45,Pugna,4,25,6238,+200 Nether Blast Damage,21,0.3818,0.7143,Low
+45,Pugna,5,10,5959,+200 Health,361,0.7065,0.5319,Low
+45,Pugna,5,10,6448,-1s Nether Blast Cooldown,150,0.2935,0.46,Low
+45,Pugna,5,15,6859,-3s Life Drain Cooldown,289,0.7506,0.5571,Low
+45,Pugna,5,15,1191,+30% Decrepify Movement Speed To Allies,96,0.2494,0.6146,Low
+45,Pugna,5,20,6220,+50 Life Drain Drain Per Second,138,0.6699,0.5942,Low
+45,Pugna,5,20,6541,+1.5s Decrepify Duration,68,0.3301,0.6176,Low
+45,Pugna,5,25,6403,+1.9 Nether Ward Damage Per Mana,30,0.5882,0.7333,Low
+45,Pugna,5,25,6238,+200 Nether Blast Damage,21,0.4118,0.619,Low
+46,Templar Assassin,1,10,1548,+1.5s Meld Debuff Duration,673,0.5812,0.4591,Medium
+46,Templar Assassin,1,10,6938,+15% Psionic Trap Slow,485,0.4188,0.4866,Low
+46,Templar Assassin,1,15,1811,+225 Meld Attack Range,1051,0.946,0.4795,Medium
+46,Templar Assassin,1,15,7058,+3 Psionic Traps,60,0.054,0.4667,Low
+46,Templar Assassin,1,20,757,+4 Meld Armor Reduction,754,0.7789,0.5292,Medium
+46,Templar Assassin,1,20,6939,Refraction Dispels,214,0.2211,0.4439,Low
+46,Templar Assassin,1,25,7371,0.8s Meld Hit Bash,502,0.8567,0.5,Low
+46,Templar Assassin,1,25,6071,+4 Refraction Instances,84,0.1433,0.5714,Low
+46,Templar Assassin,2,10,1548,+1.5s Meld Debuff Duration,157,0.5016,0.4522,Low
+46,Templar Assassin,2,10,6938,+15% Psionic Trap Slow,156,0.4984,0.5256,Low
+46,Templar Assassin,2,15,1811,+225 Meld Attack Range,277,0.9203,0.4946,Low
+46,Templar Assassin,2,15,7058,+3 Psionic Traps,24,0.0797,0.5833,Low
+46,Templar Assassin,2,20,757,+4 Meld Armor Reduction,170,0.6827,0.6,Low
+46,Templar Assassin,2,20,6939,Refraction Dispels,79,0.3173,0.557,Low
+46,Templar Assassin,2,25,7371,0.8s Meld Hit Bash,140,0.8537,0.5929,Low
+46,Templar Assassin,2,25,6071,+4 Refraction Instances,24,0.1463,0.625,Low
+47,Viper,2,10,6820,+1s Viper Strike Duration,742,0.7602,0.496,Medium
+47,Viper,2,10,6156,+15 Corrosive Skin Damage Per Second,234,0.2398,0.4957,Low
+47,Viper,2,15,984,+15% Poison Attack Slow / Damage,614,0.6659,0.5065,Medium
+47,Viper,2,15,6819,+20/50 Nethertoxin Min/Max Damage,308,0.3341,0.5292,Low
+47,Viper,2,20,6165,+70 Viper Strike DPS,506,0.6951,0.5692,Low
+47,Viper,2,20,1540,+0.35 Predator Damage Per Missing Health,222,0.3049,0.5676,Low
+47,Viper,2,25,985,-50% Viper Strike Mana Cost / Cooldown,227,0.7643,0.6211,Low
+47,Viper,2,25,1549,Nethertoxin Radius increases by 25 every 0.5s,70,0.2357,0.6714,Low
+47,Viper,3,10,6820,+1s Viper Strike Duration,556,0.6864,0.4946,Low
+47,Viper,3,10,6156,+15 Corrosive Skin Damage Per Second,254,0.3136,0.4961,Low
+47,Viper,3,15,984,+15% Poison Attack Slow / Damage,436,0.5806,0.5298,Low
+47,Viper,3,15,6819,+20/50 Nethertoxin Min/Max Damage,315,0.4194,0.5111,Low
+47,Viper,3,20,6165,+70 Viper Strike DPS,391,0.7135,0.5729,Low
+47,Viper,3,20,1540,+0.35 Predator Damage Per Missing Health,157,0.2865,0.5796,Low
+47,Viper,3,25,985,-50% Viper Strike Mana Cost / Cooldown,158,0.6695,0.6329,Low
+47,Viper,3,25,1549,Nethertoxin Radius increases by 25 every 0.5s,78,0.3305,0.5769,Low
+47,Viper,4,10,6820,+1s Viper Strike Duration,98,0.7101,0.4388,Low
+47,Viper,4,10,6156,+15 Corrosive Skin Damage Per Second,40,0.2899,0.55,Low
+47,Viper,4,15,6819,+20/50 Nethertoxin Min/Max Damage,67,0.5726,0.5373,Low
+47,Viper,4,15,984,+15% Poison Attack Slow / Damage,50,0.4274,0.48,Low
+47,Viper,4,20,6165,+70 Viper Strike DPS,69,0.9324,0.6087,Low
+47,Viper,4,20,1540,+0.35 Predator Damage Per Missing Health,5,0.0676,0.8,Low
+47,Viper,4,25,985,-50% Viper Strike Mana Cost / Cooldown,16,0.6667,0.4375,Low
+47,Viper,4,25,1549,Nethertoxin Radius increases by 25 every 0.5s,8,0.3333,0.875,Low
+48,Luna,1,10,847,-5% Moon Glaives Damage Reduction,3286,0.8881,0.4757,High
+48,Luna,1,10,7047,+0.5s Lucent Beam Ministun,414,0.1119,0.4444,Low
+48,Luna,1,15,323,+1 Lunar Orbit Glaive,3163,0.8915,0.4938,High
+48,Luna,1,15,6180,+80 Lucent Beam Damage,385,0.1085,0.4338,Low
+48,Luna,1,20,1812,1.5x Lunar Orbit Damage / Speed,2533,0.8985,0.5523,High
+48,Luna,1,20,770,-40.0s Eclipse Cooldown,286,0.1015,0.4476,Low
+48,Luna,1,25,6682,+25/50 Lunar Blessing Allied/Self Damage,1585,0.9508,0.6246,Medium
+48,Luna,1,25,7055,Lucent Beam Hits 2 Additional Targets,82,0.0492,0.5366,Low
+49,Dragon Knight,1,10,6159,+12 Damage,281,0.7261,0.4947,Low
+49,Dragon Knight,1,10,7113,-2s Breathe Fire Cooldown,106,0.2739,0.5,Low
+49,Dragon Knight,1,15,5993,+300 Health,301,0.8315,0.5017,Low
+49,Dragon Knight,1,15,6635,+0.3s Dragon Tail Stun,61,0.1685,0.5574,Low
+49,Dragon Knight,1,20,740,+125 Elder Dragon Form Attack Range,225,0.7576,0.5156,Low
+49,Dragon Knight,1,20,1043,+180 Breathe Fire Damage,72,0.2424,0.6389,Low
+49,Dragon Knight,1,25,1813,+50% Wyrm's Wrath Bonuses,104,0.6303,0.5673,Low
+49,Dragon Knight,1,25,6090,+12 Dragon Blood HP Regen/Armor,61,0.3697,0.5574,Low
+49,Dragon Knight,2,10,7113,-2s Breathe Fire Cooldown,717,0.7264,0.5021,Medium
+49,Dragon Knight,2,10,6159,+12 Damage,270,0.2736,0.4667,Low
+49,Dragon Knight,2,15,5993,+300 Health,718,0.7787,0.507,Medium
+49,Dragon Knight,2,15,6635,+0.3s Dragon Tail Stun,204,0.2213,0.5392,Low
+49,Dragon Knight,2,20,1043,+180 Breathe Fire Damage,499,0.6698,0.5832,Low
+49,Dragon Knight,2,20,740,+125 Elder Dragon Form Attack Range,246,0.3302,0.5488,Low
+49,Dragon Knight,2,25,1813,+50% Wyrm's Wrath Bonuses,247,0.7308,0.6316,Low
+49,Dragon Knight,2,25,6090,+12 Dragon Blood HP Regen/Armor,91,0.2692,0.6703,Low
+49,Dragon Knight,3,10,7113,-2s Breathe Fire Cooldown,995,0.7052,0.4945,Medium
+49,Dragon Knight,3,10,6159,+12 Damage,416,0.2948,0.476,Low
+49,Dragon Knight,3,15,5993,+300 Health,1040,0.7994,0.5115,Medium
+49,Dragon Knight,3,15,6635,+0.3s Dragon Tail Stun,261,0.2006,0.5096,Low
+49,Dragon Knight,3,20,1043,+180 Breathe Fire Damage,684,0.6902,0.5687,Medium
+49,Dragon Knight,3,20,740,+125 Elder Dragon Form Attack Range,307,0.3098,0.5635,Low
+49,Dragon Knight,3,25,1813,+50% Wyrm's Wrath Bonuses,346,0.7238,0.6445,Low
+49,Dragon Knight,3,25,6090,+12 Dragon Blood HP Regen/Armor,132,0.2762,0.6288,Low
+50,Dazzle,4,10,8255,+100 Shadow Wave Cast Range,394,0.6678,0.5305,Low
+50,Dazzle,4,10,6049,+15% Poison Touch Slow,196,0.3322,0.5459,Low
+50,Dazzle,4,15,6232,+45 Shadow Wave Heal / Damage,410,0.8874,0.6024,Low
+50,Dazzle,4,15,6528,+50 Poison Touch DPS,52,0.1126,0.5769,Low
+50,Dazzle,4,20,1552,-3s Shallow Grave Cooldown,198,0.7704,0.6313,Low
+50,Dazzle,4,20,1919,-15s Nothl Projection Cooldown,59,0.2296,0.7119,Low
+50,Dazzle,4,25,1934,+1s Shallow Grave Duration,45,0.7627,0.6667,Low
+50,Dazzle,4,25,1918,Poison Touch Undispellable,14,0.2373,0.4286,Low
+50,Dazzle,5,10,8255,+100 Shadow Wave Cast Range,2713,0.7192,0.5433,High
+50,Dazzle,5,10,6049,+15% Poison Touch Slow,1059,0.2808,0.5779,Medium
+50,Dazzle,5,15,6232,+45 Shadow Wave Heal / Damage,2626,0.9243,0.6093,High
+50,Dazzle,5,15,6528,+50 Poison Touch DPS,215,0.0757,0.6093,Low
+50,Dazzle,5,20,1552,-3s Shallow Grave Cooldown,1252,0.8291,0.615,Medium
+50,Dazzle,5,20,1919,-15s Nothl Projection Cooldown,258,0.1709,0.6008,Low
+50,Dazzle,5,25,1934,+1s Shallow Grave Duration,299,0.8617,0.5853,Low
+50,Dazzle,5,25,1918,Poison Touch Undispellable,48,0.1383,0.5833,Low
+51,Clockwerk,3,10,1925,+2.5s Battery Assault Duration,160,0.8556,0.4562,Low
+51,Clockwerk,3,10,8290,+75 Hookshot Damage,27,0.1444,0.4074,Low
+51,Clockwerk,3,15,6512,+25 Battery Assault Damage,122,0.7673,0.5164,Low
+51,Clockwerk,3,15,502,-8s Hookshot Cooldown,37,0.2327,0.4865,Low
+51,Clockwerk,3,20,7028,Rocket Flare True Sight,84,0.7925,0.5952,Low
+51,Clockwerk,3,20,6364,+80 Power Cogs Mana Burn,22,0.2075,0.7273,Low
+51,Clockwerk,3,25,5977,-0.25s Battery Assault Interval,37,0.7708,0.7568,Low
+51,Clockwerk,3,25,1814,3 Rocket Flare Charges,11,0.2292,0.7273,Low
+51,Clockwerk,4,10,1925,+2.5s Battery Assault Duration,381,0.7004,0.5302,Low
+51,Clockwerk,4,10,8290,+75 Hookshot Damage,163,0.2996,0.5399,Low
+51,Clockwerk,4,15,502,-8s Hookshot Cooldown,311,0.7494,0.6077,Low
+51,Clockwerk,4,15,6512,+25 Battery Assault Damage,104,0.2506,0.5577,Low
+51,Clockwerk,4,20,7028,Rocket Flare True Sight,196,0.8305,0.6939,Low
+51,Clockwerk,4,20,6364,+80 Power Cogs Mana Burn,40,0.1695,0.525,Low
+51,Clockwerk,4,25,1814,3 Rocket Flare Charges,27,0.551,0.6667,Low
+51,Clockwerk,4,25,5977,-0.25s Battery Assault Interval,22,0.449,0.7727,Low
+51,Clockwerk,5,10,1925,+2.5s Battery Assault Duration,351,0.6802,0.51,Low
+51,Clockwerk,5,10,8290,+75 Hookshot Damage,165,0.3198,0.5333,Low
+51,Clockwerk,5,15,502,-8s Hookshot Cooldown,327,0.8385,0.5963,Low
+51,Clockwerk,5,15,6512,+25 Battery Assault Damage,63,0.1615,0.4921,Low
+51,Clockwerk,5,20,7028,Rocket Flare True Sight,180,0.878,0.6111,Low
+51,Clockwerk,5,20,6364,+80 Power Cogs Mana Burn,25,0.122,0.56,Low
+51,Clockwerk,5,25,1814,3 Rocket Flare Charges,43,0.7963,0.5581,Low
+51,Clockwerk,5,25,5977,-0.25s Battery Assault Interval,11,0.2037,0.4545,Low
+52,Leshrac,2,10,7132,+1.5 Mana Regen,448,0.8029,0.5246,Low
+52,Leshrac,2,10,5931,+4 Armor,110,0.1971,0.4818,Low
+52,Leshrac,2,15,7101,+10% Damage Reduction during Pulse Nova,415,0.783,0.5373,Low
+52,Leshrac,2,15,516,+80 Lightning Storm Damage,115,0.217,0.5652,Low
+52,Leshrac,2,20,6672,+30 Pulse Nova Damage,256,0.6352,0.6133,Low
+52,Leshrac,2,20,6063,+10 Diabolic Edict Explosions,147,0.3648,0.6327,Low
+52,Leshrac,2,25,9418,Diabolic Edict Hits An Additional Target,124,0.5822,0.7016,Low
+52,Leshrac,2,25,1145,Pulse Nova triggers Lightning Storm,89,0.4178,0.6966,Low
+53,Nature's Prophet,1,10,926,-10s Nature's Call Cooldown,225,0.5488,0.4667,Low
+53,Nature's Prophet,1,10,470,+30 Wrath of Nature Base Damage,185,0.4512,0.4541,Low
+53,Nature's Prophet,1,15,5993,+300 Health,318,0.8281,0.4874,Low
+53,Nature's Prophet,1,15,6500,+50 Treant Movement Speed,66,0.1719,0.4394,Low
+53,Nature's Prophet,1,20,927,-20s Wrath of Nature Cooldown,153,0.5445,0.4641,Low
+53,Nature's Prophet,1,20,1920,+2 Nature's Call Treants,128,0.4555,0.5703,Low
+53,Nature's Prophet,1,25,6539,Removed Teleportation Cooldown,74,0.5827,0.4865,Low
+53,Nature's Prophet,1,25,6084,3x Treant HP/Damage,53,0.4173,0.7358,Low
+53,Nature's Prophet,2,10,926,-10s Nature's Call Cooldown,219,0.5903,0.4338,Low
+53,Nature's Prophet,2,10,470,+30 Wrath of Nature Base Damage,152,0.4097,0.4671,Low
+53,Nature's Prophet,2,15,5993,+300 Health,245,0.7143,0.4735,Low
+53,Nature's Prophet,2,15,6500,+50 Treant Movement Speed,98,0.2857,0.4694,Low
+53,Nature's Prophet,2,20,927,-20s Wrath of Nature Cooldown,129,0.5139,0.5271,Low
+53,Nature's Prophet,2,20,1920,+2 Nature's Call Treants,122,0.4861,0.4836,Low
+53,Nature's Prophet,2,25,6084,3x Treant HP/Damage,70,0.5303,0.6,Low
+53,Nature's Prophet,2,25,6539,Removed Teleportation Cooldown,62,0.4697,0.5806,Low
+53,Nature's Prophet,3,10,926,-10s Nature's Call Cooldown,122,0.604,0.5246,Low
+53,Nature's Prophet,3,10,470,+30 Wrath of Nature Base Damage,80,0.396,0.3625,Low
+53,Nature's Prophet,3,15,5993,+300 Health,118,0.6556,0.4661,Low
+53,Nature's Prophet,3,15,6500,+50 Treant Movement Speed,62,0.3444,0.5,Low
+53,Nature's Prophet,3,20,1920,+2 Nature's Call Treants,66,0.5641,0.5303,Low
+53,Nature's Prophet,3,20,927,-20s Wrath of Nature Cooldown,51,0.4359,0.451,Low
+53,Nature's Prophet,3,25,6084,3x Treant HP/Damage,36,0.6923,0.5556,Low
+53,Nature's Prophet,3,25,6539,Removed Teleportation Cooldown,16,0.3077,0.5,Low
+53,Nature's Prophet,4,10,926,-10s Nature's Call Cooldown,289,0.5768,0.4706,Low
+53,Nature's Prophet,4,10,470,+30 Wrath of Nature Base Damage,212,0.4232,0.3491,Low
+53,Nature's Prophet,4,15,5993,+300 Health,226,0.5553,0.4292,Low
+53,Nature's Prophet,4,15,6500,+50 Treant Movement Speed,181,0.4447,0.547,Low
+53,Nature's Prophet,4,20,927,-20s Wrath of Nature Cooldown,131,0.5481,0.458,Low
+53,Nature's Prophet,4,20,1920,+2 Nature's Call Treants,108,0.4519,0.6204,Low
+53,Nature's Prophet,4,25,6084,3x Treant HP/Damage,52,0.5977,0.6538,Low
+53,Nature's Prophet,4,25,6539,Removed Teleportation Cooldown,35,0.4023,0.6,Low
+53,Nature's Prophet,5,10,926,-10s Nature's Call Cooldown,129,0.5837,0.4574,Low
+53,Nature's Prophet,5,10,470,+30 Wrath of Nature Base Damage,92,0.4163,0.3804,Low
+53,Nature's Prophet,5,15,5993,+300 Health,94,0.5341,0.4362,Low
+53,Nature's Prophet,5,15,6500,+50 Treant Movement Speed,82,0.4659,0.561,Low
+53,Nature's Prophet,5,20,927,-20s Wrath of Nature Cooldown,61,0.5259,0.4262,Low
+53,Nature's Prophet,5,20,1920,+2 Nature's Call Treants,55,0.4741,0.6545,Low
+53,Nature's Prophet,5,25,6084,3x Treant HP/Damage,30,0.6383,0.6333,Low
+53,Nature's Prophet,5,25,6539,Removed Teleportation Cooldown,17,0.3617,0.4706,Low
+54,Lifestealer,1,10,5917,+15 Movement Speed,3402,0.7487,0.5182,High
+54,Lifestealer,1,10,5920,+4 All Attributes,1142,0.2513,0.5053,Medium
+54,Lifestealer,1,15,464,50 Attack Speed on Open Wounds Target,3916,0.9067,0.537,High
+54,Lifestealer,1,15,1033,+175 Infest Damage,403,0.0933,0.5087,Low
+54,Lifestealer,1,20,709,+25% Open Wounds Lifesteal,3144,0.8692,0.5751,High
+54,Lifestealer,1,20,1034,+12% Infest Target Movespeed/Health,473,0.1308,0.6131,Low
+54,Lifestealer,1,25,6173,+1.0s Rage Duration,1828,0.851,0.6521,Medium
+54,Lifestealer,1,25,7012,+1.0% Feast Heal and Damage,320,0.149,0.6312,Low
+55,Dark Seer,3,10,560,+15% Wall of Replica Illusion Damage,1194,0.8315,0.5084,Medium
+55,Dark Seer,3,10,5931,+4 Armor,242,0.1685,0.5455,Low
+55,Dark Seer,3,15,513,-1.5s Surge Cooldown,1018,0.773,0.5639,Medium
+55,Dark Seer,3,15,6365,-4s Vacuum Cooldown,299,0.227,0.5184,Low
+55,Dark Seer,3,20,6047,+50 Ion Shell Damage,712,0.6899,0.625,Medium
+55,Dark Seer,3,20,736,-40s Wall of Replica Cooldown,320,0.3101,0.6,Low
+55,Dark Seer,3,25,6624,350 AoE Surge,392,0.8167,0.6633,Low
+55,Dark Seer,3,25,954,2 Ion Shell Charges ,88,0.1833,0.6591,Low
+56,Clinkz,1,10,523,-4s Skeleton Walk Cooldown,1722,0.8058,0.5546,Medium
+56,Clinkz,1,10,6104,+1.0s Strafe Duration,415,0.1942,0.5349,Low
+56,Clinkz,1,15,5992,+50 Attack Range,1173,0.5764,0.5396,Medium
+56,Clinkz,1,15,495,+300 Death Pact Bonus Health,862,0.4236,0.6009,Medium
+56,Clinkz,1,20,1923,+2 Skeleton Walk Skeletons,1045,0.6209,0.5981,Medium
+56,Clinkz,1,20,494,+40 Strafe Attack Speed,638,0.3791,0.5737,Medium
+56,Clinkz,1,25,6620,Searing Arrows Multishot,691,0.7503,0.6194,Medium
+56,Clinkz,1,25,7878,-9s Strafe Cooldown,230,0.2497,0.6304,Low
+56,Clinkz,2,10,523,-4s Skeleton Walk Cooldown,471,0.7213,0.5478,Low
+56,Clinkz,2,10,6104,+1.0s Strafe Duration,182,0.2787,0.478,Low
+56,Clinkz,2,15,5992,+50 Attack Range,314,0.5065,0.5414,Low
+56,Clinkz,2,15,495,+300 Death Pact Bonus Health,306,0.4935,0.5686,Low
+56,Clinkz,2,20,1923,+2 Skeleton Walk Skeletons,349,0.6938,0.6246,Low
+56,Clinkz,2,20,494,+40 Strafe Attack Speed,154,0.3062,0.539,Low
+56,Clinkz,2,25,6620,Searing Arrows Multishot,175,0.6809,0.5714,Low
+56,Clinkz,2,25,7878,-9s Strafe Cooldown,82,0.3191,0.6098,Low
+57,Omniknight,2,10,7372,+30 Base Damage,472,0.9895,0.5805,Low
+57,Omniknight,2,10,6300,+200 Repel Cast Range,5,0.0105,0.2,Low
+57,Omniknight,2,15,6709,-0.5s Hammer of Purity Cooldown,427,0.9468,0.5972,Low
+57,Omniknight,2,15,501,-20s Guardian Angel Cooldown,24,0.0532,0.4583,Low
+57,Omniknight,2,20,1815,+150 Degen Aura Radius,173,0.5149,0.6127,Low
+57,Omniknight,2,20,472,-3s Purification Cooldown,163,0.4851,0.6442,Low
+57,Omniknight,2,25,7010,+75% Hammer of Purity Bonus Base Damage,132,0.9706,0.7424,Low
+57,Omniknight,2,25,5981,+160 Purification Damage/Heal,4,0.0294,0.75,Low
+57,Omniknight,3,10,7372,+30 Base Damage,5104,0.987,0.5551,High
+57,Omniknight,3,10,6300,+200 Repel Cast Range,67,0.013,0.5373,Low
+57,Omniknight,3,15,6709,-0.5s Hammer of Purity Cooldown,4404,0.94,0.5929,High
+57,Omniknight,3,15,501,-20s Guardian Angel Cooldown,281,0.06,0.484,Low
+57,Omniknight,3,20,472,-3s Purification Cooldown,2181,0.6342,0.6185,Medium
+57,Omniknight,3,20,1815,+150 Degen Aura Radius,1258,0.3658,0.6343,Medium
+57,Omniknight,3,25,7010,+75% Hammer of Purity Bonus Base Damage,1288,0.9583,0.6693,Medium
+57,Omniknight,3,25,5981,+160 Purification Damage/Heal,56,0.0417,0.5714,Low
+57,Omniknight,4,10,6300,+200 Repel Cast Range,166,0.7511,0.512,Low
+57,Omniknight,4,10,7372,+30 Base Damage,55,0.2489,0.5818,Low
+57,Omniknight,4,15,501,-20s Guardian Angel Cooldown,132,0.8148,0.5985,Low
+57,Omniknight,4,15,6709,-0.5s Hammer of Purity Cooldown,30,0.1852,0.6,Low
+57,Omniknight,4,20,472,-3s Purification Cooldown,68,0.8395,0.6029,Low
+57,Omniknight,4,20,1815,+150 Degen Aura Radius,13,0.1605,0.8462,Low
+57,Omniknight,4,25,5981,+160 Purification Damage/Heal,11,0.5,0.5455,Low
+57,Omniknight,4,25,7010,+75% Hammer of Purity Bonus Base Damage,11,0.5,0.8182,Low
+57,Omniknight,5,10,6300,+200 Repel Cast Range,388,0.8981,0.5876,Low
+57,Omniknight,5,10,7372,+30 Base Damage,44,0.1019,0.6591,Low
+57,Omniknight,5,15,501,-20s Guardian Angel Cooldown,289,0.9323,0.7093,Low
+57,Omniknight,5,15,6709,-0.5s Hammer of Purity Cooldown,21,0.0677,0.5714,Low
+57,Omniknight,5,20,472,-3s Purification Cooldown,136,0.9577,0.6912,Low
+57,Omniknight,5,20,1815,+150 Degen Aura Radius,6,0.0423,0.3333,Low
+57,Omniknight,5,25,5981,+160 Purification Damage/Heal,27,0.8438,0.8148,Low
+57,Omniknight,5,25,7010,+75% Hammer of Purity Bonus Base Damage,5,0.1562,0.8,Low
+58,Enchantress,4,10,1174,+5 Armor for Enchantress and her units,281,0.7205,0.484,Low
+58,Enchantress,4,10,8432,+30 Movespeed during Nature's Attendants,109,0.2795,0.5138,Low
+58,Enchantress,4,15,1541,+30 Attack Speed for Enchantress and her units,229,0.734,0.5677,Low
+58,Enchantress,4,15,6648,+8 Nature's Attendants Heal,83,0.266,0.506,Low
+58,Enchantress,4,20,1130,+200 Health / +30 Damage for Enchantress and her units,129,0.6482,0.6434,Low
+58,Enchantress,4,20,6086,+9 Nature's Attendants Wisps,70,0.3518,0.5143,Low
+58,Enchantress,4,25,6515,+6.5% Impetus Damage,73,0.869,0.589,Low
+58,Enchantress,4,25,6379,+80 Untouchable Attack Slow,11,0.131,0.5455,Low
+58,Enchantress,5,10,1174,+5 Armor for Enchantress and her units,446,0.7811,0.5135,Low
+58,Enchantress,5,10,8432,+30 Movespeed during Nature's Attendants,125,0.2189,0.448,Low
+58,Enchantress,5,15,1541,+30 Attack Speed for Enchantress and her units,333,0.74,0.5916,Low
+58,Enchantress,5,15,6648,+8 Nature's Attendants Heal,117,0.26,0.5128,Low
+58,Enchantress,5,20,1130,+200 Health / +30 Damage for Enchantress and her units,187,0.6775,0.615,Low
+58,Enchantress,5,20,6086,+9 Nature's Attendants Wisps,89,0.3225,0.6517,Low
+58,Enchantress,5,25,6515,+6.5% Impetus Damage,89,0.9175,0.6404,Low
+58,Enchantress,5,25,6379,+80 Untouchable Attack Slow,8,0.0825,0.875,Low
+59,Huskar,2,10,6655,+0.75s Inner Fire Duration,835,0.8564,0.4778,Medium
+59,Huskar,2,10,7140,+2s Life Break Slow Duration,140,0.1436,0.4286,Low
+59,Huskar,2,15,433,+12% Lifesteal,619,0.7034,0.4911,Medium
+59,Huskar,2,15,6380,+5 Burning Spear Burn Damage,261,0.2966,0.5249,Low
+59,Huskar,2,20,462,+30% Berserker's Blood Regen,495,0.7377,0.5697,Low
+59,Huskar,2,20,688,-5s Life Break Cooldown,176,0.2623,0.5284,Low
+59,Huskar,2,25,6204,+22% Life Break Damage,152,0.5802,0.5987,Low
+59,Huskar,2,25,7143,+6s Burning Spear Duration,110,0.4198,0.6364,Low
+59,Huskar,3,10,6655,+0.75s Inner Fire Duration,182,0.8235,0.3956,Low
+59,Huskar,3,10,7140,+2s Life Break Slow Duration,39,0.1765,0.4615,Low
+59,Huskar,3,15,433,+12% Lifesteal,124,0.6263,0.5161,Low
+59,Huskar,3,15,6380,+5 Burning Spear Burn Damage,74,0.3737,0.3108,Low
+59,Huskar,3,20,462,+30% Berserker's Blood Regen,103,0.7574,0.5243,Low
+59,Huskar,3,20,688,-5s Life Break Cooldown,33,0.2426,0.6061,Low
+59,Huskar,3,25,7143,+6s Burning Spear Duration,24,0.5217,0.5833,Low
+59,Huskar,3,25,6204,+22% Life Break Damage,22,0.4783,0.6364,Low
+60,Night Stalker,2,10,1312,+15 Crippling Fear DPS,111,0.5842,0.4685,Low
+60,Night Stalker,2,10,505,-1s Void Cooldown,79,0.4158,0.5063,Low
+60,Night Stalker,2,15,1048,20% Hunter in the Night Status Resistance,112,0.6222,0.5179,Low
+60,Night Stalker,2,15,480,+25 Dark Ascension Damage,68,0.3778,0.4853,Low
+60,Night Stalker,2,20,6145,+15 Strength,114,0.8321,0.5614,Low
+60,Night Stalker,2,20,1816,+75 Crippling Fear Radius,23,0.1679,0.6087,Low
+60,Night Stalker,2,25,6129,-35s Dark Ascension Cooldown,57,0.8382,0.5965,Low
+60,Night Stalker,2,25,6704,+100 Midnight Feast Lifesteal,11,0.1618,0.9091,Low
+60,Night Stalker,3,10,1312,+15 Crippling Fear DPS,2157,0.6189,0.5239,Medium
+60,Night Stalker,3,10,505,-1s Void Cooldown,1328,0.3811,0.5083,Medium
+60,Night Stalker,3,15,1048,20% Hunter in the Night Status Resistance,2199,0.6874,0.5539,Medium
+60,Night Stalker,3,15,480,+25 Dark Ascension Damage,1000,0.3126,0.546,Medium
+60,Night Stalker,3,20,6145,+15 Strength,2026,0.8303,0.615,Medium
+60,Night Stalker,3,20,1816,+75 Crippling Fear Radius,414,0.1697,0.6111,Low
+60,Night Stalker,3,25,6129,-35s Dark Ascension Cooldown,1048,0.9145,0.6546,Medium
+60,Night Stalker,3,25,6704,+100 Midnight Feast Lifesteal,98,0.0855,0.602,Low
+61,Broodmother,1,10,900,+20% Insatiable Hunger Lifesteal,189,0.8873,0.4974,Low
+61,Broodmother,1,10,6361,+80 Spawn Spiderlings Damage,24,0.1127,0.375,Low
+61,Broodmother,1,15,6258,+5 Incapacitating Bite Attack Bonus,135,0.6818,0.4741,Low
+61,Broodmother,1,15,6362,+15% Incapacitating Bite Slow/Miss Chance,63,0.3182,0.5397,Low
+61,Broodmother,1,20,8033,-6s Spin Web Charge Restore Time,125,0.7862,0.52,Low
+61,Broodmother,1,20,1039,+350 Spiderlings Health,34,0.2138,0.5,Low
+61,Broodmother,1,25,6257,-0.15s BAT during Insatiable Hunger,70,0.8861,0.6143,Low
+61,Broodmother,1,25,1704,+7% Spin Web Move Speed and Ignore Speed Limit,9,0.1139,0.4444,Low
+61,Broodmother,2,10,900,+20% Insatiable Hunger Lifesteal,789,0.8439,0.5336,Medium
+61,Broodmother,2,10,6361,+80 Spawn Spiderlings Damage,146,0.1561,0.5685,Low
+61,Broodmother,2,15,6258,+5 Incapacitating Bite Attack Bonus,542,0.6216,0.5554,Low
+61,Broodmother,2,15,6362,+15% Incapacitating Bite Slow/Miss Chance,330,0.3784,0.5636,Low
+61,Broodmother,2,20,8033,-6s Spin Web Charge Restore Time,528,0.7822,0.5625,Low
+61,Broodmother,2,20,1039,+350 Spiderlings Health,147,0.2178,0.6259,Low
+61,Broodmother,2,25,6257,-0.15s BAT during Insatiable Hunger,309,0.9596,0.6149,Low
+61,Broodmother,2,25,1704,+7% Spin Web Move Speed and Ignore Speed Limit,13,0.0404,0.5385,Low
+61,Broodmother,3,10,900,+20% Insatiable Hunger Lifesteal,215,0.8301,0.4744,Low
+61,Broodmother,3,10,6361,+80 Spawn Spiderlings Damage,44,0.1699,0.4318,Low
+61,Broodmother,3,15,6258,+5 Incapacitating Bite Attack Bonus,156,0.6527,0.5256,Low
+61,Broodmother,3,15,6362,+15% Incapacitating Bite Slow/Miss Chance,83,0.3473,0.4217,Low
+61,Broodmother,3,20,8033,-6s Spin Web Charge Restore Time,144,0.7579,0.5278,Low
+61,Broodmother,3,20,1039,+350 Spiderlings Health,46,0.2421,0.5217,Low
+61,Broodmother,3,25,6257,-0.15s BAT during Insatiable Hunger,88,0.9565,0.6477,Low
+61,Broodmother,3,25,1704,+7% Spin Web Move Speed and Ignore Speed Limit,4,0.0435,0.5,Low
+62,Bounty Hunter,4,10,869,+0.35s Shuriken Toss Slow,1573,0.7501,0.5499,Medium
+62,Bounty Hunter,4,10,5939,+30 Damage,524,0.2499,0.5515,Low
+62,Bounty Hunter,4,15,959,-20% Damage Taken in Shadow Walk,1121,0.7214,0.6271,Medium
+62,Bounty Hunter,4,15,7040,+50 Track Gold,433,0.2786,0.6397,Low
+62,Bounty Hunter,4,20,6358,+160 Shuriken Toss Damage,766,0.8917,0.658,Medium
+62,Bounty Hunter,4,20,6018,+50 Jinada Gold Steal,93,0.1083,0.6774,Low
+62,Bounty Hunter,4,25,878,Track Grants Shared Vision,208,0.8421,0.6538,Low
+62,Bounty Hunter,4,25,1172,No Cooldown on Jinada,39,0.1579,0.7179,Low
+62,Bounty Hunter,5,10,869,+0.35s Shuriken Toss Slow,183,0.6728,0.4918,Low
+62,Bounty Hunter,5,10,5939,+30 Damage,89,0.3272,0.4607,Low
+62,Bounty Hunter,5,15,959,-20% Damage Taken in Shadow Walk,122,0.6131,0.6311,Low
+62,Bounty Hunter,5,15,7040,+50 Track Gold,77,0.3869,0.5974,Low
+62,Bounty Hunter,5,20,6358,+160 Shuriken Toss Damage,91,0.8053,0.6703,Low
+62,Bounty Hunter,5,20,6018,+50 Jinada Gold Steal,22,0.1947,0.8182,Low
+62,Bounty Hunter,5,25,878,Track Grants Shared Vision,17,0.7391,0.8235,Low
+62,Bounty Hunter,5,25,1172,No Cooldown on Jinada,6,0.2609,0.5,Low
+63,Weaver,1,10,1817,+50 Shukuchi Movement Speed,1463,0.7757,0.54,Medium
+63,Weaver,1,10,1929,+5% Threads of Fate Damage Per Thread,423,0.2243,0.4894,Low
+63,Weaver,1,15,6200,+90 Shukuchi Damage,1128,0.6208,0.5488,Medium
+63,Weaver,1,15,6989,+1 Swarm Pip Health,689,0.3792,0.5152,Medium
+63,Weaver,1,20,6131,+60 Bonus Damage On Geminate,1460,0.974,0.5705,Medium
+63,Weaver,1,20,6988,+0.5 Swarm Armor Reduction Per Attack,39,0.026,0.5128,Low
+63,Weaver,1,25,796,-3s Shukuchi Cooldown,572,0.6157,0.6556,Medium
+63,Weaver,1,25,6990,+1 Geminate Attack,357,0.3843,0.6106,Low
+63,Weaver,3,10,1817,+50 Shukuchi Movement Speed,275,0.779,0.5018,Low
+63,Weaver,3,10,1929,+5% Threads of Fate Damage Per Thread,78,0.221,0.4744,Low
+63,Weaver,3,15,6200,+90 Shukuchi Damage,176,0.5382,0.5511,Low
+63,Weaver,3,15,6989,+1 Swarm Pip Health,151,0.4618,0.4967,Low
+63,Weaver,3,20,6131,+60 Bonus Damage On Geminate,230,0.888,0.5826,Low
+63,Weaver,3,20,6988,+0.5 Swarm Armor Reduction Per Attack,29,0.112,0.5517,Low
+63,Weaver,3,25,796,-3s Shukuchi Cooldown,90,0.6767,0.6444,Low
+63,Weaver,3,25,6990,+1 Geminate Attack,43,0.3233,0.7674,Low
+63,Weaver,4,10,1817,+50 Shukuchi Movement Speed,1336,0.8954,0.5254,Medium
+63,Weaver,4,10,1929,+5% Threads of Fate Damage Per Thread,156,0.1046,0.5,Low
+63,Weaver,4,15,6989,+1 Swarm Pip Health,984,0.773,0.564,Medium
+63,Weaver,4,15,6200,+90 Shukuchi Damage,289,0.227,0.5398,Low
+63,Weaver,4,20,6988,+0.5 Swarm Armor Reduction Per Attack,518,0.5886,0.6139,Low
+63,Weaver,4,20,6131,+60 Bonus Damage On Geminate,362,0.4114,0.5691,Low
+63,Weaver,4,25,796,-3s Shukuchi Cooldown,288,0.8229,0.6389,Low
+63,Weaver,4,25,6990,+1 Geminate Attack,62,0.1771,0.6452,Low
+63,Weaver,5,10,1817,+50 Shukuchi Movement Speed,445,0.8428,0.4921,Low
+63,Weaver,5,10,1929,+5% Threads of Fate Damage Per Thread,83,0.1572,0.506,Low
+63,Weaver,5,15,6989,+1 Swarm Pip Health,357,0.7898,0.5378,Low
+63,Weaver,5,15,6200,+90 Shukuchi Damage,95,0.2102,0.5579,Low
+63,Weaver,5,20,6988,+0.5 Swarm Armor Reduction Per Attack,199,0.6104,0.608,Low
+63,Weaver,5,20,6131,+60 Bonus Damage On Geminate,127,0.3896,0.5748,Low
+63,Weaver,5,25,796,-3s Shukuchi Cooldown,98,0.8099,0.6939,Low
+63,Weaver,5,25,6990,+1 Geminate Attack,23,0.1901,0.5652,Low
+64,Jakiro,4,10,6661,+30 Liquid Fire Attack Speed Slow,483,0.7285,0.4638,Low
+64,Jakiro,4,10,526,+100 Ice Path Damage,180,0.2715,0.5222,Low
+64,Jakiro,4,15,6186,+175 Attack Range,327,0.654,0.578,Low
+64,Jakiro,4,15,303,-3.5s Dual Breath Cooldown,173,0.346,0.5145,Low
+64,Jakiro,4,20,542,+25 Macropyre Damage,193,0.6587,0.601,Low
+64,Jakiro,4,20,6064,+0.4s Ice Path Stun Duration,100,0.3413,0.62,Low
+64,Jakiro,4,25,6381,+100% Dual Breath Damage and Range,45,0.5488,0.6667,Low
+64,Jakiro,4,25,6538,+3.5% Liquid Frost and Fire Max Health Damage,37,0.4512,0.7568,Low
+64,Jakiro,5,10,6661,+30 Liquid Fire Attack Speed Slow,875,0.7091,0.496,Medium
+64,Jakiro,5,10,526,+100 Ice Path Damage,359,0.2909,0.4345,Low
+64,Jakiro,5,15,6186,+175 Attack Range,586,0.639,0.5751,Medium
+64,Jakiro,5,15,303,-3.5s Dual Breath Cooldown,331,0.361,0.5166,Low
+64,Jakiro,5,20,542,+25 Macropyre Damage,339,0.6557,0.5959,Low
+64,Jakiro,5,20,6064,+0.4s Ice Path Stun Duration,178,0.3443,0.6292,Low
+64,Jakiro,5,25,6381,+100% Dual Breath Damage and Range,87,0.6692,0.5862,Low
+64,Jakiro,5,25,6538,+3.5% Liquid Frost and Fire Max Health Damage,43,0.3308,0.6977,Low
+65,Batrider,1,10,1496,+1s Smoldering Resin Duration,596,0.8638,0.443,Medium
+65,Batrider,1,10,6610,+5% Firefly Max Movement Speed Bonus,94,0.1362,0.4894,Low
+65,Batrider,1,15,512,+30 Firefly Damage Per Second,476,0.7496,0.4685,Low
+65,Batrider,1,15,714,+2% Sticky Napalm Movement Slow Per Stack,159,0.2504,0.5346,Low
+65,Batrider,1,20,658,Attacks apply 1 Stack of Sticky Napalm,492,0.998,0.561,Low
+65,Batrider,1,20,572,-6s Flamebreak Cooldown,1,0.002,0.0,Low
+65,Batrider,1,25,6229,Flamebreak applies 3 Sticky Napalm Stacks,227,0.9303,0.63,Low
+65,Batrider,1,25,6087,+0.75s Flaming Lasso Duration,17,0.0697,0.7647,Low
+65,Batrider,2,10,1496,+1s Smoldering Resin Duration,931,0.7824,0.5156,Medium
+65,Batrider,2,10,6610,+5% Firefly Max Movement Speed Bonus,259,0.2176,0.4942,Low
+65,Batrider,2,15,512,+30 Firefly Damage Per Second,866,0.793,0.5624,Medium
+65,Batrider,2,15,714,+2% Sticky Napalm Movement Slow Per Stack,226,0.207,0.5177,Low
+65,Batrider,2,20,658,Attacks apply 1 Stack of Sticky Napalm,817,0.9646,0.6414,Medium
+65,Batrider,2,20,572,-6s Flamebreak Cooldown,30,0.0354,0.6,Low
+65,Batrider,2,25,6229,Flamebreak applies 3 Sticky Napalm Stacks,407,0.9509,0.7052,Low
+65,Batrider,2,25,6087,+0.75s Flaming Lasso Duration,21,0.0491,0.5714,Low
+65,Batrider,3,10,1496,+1s Smoldering Resin Duration,703,0.6589,0.5007,Medium
+65,Batrider,3,10,6610,+5% Firefly Max Movement Speed Bonus,364,0.3411,0.4615,Low
+65,Batrider,3,15,512,+30 Firefly Damage Per Second,789,0.8245,0.5361,Medium
+65,Batrider,3,15,714,+2% Sticky Napalm Movement Slow Per Stack,168,0.1755,0.494,Low
+65,Batrider,3,20,658,Attacks apply 1 Stack of Sticky Napalm,694,0.9652,0.6225,Medium
+65,Batrider,3,20,572,-6s Flamebreak Cooldown,25,0.0348,0.56,Low
+65,Batrider,3,25,6229,Flamebreak applies 3 Sticky Napalm Stacks,297,0.9195,0.67,Low
+65,Batrider,3,25,6087,+0.75s Flaming Lasso Duration,26,0.0805,0.6538,Low
+65,Batrider,4,10,6610,+5% Firefly Max Movement Speed Bonus,219,0.7087,0.4247,Low
+65,Batrider,4,10,1496,+1s Smoldering Resin Duration,90,0.2913,0.4667,Low
+65,Batrider,4,15,512,+30 Firefly Damage Per Second,208,0.8927,0.5529,Low
+65,Batrider,4,15,714,+2% Sticky Napalm Movement Slow Per Stack,25,0.1073,0.6,Low
+65,Batrider,4,20,658,Attacks apply 1 Stack of Sticky Napalm,108,0.7397,0.6944,Low
+65,Batrider,4,20,572,-6s Flamebreak Cooldown,38,0.2603,0.4211,Low
+65,Batrider,4,25,6229,Flamebreak applies 3 Sticky Napalm Stacks,41,0.7885,0.7561,Low
+65,Batrider,4,25,6087,+0.75s Flaming Lasso Duration,11,0.2115,0.5455,Low
+66,Chen,4,10,1818,Anointed Zealot gains +25% Health/Damage,126,0.6774,0.5159,Low
+66,Chen,4,10,841,+75 Penitence Damage,60,0.3226,0.5667,Low
+66,Chen,4,15,7869,+12% Zealot Controlled Unit Damage/Spell Amp,80,0.64,0.675,Low
+66,Chen,4,15,529,+15% Penitence Slow,45,0.36,0.5556,Low
+66,Chen,4,20,6535,+1300 Zealot Controlled Unit Minimum Health,39,0.6964,0.7179,Low
+66,Chen,4,20,1653,+15% Divine Favor Heal Amplification,17,0.3036,0.4706,Low
+66,Chen,4,25,952,Hand of God applies a Strong Dispel,8,,0.875,Low
+66,Chen,4,25,6260,Hand of God Fully Heals Chen and His Creeps,0,,,no data
+66,Chen,5,10,1818,Anointed Zealot gains +25% Health/Damage,677,0.6417,0.5347,Medium
+66,Chen,5,10,841,+75 Penitence Damage,378,0.3583,0.5741,Low
+66,Chen,5,15,7869,+12% Zealot Controlled Unit Damage/Spell Amp,423,0.6419,0.669,Low
+66,Chen,5,15,529,+15% Penitence Slow,236,0.3581,0.5424,Low
+66,Chen,5,20,6535,+1300 Zealot Controlled Unit Minimum Health,177,0.6484,0.6215,Low
+66,Chen,5,20,1653,+15% Divine Favor Heal Amplification,96,0.3516,0.6146,Low
+66,Chen,5,25,952,Hand of God applies a Strong Dispel,37,0.9487,0.6486,Low
+66,Chen,5,25,6260,Hand of God Fully Heals Chen and His Creeps,2,0.0513,0.5,Low
+67,Spectre,1,10,6900,+10 Desolate Damage,1903,0.901,0.4982,Medium
+67,Spectre,1,10,6148,-3s Spectral Dagger Cooldown,209,0.099,0.5646,Low
+67,Spectre,1,15,1705,+0.75s Shadow Step Duration,1611,0.812,0.5394,Medium
+67,Spectre,1,15,8040,+80 Spectral Dagger Damage,373,0.188,0.4933,Low
+67,Spectre,1,20,5993,+300 Health,1449,0.8615,0.5645,Medium
+67,Spectre,1,20,6901,+12% Spectral Dagger Slow/Bonus,233,0.1385,0.6395,Low
+67,Spectre,1,25,6902,+12% All Spectre Illusion Damage,895,0.842,0.657,Medium
+67,Spectre,1,25,6903,+4% Dispersion,168,0.158,0.6607,Low
+68,Ancient Apparition,4,10,1820,+150 Cold Feet Break Distance,735,0.7328,0.5633,Medium
+68,Ancient Apparition,4,10,7652,+300 Chilling Touch Attack Range,268,0.2672,0.4627,Low
+68,Ancient Apparition,4,15,1904,Bone Chill Slows by 2%,577,0.7195,0.6395,Medium
+68,Ancient Apparition,4,15,6291,+65 Chilling Touch Damage,225,0.2805,0.4933,Low
+68,Ancient Apparition,4,20,1141,+4s Ice Blast Frostbitten Duration,336,0.745,0.6667,Low
+68,Ancient Apparition,4,20,6352,Cold Feet Leashes,115,0.255,0.5826,Low
+68,Ancient Apparition,4,25,6214,450 AoE Cold Feet,73,0.5069,0.5479,Low
+68,Ancient Apparition,4,25,6810,+4% Ice Blast Kill Threshold,71,0.4931,0.6479,Low
+68,Ancient Apparition,5,10,1820,+150 Cold Feet Break Distance,2192,0.8059,0.4959,Medium
+68,Ancient Apparition,5,10,7652,+300 Chilling Touch Attack Range,528,0.1941,0.4659,Low
+68,Ancient Apparition,5,15,1904,Bone Chill Slows by 2%,1715,0.8124,0.5621,Medium
+68,Ancient Apparition,5,15,6291,+65 Chilling Touch Damage,396,0.1876,0.5404,Low
+68,Ancient Apparition,5,20,1141,+4s Ice Blast Frostbitten Duration,941,0.7751,0.6068,Medium
+68,Ancient Apparition,5,20,6352,Cold Feet Leashes,273,0.2249,0.5897,Low
+68,Ancient Apparition,5,25,6810,+4% Ice Blast Kill Threshold,213,0.5392,0.6244,Low
+68,Ancient Apparition,5,25,6214,450 AoE Cold Feet,182,0.4608,0.6154,Low
+69,Doom,3,10,5937,+10% Magic Resistance,1415,0.6337,0.4982,Medium
+69,Doom,3,10,6370,+0.2s Infernal Blade Stun Duration,818,0.3663,0.5073,Medium
+69,Doom,3,15,6073,+1.5% Infernal Blade Max HP As Damage,1586,0.7918,0.5391,Medium
+69,Doom,3,15,7123,+7% Scorched Earth Movement Speed,417,0.2082,0.5899,Low
+69,Doom,3,20,1676,+66 Damage,988,0.6453,0.6417,Medium
+69,Doom,3,20,733,-10s Doom Cooldown,543,0.3547,0.6225,Low
+69,Doom,3,25,970,Doom applies Mute,645,0.8589,0.6775,Medium
+69,Doom,3,25,971,Permanent Scorched Earth with 66 Damage,106,0.1411,0.783,Low
+70,Ursa,1,10,6975,+9s Fury Swipes Reset Time,1952,0.7598,0.48,Medium
+70,Ursa,1,10,6926,+1.75 Mana Regen,617,0.2402,0.53,Medium
+70,Ursa,1,15,758,+25% Enrage Status Resistance,2013,0.8203,0.4993,Medium
+70,Ursa,1,15,1706,+0.5% Maul Health As Damage,441,0.1797,0.542,Low
+70,Ursa,1,20,6132,+6 Fury Swipes Damage,1911,0.913,0.5468,Medium
+70,Ursa,1,20,6973,+300 Earthshock Radius,182,0.087,0.5659,Low
+70,Ursa,1,25,424,+3 Overpower Attacks,1169,0.9062,0.6313,Medium
+70,Ursa,1,25,6974,Earthshock has 2 Charges,121,0.0938,0.562,Low
+71,Spirit Breaker,3,10,5931,+4 Armor,232,0.5179,0.444,Low
+71,Spirit Breaker,3,10,7022,+500 Night Vision,216,0.4821,0.3472,Low
+71,Spirit Breaker,3,15,1821,+50 Charge of Darkness Bonus Speed,330,0.8291,0.4515,Low
+71,Spirit Breaker,3,15,6296,-3s Bulldoze Cooldown,68,0.1709,0.3971,Low
+71,Spirit Breaker,3,20,1822,+8%/+2% Empowering Haste Movespeed Bonus,164,0.5636,0.5122,Low
+71,Spirit Breaker,3,20,8254,Bulldoze 375 All Damage Barrier,127,0.4364,0.4961,Low
+71,Spirit Breaker,3,25,830,-4s Charge of Darkness Cooldown,70,0.5036,0.5,Low
+71,Spirit Breaker,3,25,6543,+20% Greater Bash Damage,69,0.4964,0.6087,Low
+71,Spirit Breaker,4,10,7022,+500 Night Vision,1941,0.6111,0.5183,Medium
+71,Spirit Breaker,4,10,5931,+4 Armor,1235,0.3889,0.4737,Medium
+71,Spirit Breaker,4,15,1821,+50 Charge of Darkness Bonus Speed,1981,0.7769,0.581,Medium
+71,Spirit Breaker,4,15,6296,-3s Bulldoze Cooldown,569,0.2231,0.5272,Low
+71,Spirit Breaker,4,20,8254,Bulldoze 375 All Damage Barrier,913,0.5667,0.6265,Medium
+71,Spirit Breaker,4,20,1822,+8%/+2% Empowering Haste Movespeed Bonus,698,0.4333,0.6404,Medium
+71,Spirit Breaker,4,25,830,-4s Charge of Darkness Cooldown,367,0.699,0.654,Low
+71,Spirit Breaker,4,25,6543,+20% Greater Bash Damage,158,0.301,0.6646,Low
+71,Spirit Breaker,5,10,7022,+500 Night Vision,325,0.6274,0.4646,Low
+71,Spirit Breaker,5,10,5931,+4 Armor,193,0.3726,0.4145,Low
+71,Spirit Breaker,5,15,1821,+50 Charge of Darkness Bonus Speed,307,0.7525,0.5375,Low
+71,Spirit Breaker,5,15,6296,-3s Bulldoze Cooldown,101,0.2475,0.495,Low
+71,Spirit Breaker,5,20,8254,Bulldoze 375 All Damage Barrier,156,0.607,0.6538,Low
+71,Spirit Breaker,5,20,1822,+8%/+2% Empowering Haste Movespeed Bonus,101,0.393,0.5446,Low
+71,Spirit Breaker,5,25,830,-4s Charge of Darkness Cooldown,54,0.72,0.6852,Low
+71,Spirit Breaker,5,25,6543,+20% Greater Bash Damage,21,0.28,0.7143,Low
+72,Gyrocopter,1,10,6034,+175 Health,342,0.9243,0.3889,Low
+72,Gyrocopter,1,10,1332,+25% Homing Missile Damage,28,0.0757,0.3929,Low
+72,Gyrocopter,1,15,7141,+0.3s Homing Missile Stun Duration,232,0.6648,0.4224,Low
+72,Gyrocopter,1,15,6654,-10s Call Down Cooldown,117,0.3352,0.3675,Low
+72,Gyrocopter,1,20,6312,+3 Flak Cannon Attacks,173,0.8918,0.4682,Low
+72,Gyrocopter,1,20,6652,+14 Rocket Barrage Damage,21,0.1082,0.619,Low
+72,Gyrocopter,1,25,6216,-6s Flak Cannon Cooldown,96,0.9231,0.5208,Low
+72,Gyrocopter,1,25,6653,2x Afterburner Movespeed,8,0.0769,0.75,Low
+72,Gyrocopter,4,10,1332,+25% Homing Missile Damage,500,0.8292,0.504,Low
+72,Gyrocopter,4,10,6034,+175 Health,103,0.1708,0.5437,Low
+72,Gyrocopter,4,15,7141,+0.3s Homing Missile Stun Duration,388,0.7902,0.5619,Low
+72,Gyrocopter,4,15,6654,-10s Call Down Cooldown,103,0.2098,0.5631,Low
+72,Gyrocopter,4,20,6652,+14 Rocket Barrage Damage,222,0.9367,0.5811,Low
+72,Gyrocopter,4,20,6312,+3 Flak Cannon Attacks,15,0.0633,0.7333,Low
+72,Gyrocopter,4,25,6653,2x Afterburner Movespeed,62,0.7294,0.7419,Low
+72,Gyrocopter,4,25,6216,-6s Flak Cannon Cooldown,23,0.2706,0.6522,Low
+72,Gyrocopter,5,10,1332,+25% Homing Missile Damage,259,0.8328,0.5483,Low
+72,Gyrocopter,5,10,6034,+175 Health,52,0.1672,0.3654,Low
+72,Gyrocopter,5,15,7141,+0.3s Homing Missile Stun Duration,223,0.8447,0.5919,Low
+72,Gyrocopter,5,15,6654,-10s Call Down Cooldown,41,0.1553,0.5122,Low
+72,Gyrocopter,5,20,6652,+14 Rocket Barrage Damage,114,0.9421,0.6842,Low
+72,Gyrocopter,5,20,6312,+3 Flak Cannon Attacks,7,0.0579,0.5714,Low
+72,Gyrocopter,5,25,6653,2x Afterburner Movespeed,29,0.7073,0.6897,Low
+72,Gyrocopter,5,25,6216,-6s Flak Cannon Cooldown,12,0.2927,0.5833,Low
+73,Alchemist,1,10,6101,+150 Unstable Concoction Radius,652,0.6111,0.5,Medium
+73,Alchemist,1,10,1823,+1% Corrosive Weaponry Slow / Damage Reduction Per Stack,415,0.3889,0.4916,Low
+73,Alchemist,1,15,1002,Greevil's Greed provides +3 Damage per stack,926,0.9159,0.5151,Medium
+73,Alchemist,1,15,7144,+1 Acid Spray Armor Reduction,85,0.0841,0.5412,Low
+73,Alchemist,1,20,1003,-0.1s Chemical Rage Base Attack Time,761,0.9136,0.5808,Medium
+73,Alchemist,1,20,6350,+400 Unstable Concoction Max Damage,72,0.0864,0.5556,Low
+73,Alchemist,1,25,351,+50 Chemical Rage Movement Speed,282,0.5937,0.6596,Low
+73,Alchemist,1,25,7054,+50 Chemical Rage Regeneration,193,0.4063,0.6321,Low
+73,Alchemist,2,10,6101,+150 Unstable Concoction Radius,144,0.583,0.4722,Low
+73,Alchemist,2,10,1823,+1% Corrosive Weaponry Slow / Damage Reduction Per Stack,103,0.417,0.4563,Low
+73,Alchemist,2,15,1002,Greevil's Greed provides +3 Damage per stack,186,0.8087,0.4892,Low
+73,Alchemist,2,15,7144,+1 Acid Spray Armor Reduction,44,0.1913,0.5227,Low
+73,Alchemist,2,20,1003,-0.1s Chemical Rage Base Attack Time,143,0.7526,0.6014,Low
+73,Alchemist,2,20,6350,+400 Unstable Concoction Max Damage,47,0.2474,0.4468,Low
+73,Alchemist,2,25,351,+50 Chemical Rage Movement Speed,56,0.5714,0.5714,Low
+73,Alchemist,2,25,7054,+50 Chemical Rage Regeneration,42,0.4286,0.5714,Low
+73,Alchemist,3,10,6101,+150 Unstable Concoction Radius,121,0.6402,0.4215,Low
+73,Alchemist,3,10,1823,+1% Corrosive Weaponry Slow / Damage Reduction Per Stack,68,0.3598,0.3088,Low
+73,Alchemist,3,15,1002,Greevil's Greed provides +3 Damage per stack,137,0.8204,0.4088,Low
+73,Alchemist,3,15,7144,+1 Acid Spray Armor Reduction,30,0.1796,0.4,Low
+73,Alchemist,3,20,1003,-0.1s Chemical Rage Base Attack Time,95,0.7787,0.5053,Low
+73,Alchemist,3,20,6350,+400 Unstable Concoction Max Damage,27,0.2213,0.4815,Low
+73,Alchemist,3,25,351,+50 Chemical Rage Movement Speed,42,0.6364,0.4762,Low
+73,Alchemist,3,25,7054,+50 Chemical Rage Regeneration,24,0.3636,0.625,Low
+74,Invoker,2,10,5761,+40 Ice Wall DPS,6342,0.9113,0.4987,High
+74,Invoker,2,10,6099,-5s Tornado Cooldown,617,0.0887,0.4911,Medium
+74,Invoker,2,15,7148,-6s Cold Snap Cooldown,4615,0.8443,0.5816,High
+74,Invoker,2,15,6657,+25 Alacrity Damage/Speed,851,0.1557,0.5899,Medium
+74,Invoker,2,20,724,2x Quas/Wex/Exort Active Bonuses,508,0.9055,0.6575,Low
+74,Invoker,2,20,1747,+50% Forged Spirit Armor Reduction,53,0.0945,0.6604,Low
+74,Invoker,2,25,6098,Radial Deafening Blast,0,,,no data
+74,Invoker,2,25,5762,+2 Chaos Meteors,0,,,no data
+74,Invoker,4,10,5761,+40 Ice Wall DPS,884,0.6722,0.5181,Medium
+74,Invoker,4,10,6099,-5s Tornado Cooldown,431,0.3278,0.4455,Low
+74,Invoker,4,15,7148,-6s Cold Snap Cooldown,649,0.8396,0.5994,Medium
+74,Invoker,4,15,6657,+25 Alacrity Damage/Speed,124,0.1604,0.6613,Low
+74,Invoker,4,20,724,2x Quas/Wex/Exort Active Bonuses,49,0.875,0.5918,Low
+74,Invoker,4,20,1747,+50% Forged Spirit Armor Reduction,7,0.125,0.4286,Low
+74,Invoker,4,25,6098,Radial Deafening Blast,0,,,no data
+74,Invoker,4,25,5762,+2 Chaos Meteors,0,,,no data
+74,Invoker,5,10,5761,+40 Ice Wall DPS,351,0.6686,0.4929,Low
+74,Invoker,5,10,6099,-5s Tornado Cooldown,174,0.3314,0.546,Low
+74,Invoker,5,15,7148,-6s Cold Snap Cooldown,242,0.7883,0.6157,Low
+74,Invoker,5,15,6657,+25 Alacrity Damage/Speed,65,0.2117,0.5538,Low
+74,Invoker,5,20,724,2x Quas/Wex/Exort Active Bonuses,11,0.8462,0.6364,Low
+74,Invoker,5,20,1747,+50% Forged Spirit Armor Reduction,2,0.1538,0.5,Low
+74,Invoker,5,25,6098,Radial Deafening Blast,0,,,no data
+74,Invoker,5,25,5762,+2 Chaos Meteors,0,,,no data
+75,Silencer,2,10,6016,+25 Attack Speed,342,0.8143,0.5205,Low
+75,Silencer,2,10,1824,+7% Suffer In Silence Silenced Target Damage,78,0.1857,0.4872,Low
+75,Silencer,2,15,721,-15s Global Silence Cooldown,288,0.7639,0.5625,Low
+75,Silencer,2,15,1467,+2s/+1s Arcane Curse Base/Penalty Duration,89,0.2361,0.5281,Low
+75,Silencer,2,20,7048,+40s Glaives of Wisdom Int Steal Duration,192,0.8,0.6406,Low
+75,Silencer,2,20,6880,250 AoE Last Word,48,0.2,0.5208,Low
+75,Silencer,2,25,6879,+30% Glaives of Wisdom Damage,102,0.9358,0.7353,Low
+75,Silencer,2,25,1825,+2s Global Silence Duration,7,0.0642,0.7143,Low
+75,Silencer,4,10,1824,+7% Suffer In Silence Silenced Target Damage,799,0.6095,0.5344,Medium
+75,Silencer,4,10,6016,+25 Attack Speed,512,0.3905,0.5176,Low
+75,Silencer,4,15,721,-15s Global Silence Cooldown,795,0.8006,0.5975,Medium
+75,Silencer,4,15,1467,+2s/+1s Arcane Curse Base/Penalty Duration,198,0.1994,0.5808,Low
+75,Silencer,4,20,6880,250 AoE Last Word,404,0.724,0.6856,Low
+75,Silencer,4,20,7048,+40s Glaives of Wisdom Int Steal Duration,154,0.276,0.6558,Low
+75,Silencer,4,25,1825,+2s Global Silence Duration,95,0.6507,0.6947,Low
+75,Silencer,4,25,6879,+30% Glaives of Wisdom Damage,51,0.3493,0.7843,Low
+75,Silencer,5,10,1824,+7% Suffer In Silence Silenced Target Damage,1339,0.6513,0.5258,Medium
+75,Silencer,5,10,6016,+25 Attack Speed,717,0.3487,0.5244,Medium
+75,Silencer,5,15,721,-15s Global Silence Cooldown,1293,0.8385,0.6056,Medium
+75,Silencer,5,15,1467,+2s/+1s Arcane Curse Base/Penalty Duration,249,0.1615,0.5984,Low
+75,Silencer,5,20,6880,250 AoE Last Word,601,0.7522,0.6323,Medium
+75,Silencer,5,20,7048,+40s Glaives of Wisdom Int Steal Duration,198,0.2478,0.6919,Low
+75,Silencer,5,25,1825,+2s Global Silence Duration,149,0.6564,0.6309,Low
+75,Silencer,5,25,6879,+30% Glaives of Wisdom Damage,78,0.3436,0.6795,Low
+76,Outworld Devourer,2,10,6094,+200 Mana,1252,0.631,0.4952,Medium
+76,Outworld Devourer,2,10,957,+100 Astral Imprisonment Cast Range,732,0.369,0.4645,Medium
+76,Outworld Devourer,2,15,6712,+0.8% of Current Mana as Movement Speed,1558,0.8608,0.5263,Medium
+76,Outworld Devourer,2,15,1826,+5% Essence Flux Mana Restored,252,0.1392,0.504,Low
+76,Outworld Devourer,2,20,1827,-7s Objurgation Cooldown,1123,0.8004,0.6046,Medium
+76,Outworld Devourer,2,20,7375,+12% Astral Imprisonment Mana Capacity Steal,280,0.1996,0.5536,Low
+76,Outworld Devourer,2,25,6241,+1.5% Arcane Orb Damage,359,0.5049,0.7047,Low
+76,Outworld Devourer,2,25,750,-60s Sanity's Eclipse Cooldown,352,0.4951,0.6335,Low
+77,Lycan,1,10,6519,+14 Wolves Damage,158,0.7248,0.5506,Low
+77,Lycan,1,10,1152,+3 Howl Armor Reduction,60,0.2752,0.5,Low
+77,Lycan,1,15,846,-15s Shapeshift Cooldown,124,0.62,0.5242,Low
+77,Lycan,1,15,794,+375 Summon Wolves Health,76,0.38,0.5789,Low
+77,Lycan,1,20,6134,+7s Shapeshift Duration,139,0.8476,0.5612,Low
+77,Lycan,1,20,6684,+2% Pack Hunter Bonus Damage Per Stack,25,0.1524,0.6,Low
+77,Lycan,1,25,6685,Howl Reduces Total Attack Damage,53,0.631,0.6226,Low
+77,Lycan,1,25,6140,-25% Summon Wolves BAT,31,0.369,0.5484,Low
+77,Lycan,2,10,6519,+14 Wolves Damage,291,0.8151,0.6151,Low
+77,Lycan,2,10,1152,+3 Howl Armor Reduction,66,0.1849,0.6212,Low
+77,Lycan,2,15,794,+375 Summon Wolves Health,177,0.5268,0.6554,Low
+77,Lycan,2,15,846,-15s Shapeshift Cooldown,159,0.4732,0.5786,Low
+77,Lycan,2,20,6134,+7s Shapeshift Duration,195,0.7588,0.6103,Low
+77,Lycan,2,20,6684,+2% Pack Hunter Bonus Damage Per Stack,62,0.2412,0.5806,Low
+77,Lycan,2,25,6685,Howl Reduces Total Attack Damage,79,0.6529,0.519,Low
+77,Lycan,2,25,6140,-25% Summon Wolves BAT,42,0.3471,0.6429,Low
+77,Lycan,3,10,6519,+14 Wolves Damage,1750,0.7998,0.5594,Medium
+77,Lycan,3,10,1152,+3 Howl Armor Reduction,438,0.2002,0.5046,Low
+77,Lycan,3,15,846,-15s Shapeshift Cooldown,1018,0.5067,0.5521,Medium
+77,Lycan,3,15,794,+375 Summon Wolves Health,991,0.4933,0.5802,Medium
+77,Lycan,3,20,6134,+7s Shapeshift Duration,1178,0.8091,0.59,Medium
+77,Lycan,3,20,6684,+2% Pack Hunter Bonus Damage Per Stack,278,0.1909,0.5935,Low
+77,Lycan,3,25,6685,Howl Reduces Total Attack Damage,396,0.6545,0.6212,Low
+77,Lycan,3,25,6140,-25% Summon Wolves BAT,209,0.3455,0.6603,Low
+78,Brewmaster,3,10,6359,+10 Brewlings Base Damage,882,0.6806,0.5329,Medium
+78,Brewmaster,3,10,1707,+2/1s Drunken Brawler Brew Up / Extend Duration,414,0.3194,0.5531,Low
+78,Brewmaster,3,15,6082,+600 Brewlings Health,1121,0.9452,0.5691,Medium
+78,Brewmaster,3,15,654,+40% Cinder Brew Damage/Duration,65,0.0548,0.6308,Low
+78,Brewmaster,3,20,478,+110 Attack Speed,485,0.5243,0.6536,Low
+78,Brewmaster,3,20,1708,-12s Primal Split Cooldown,440,0.4757,0.5932,Low
+78,Brewmaster,3,25,1709,1.5x Drunken Brawler Stance Bonuses,295,0.6735,0.6508,Low
+78,Brewmaster,3,25,6614,Cinder Brew applies Fear when ignited,143,0.3265,0.6503,Low
+79,Shadow Demon,4,10,5982,+8 Strength,664,0.5892,0.4925,Medium
+79,Shadow Demon,4,10,6873,+15% Shadow Poison Damage,463,0.4108,0.4946,Low
+79,Shadow Demon,4,15,6542,-1s Shadow Poison Cooldown,579,0.7184,0.5855,Medium
+79,Shadow Demon,4,15,5918,+20 Movement Speed,227,0.2816,0.5551,Low
+79,Shadow Demon,4,20,752,-20s Demonic Purge Cooldown,291,0.6396,0.6357,Low
+79,Shadow Demon,4,20,1004,+15% Disseminate Shared Damage,164,0.3604,0.5549,Low
+79,Shadow Demon,4,25,7118,2 Charges of Disruption,107,0.9224,0.6729,Low
+79,Shadow Demon,4,25,1828,Demonic Purge Applies Shadow Poison,9,0.0776,0.4444,Low
+79,Shadow Demon,5,10,5982,+8 Strength,919,0.6034,0.531,Medium
+79,Shadow Demon,5,10,6873,+15% Shadow Poison Damage,604,0.3966,0.5281,Medium
+79,Shadow Demon,5,15,6542,-1s Shadow Poison Cooldown,857,0.7472,0.5939,Medium
+79,Shadow Demon,5,15,5918,+20 Movement Speed,290,0.2528,0.6793,Low
+79,Shadow Demon,5,20,752,-20s Demonic Purge Cooldown,414,0.653,0.6691,Low
+79,Shadow Demon,5,20,1004,+15% Disseminate Shared Damage,220,0.347,0.6318,Low
+79,Shadow Demon,5,25,7118,2 Charges of Disruption,144,0.9474,0.7014,Low
+79,Shadow Demon,5,25,1828,Demonic Purge Applies Shadow Poison,8,0.0526,0.5,Low
+80,Lone Druid,1,10,6262,+5s True Form Duration,134,0.5537,0.4701,Low
+80,Lone Druid,1,10,6261,+20 Entangle Root Damage Per Second,108,0.4463,0.4444,Low
+80,Lone Druid,1,15,7386,+12 Agility,149,0.734,0.557,Low
+80,Lone Druid,1,15,6268,-4s Savage Roar Cooldown,54,0.266,0.4074,Low
+80,Lone Druid,1,20,409,+55 Attack Speed,5,,0.4,Low
+80,Lone Druid,1,20,1351,+125 Savage Roar Radius,0,,,no data
+80,Lone Druid,1,25,6806,True Form provides 70% Slow Resistance,1,,0.0,Low
+80,Lone Druid,1,25,1710,+0.6s Entangle Root Duration,0,,,no data
+80,Lone Druid,2,10,6261,+20 Entangle Root Damage Per Second,200,0.7752,0.53,Low
+80,Lone Druid,2,10,6262,+5s True Form Duration,58,0.2248,0.3448,Low
+80,Lone Druid,2,15,6268,-4s Savage Roar Cooldown,129,0.6,0.4729,Low
+80,Lone Druid,2,15,7386,+12 Agility,86,0.4,0.5698,Low
+80,Lone Druid,2,20,409,+55 Attack Speed,2,,0.0,Low
+80,Lone Druid,2,20,1351,+125 Savage Roar Radius,0,,,no data
+80,Lone Druid,2,25,6806,True Form provides 70% Slow Resistance,0,,,no data
+80,Lone Druid,2,25,1710,+0.6s Entangle Root Duration,0,,,no data
+81,Chaos Knight,1,10,871,+30% Chaos Strike Lifesteal,258,0.7288,0.5349,Low
+81,Chaos Knight,1,10,6618,+225 Reality Rift Pull Distance,96,0.2712,0.3333,Low
+81,Chaos Knight,1,15,6137,+10 Strength,277,0.8244,0.5018,Low
+81,Chaos Knight,1,15,872,-3s Chaos Bolt Cooldown,59,0.1756,0.4746,Low
+81,Chaos Knight,1,20,6133,Reality Rift Pierces Spell Immunity,176,0.609,0.483,Low
+81,Chaos Knight,1,20,6619,+0.6 Min/Max Chaos Bolt Duration,113,0.391,0.5664,Low
+81,Chaos Knight,1,25,870,-125% Phantasm Illusion Incoming Damage,85,0.538,0.5294,Low
+81,Chaos Knight,1,25,510,+10% Chaos Strike Chance,73,0.462,0.6027,Low
+81,Chaos Knight,3,10,871,+30% Chaos Strike Lifesteal,260,0.6357,0.4923,Low
+81,Chaos Knight,3,10,6618,+225 Reality Rift Pull Distance,149,0.3643,0.5034,Low
+81,Chaos Knight,3,15,6137,+10 Strength,275,0.7493,0.5745,Low
+81,Chaos Knight,3,15,872,-3s Chaos Bolt Cooldown,92,0.2507,0.4674,Low
+81,Chaos Knight,3,20,6133,Reality Rift Pierces Spell Immunity,179,0.5967,0.5866,Low
+81,Chaos Knight,3,20,6619,+0.6 Min/Max Chaos Bolt Duration,121,0.4033,0.6446,Low
+81,Chaos Knight,3,25,870,-125% Phantasm Illusion Incoming Damage,83,0.5608,0.747,Low
+81,Chaos Knight,3,25,510,+10% Chaos Strike Chance,65,0.4392,0.7231,Low
+82,Meepo,2,10,6048,+6 Strength,684,0.958,0.5892,Medium
+82,Meepo,2,10,7027,-1.5s Earthbind Cooldown,30,0.042,0.6333,Low
+82,Meepo,2,15,6689,+40 Poof Damage,387,0.5674,0.6072,Low
+82,Meepo,2,15,5972,+15% Evasion,295,0.4326,0.6237,Low
+82,Meepo,2,20,7102,Earthbind grants True Strike on Targets,291,0.564,0.6564,Low
+82,Meepo,2,20,618,+6 Ransack Health Steal,225,0.436,0.68,Low
+82,Meepo,2,25,5976,+400 Health,0,,,no data
+82,Meepo,2,25,1357,-.75s Poof Cast Duration,0,,,no data
+83,Treant Protector,5,10,339,+3s Living Armor Duration,231,0.8077,0.4762,Low
+83,Treant Protector,5,10,548,+50 Base Damage,55,0.1923,0.5273,Low
+83,Treant Protector,5,15,340,+25 Nature's Grasp Damage,186,0.8815,0.5591,Low
+83,Treant Protector,5,15,6955,+10% Leech Seed Damage to Healing,25,0.1185,0.52,Low
+83,Treant Protector,5,20,756,+20 Living Armor Damage Block,94,0.8785,0.6064,Low
+83,Treant Protector,5,20,6531,+80 Leech Seed Bonus Damage,13,0.1215,0.5385,Low
+83,Treant Protector,5,25,7115,450 AoE Living Armor,26,0.8667,0.5769,Low
+83,Treant Protector,5,25,1131,-5s Leech Seed Cooldown,4,0.1333,0.75,Low
+84,Ogre Magi,2,10,403,+10 Ignite Burn Damage,298,0.77,0.5168,Low
+84,Ogre Magi,2,10,1181,+3/0.01 Dumb Luck Mana/Mana Regen Per Strength,89,0.23,0.5281,Low
+84,Ogre Magi,2,15,442,+80 Damage,270,0.7397,0.5593,Low
+84,Ogre Magi,2,15,6183,+20/35 Bloodlust / Self Attack Speed,95,0.2603,0.5158,Low
+84,Ogre Magi,2,20,6707,+125 Fireblast Damage,202,0.7088,0.604,Low
+84,Ogre Magi,2,20,5984,+25 Strength,83,0.2912,0.6627,Low
+84,Ogre Magi,2,25,1829,+10% Multicast Chance,72,0.5,0.6528,Low
+84,Ogre Magi,2,25,7030,17% Fireblast chance on attack,72,0.5,0.6528,Low
+84,Ogre Magi,3,10,403,+10 Ignite Burn Damage,459,0.7172,0.5011,Low
+84,Ogre Magi,3,10,1181,+3/0.01 Dumb Luck Mana/Mana Regen Per Strength,181,0.2828,0.4641,Low
+84,Ogre Magi,3,15,442,+80 Damage,397,0.6857,0.5239,Low
+84,Ogre Magi,3,15,6183,+20/35 Bloodlust / Self Attack Speed,182,0.3143,0.5659,Low
+84,Ogre Magi,3,20,6707,+125 Fireblast Damage,268,0.6262,0.5896,Low
+84,Ogre Magi,3,20,5984,+25 Strength,160,0.3738,0.5875,Low
+84,Ogre Magi,3,25,7030,17% Fireblast chance on attack,105,0.5556,0.6286,Low
+84,Ogre Magi,3,25,1829,+10% Multicast Chance,84,0.4444,0.6429,Low
+84,Ogre Magi,4,10,403,+10 Ignite Burn Damage,777,0.8355,0.4916,Medium
+84,Ogre Magi,4,10,1181,+3/0.01 Dumb Luck Mana/Mana Regen Per Strength,153,0.1645,0.5294,Low
+84,Ogre Magi,4,15,6183,+20/35 Bloodlust / Self Attack Speed,605,0.8056,0.562,Medium
+84,Ogre Magi,4,15,442,+80 Damage,146,0.1944,0.5685,Low
+84,Ogre Magi,4,20,6707,+125 Fireblast Damage,272,0.5837,0.6287,Low
+84,Ogre Magi,4,20,5984,+25 Strength,194,0.4163,0.6082,Low
+84,Ogre Magi,4,25,1829,+10% Multicast Chance,104,0.7429,0.7019,Low
+84,Ogre Magi,4,25,7030,17% Fireblast chance on attack,36,0.2571,0.6944,Low
+84,Ogre Magi,5,10,403,+10 Ignite Burn Damage,1269,0.8365,0.4752,Medium
+84,Ogre Magi,5,10,1181,+3/0.01 Dumb Luck Mana/Mana Regen Per Strength,248,0.1635,0.4798,Low
+84,Ogre Magi,5,15,6183,+20/35 Bloodlust / Self Attack Speed,1018,0.8569,0.553,Medium
+84,Ogre Magi,5,15,442,+80 Damage,170,0.1431,0.5588,Low
+84,Ogre Magi,5,20,6707,+125 Fireblast Damage,404,0.5542,0.604,Low
+84,Ogre Magi,5,20,5984,+25 Strength,325,0.4458,0.6246,Low
+84,Ogre Magi,5,25,1829,+10% Multicast Chance,182,0.8626,0.6264,Low
+84,Ogre Magi,5,25,7030,17% Fireblast chance on attack,29,0.1374,0.6207,Low
+85,Undying,3,10,813,+30 Decay Damage,783,0.9266,0.4828,Medium
+85,Undying,3,10,807,-15s Tombstone Cooldown,62,0.0734,0.5161,Low
+85,Undying,3,15,6155,+20 Zombie Damage,388,0.5085,0.5052,Low
+85,Undying,3,15,616,+12 Soul Rip Damage/Heal,375,0.4915,0.528,Low
+85,Undying,3,20,6420,-2s Decay Cooldown,533,0.927,0.5572,Low
+85,Undying,3,20,6972,+4 Tombstone Pip Health,42,0.073,0.619,Low
+85,Undying,3,25,6971,+50% Flesh Golem Strength Bonus,220,0.8765,0.5636,Low
+85,Undying,3,25,6546,Tombstone On Death,31,0.1235,0.6129,Low
+85,Undying,4,10,813,+30 Decay Damage,643,0.687,0.5334,Medium
+85,Undying,4,10,807,-15s Tombstone Cooldown,293,0.313,0.5119,Low
+85,Undying,4,15,616,+12 Soul Rip Damage/Heal,544,0.7102,0.5974,Low
+85,Undying,4,15,6155,+20 Zombie Damage,222,0.2898,0.536,Low
+85,Undying,4,20,6420,-2s Decay Cooldown,302,0.6101,0.6258,Low
+85,Undying,4,20,6972,+4 Tombstone Pip Health,193,0.3899,0.6166,Low
+85,Undying,4,25,6971,+50% Flesh Golem Strength Bonus,74,0.5139,0.6757,Low
+85,Undying,4,25,6546,Tombstone On Death,70,0.4861,0.5857,Low
+85,Undying,5,10,813,+30 Decay Damage,925,0.6872,0.5373,Medium
+85,Undying,5,10,807,-15s Tombstone Cooldown,421,0.3128,0.4893,Low
+85,Undying,5,15,616,+12 Soul Rip Damage/Heal,814,0.7629,0.5934,Medium
+85,Undying,5,15,6155,+20 Zombie Damage,253,0.2371,0.5455,Low
+85,Undying,5,20,6420,-2s Decay Cooldown,360,0.559,0.6167,Low
+85,Undying,5,20,6972,+4 Tombstone Pip Health,284,0.441,0.6831,Low
+85,Undying,5,25,6546,Tombstone On Death,99,0.5351,0.697,Low
+85,Undying,5,25,6971,+50% Flesh Golem Strength Bonus,86,0.4649,0.5814,Low
+86,Rubick,2,10,5959,+200 Health,1268,0.8781,0.4771,Medium
+86,Rubick,2,10,6864,-2s Telekinesis Cooldown,176,0.1219,0.4943,Low
+86,Rubick,2,15,6863,-4s Fade Bolt Cooldown,745,0.5486,0.4886,Medium
+86,Rubick,2,15,518,-40% Stolen Spells Mana Cost,613,0.4514,0.5269,Medium
+86,Rubick,2,20,897,Telekinesis Landing Deals 300 Damage,898,0.8778,0.5535,Medium
+86,Rubick,2,20,1830,+12% Fade Bolt Damage Reduction,125,0.1222,0.576,Low
+86,Rubick,2,25,6870,+30% Spell Amp For Stolen Spells,377,0.8607,0.6286,Low
+86,Rubick,2,25,1831,1.5x Curiosity Bonuses,61,0.1393,0.6721,Low
+86,Rubick,4,10,5959,+200 Health,5168,0.786,0.5054,High
+86,Rubick,4,10,6864,-2s Telekinesis Cooldown,1407,0.214,0.4883,Medium
+86,Rubick,4,15,518,-40% Stolen Spells Mana Cost,3190,0.6018,0.5737,High
+86,Rubick,4,15,6863,-4s Fade Bolt Cooldown,2111,0.3982,0.5523,Medium
+86,Rubick,4,20,897,Telekinesis Landing Deals 300 Damage,2651,0.811,0.6137,High
+86,Rubick,4,20,1830,+12% Fade Bolt Damage Reduction,618,0.189,0.5987,Medium
+86,Rubick,4,25,6870,+30% Spell Amp For Stolen Spells,759,0.7989,0.6021,Medium
+86,Rubick,4,25,1831,1.5x Curiosity Bonuses,191,0.2011,0.6283,Low
+86,Rubick,5,10,5959,+200 Health,2082,0.7538,0.5072,Medium
+86,Rubick,5,10,6864,-2s Telekinesis Cooldown,680,0.2462,0.4809,Medium
+86,Rubick,5,15,518,-40% Stolen Spells Mana Cost,1364,0.6065,0.5784,Medium
+86,Rubick,5,15,6863,-4s Fade Bolt Cooldown,885,0.3935,0.5367,Medium
+86,Rubick,5,20,897,Telekinesis Landing Deals 300 Damage,1108,0.8023,0.6236,Medium
+86,Rubick,5,20,1830,+12% Fade Bolt Damage Reduction,273,0.1977,0.5824,Low
+86,Rubick,5,25,6870,+30% Spell Amp For Stolen Spells,345,0.7931,0.6058,Low
+86,Rubick,5,25,1831,1.5x Curiosity Bonuses,90,0.2069,0.7,Low
+87,Disruptor,4,10,1142,+15 Thunder Strike Damage per Strike,618,0.6186,0.4854,Medium
+87,Disruptor,4,10,5918,+20 Movement Speed,381,0.3814,0.5643,Low
+87,Disruptor,4,15,6215,+60 Static Storm Max DPS,581,0.7373,0.5628,Low
+87,Disruptor,4,15,788,+15%/300 Glimpse Distance To Damage/Max,207,0.2627,0.5942,Low
+87,Disruptor,4,20,737,+75 Static Storm Radius,346,0.79,0.6069,Low
+87,Disruptor,4,20,6812,+1s Kinetic Field Duration,92,0.21,0.6522,Low
+87,Disruptor,4,25,6630,2 Glimpse Charges,84,0.7568,0.6071,Low
+87,Disruptor,4,25,1832,+6 Thunder Strike Strikes,27,0.2432,0.4815,Low
+87,Disruptor,5,10,1142,+15 Thunder Strike Damage per Strike,2262,0.6214,0.5398,Medium
+87,Disruptor,5,10,5918,+20 Movement Speed,1378,0.3786,0.529,Medium
+87,Disruptor,5,15,6215,+60 Static Storm Max DPS,2173,0.7777,0.6065,Medium
+87,Disruptor,5,15,788,+15%/300 Glimpse Distance To Damage/Max,621,0.2223,0.5878,Medium
+87,Disruptor,5,20,737,+75 Static Storm Radius,1258,0.8054,0.6431,Medium
+87,Disruptor,5,20,6812,+1s Kinetic Field Duration,304,0.1946,0.6382,Low
+87,Disruptor,5,25,6630,2 Glimpse Charges,288,0.7236,0.6562,Low
+87,Disruptor,5,25,1832,+6 Thunder Strike Strikes,110,0.2764,0.6636,Low
+88,Nyx Assassin,2,10,6814,+0.2s Impale Stun Duration,181,0.5201,0.5083,Low
+88,Nyx Assassin,2,10,402,+25% Spiked Carapace Damage Reflect,167,0.4799,0.5569,Low
+88,Nyx Assassin,2,15,1368,-2s Mind Flare Cooldown,262,0.8162,0.5802,Low
+88,Nyx Assassin,2,15,1171,+50 Vendetta Damage,59,0.1838,0.4746,Low
+88,Nyx Assassin,2,20,6399,+140 Impale Damage,165,0.6653,0.6424,Low
+88,Nyx Assassin,2,20,891,+0.6s Spiked Carapace Stun Duration,83,0.3347,0.6506,Low
+88,Nyx Assassin,2,25,1905,Permanent 2x Scarab Metabolism,61,0.5701,0.6557,Low
+88,Nyx Assassin,2,25,435,+80 Agility,46,0.4299,0.6304,Low
+88,Nyx Assassin,3,10,6814,+0.2s Impale Stun Duration,120,0.5405,0.525,Low
+88,Nyx Assassin,3,10,402,+25% Spiked Carapace Damage Reflect,102,0.4595,0.549,Low
+88,Nyx Assassin,3,15,1368,-2s Mind Flare Cooldown,160,0.7805,0.5437,Low
+88,Nyx Assassin,3,15,1171,+50 Vendetta Damage,45,0.2195,0.6444,Low
+88,Nyx Assassin,3,20,6399,+140 Impale Damage,85,0.5592,0.6118,Low
+88,Nyx Assassin,3,20,891,+0.6s Spiked Carapace Stun Duration,67,0.4408,0.6866,Low
+88,Nyx Assassin,3,25,1905,Permanent 2x Scarab Metabolism,35,0.5469,0.6857,Low
+88,Nyx Assassin,3,25,435,+80 Agility,29,0.4531,0.7241,Low
+88,Nyx Assassin,4,10,6814,+0.2s Impale Stun Duration,2172,0.6457,0.5824,Medium
+88,Nyx Assassin,4,10,402,+25% Spiked Carapace Damage Reflect,1192,0.3543,0.531,Medium
+88,Nyx Assassin,4,15,1368,-2s Mind Flare Cooldown,2240,0.8163,0.621,Medium
+88,Nyx Assassin,4,15,1171,+50 Vendetta Damage,504,0.1837,0.623,Low
+88,Nyx Assassin,4,20,891,+0.6s Spiked Carapace Stun Duration,1220,0.7202,0.6697,Medium
+88,Nyx Assassin,4,20,6399,+140 Impale Damage,474,0.2798,0.6245,Low
+88,Nyx Assassin,4,25,1905,Permanent 2x Scarab Metabolism,396,0.778,0.697,Low
+88,Nyx Assassin,4,25,435,+80 Agility,113,0.222,0.5929,Low
+88,Nyx Assassin,5,10,6814,+0.2s Impale Stun Duration,365,0.5859,0.5288,Low
+88,Nyx Assassin,5,10,402,+25% Spiked Carapace Damage Reflect,258,0.4141,0.5465,Low
+88,Nyx Assassin,5,15,1368,-2s Mind Flare Cooldown,434,0.8362,0.5853,Low
+88,Nyx Assassin,5,15,1171,+50 Vendetta Damage,85,0.1638,0.6235,Low
+88,Nyx Assassin,5,20,891,+0.6s Spiked Carapace Stun Duration,227,0.6523,0.7004,Low
+88,Nyx Assassin,5,20,6399,+140 Impale Damage,121,0.3477,0.5785,Low
+88,Nyx Assassin,5,25,1905,Permanent 2x Scarab Metabolism,80,0.7273,0.675,Low
+88,Nyx Assassin,5,25,435,+80 Agility,30,0.2727,0.5667,Low
+89,Naga Siren,1,10,6398,+30% Rip Tide Damage,377,0.9947,0.4748,Low
+89,Naga Siren,1,10,1557,+125 Reel In Pull Speed,2,0.0053,0.5,Low
+89,Naga Siren,1,15,7029,+10% Mirror Image Damage,316,0.8952,0.5,Low
+89,Naga Siren,1,15,1938,+3% Eelskin Evasion Per Naga,37,0.1048,0.4865,Low
+89,Naga Siren,1,20,761,-6s Mirror Image Cooldown,261,0.9812,0.5747,Low
+89,Naga Siren,1,20,601,-25s Song of the Siren Cooldown,5,0.0188,0.6,Low
+89,Naga Siren,1,25,6205,+1 Mirror Image Illusion,105,0.8333,0.6571,Low
+89,Naga Siren,1,25,6150,+25 Agility,21,0.1667,0.6667,Low
+90,Keeper of the Light,2,10,1046,-2s Illuminate Cooldown,720,0.9474,0.5236,Medium
+90,Keeper of the Light,2,10,657,+40% Blinding Light Miss,40,0.0526,0.45,Low
+90,Keeper of the Light,2,15,421,+90 Blinding Light Damage,626,0.8459,0.5511,Medium
+90,Keeper of the Light,2,15,664,+25% Spirit Form Bright Speed Bonus,114,0.1541,0.4035,Low
+90,Keeper of the Light,2,20,6527,+15s Spirit Form Duration,535,0.8492,0.5794,Low
+90,Keeper of the Light,2,20,6665,+8% Solar Bind Magic Resistance Reduction,95,0.1508,0.4947,Low
+90,Keeper of the Light,2,25,6217,+175 Illuminate Damage,293,0.9156,0.5973,Low
+90,Keeper of the Light,2,25,804,Chakra Magic Strong Dispels,27,0.0844,0.5926,Low
+90,Keeper of the Light,4,10,1046,-2s Illuminate Cooldown,236,0.7564,0.4915,Low
+90,Keeper of the Light,4,10,657,+40% Blinding Light Miss,76,0.2436,0.5395,Low
+90,Keeper of the Light,4,15,664,+25% Spirit Form Bright Speed Bonus,136,0.5528,0.5294,Low
+90,Keeper of the Light,4,15,421,+90 Blinding Light Damage,110,0.4472,0.5455,Low
+90,Keeper of the Light,4,20,6527,+15s Spirit Form Duration,150,0.974,0.6133,Low
+90,Keeper of the Light,4,20,6665,+8% Solar Bind Magic Resistance Reduction,4,0.026,0.5,Low
+90,Keeper of the Light,4,25,6217,+175 Illuminate Damage,28,0.6087,0.4643,Low
+90,Keeper of the Light,4,25,804,Chakra Magic Strong Dispels,18,0.3913,0.7222,Low
+91,Io,2,10,1559,+1s Overcharge Duration,202,0.6756,0.4505,Low
+91,Io,2,10,5982,+8 Strength,97,0.3244,0.4433,Low
+91,Io,2,15,6265,+40% Spirits Damage,267,,0.4869,Low
+91,Io,2,15,6659,+5% Tether Movement Speed,0,,,no data
+91,Io,2,20,7070,-30s Relocate Cooldown,213,0.9816,0.507,Low
+91,Io,2,20,7073,+0.2% Overcharge Max HP Regen Bonus,4,0.0184,0.5,Low
+91,Io,2,25,1711,-2.0s Relocate Cast Delay,102,0.85,0.549,Low
+91,Io,2,25,6808,Attack Tethered Ally's Target (50% damage),18,0.15,0.5,Low
+91,Io,4,10,1559,+1s Overcharge Duration,182,0.7398,0.5495,Low
+91,Io,4,10,5982,+8 Strength,64,0.2602,0.5156,Low
+91,Io,4,15,6265,+40% Spirits Damage,116,0.6444,0.6207,Low
+91,Io,4,15,6659,+5% Tether Movement Speed,64,0.3556,0.625,Low
+91,Io,4,20,7070,-30s Relocate Cooldown,83,0.8058,0.6265,Low
+91,Io,4,20,7073,+0.2% Overcharge Max HP Regen Bonus,20,0.1942,0.7,Low
+91,Io,4,25,1711,-2.0s Relocate Cast Delay,16,0.6667,0.75,Low
+91,Io,4,25,6808,Attack Tethered Ally's Target (50% damage),8,0.3333,0.75,Low
+91,Io,5,10,1559,+1s Overcharge Duration,616,0.7877,0.5422,Medium
+91,Io,5,10,5982,+8 Strength,166,0.2123,0.4578,Low
+91,Io,5,15,6659,+5% Tether Movement Speed,326,0.5679,0.6288,Low
+91,Io,5,15,6265,+40% Spirits Damage,248,0.4321,0.5524,Low
+91,Io,5,20,7070,-30s Relocate Cooldown,225,0.8588,0.6267,Low
+91,Io,5,20,7073,+0.2% Overcharge Max HP Regen Bonus,37,0.1412,0.6757,Low
+91,Io,5,25,1711,-2.0s Relocate Cast Delay,51,0.6711,0.5882,Low
+91,Io,5,25,6808,Attack Tethered Ally's Target (50% damage),25,0.3289,0.64,Low
+92,Visage,2,10,626,+6 Visage and Familiars Base Damage,286,0.8614,0.5734,Low
+92,Visage,2,10,1833,-1s Soul Assumption Cooldown,46,0.1386,0.4565,Low
+92,Visage,2,15,6522,Soul Assumption Hits 3 Targets,240,0.8081,0.5958,Low
+92,Visage,2,15,1148,+2s Grave Chill Duration,57,0.1919,0.5789,Low
+92,Visage,2,20,6031,+1 Armor Corruption to Visage and Familiars,167,0.7591,0.6467,Low
+92,Visage,2,20,6983,+30 Soul Assumption Damage Per Charge,53,0.2409,0.5849,Low
+92,Visage,2,25,6985,+1 Familiar,102,0.9714,0.598,Low
+92,Visage,2,25,1712,-2s Gravekeeper's Cloak Recovery Time,3,0.0286,0.6667,Low
+92,Visage,3,10,626,+6 Visage and Familiars Base Damage,510,0.8688,0.5765,Low
+92,Visage,3,10,1833,-1s Soul Assumption Cooldown,77,0.1312,0.5195,Low
+92,Visage,3,15,6522,Soul Assumption Hits 3 Targets,480,0.9108,0.6062,Low
+92,Visage,3,15,1148,+2s Grave Chill Duration,47,0.0892,0.5319,Low
+92,Visage,3,20,6031,+1 Armor Corruption to Visage and Familiars,278,0.768,0.6259,Low
+92,Visage,3,20,6983,+30 Soul Assumption Damage Per Charge,84,0.232,0.6905,Low
+92,Visage,3,25,6985,+1 Familiar,133,0.9638,0.6391,Low
+92,Visage,3,25,1712,-2s Gravekeeper's Cloak Recovery Time,5,0.0362,1.0,Low
+93,Slark,1,10,6147,+0.5s Pounce Leash,2982,0.5925,0.5114,High
+93,Slark,1,10,821,-0.75s Dark Pact Cooldown,2051,0.4075,0.4588,Medium
+93,Slark,1,15,6892,+70 Dark Pact Damage,3735,0.8024,0.517,High
+93,Slark,1,15,921,+30 Shadow Dance Regen,920,0.1976,0.5228,Medium
+93,Slark,1,20,892,+100 Shadow Dance Attack Speed,2919,0.8288,0.5721,High
+93,Slark,1,20,6894,+20s Essence Shift Duration,603,0.1712,0.5688,Medium
+93,Slark,1,25,814,+1 Agility gain/stolen per Essence Shift Stack,983,0.5271,0.6389,Medium
+93,Slark,1,25,6893,+1.25s Shadow Dance Duration,882,0.4729,0.6508,Medium
+93,Slark,2,10,6147,+0.5s Pounce Leash,526,0.6376,0.4943,Low
+93,Slark,2,10,821,-0.75s Dark Pact Cooldown,299,0.3624,0.5184,Low
+93,Slark,2,15,6892,+70 Dark Pact Damage,566,0.7527,0.5495,Low
+93,Slark,2,15,921,+30 Shadow Dance Regen,186,0.2473,0.5,Low
+93,Slark,2,20,892,+100 Shadow Dance Attack Speed,464,0.8315,0.5991,Low
+93,Slark,2,20,6894,+20s Essence Shift Duration,94,0.1685,0.6383,Low
+93,Slark,2,25,814,+1 Agility gain/stolen per Essence Shift Stack,131,0.5097,0.7328,Low
+93,Slark,2,25,6893,+1.25s Shadow Dance Duration,126,0.4903,0.7063,Low
+93,Slark,3,10,6147,+0.5s Pounce Leash,210,0.6034,0.4905,Low
+93,Slark,3,10,821,-0.75s Dark Pact Cooldown,138,0.3966,0.4565,Low
+93,Slark,3,15,6892,+70 Dark Pact Damage,226,0.7386,0.5221,Low
+93,Slark,3,15,921,+30 Shadow Dance Regen,80,0.2614,0.5125,Low
+93,Slark,3,20,892,+100 Shadow Dance Attack Speed,173,0.8317,0.6069,Low
+93,Slark,3,20,6894,+20s Essence Shift Duration,35,0.1683,0.5429,Low
+93,Slark,3,25,814,+1 Agility gain/stolen per Essence Shift Stack,48,0.5053,0.6667,Low
+93,Slark,3,25,6893,+1.25s Shadow Dance Duration,47,0.4947,0.6596,Low
+94,Medusa,1,10,1345,+12% Stone Gaze Bonus Physical Damage,460,0.8729,0.4652,Low
+94,Medusa,1,10,1906,+0.4s Gorgon's Grasp Duration,67,0.1271,0.5224,Low
+94,Medusa,1,15,7389,-4s Mystic Snake Cooldown,435,0.8735,0.4851,Low
+94,Medusa,1,15,1561,+50 Gorgon's Grasp Initial Radius,63,0.1265,0.5238,Low
+94,Medusa,1,20,6392,+12% Split Shot Outgoing Damage,218,0.9277,0.5367,Low
+94,Medusa,1,20,1376,+40% Mystic Snake Damage / Mana Gain,17,0.0723,0.7647,Low
+94,Medusa,1,25,1534,+40 Intelligence,119,0.875,0.6723,Low
+94,Medusa,1,25,6182,+3s Stone Gaze Duration,17,0.125,0.7059,Low
+95,Troll Warlord,1,10,6958,+20 Berserker's Rage Movement Speed,1100,0.8172,0.4891,Medium
+95,Troll Warlord,1,10,1010,+2.5s Whirling Axes Debuff Duration,246,0.1828,0.5488,Low
+95,Troll Warlord,1,15,6154,+1s Battle Trance Duration,672,0.5275,0.503,Medium
+95,Troll Warlord,1,15,492,+4 Fervor Attack Speed,602,0.4725,0.5233,Medium
+95,Troll Warlord,1,20,6959,+160 Whirling Axes Damage,872,0.8281,0.555,Medium
+95,Troll Warlord,1,20,1011,Allies Receive Battle Trance Attack Speed,181,0.1719,0.4696,Low
+95,Troll Warlord,1,25,6960,Battle Trance Strong Dispels,556,0.913,0.5755,Low
+95,Troll Warlord,1,25,988,Whirling Axes Pierce Magic Immunity,53,0.087,0.6038,Low
+96,Centaur Warrunner,3,10,5917,+15 Movement Speed,454,0.6061,0.4515,Low
+96,Centaur Warrunner,3,10,1956,+4.5 Health Regen,295,0.3939,0.3966,Low
+96,Centaur Warrunner,3,15,6137,+10 Strength,408,0.6229,0.4657,Low
+96,Centaur Warrunner,3,15,6617,+25% Double Edge Strength Damage,247,0.3771,0.498,Low
+96,Centaur Warrunner,3,20,453,-30s Stampede Cooldown,256,0.5289,0.5508,Low
+96,Centaur Warrunner,3,20,6616,+45 Retaliate Damage,228,0.4711,0.5526,Low
+96,Centaur Warrunner,3,25,6322,Gains Retaliate Aura,111,0.5139,0.5135,Low
+96,Centaur Warrunner,3,25,5988,+1.0s Hoof Stomp Duration,105,0.4861,0.7048,Low
+97,Magnus,1,10,525,+1.25s Skewer Slow Duration,218,0.545,0.4541,Low
+97,Magnus,1,10,7132,+1.5 Mana Regen,182,0.455,0.489,Low
+97,Magnus,1,15,1037,+14 All Attributes per hero hit with Reverse Polarity,347,0.9229,0.4899,Low
+97,Magnus,1,15,712,-5s Skewer Cooldown,29,0.0771,0.5517,Low
+97,Magnus,1,20,6199,+125 Shockwave Damage,195,0.7588,0.4974,Low
+97,Magnus,1,20,1562,+15% Skewer Damage Per Distance Travelled,62,0.2412,0.5484,Low
+97,Magnus,1,25,6691,+0.8s Reverse Polarity Stun Duration,129,0.8658,0.5969,Low
+97,Magnus,1,25,6390,Shockwave Returns to Magnus,20,0.1342,0.65,Low
+97,Magnus,2,10,525,+1.25s Skewer Slow Duration,1428,0.6137,0.5049,Medium
+97,Magnus,2,10,7132,+1.5 Mana Regen,899,0.3863,0.5239,Medium
+97,Magnus,2,15,1037,+14 All Attributes per hero hit with Reverse Polarity,1387,0.6412,0.5364,Medium
+97,Magnus,2,15,712,-5s Skewer Cooldown,776,0.3588,0.5309,Medium
+97,Magnus,2,20,6199,+125 Shockwave Damage,1170,0.6944,0.5889,Medium
+97,Magnus,2,20,1562,+15% Skewer Damage Per Distance Travelled,515,0.3056,0.5631,Low
+97,Magnus,2,25,6691,+0.8s Reverse Polarity Stun Duration,531,0.658,0.6347,Low
+97,Magnus,2,25,6390,Shockwave Returns to Magnus,276,0.342,0.6449,Low
+97,Magnus,3,10,525,+1.25s Skewer Slow Duration,3037,0.5873,0.4919,High
+97,Magnus,3,10,7132,+1.5 Mana Regen,2134,0.4127,0.5,Medium
+97,Magnus,3,15,1037,+14 All Attributes per hero hit with Reverse Polarity,2615,0.5518,0.5407,High
+97,Magnus,3,15,712,-5s Skewer Cooldown,2124,0.4482,0.5071,Medium
+97,Magnus,3,20,6199,+125 Shockwave Damage,2333,0.6694,0.5838,High
+97,Magnus,3,20,1562,+15% Skewer Damage Per Distance Travelled,1152,0.3306,0.5807,Medium
+97,Magnus,3,25,6691,+0.8s Reverse Polarity Stun Duration,1078,0.6827,0.6243,Medium
+97,Magnus,3,25,6390,Shockwave Returns to Magnus,501,0.3173,0.6228,Low
+97,Magnus,4,10,525,+1.25s Skewer Slow Duration,776,0.7512,0.5077,Medium
+97,Magnus,4,10,7132,+1.5 Mana Regen,257,0.2488,0.5447,Low
+97,Magnus,4,15,712,-5s Skewer Cooldown,692,0.8429,0.5824,Medium
+97,Magnus,4,15,1037,+14 All Attributes per hero hit with Reverse Polarity,129,0.1571,0.4806,Low
+97,Magnus,4,20,6199,+125 Shockwave Damage,283,0.5871,0.5866,Low
+97,Magnus,4,20,1562,+15% Skewer Damage Per Distance Travelled,199,0.4129,0.6332,Low
+97,Magnus,4,25,6691,+0.8s Reverse Polarity Stun Duration,86,0.6825,0.6279,Low
+97,Magnus,4,25,6390,Shockwave Returns to Magnus,40,0.3175,0.6,Low
+97,Magnus,5,10,525,+1.25s Skewer Slow Duration,421,0.7136,0.5059,Low
+97,Magnus,5,10,7132,+1.5 Mana Regen,169,0.2864,0.4793,Low
+97,Magnus,5,15,712,-5s Skewer Cooldown,360,0.7775,0.5639,Low
+97,Magnus,5,15,1037,+14 All Attributes per hero hit with Reverse Polarity,103,0.2225,0.534,Low
+97,Magnus,5,20,6199,+125 Shockwave Damage,164,0.6097,0.6037,Low
+97,Magnus,5,20,1562,+15% Skewer Damage Per Distance Travelled,105,0.3903,0.6571,Low
+97,Magnus,5,25,6691,+0.8s Reverse Polarity Stun Duration,53,0.7067,0.6226,Low
+97,Magnus,5,25,6390,Shockwave Returns to Magnus,22,0.2933,0.5909,Low
+98,Timbersaw,2,10,7132,+1.5 Mana Regen,245,0.8781,0.4694,Low
+98,Timbersaw,2,10,1185,+0.25 Reactive Armor Regeneration Per Stack,34,0.1219,0.4118,Low
+98,Timbersaw,2,15,8482,+2% Whirling Death Stat Loss,240,0.9231,0.4875,Low
+98,Timbersaw,2,15,6948,+6 Max / +1 Hero Attack Reactive Armor Stacks,20,0.0769,0.6,Low
+98,Timbersaw,2,20,6951,+6% Chakram Slow,183,0.8394,0.5519,Low
+98,Timbersaw,2,20,1563,Exposure Therapy Heals for 12 HP Per Tree Destroyed,35,0.1606,0.6571,Low
+98,Timbersaw,2,25,6949,+75% Timber Chain Range/Projectile Speed,80,0.708,0.675,Low
+98,Timbersaw,2,25,6223,+65 Whirling Death Tree Bonus Damage,33,0.292,0.5758,Low
+98,Timbersaw,3,10,7132,+1.5 Mana Regen,1632,0.8855,0.4516,Medium
+98,Timbersaw,3,10,1185,+0.25 Reactive Armor Regeneration Per Stack,211,0.1145,0.3791,Low
+98,Timbersaw,3,15,8482,+2% Whirling Death Stat Loss,1486,0.8882,0.4764,Medium
+98,Timbersaw,3,15,6948,+6 Max / +1 Hero Attack Reactive Armor Stacks,187,0.1118,0.5134,Low
+98,Timbersaw,3,20,6951,+6% Chakram Slow,1070,0.8039,0.5523,Medium
+98,Timbersaw,3,20,1563,Exposure Therapy Heals for 12 HP Per Tree Destroyed,261,0.1961,0.5249,Low
+98,Timbersaw,3,25,6949,+75% Timber Chain Range/Projectile Speed,520,0.7163,0.625,Low
+98,Timbersaw,3,25,6223,+65 Whirling Death Tree Bonus Damage,206,0.2837,0.6262,Low
+99,Bristleback,1,10,6016,+25 Attack Speed,160,0.804,0.5,Low
+99,Bristleback,1,10,7132,+1.5 Mana Regen,39,0.196,0.4359,Low
+99,Bristleback,1,15,1079,+8%/4% Bristleback Back/Side Damage Reduction,150,0.7979,0.5333,Low
+99,Bristleback,1,15,1078,+250 Goo Cast Range,38,0.2021,0.4211,Low
+99,Bristleback,1,20,6360,+20 Quill Stack Damage,111,0.6894,0.5586,Low
+99,Bristleback,1,20,6308,+25 Health Regen,50,0.3106,0.56,Low
+99,Bristleback,1,25,6615,+18 Warpath Damage Per Stack,78,0.8478,0.6795,Low
+99,Bristleback,1,25,6083,-35 Bristleback Damage Threshold,14,0.1522,0.5,Low
+99,Bristleback,3,10,6016,+25 Attack Speed,1007,0.6786,0.4657,Medium
+99,Bristleback,3,10,7132,+1.5 Mana Regen,477,0.3214,0.4465,Low
+99,Bristleback,3,15,1079,+8%/4% Bristleback Back/Side Damage Reduction,1114,0.8108,0.4803,Medium
+99,Bristleback,3,15,1078,+250 Goo Cast Range,260,0.1892,0.5269,Low
+99,Bristleback,3,20,6360,+20 Quill Stack Damage,666,0.6093,0.533,Medium
+99,Bristleback,3,20,6308,+25 Health Regen,427,0.3907,0.6042,Low
+99,Bristleback,3,25,6615,+18 Warpath Damage Per Stack,399,0.7215,0.6416,Low
+99,Bristleback,3,25,6083,-35 Bristleback Damage Threshold,154,0.2785,0.6299,Low
+100,Tusk,2,10,414,+0.75s Walrus Punch Stun Duration,333,0.8538,0.5375,Low
+100,Tusk,2,10,6961,+2s Tag Team Duration,57,0.1462,0.5263,Low
+100,Tusk,2,15,6411,+120 Snowball Damage,294,0.8055,0.5578,Low
+100,Tusk,2,15,6423,+325 Health,71,0.1945,0.5915,Low
+100,Tusk,2,20,6194,+75% Walrus Punch Crit,228,0.7917,0.614,Low
+100,Tusk,2,20,7891,-6s Snowball Cooldown,60,0.2083,0.5667,Low
+100,Tusk,2,25,6962,12% Chance Walrus Punch,122,0.9606,0.6393,Low
+100,Tusk,2,25,1834,Ice Shards slow by 50% and deal 110 DPS,5,0.0394,0.6,Low
+100,Tusk,3,10,414,+0.75s Walrus Punch Stun Duration,302,0.8728,0.4868,Low
+100,Tusk,3,10,6961,+2s Tag Team Duration,44,0.1272,0.3409,Low
+100,Tusk,3,15,6411,+120 Snowball Damage,186,0.62,0.5699,Low
+100,Tusk,3,15,6423,+325 Health,114,0.38,0.4211,Low
+100,Tusk,3,20,6194,+75% Walrus Punch Crit,158,0.7117,0.5506,Low
+100,Tusk,3,20,7891,-6s Snowball Cooldown,64,0.2883,0.5781,Low
+100,Tusk,3,25,6962,12% Chance Walrus Punch,88,0.8627,0.5682,Low
+100,Tusk,3,25,1834,Ice Shards slow by 50% and deal 110 DPS,14,0.1373,0.5,Low
+100,Tusk,4,10,414,+0.75s Walrus Punch Stun Duration,1124,0.9065,0.4902,Medium
+100,Tusk,4,10,6961,+2s Tag Team Duration,116,0.0935,0.4828,Low
+100,Tusk,4,15,6411,+120 Snowball Damage,615,0.6393,0.5447,Medium
+100,Tusk,4,15,6423,+325 Health,347,0.3607,0.5821,Low
+100,Tusk,4,20,7891,-6s Snowball Cooldown,497,0.8614,0.5996,Low
+100,Tusk,4,20,6194,+75% Walrus Punch Crit,80,0.1386,0.6,Low
+100,Tusk,4,25,1834,Ice Shards slow by 50% and deal 110 DPS,109,0.6527,0.578,Low
+100,Tusk,4,25,6962,12% Chance Walrus Punch,58,0.3473,0.6034,Low
+100,Tusk,5,10,414,+0.75s Walrus Punch Stun Duration,1087,0.9036,0.5152,Medium
+100,Tusk,5,10,6961,+2s Tag Team Duration,116,0.0964,0.4397,Low
+100,Tusk,5,15,6411,+120 Snowball Damage,523,0.5529,0.5698,Low
+100,Tusk,5,15,6423,+325 Health,423,0.4471,0.591,Low
+100,Tusk,5,20,7891,-6s Snowball Cooldown,501,0.9011,0.6208,Low
+100,Tusk,5,20,6194,+75% Walrus Punch Crit,55,0.0989,0.6182,Low
+100,Tusk,5,25,1834,Ice Shards slow by 50% and deal 110 DPS,102,0.6036,0.6078,Low
+100,Tusk,5,25,6962,12% Chance Walrus Punch,67,0.3964,0.6269,Low
+101,Skywrath Mage,2,10,411,+125 Arcane Bolt Cast Range,435,0.8859,0.4736,Low
+101,Skywrath Mage,2,10,1927,+5 Shield Of The Scion Barrier,56,0.1141,0.4821,Low
+101,Skywrath Mage,2,15,6181,-5s Ancient Seal Cooldown,401,0.8736,0.4863,Low
+101,Skywrath Mage,2,15,1480,+25% Concussive Shot Slow,58,0.1264,0.569,Low
+101,Skywrath Mage,2,20,6885,+8% Ancient Seal Increased Magic Damage,317,0.8431,0.5237,Low
+101,Skywrath Mage,2,20,6886,Global Concussive Shot,59,0.1569,0.5254,Low
+101,Skywrath Mage,2,25,6884,+1.5x Arcane Bolt Int Multiplier,121,0.605,0.6198,Low
+101,Skywrath Mage,2,25,6921,+350 Mystic Flare Damage,79,0.395,0.6076,Low
+101,Skywrath Mage,4,10,411,+125 Arcane Bolt Cast Range,1810,0.8434,0.5033,Medium
+101,Skywrath Mage,4,10,1927,+5 Shield Of The Scion Barrier,336,0.1566,0.4673,Low
+101,Skywrath Mage,4,15,6181,-5s Ancient Seal Cooldown,1478,0.8829,0.565,Medium
+101,Skywrath Mage,4,15,1480,+25% Concussive Shot Slow,196,0.1171,0.5561,Low
+101,Skywrath Mage,4,20,6885,+8% Ancient Seal Increased Magic Damage,688,0.6792,0.6163,Medium
+101,Skywrath Mage,4,20,6886,Global Concussive Shot,325,0.3208,0.5938,Low
+101,Skywrath Mage,4,25,6921,+350 Mystic Flare Damage,204,0.6258,0.6471,Low
+101,Skywrath Mage,4,25,6884,+1.5x Arcane Bolt Int Multiplier,122,0.3742,0.6557,Low
+101,Skywrath Mage,5,10,411,+125 Arcane Bolt Cast Range,981,0.8272,0.4781,Medium
+101,Skywrath Mage,5,10,1927,+5 Shield Of The Scion Barrier,205,0.1728,0.4683,Low
+101,Skywrath Mage,5,15,6181,-5s Ancient Seal Cooldown,825,0.8786,0.5358,Medium
+101,Skywrath Mage,5,15,1480,+25% Concussive Shot Slow,114,0.1214,0.5,Low
+101,Skywrath Mage,5,20,6885,+8% Ancient Seal Increased Magic Damage,388,0.669,0.5979,Low
+101,Skywrath Mage,5,20,6886,Global Concussive Shot,192,0.331,0.5677,Low
+101,Skywrath Mage,5,25,6921,+350 Mystic Flare Damage,99,0.544,0.6162,Low
+101,Skywrath Mage,5,25,6884,+1.5x Arcane Bolt Int Multiplier,83,0.456,0.5422,Low
+102,Abaddon,1,10,7340,+20 Curse of Avernus DPS,452,0.8433,0.5,Low
+102,Abaddon,1,10,1165,+125 Mist Coil Cast Range,84,0.1567,0.4881,Low
+102,Abaddon,1,15,1835,-10s Borrowed Time Cooldown,428,0.8442,0.5164,Low
+102,Abaddon,1,15,972,+10% Withering Mist Health Restoration Reduction,79,0.1558,0.5063,Low
+102,Abaddon,1,20,7335,+2s Borrowed Time Duration,394,0.9704,0.5355,Low
+102,Abaddon,1,20,6100,+80 Aphotic Shield Barrier Amount,12,0.0296,0.75,Low
+102,Abaddon,1,25,6602,+50 Curse of Avernus Attack Speed Bonus,192,0.8136,0.5417,Low
+102,Abaddon,1,25,6601,2 Aphotic Shield Charges,44,0.1864,0.4318,Low
+102,Abaddon,3,10,7340,+20 Curse of Avernus DPS,4354,0.7955,0.5818,High
+102,Abaddon,3,10,1165,+125 Mist Coil Cast Range,1119,0.2045,0.5308,Medium
+102,Abaddon,3,15,1835,-10s Borrowed Time Cooldown,4236,0.8373,0.6013,High
+102,Abaddon,3,15,972,+10% Withering Mist Health Restoration Reduction,823,0.1627,0.5784,Medium
+102,Abaddon,3,20,7335,+2s Borrowed Time Duration,3712,0.9388,0.6255,High
+102,Abaddon,3,20,6100,+80 Aphotic Shield Barrier Amount,242,0.0612,0.6818,Low
+102,Abaddon,3,25,6601,2 Aphotic Shield Charges,1124,0.6095,0.6681,Medium
+102,Abaddon,3,25,6602,+50 Curse of Avernus Attack Speed Bonus,720,0.3905,0.6458,Medium
+102,Abaddon,4,10,1165,+125 Mist Coil Cast Range,408,0.887,0.5882,Low
+102,Abaddon,4,10,7340,+20 Curse of Avernus DPS,52,0.113,0.4808,Low
+102,Abaddon,4,15,1835,-10s Borrowed Time Cooldown,274,0.7569,0.6022,Low
+102,Abaddon,4,15,972,+10% Withering Mist Health Restoration Reduction,88,0.2431,0.7273,Low
+102,Abaddon,4,20,7335,+2s Borrowed Time Duration,126,0.6774,0.6587,Low
+102,Abaddon,4,20,6100,+80 Aphotic Shield Barrier Amount,60,0.3226,0.75,Low
+102,Abaddon,4,25,6601,2 Aphotic Shield Charges,53,0.9138,0.7547,Low
+102,Abaddon,4,25,6602,+50 Curse of Avernus Attack Speed Bonus,5,0.0862,0.8,Low
+102,Abaddon,5,10,1165,+125 Mist Coil Cast Range,735,0.9269,0.5374,Medium
+102,Abaddon,5,10,7340,+20 Curse of Avernus DPS,58,0.0731,0.3448,Low
+102,Abaddon,5,15,1835,-10s Borrowed Time Cooldown,456,0.7525,0.5746,Low
+102,Abaddon,5,15,972,+10% Withering Mist Health Restoration Reduction,150,0.2475,0.5733,Low
+102,Abaddon,5,20,7335,+2s Borrowed Time Duration,210,0.6667,0.5714,Low
+102,Abaddon,5,20,6100,+80 Aphotic Shield Barrier Amount,105,0.3333,0.6476,Low
+102,Abaddon,5,25,6601,2 Aphotic Shield Charges,78,0.9286,0.6282,Low
+102,Abaddon,5,25,6602,+50 Curse of Avernus Attack Speed Bonus,6,0.0714,0.6667,Low
+103,Elder Titan,3,10,7200,+40% Cleave,380,0.9948,0.5421,Low
+103,Elder Titan,3,10,6378,+65 Echo Stomp Damage,2,0.0052,0.5,Low
+103,Elder Titan,3,15,917,+3.5% Astral Spirit Bonus Move Speed Per Hero,351,0.9804,0.5755,Low
+103,Elder Titan,3,15,7350,+210 Echo Stomp Wake Damage,7,0.0196,0.4286,Low
+103,Elder Titan,3,20,6171,+30 Astral Spirit Bonus Damage per Hero,292,0.9932,0.613,Low
+103,Elder Titan,3,20,1016,+150 Natural Order Radius,2,0.0068,0.5,Low
+103,Elder Titan,3,25,1836,40% of Bonus Movement Speed as Attack Speed,154,0.9625,0.6558,Low
+103,Elder Titan,3,25,6720,-60s Earth Splitter Cooldown,6,0.0375,0.5,Low
+103,Elder Titan,4,10,6378,+65 Echo Stomp Damage,100,0.5102,0.57,Low
+103,Elder Titan,4,10,7200,+40% Cleave,96,0.4898,0.5521,Low
+103,Elder Titan,4,15,7350,+210 Echo Stomp Wake Damage,108,0.6506,0.6481,Low
+103,Elder Titan,4,15,917,+3.5% Astral Spirit Bonus Move Speed Per Hero,58,0.3494,0.5345,Low
+103,Elder Titan,4,20,1016,+150 Natural Order Radius,60,0.5,0.7333,Low
+103,Elder Titan,4,20,6171,+30 Astral Spirit Bonus Damage per Hero,60,0.5,0.5833,Low
+103,Elder Titan,4,25,6720,-60s Earth Splitter Cooldown,24,0.5581,0.625,Low
+103,Elder Titan,4,25,1836,40% of Bonus Movement Speed as Attack Speed,19,0.4419,0.5789,Low
+103,Elder Titan,5,10,6378,+65 Echo Stomp Damage,119,0.6575,0.5378,Low
+103,Elder Titan,5,10,7200,+40% Cleave,62,0.3425,0.5161,Low
+103,Elder Titan,5,15,7350,+210 Echo Stomp Wake Damage,111,0.7708,0.6216,Low
+103,Elder Titan,5,15,917,+3.5% Astral Spirit Bonus Move Speed Per Hero,33,0.2292,0.5152,Low
+103,Elder Titan,5,20,1016,+150 Natural Order Radius,55,0.625,0.6364,Low
+103,Elder Titan,5,20,6171,+30 Astral Spirit Bonus Damage per Hero,33,0.375,0.6061,Low
+103,Elder Titan,5,25,6720,-60s Earth Splitter Cooldown,28,0.6829,0.5714,Low
+103,Elder Titan,5,25,1836,40% of Bonus Movement Speed as Attack Speed,13,0.3171,0.8462,Low
+104,Legion Commander,2,10,1939,+30 Overwhelming Odds Attack Speed,226,0.9576,0.4602,Low
+104,Legion Commander,2,10,1837,+1 Outfight Them! Armor,10,0.0424,0.5,Low
+104,Legion Commander,2,15,6671,+35 Overwhelming Odds Damage per Hero,167,0.7804,0.491,Low
+104,Legion Commander,2,15,463,+40 Press The Attack HP Regen,47,0.2196,0.5319,Low
+104,Legion Commander,2,20,1838,+0.75s Duel Duration,119,0.7169,0.5882,Low
+104,Legion Commander,2,20,6526,-1 Moment of Courage Attacks To Trigger,47,0.2831,0.5319,Low
+104,Legion Commander,2,25,1839,Duel Advances Cooldown by 25s On Victory,46,0.7419,0.6522,Low
+104,Legion Commander,2,25,1932,Moment of Courage Has a 180% Critical Strike,16,0.2581,0.5625,Low
+104,Legion Commander,3,10,1939,+30 Overwhelming Odds Attack Speed,3736,0.947,0.4941,High
+104,Legion Commander,3,10,1837,+1 Outfight Them! Armor,209,0.053,0.5455,Low
+104,Legion Commander,3,15,6671,+35 Overwhelming Odds Damage per Hero,2638,0.7441,0.5299,High
+104,Legion Commander,3,15,463,+40 Press The Attack HP Regen,907,0.2559,0.5447,Medium
+104,Legion Commander,3,20,1838,+0.75s Duel Duration,2051,0.7757,0.6002,Medium
+104,Legion Commander,3,20,6526,-1 Moment of Courage Attacks To Trigger,593,0.2243,0.597,Medium
+104,Legion Commander,3,25,1839,Duel Advances Cooldown by 25s On Victory,769,0.7075,0.6281,Medium
+104,Legion Commander,3,25,1932,Moment of Courage Has a 180% Critical Strike,318,0.2925,0.6289,Low
+105,Techies,4,10,1940,+1 Proximity Mines Max Charges,1785,0.9675,0.5451,Medium
+105,Techies,4,10,5905,+150 Mana,60,0.0325,0.5833,Low
+105,Techies,4,15,6282,+175 Blast Off! Damage,1098,0.7286,0.602,Medium
+105,Techies,4,15,1841,+25% Reactive Tazer Buff and Disarm Duration,409,0.2714,0.5623,Low
+105,Techies,4,20,412,-15s Blast Off! Cooldown,688,0.7374,0.6308,Medium
+105,Techies,4,20,6552,+160 Sticky Bomb Damage,245,0.2626,0.5755,Low
+105,Techies,4,25,6998,Sticky Bomb 1.5s Stun on Explosion,261,0.8847,0.6513,Low
+105,Techies,4,25,1724,+253 Damage,34,0.1153,0.5882,Low
+105,Techies,5,10,1940,+1 Proximity Mines Max Charges,1262,0.97,0.5214,Medium
+105,Techies,5,10,5905,+150 Mana,39,0.03,0.2564,Low
+105,Techies,5,15,6282,+175 Blast Off! Damage,713,0.679,0.5806,Medium
+105,Techies,5,15,1841,+25% Reactive Tazer Buff and Disarm Duration,337,0.321,0.549,Low
+105,Techies,5,20,412,-15s Blast Off! Cooldown,457,0.6935,0.5755,Low
+105,Techies,5,20,6552,+160 Sticky Bomb Damage,202,0.3065,0.604,Low
+105,Techies,5,25,6998,Sticky Bomb 1.5s Stun on Explosion,180,0.9184,0.5611,Low
+105,Techies,5,25,1724,+253 Damage,16,0.0816,0.5,Low
+106,Ember Spirit,2,10,6172,+165 Flame Guard Barrier Amount,2149,0.891,0.4951,Medium
+106,Ember Spirit,2,10,6159,+12 Damage,263,0.109,0.4601,Low
+106,Ember Spirit,2,15,6647,+70% Flame Guard Damage Per Second,1888,0.8321,0.5021,Medium
+106,Ember Spirit,2,15,6176,+0.8s Searing Chains Duration,381,0.1679,0.5538,Low
+106,Ember Spirit,2,20,353,+45 Sleight of Fist Hero Damage,1374,0.7554,0.5677,Medium
+106,Ember Spirit,2,20,1394,+50 Searing Chains Damage,445,0.2446,0.5573,Low
+106,Ember Spirit,2,25,7050,2 Sleight of Fist Charges,743,0.7652,0.611,Medium
+106,Ember Spirit,2,25,7051,-12s Remnant Charge Restore Time,228,0.2348,0.5877,Low
+107,Earth Spirit,2,10,324,+150 Rolling Boulder Distance,436,0.9046,0.5298,Low
+107,Earth Spirit,2,10,7662,-2.0s Boulder Smash Cooldown,46,0.0954,0.4565,Low
+107,Earth Spirit,2,15,7661,+80 Boulder Smash Damage,408,0.9007,0.5368,Low
+107,Earth Spirit,2,15,1713,+0.4s Rolling Boulder Stun Duration,45,0.0993,0.6667,Low
+107,Earth Spirit,2,20,977,+35 Magnetize Damage Per Second,332,0.8783,0.5873,Low
+107,Earth Spirit,2,20,7657,+225 Geomagnetic Grip Remnant Damage,46,0.1217,0.6304,Low
+107,Earth Spirit,2,25,6514,Earth Spirit Magnetizes himself,155,0.8757,0.6,Low
+107,Earth Spirit,2,25,6203,+250% Rolling Boulder Damage from Strength,22,0.1243,0.6364,Low
+107,Earth Spirit,3,10,324,+150 Rolling Boulder Distance,143,0.8512,0.5245,Low
+107,Earth Spirit,3,10,7662,-2.0s Boulder Smash Cooldown,25,0.1488,0.52,Low
+107,Earth Spirit,3,15,7661,+80 Boulder Smash Damage,123,0.8367,0.6016,Low
+107,Earth Spirit,3,15,1713,+0.4s Rolling Boulder Stun Duration,24,0.1633,0.5417,Low
+107,Earth Spirit,3,20,977,+35 Magnetize Damage Per Second,92,0.8142,0.6413,Low
+107,Earth Spirit,3,20,7657,+225 Geomagnetic Grip Remnant Damage,21,0.1858,0.619,Low
+107,Earth Spirit,3,25,6514,Earth Spirit Magnetizes himself,43,0.8113,0.6977,Low
+107,Earth Spirit,3,25,6203,+250% Rolling Boulder Damage from Strength,10,0.1887,0.7,Low
+107,Earth Spirit,4,10,324,+150 Rolling Boulder Distance,647,0.9473,0.4776,Medium
+107,Earth Spirit,4,10,7662,-2.0s Boulder Smash Cooldown,36,0.0527,0.4167,Low
+107,Earth Spirit,4,15,7661,+80 Boulder Smash Damage,331,0.6007,0.5287,Low
+107,Earth Spirit,4,15,1713,+0.4s Rolling Boulder Stun Duration,220,0.3993,0.5318,Low
+107,Earth Spirit,4,20,977,+35 Magnetize Damage Per Second,258,0.75,0.5853,Low
+107,Earth Spirit,4,20,7657,+225 Geomagnetic Grip Remnant Damage,86,0.25,0.5581,Low
+107,Earth Spirit,4,25,6514,Earth Spirit Magnetizes himself,90,0.8571,0.6333,Low
+107,Earth Spirit,4,25,6203,+250% Rolling Boulder Damage from Strength,15,0.1429,0.7333,Low
+107,Earth Spirit,5,10,324,+150 Rolling Boulder Distance,148,0.9367,0.473,Low
+107,Earth Spirit,5,10,7662,-2.0s Boulder Smash Cooldown,10,0.0633,0.5,Low
+107,Earth Spirit,5,15,7661,+80 Boulder Smash Damage,80,0.6202,0.5375,Low
+107,Earth Spirit,5,15,1713,+0.4s Rolling Boulder Stun Duration,49,0.3798,0.551,Low
+107,Earth Spirit,5,20,977,+35 Magnetize Damage Per Second,48,0.6076,0.625,Low
+107,Earth Spirit,5,20,7657,+225 Geomagnetic Grip Remnant Damage,31,0.3924,0.5484,Low
+107,Earth Spirit,5,25,6514,Earth Spirit Magnetizes himself,15,0.8333,0.6667,Low
+107,Earth Spirit,5,25,6203,+250% Rolling Boulder Damage from Strength,3,0.1667,0.3333,Low
+108,Underlord,3,10,663,+5% Invading Force Movement Bonus/Barrier,667,0.534,0.4513,Medium
+108,Underlord,3,10,710,+15s Atrophy Aura Duration,582,0.466,0.4553,Low
+108,Underlord,3,15,556,-5s Firestorm Cooldown,870,0.7546,0.4759,Medium
+108,Underlord,3,15,557,Pit of Malice Slows by 20%,283,0.2454,0.5159,Low
+108,Underlord,3,20,6969,+0.6% Firestorm Burn Damage,716,0.8335,0.5503,Medium
+108,Underlord,3,20,6968,+10% Atrophy Aura Attack Damage Reduction/Gain,143,0.1665,0.5455,Low
+108,Underlord,3,25,6019,+0.4s Pit of Malice Root,324,0.8308,0.6111,Low
+108,Underlord,3,25,805,160 DPS in 700 Radius Around Fiend's Gate,66,0.1692,0.7273,Low
+109,Terrorblade,1,10,7861,-2s Conjure Image Cooldown,1343,0.9641,0.5123,Medium
+109,Terrorblade,1,10,6942,+1s Reflection Duration,50,0.0359,0.52,Low
+109,Terrorblade,1,15,1186,-10s Metamorphosis Cooldown,995,0.7701,0.5387,Medium
+109,Terrorblade,1,15,1840,-25% Sunder Minimum HP Swap,297,0.2299,0.4781,Low
+109,Terrorblade,1,20,479,+8s Conjure Image Duration,359,0.6698,0.5376,Low
+109,Terrorblade,1,20,6168,+10 All Attributes,177,0.3302,0.6215,Low
+109,Terrorblade,1,25,6107,-30s Sunder Cooldown,146,0.5551,0.6233,Low
+109,Terrorblade,1,25,6943,+30s Metamorphosis Duration,117,0.4449,0.5897,Low
+110,Phoenix,2,10,406,+25% Icarus Dive Slow,197,0.6888,0.5025,Low
+110,Phoenix,2,10,1775,+1% Dying Light Missing Health as Damage,89,0.3112,0.4831,Low
+110,Phoenix,2,15,6401,+20 Fire Spirits Damage Per Second,232,0.8755,0.5086,Low
+110,Phoenix,2,15,6308,+25 Health Regen,33,0.1245,0.5758,Low
+110,Phoenix,2,20,6915,+1.25% Max Health Sun Ray Damage,201,0.9663,0.5473,Low
+110,Phoenix,2,20,6085,+0.6s Supernova Stun Duration,7,0.0337,0.5714,Low
+110,Phoenix,2,25,6227,+2 Supernova Pip Health,59,0.6705,0.4746,Low
+110,Phoenix,2,25,6852,+1000 Icarus Dive Cast Range,29,0.3295,0.6207,Low
+110,Phoenix,3,10,406,+25% Icarus Dive Slow,259,0.6962,0.5212,Low
+110,Phoenix,3,10,1775,+1% Dying Light Missing Health as Damage,113,0.3038,0.4956,Low
+110,Phoenix,3,15,6401,+20 Fire Spirits Damage Per Second,300,0.8621,0.5267,Low
+110,Phoenix,3,15,6308,+25 Health Regen,48,0.1379,0.5625,Low
+110,Phoenix,3,20,6915,+1.25% Max Health Sun Ray Damage,239,0.9409,0.5858,Low
+110,Phoenix,3,20,6085,+0.6s Supernova Stun Duration,15,0.0591,0.6,Low
+110,Phoenix,3,25,6227,+2 Supernova Pip Health,88,0.7928,0.5568,Low
+110,Phoenix,3,25,6852,+1000 Icarus Dive Cast Range,23,0.2072,0.6087,Low
+110,Phoenix,4,10,406,+25% Icarus Dive Slow,446,0.7508,0.5291,Low
+110,Phoenix,4,10,1775,+1% Dying Light Missing Health as Damage,148,0.2492,0.5,Low
+110,Phoenix,4,15,6401,+20 Fire Spirits Damage Per Second,431,0.8707,0.5777,Low
+110,Phoenix,4,15,6308,+25 Health Regen,64,0.1293,0.625,Low
+110,Phoenix,4,20,6915,+1.25% Max Health Sun Ray Damage,286,0.9226,0.6154,Low
+110,Phoenix,4,20,6085,+0.6s Supernova Stun Duration,24,0.0774,0.7083,Low
+110,Phoenix,4,25,6227,+2 Supernova Pip Health,76,0.7677,0.6316,Low
+110,Phoenix,4,25,6852,+1000 Icarus Dive Cast Range,23,0.2323,0.5217,Low
+110,Phoenix,5,10,406,+25% Icarus Dive Slow,312,0.7628,0.5096,Low
+110,Phoenix,5,10,1775,+1% Dying Light Missing Health as Damage,97,0.2372,0.5979,Low
+110,Phoenix,5,15,6401,+20 Fire Spirits Damage Per Second,281,0.8169,0.5979,Low
+110,Phoenix,5,15,6308,+25 Health Regen,63,0.1831,0.5556,Low
+110,Phoenix,5,20,6915,+1.25% Max Health Sun Ray Damage,196,0.9378,0.6327,Low
+110,Phoenix,5,20,6085,+0.6s Supernova Stun Duration,13,0.0622,0.5385,Low
+110,Phoenix,5,25,6227,+2 Supernova Pip Health,42,0.6885,0.5476,Low
+110,Phoenix,5,25,6852,+1000 Icarus Dive Cast Range,19,0.3115,0.7368,Low
+111,Oracle,4,10,791,+8 Armor False Promise,191,0.5634,0.4607,Low
+111,Oracle,4,10,6540,+0.5s Fortune's End Duration,148,0.4366,0.473,Low
+111,Oracle,4,15,6710,+100 Fortune's End Radius,134,0.5469,0.5672,Low
+111,Oracle,4,15,681,+25% Purifying Flames Enemy Damage,111,0.4531,0.5495,Low
+111,Oracle,4,20,471,-20s False Promise Cooldown,91,0.8349,0.6044,Low
+111,Oracle,4,20,405,-1s Purifying Flames Cooldown,18,0.1651,0.5556,Low
+111,Oracle,4,25,6206,+1.5s False Promise Duration,15,0.8333,0.6,Low
+111,Oracle,4,25,544,Fortune's End constantly Dispels,3,0.1667,0.3333,Low
+111,Oracle,5,10,791,+8 Armor False Promise,1128,0.642,0.5452,Medium
+111,Oracle,5,10,6540,+0.5s Fortune's End Duration,629,0.358,0.5882,Medium
+111,Oracle,5,15,6710,+100 Fortune's End Radius,852,0.6725,0.6291,Medium
+111,Oracle,5,15,681,+25% Purifying Flames Enemy Damage,415,0.3275,0.6386,Low
+111,Oracle,5,20,471,-20s False Promise Cooldown,531,0.8662,0.6365,Low
+111,Oracle,5,20,405,-1s Purifying Flames Cooldown,82,0.1338,0.6951,Low
+111,Oracle,5,25,6206,+1.5s False Promise Duration,103,0.7863,0.6699,Low
+111,Oracle,5,25,544,Fortune's End constantly Dispels,28,0.2137,0.7857,Low
+112,Winter Wyvern,3,10,5939,+30 Damage,241,0.9918,0.5643,Low
+112,Winter Wyvern,3,10,418,+15 Cold Embrace Base Heal Per Second,2,0.0082,0.5,Low
+112,Winter Wyvern,3,15,684,+3s Arctic Burn Debuff Duration,178,0.9223,0.5787,Low
+112,Winter Wyvern,3,15,6297,+175 Splinter Blast Shatter Radius,15,0.0777,0.5333,Low
+112,Winter Wyvern,3,20,6106,+10% Arctic Burn Slow,36,0.75,0.5556,Low
+112,Winter Wyvern,3,20,719,+90 Splinter Blast Damage,12,0.25,0.6667,Low
+112,Winter Wyvern,3,25,6523,+60 Winter's Curse Attack Speed ,0,,,no data
+112,Winter Wyvern,3,25,6994,Splinter Blast 1s Stun,0,,,no data
+112,Winter Wyvern,4,10,418,+15 Cold Embrace Base Heal Per Second,326,0.5318,0.5644,Low
+112,Winter Wyvern,4,10,5939,+30 Damage,287,0.4682,0.5749,Low
+112,Winter Wyvern,4,15,6297,+175 Splinter Blast Shatter Radius,247,0.6069,0.6437,Low
+112,Winter Wyvern,4,15,684,+3s Arctic Burn Debuff Duration,160,0.3931,0.5813,Low
+112,Winter Wyvern,4,20,719,+90 Splinter Blast Damage,52,0.6842,0.6923,Low
+112,Winter Wyvern,4,20,6106,+10% Arctic Burn Slow,24,0.3158,0.5833,Low
+112,Winter Wyvern,4,25,6994,Splinter Blast 1s Stun,2,,1.0,Low
+112,Winter Wyvern,4,25,6523,+60 Winter's Curse Attack Speed ,0,,,no data
+112,Winter Wyvern,5,10,418,+15 Cold Embrace Base Heal Per Second,1202,0.6776,0.5383,Medium
+112,Winter Wyvern,5,10,5939,+30 Damage,572,0.3224,0.5122,Low
+112,Winter Wyvern,5,15,6297,+175 Splinter Blast Shatter Radius,778,0.6934,0.6105,Medium
+112,Winter Wyvern,5,15,684,+3s Arctic Burn Debuff Duration,344,0.3066,0.5785,Low
+112,Winter Wyvern,5,20,719,+90 Splinter Blast Damage,181,0.7669,0.6133,Low
+112,Winter Wyvern,5,20,6106,+10% Arctic Burn Slow,55,0.2331,0.5636,Low
+112,Winter Wyvern,5,25,6994,Splinter Blast 1s Stun,2,0.6667,0.5,Low
+112,Winter Wyvern,5,25,6523,+60 Winter's Curse Attack Speed ,1,0.3333,0.0,Low
+113,Arc Warden,2,10,5959,+200 Health,1267,0.6886,0.5454,Medium
+113,Arc Warden,2,10,7120,+200 Flux Cast Range,573,0.3114,0.548,Low
+113,Arc Warden,2,15,7104,+25 Magnetic Field Attack Speed,1495,0.8758,0.5659,Medium
+113,Arc Warden,2,15,7105,+20% Flux Slow,212,0.1242,0.6415,Low
+113,Arc Warden,2,20,6074,+7 All Attributes,1333,0.9695,0.6467,Medium
+113,Arc Warden,2,20,975,+30s Spark Wraith Duration,42,0.0305,0.6429,Low
+113,Arc Warden,2,25,1112,-4s Magnetic Field Cooldown,595,0.8117,0.7193,Medium
+113,Arc Warden,2,25,6287,+240 Spark Wraith Damage,138,0.1883,0.7246,Low
+114,Monkey King,1,10,7038,+200 Tree Dance Cast Range,6716,0.8454,0.5237,High
+114,Monkey King,1,10,748,+0.25s Boundless Strike Stun Duration,1228,0.1546,0.5505,Medium
+114,Monkey King,1,15,6421,+110 Jingu Mastery Damage,7140,0.9457,0.5493,High
+114,Monkey King,1,15,747,0 Cooldown Primal Spring,410,0.0543,0.5244,Low
+114,Monkey King,1,20,802,+60% Boundless Strike Critical Damage,6125,0.9597,0.5989,High
+114,Monkey King,1,20,6696,Jingu Mastery Undispellable,257,0.0403,0.5409,Low
+114,Monkey King,1,25,7025,Additional Wukong's Command Ring,3863,0.9882,0.6873,High
+114,Monkey King,1,25,822,-1 Jingu Mastery Required Hits,46,0.0118,0.6957,Low
+114,Monkey King,2,10,7038,+200 Tree Dance Cast Range,1259,0.7397,0.5568,Medium
+114,Monkey King,2,10,748,+0.25s Boundless Strike Stun Duration,443,0.2603,0.5688,Low
+114,Monkey King,2,15,6421,+110 Jingu Mastery Damage,1491,0.9533,0.5976,Medium
+114,Monkey King,2,15,747,0 Cooldown Primal Spring,73,0.0467,0.589,Low
+114,Monkey King,2,20,802,+60% Boundless Strike Critical Damage,1206,0.9587,0.6642,Medium
+114,Monkey King,2,20,6696,Jingu Mastery Undispellable,52,0.0413,0.5577,Low
+114,Monkey King,2,25,7025,Additional Wukong's Command Ring,663,0.9693,0.7436,Medium
+114,Monkey King,2,25,822,-1 Jingu Mastery Required Hits,21,0.0307,0.8095,Low
+114,Monkey King,3,10,7038,+200 Tree Dance Cast Range,359,0.7327,0.5209,Low
+114,Monkey King,3,10,748,+0.25s Boundless Strike Stun Duration,131,0.2673,0.5725,Low
+114,Monkey King,3,15,6421,+110 Jingu Mastery Damage,408,0.9087,0.5784,Low
+114,Monkey King,3,15,747,0 Cooldown Primal Spring,41,0.0913,0.5854,Low
+114,Monkey King,3,20,802,+60% Boundless Strike Critical Damage,341,0.9525,0.6364,Low
+114,Monkey King,3,20,6696,Jingu Mastery Undispellable,17,0.0475,0.5882,Low
+114,Monkey King,3,25,7025,Additional Wukong's Command Ring,199,0.99,0.7337,Low
+114,Monkey King,3,25,822,-1 Jingu Mastery Required Hits,2,0.01,1.0,Low
+119,Dark Willow,4,10,515,+1.0s Bedlam Duration,1661,0.8878,0.4895,Medium
+119,Dark Willow,4,10,5926,+12 Intelligence,210,0.1122,0.419,Low
+119,Dark Willow,4,15,7655,+30 Bedlam Damage,984,0.6843,0.56,Medium
+119,Dark Willow,4,15,780,-20s Terrorize Cooldown,454,0.3157,0.5507,Low
+119,Dark Willow,4,20,7859,-7s Bramble Maze CD,459,0.5451,0.6514,Low
+119,Dark Willow,4,20,6464,+1.5s Shadow Realm Duration,383,0.4549,0.6005,Low
+119,Dark Willow,4,25,1133,+2 Bedlam Attack Targets,173,0.7004,0.6127,Low
+119,Dark Willow,4,25,6465,500 Terrorize Impact Damage,74,0.2996,0.6081,Low
+119,Dark Willow,5,10,515,+1.0s Bedlam Duration,1180,0.867,0.5305,Medium
+119,Dark Willow,5,10,5926,+12 Intelligence,181,0.133,0.4586,Low
+119,Dark Willow,5,15,7655,+30 Bedlam Damage,691,0.6464,0.6266,Medium
+119,Dark Willow,5,15,780,-20s Terrorize Cooldown,378,0.3536,0.5635,Low
+119,Dark Willow,5,20,7859,-7s Bramble Maze CD,352,0.5552,0.6562,Low
+119,Dark Willow,5,20,6464,+1.5s Shadow Realm Duration,282,0.4448,0.6631,Low
+119,Dark Willow,5,25,1133,+2 Bedlam Attack Targets,108,0.6,0.6944,Low
+119,Dark Willow,5,25,6465,500 Terrorize Impact Damage,72,0.4,0.6667,Low
+120,Pangolier,2,10,9063,+200 Swashbuckle Slash Range,746,0.6602,0.4303,Medium
+120,Pangolier,2,10,1054,+2 Lucky Shot Armor Reduction,384,0.3398,0.4427,Low
+120,Pangolier,2,15,9061,-2s Swashbuckle Cooldown,659,0.6246,0.434,Medium
+120,Pangolier,2,15,1053,+125 Shield Crash Barrier,396,0.3754,0.5025,Low
+120,Pangolier,2,20,1694,-1.5s Shield Crash Cooldown,672,0.7823,0.5208,Medium
+120,Pangolier,2,20,9135,+2s Rolling Thunder Duration,187,0.2177,0.492,Low
+120,Pangolier,2,25,9060,+20% Attack Damage as Swashbuckle Damage,305,0.6531,0.5508,Low
+120,Pangolier,2,25,9062,-15s Rolling Thunder Cooldown,162,0.3469,0.5679,Low
+120,Pangolier,3,10,9063,+200 Swashbuckle Slash Range,368,0.674,0.4429,Low
+120,Pangolier,3,10,1054,+2 Lucky Shot Armor Reduction,178,0.326,0.4607,Low
+120,Pangolier,3,15,9061,-2s Swashbuckle Cooldown,326,0.6355,0.5153,Low
+120,Pangolier,3,15,1053,+125 Shield Crash Barrier,187,0.3645,0.4011,Low
+120,Pangolier,3,20,1694,-1.5s Shield Crash Cooldown,309,0.7555,0.5307,Low
+120,Pangolier,3,20,9135,+2s Rolling Thunder Duration,100,0.2445,0.51,Low
+120,Pangolier,3,25,9060,+20% Attack Damage as Swashbuckle Damage,112,0.5091,0.5804,Low
+120,Pangolier,3,25,9062,-15s Rolling Thunder Cooldown,108,0.4909,0.6389,Low
+121,Grimstroke,4,10,774,+65 Phantom's Embrace DPS,1466,0.6018,0.5437,Medium
+121,Grimstroke,4,10,705,-4s Ink Swell Cooldown,970,0.3982,0.5588,Medium
+121,Grimstroke,4,15,1019,+25.0% Soulbind Spell Damage,1607,0.8485,0.6254,Medium
+121,Grimstroke,4,15,508,+15% Ink Swell Movement Speed,287,0.1515,0.6411,Low
+121,Grimstroke,4,20,8004,+1 Phantom Pip Health,591,0.5639,0.7191,Medium
+121,Grimstroke,4,20,8002,+70% Stroke of Fate Damage,457,0.4361,0.6608,Low
+121,Grimstroke,4,25,8001,+150 Ink Swell Radius,156,0.5474,0.7051,Low
+121,Grimstroke,4,25,8003,+70% Stroke of Fate Speed and Travel Range,129,0.4526,0.7132,Low
+121,Grimstroke,5,10,774,+65 Phantom's Embrace DPS,1634,0.6025,0.5337,Medium
+121,Grimstroke,5,10,705,-4s Ink Swell Cooldown,1078,0.3975,0.5195,Medium
+121,Grimstroke,5,15,1019,+25.0% Soulbind Spell Damage,1787,0.8473,0.596,Medium
+121,Grimstroke,5,15,508,+15% Ink Swell Movement Speed,322,0.1527,0.618,Low
+121,Grimstroke,5,20,8004,+1 Phantom Pip Health,661,0.5365,0.6672,Medium
+121,Grimstroke,5,20,8002,+70% Stroke of Fate Damage,571,0.4635,0.6532,Medium
+121,Grimstroke,5,25,8001,+150 Ink Swell Radius,172,0.5426,0.7209,Low
+121,Grimstroke,5,25,8003,+70% Stroke of Fate Speed and Travel Range,145,0.4574,0.6069,Low
+123,Hoodwink,4,10,5959,+200 Health,1232,0.6494,0.4886,Medium
+123,Hoodwink,4,10,9511,+50 Bushwhack Damage,665,0.3506,0.4962,Medium
+123,Hoodwink,4,15,1568,+1 Scurry Ability Charge,1234,0.7982,0.5511,Medium
+123,Hoodwink,4,15,5929,+15 Agility,312,0.2018,0.5417,Low
+123,Hoodwink,4,20,1569,Sharpshooter Provides Vision While Charging,514,0.5569,0.6128,Low
+123,Hoodwink,4,20,9513,+2 Acorn Shot Bounces,409,0.4431,0.5623,Low
+123,Hoodwink,4,25,1134,+350 Sharpshooter Max Damage,231,0.75,0.6147,Low
+123,Hoodwink,4,25,9509,2 Acorn Shot Charges,77,0.25,0.5584,Low
+123,Hoodwink,5,10,5959,+200 Health,731,0.6424,0.4788,Medium
+123,Hoodwink,5,10,9511,+50 Bushwhack Damage,407,0.3576,0.4717,Low
+123,Hoodwink,5,15,1568,+1 Scurry Ability Charge,737,0.8046,0.5387,Medium
+123,Hoodwink,5,15,5929,+15 Agility,179,0.1954,0.5251,Low
+123,Hoodwink,5,20,1569,Sharpshooter Provides Vision While Charging,324,0.5765,0.5926,Low
+123,Hoodwink,5,20,9513,+2 Acorn Shot Bounces,238,0.4235,0.5588,Low
+123,Hoodwink,5,25,1134,+350 Sharpshooter Max Damage,136,0.712,0.6103,Low
+123,Hoodwink,5,25,9509,2 Acorn Shot Charges,55,0.288,0.6364,Low
+126,Void Spirit,1,10,7709,+40 Resonant Pulse Damage,3668,0.6235,0.5033,High
+126,Void Spirit,1,10,7132,+1.5 Mana Regen,2215,0.3765,0.5034,Medium
+126,Void Spirit,1,15,7707,+65 Aether Remnant Damage,3520,0.6399,0.5224,High
+126,Void Spirit,1,15,1657,+20% Resonant Pulse Barrier,1981,0.3601,0.531,Medium
+126,Void Spirit,1,20,1070,Outer Dissimilate Ring,2214,0.5797,0.5596,Medium
+126,Void Spirit,1,20,7706,-3s Astral Step Charge Restore Time,1605,0.4203,0.5857,Medium
+126,Void Spirit,1,25,7714,140% Astral Step Crit,2182,0.9918,0.6361,Medium
+126,Void Spirit,1,25,7708,Dissimilate Roots for 2s,18,0.0082,0.6667,Low
+126,Void Spirit,2,10,7709,+40 Resonant Pulse Damage,3973,0.8166,0.478,High
+126,Void Spirit,2,10,7132,+1.5 Mana Regen,892,0.1834,0.4675,Medium
+126,Void Spirit,2,15,7707,+65 Aether Remnant Damage,3433,0.7632,0.5115,High
+126,Void Spirit,2,15,1657,+20% Resonant Pulse Barrier,1065,0.2368,0.4808,Medium
+126,Void Spirit,2,20,1070,Outer Dissimilate Ring,2021,0.5916,0.5725,Medium
+126,Void Spirit,2,20,7706,-3s Astral Step Charge Restore Time,1395,0.4084,0.557,Medium
+126,Void Spirit,2,25,7714,140% Astral Step Crit,1644,0.9443,0.6137,Medium
+126,Void Spirit,2,25,7708,Dissimilate Roots for 2s,97,0.0557,0.6289,Low
+126,Void Spirit,3,10,7709,+40 Resonant Pulse Damage,947,0.7046,0.4741,Medium
+126,Void Spirit,3,10,7132,+1.5 Mana Regen,397,0.2954,0.5592,Low
+126,Void Spirit,3,15,7707,+65 Aether Remnant Damage,827,0.6812,0.5453,Medium
+126,Void Spirit,3,15,1657,+20% Resonant Pulse Barrier,387,0.3188,0.5168,Low
+126,Void Spirit,3,20,1070,Outer Dissimilate Ring,550,0.6125,0.5945,Low
+126,Void Spirit,3,20,7706,-3s Astral Step Charge Restore Time,348,0.3875,0.6034,Low
+126,Void Spirit,3,25,7714,140% Astral Step Crit,420,0.9633,0.6738,Low
+126,Void Spirit,3,25,7708,Dissimilate Roots for 2s,16,0.0367,0.5625,Low
+128,Snapfire,2,10,384,+70 Scatterblast Damage,211,0.6081,0.4265,Low
+128,Snapfire,2,10,6479,+30 Mortimer Kisses Burn DPS,136,0.3919,0.4265,Low
+128,Snapfire,2,15,6487,+2 Lil' Shredder Attacks,231,0.7241,0.4675,Low
+128,Snapfire,2,15,6197,+125 Cast Range,88,0.2759,0.4205,Low
+128,Snapfire,2,20,500,+2 Lil' Shredder Targets,204,0.7816,0.5098,Low
+128,Snapfire,2,20,1907,+1.0s Scatterblast Base Slow and Knockback,57,0.2184,0.5263,Low
+128,Snapfire,2,25,382,+60% Lil' Shredder Attack Damage,91,0.7339,0.6044,Low
+128,Snapfire,2,25,6485,+6 Mortimer Kisses Launched,33,0.2661,0.7576,Low
+128,Snapfire,4,10,6479,+30 Mortimer Kisses Burn DPS,603,0.7363,0.4594,Medium
+128,Snapfire,4,10,384,+70 Scatterblast Damage,216,0.2637,0.4398,Low
+128,Snapfire,4,15,6197,+125 Cast Range,470,0.7276,0.5383,Low
+128,Snapfire,4,15,6487,+2 Lil' Shredder Attacks,176,0.2724,0.517,Low
+128,Snapfire,4,20,1907,+1.0s Scatterblast Base Slow and Knockback,245,0.6464,0.6163,Low
+128,Snapfire,4,20,500,+2 Lil' Shredder Targets,134,0.3536,0.5224,Low
+128,Snapfire,4,25,6485,+6 Mortimer Kisses Launched,103,0.763,0.5534,Low
+128,Snapfire,4,25,382,+60% Lil' Shredder Attack Damage,32,0.237,0.5938,Low
+128,Snapfire,5,10,6479,+30 Mortimer Kisses Burn DPS,395,0.7625,0.4835,Low
+128,Snapfire,5,10,384,+70 Scatterblast Damage,123,0.2375,0.4553,Low
+128,Snapfire,5,15,6197,+125 Cast Range,341,0.793,0.5396,Low
+128,Snapfire,5,15,6487,+2 Lil' Shredder Attacks,89,0.207,0.5281,Low
+128,Snapfire,5,20,1907,+1.0s Scatterblast Base Slow and Knockback,177,0.6531,0.5819,Low
+128,Snapfire,5,20,500,+2 Lil' Shredder Targets,94,0.3469,0.5745,Low
+128,Snapfire,5,25,6485,+6 Mortimer Kisses Launched,65,0.8228,0.6308,Low
+128,Snapfire,5,25,382,+60% Lil' Shredder Attack Damage,14,0.1772,0.6429,Low
+129,Mars,2,10,7132,+1.5 Mana Regen,204,0.7938,0.4167,Low
+129,Mars,2,10,884,+10%/+5% Bulwark Front/Side Damage Reduction,53,0.2062,0.4151,Low
+129,Mars,2,15,6759,+100 Spear Of Mars Damage,124,0.5167,0.4516,Low
+129,Mars,2,15,545,-1.5s God's Rebuke Cooldown,116,0.4833,0.4052,Low
+129,Mars,2,20,6584,+0.5s Spear of Mars Stun,119,0.7438,0.4622,Low
+129,Mars,2,20,1842,+70 Arena Of Blood Spear Damage,41,0.2562,0.561,Low
+129,Mars,2,25,6756,God's Rebuke +65% Crit,37,0.5362,0.5135,Low
+129,Mars,2,25,1417,Arena Of Blood Grants Team +180 HP Regen,32,0.4638,0.6875,Low
+129,Mars,3,10,7132,+1.5 Mana Regen,3010,0.7906,0.4791,High
+129,Mars,3,10,884,+10%/+5% Bulwark Front/Side Damage Reduction,797,0.2094,0.4504,Medium
+129,Mars,3,15,6759,+100 Spear Of Mars Damage,2220,0.6474,0.5018,Medium
+129,Mars,3,15,545,-1.5s God's Rebuke Cooldown,1209,0.3526,0.5211,Medium
+129,Mars,3,20,6584,+0.5s Spear of Mars Stun,1969,0.8238,0.5688,Medium
+129,Mars,3,20,1842,+70 Arena Of Blood Spear Damage,421,0.1762,0.5867,Low
+129,Mars,3,25,1417,Arena Of Blood Grants Team +180 HP Regen,771,0.7003,0.6187,Medium
+129,Mars,3,25,6756,God's Rebuke +65% Crit,330,0.2997,0.6424,Low
+131,Ring Master,4,10,396,+75 Tame the Beasts Radius,1743,0.8642,0.5032,Medium
+131,Ring Master,4,10,1846,+1 Impalement Arts Charge,274,0.1358,0.5146,Low
+131,Ring Master,4,15,707,Debuff Immunity While Channeling Tame the Beasts,878,0.5643,0.6002,Medium
+131,Ring Master,4,15,1492,Impalement Arts Penetrates One Target,678,0.4357,0.5487,Medium
+131,Ring Master,4,20,399,+75/+300 Tame the Beasts Min/Max Damage,637,0.7407,0.6279,Medium
+131,Ring Master,4,20,1493,+2s Impalement Arts Bleed and Slow Duration,223,0.2593,0.6188,Low
+131,Ring Master,4,25,398,Escape Act Grants Strong Dispel and Flying,185,0.746,0.6378,Low
+131,Ring Master,4,25,400,+150 Wheel of Wonder Radius and Range,63,0.254,0.4921,Low
+131,Ring Master,5,10,396,+75 Tame the Beasts Radius,2521,0.8598,0.5073,High
+131,Ring Master,5,10,1846,+1 Impalement Arts Charge,411,0.1402,0.5109,Low
+131,Ring Master,5,15,707,Debuff Immunity While Channeling Tame the Beasts,1262,0.5582,0.5737,Medium
+131,Ring Master,5,15,1492,Impalement Arts Penetrates One Target,999,0.4418,0.5886,Medium
+131,Ring Master,5,20,399,+75/+300 Tame the Beasts Min/Max Damage,931,0.736,0.6402,Medium
+131,Ring Master,5,20,1493,+2s Impalement Arts Bleed and Slow Duration,334,0.264,0.6677,Low
+131,Ring Master,5,25,398,Escape Act Grants Strong Dispel and Flying,258,0.7247,0.6938,Low
+131,Ring Master,5,25,400,+150 Wheel of Wonder Radius and Range,98,0.2753,0.5612,Low
+135,Dawnbreaker,2,10,7937,+20% Luminosity Critical Strike Damage,201,0.7882,0.4776,Low
+135,Dawnbreaker,2,10,1843,Celestial Hammer Trail Grants Movement Speed to Allies,54,0.2118,0.4815,Low
+135,Dawnbreaker,2,15,7938,-20s Solar Guardian Cooldown,148,0.6116,0.5068,Low
+135,Dawnbreaker,2,15,7933,+40% Celestial Hammer Trail/Hammer Damage,94,0.3884,0.4787,Low
+135,Dawnbreaker,2,20,7940,-1 Luminosity Attacks Required,151,0.7906,0.5497,Low
+135,Dawnbreaker,2,20,7930,+150 Solar Guardian Radius,40,0.2094,0.6,Low
+135,Dawnbreaker,2,25,7931,-4s Starbreaker Cooldown,57,0.5938,0.614,Low
+135,Dawnbreaker,2,25,7934,+80% Celestial Hammer Cast Range/Speed,39,0.4062,0.7179,Low
+135,Dawnbreaker,3,10,7937,+20% Luminosity Critical Strike Damage,2367,0.7153,0.4977,Medium
+135,Dawnbreaker,3,10,1843,Celestial Hammer Trail Grants Movement Speed to Allies,942,0.2847,0.5425,Medium
+135,Dawnbreaker,3,15,7938,-20s Solar Guardian Cooldown,2269,0.7432,0.5443,Medium
+135,Dawnbreaker,3,15,7933,+40% Celestial Hammer Trail/Hammer Damage,784,0.2568,0.5319,Medium
+135,Dawnbreaker,3,20,7940,-1 Luminosity Attacks Required,1573,0.6573,0.5982,Medium
+135,Dawnbreaker,3,20,7930,+150 Solar Guardian Radius,820,0.3427,0.6341,Medium
+135,Dawnbreaker,3,25,7934,+80% Celestial Hammer Cast Range/Speed,637,0.5662,0.6845,Medium
+135,Dawnbreaker,3,25,7931,-4s Starbreaker Cooldown,488,0.4338,0.6598,Low
+136,Marci,2,10,1573,+50 Rebound Landing Radius,939,0.8909,0.5463,Medium
+136,Marci,2,10,1572,+1.5s Dispose Slow Duration,115,0.1091,0.513,Low
+136,Marci,2,15,8246,+115 Dispose Damage,504,0.5117,0.5615,Low
+136,Marci,2,15,1431,+12% Bodyguard Damage,481,0.4883,0.578,Low
+136,Marci,2,20,8238,+0.75s Rebound Stun Duration,580,0.7703,0.6086,Medium
+136,Marci,2,20,1042,+15% Unleash Movement Speed,173,0.2297,0.6358,Low
+136,Marci,2,25,1430,Unleash Duration Extended By 6s On Kill,333,0.9597,0.6697,Low
+136,Marci,2,25,1844,Bodyguard Strong Dispels,14,0.0403,0.7857,Low
+136,Marci,3,10,1573,+50 Rebound Landing Radius,409,0.9233,0.511,Low
+136,Marci,3,10,1572,+1.5s Dispose Slow Duration,34,0.0767,0.4706,Low
+136,Marci,3,15,1431,+12% Bodyguard Damage,258,0.6466,0.562,Low
+136,Marci,3,15,8246,+115 Dispose Damage,141,0.3534,0.5177,Low
+136,Marci,3,20,8238,+0.75s Rebound Stun Duration,219,0.7399,0.5708,Low
+136,Marci,3,20,1042,+15% Unleash Movement Speed,77,0.2601,0.6753,Low
+136,Marci,3,25,1430,Unleash Duration Extended By 6s On Kill,114,0.8769,0.6491,Low
+136,Marci,3,25,1844,Bodyguard Strong Dispels,16,0.1231,0.375,Low
+136,Marci,4,10,1573,+50 Rebound Landing Radius,282,0.901,0.4716,Low
+136,Marci,4,10,1572,+1.5s Dispose Slow Duration,31,0.099,0.4194,Low
+136,Marci,4,15,1431,+12% Bodyguard Damage,123,0.5256,0.5691,Low
+136,Marci,4,15,8246,+115 Dispose Damage,111,0.4744,0.4955,Low
+136,Marci,4,20,8238,+0.75s Rebound Stun Duration,107,0.8045,0.6262,Low
+136,Marci,4,20,1042,+15% Unleash Movement Speed,26,0.1955,0.6538,Low
+136,Marci,4,25,1430,Unleash Duration Extended By 6s On Kill,32,0.7619,0.5938,Low
+136,Marci,4,25,1844,Bodyguard Strong Dispels,10,0.2381,0.6,Low
+136,Marci,5,10,1573,+50 Rebound Landing Radius,272,0.922,0.4559,Low
+136,Marci,5,10,1572,+1.5s Dispose Slow Duration,23,0.078,0.3913,Low
+136,Marci,5,15,1431,+12% Bodyguard Damage,143,0.6111,0.5175,Low
+136,Marci,5,15,8246,+115 Dispose Damage,91,0.3889,0.5165,Low
+136,Marci,5,20,8238,+0.75s Rebound Stun Duration,105,0.7664,0.5524,Low
+136,Marci,5,20,1042,+15% Unleash Movement Speed,32,0.2336,0.625,Low
+136,Marci,5,25,1430,Unleash Duration Extended By 6s On Kill,27,0.587,0.5926,Low
+136,Marci,5,25,1844,Bodyguard Strong Dispels,19,0.413,0.5789,Low
+137,Primal Beast,2,10,6009,+25 Damage,1887,0.8305,0.54,Medium
+137,Primal Beast,2,10,1081,+25% Magic Resistance During Trample,385,0.1695,0.4701,Low
+137,Primal Beast,2,15,1082,-5s Trample Cooldown,1740,0.8219,0.5569,Medium
+137,Primal Beast,2,15,7744,+6 Uproar Armor Per Stack,377,0.1781,0.5676,Low
+137,Primal Beast,2,20,7742,+20% Trample Attack Multiplier,1375,0.8318,0.632,Medium
+137,Primal Beast,2,20,7740,Basic Self-Dispel on Uproar Cast,278,0.1682,0.6043,Low
+137,Primal Beast,2,25,7743,+67% Pulverize Duration,493,0.6186,0.7079,Low
+137,Primal Beast,2,25,1845,Colossal 2x Bonuses During Trample,304,0.3814,0.7632,Low
+137,Primal Beast,3,10,6009,+25 Damage,2447,0.7935,0.5039,High
+137,Primal Beast,3,10,1081,+25% Magic Resistance During Trample,637,0.2065,0.4286,Medium
+137,Primal Beast,3,15,1082,-5s Trample Cooldown,2264,0.8188,0.5424,Medium
+137,Primal Beast,3,15,7744,+6 Uproar Armor Per Stack,501,0.1812,0.481,Low
+137,Primal Beast,3,20,7742,+20% Trample Attack Multiplier,1657,0.7812,0.6343,Medium
+137,Primal Beast,3,20,7740,Basic Self-Dispel on Uproar Cast,464,0.2188,0.5582,Low
+137,Primal Beast,3,25,7743,+67% Pulverize Duration,667,0.6346,0.6972,Medium
+137,Primal Beast,3,25,1845,Colossal 2x Bonuses During Trample,384,0.3654,0.7708,Low
+138,Muerta,1,10,5906,+20 Attack Speed,885,0.9228,0.4678,Medium
+138,Muerta,1,10,5757,+300 Dead Shot Cast Range,74,0.0772,0.6081,Low
+138,Muerta,1,15,5991,+15 Intelligence,776,0.8641,0.5077,Medium
+138,Muerta,1,15,5758,The Calling summons 2 additional revenants,122,0.1359,0.4836,Low
+138,Muerta,1,20,1629,+2s Pierce the Veil Duration,552,0.991,0.5453,Low
+138,Muerta,1,20,1931,+20% The Calling Movement Slow,5,0.009,0.6,Low
+138,Muerta,1,25,5759,+15% Gunslinger Chance,305,0.9443,0.5836,Low
+138,Muerta,1,25,5755,2 Dead Shot Charges,18,0.0557,0.6111,Low
+145,Kez,1,10,1748,+6% Switch Discipline Swap Bonuses,1754,0.5598,0.4704,Medium
+145,Kez,1,10,1509,+50 Raptor Dance Radius,1379,0.4402,0.422,Medium
+145,Kez,1,15,1511,+2.0s Falcon Rush Duration,2142,0.7154,0.4556,Medium
+145,Kez,1,15,1655,+1 Raptor Dance Strike,852,0.2846,0.4636,Medium
+145,Kez,1,20,1510,+3.5% Kazurai Katana Damage Per Second,1611,0.6328,0.4879,Medium
+145,Kez,1,20,1714,40 Bonus Attack Speed During Falcon Rush,935,0.3672,0.4973,Medium
+145,Kez,1,25,1513,+1 Echo Slash Attack,1373,0.9449,0.5608,Medium
+145,Kez,1,25,1514,+80% Shodo Sai Critical Strike,80,0.0551,0.475,Low
+145,Kez,2,10,1748,+6% Switch Discipline Swap Bonuses,534,0.5455,0.5131,Low
+145,Kez,2,10,1509,+50 Raptor Dance Radius,445,0.4545,0.4382,Low
+145,Kez,2,15,1511,+2.0s Falcon Rush Duration,477,0.5102,0.4528,Low
+145,Kez,2,15,1655,+1 Raptor Dance Strike,458,0.4898,0.5437,Low
+145,Kez,2,20,1510,+3.5% Kazurai Katana Damage Per Second,631,0.7937,0.5547,Medium
+145,Kez,2,20,1714,40 Bonus Attack Speed During Falcon Rush,164,0.2063,0.5244,Low
+145,Kez,2,25,1513,+1 Echo Slash Attack,425,0.9444,0.6188,Low
+145,Kez,2,25,1514,+80% Shodo Sai Critical Strike,25,0.0556,0.68,Low
+150,Bex,2,10,1960,-2s Cosmic Horrors Cooldown,1902,0.808,0.4748,Medium
+150,Bex,2,10,1958,+50 Eldritch Grasp Radius,452,0.192,0.4912,Low
+150,Bex,2,15,1974,-15s The Howling Mass Cooldown,1686,0.7595,0.4958,Medium
+150,Bex,2,15,1957,+175 Cosmic Horror Health,534,0.2405,0.5056,Low
+150,Bex,2,20,1961,-0.2% Magic Resist per Madness stack,1311,0.7419,0.5698,Medium
+150,Bex,2,20,1977,Engorge adds 350 Howling Mass barrier per hero,456,0.2581,0.4781,Low
+150,Bex,2,25,1963,+1.0s Madness Duration,468,0.5324,0.5791,Low
+150,Bex,2,25,1976,+100 Cosmic Horror Movespeed / +100 Attack Speed,411,0.4676,0.6253,Low
+150,Bex,3,10,1960,-2s Cosmic Horrors Cooldown,807,0.7943,0.4486,Medium
+150,Bex,3,10,1958,+50 Eldritch Grasp Radius,209,0.2057,0.4833,Low
+150,Bex,3,15,1974,-15s The Howling Mass Cooldown,707,0.7594,0.4809,Medium
+150,Bex,3,15,1957,+175 Cosmic Horror Health,224,0.2406,0.5045,Low
+150,Bex,3,20,1961,-0.2% Magic Resist per Madness stack,495,0.7102,0.5657,Low
+150,Bex,3,20,1977,Engorge adds 350 Howling Mass barrier per hero,202,0.2898,0.505,Low
+150,Bex,3,25,1963,+1.0s Madness Duration,181,0.5839,0.5691,Low
+150,Bex,3,25,1976,+100 Cosmic Horror Movespeed / +100 Attack Speed,129,0.4161,0.5736,Low
+150,Bex,4,10,1960,-2s Cosmic Horrors Cooldown,6071,0.7664,0.4946,High
+150,Bex,4,10,1958,+50 Eldritch Grasp Radius,1850,0.2336,0.4946,Medium
+150,Bex,4,15,1974,-15s The Howling Mass Cooldown,4854,0.7462,0.5501,High
+150,Bex,4,15,1957,+175 Cosmic Horror Health,1651,0.2538,0.573,Medium
+150,Bex,4,20,1961,-0.2% Magic Resist per Madness stack,2770,0.6635,0.6094,High
+150,Bex,4,20,1977,Engorge adds 350 Howling Mass barrier per hero,1405,0.3365,0.6363,Medium
+150,Bex,4,25,1976,+100 Cosmic Horror Movespeed / +100 Attack Speed,739,0.5426,0.6644,Medium
+150,Bex,4,25,1963,+1.0s Madness Duration,623,0.4574,0.6549,Medium
+150,Bex,5,10,1960,-2s Cosmic Horrors Cooldown,4900,0.7551,0.4786,High
+150,Bex,5,10,1958,+50 Eldritch Grasp Radius,1589,0.2449,0.4802,Medium
+150,Bex,5,15,1974,-15s The Howling Mass Cooldown,3957,0.7469,0.5446,High
+150,Bex,5,15,1957,+175 Cosmic Horror Health,1341,0.2531,0.5459,Medium
+150,Bex,5,20,1961,-0.2% Magic Resist per Madness stack,2212,0.6605,0.6148,Medium
+150,Bex,5,20,1977,Engorge adds 350 Howling Mass barrier per hero,1137,0.3395,0.5901,Medium
+150,Bex,5,25,1976,+100 Cosmic Horror Movespeed / +100 Attack Speed,575,0.53,0.6678,Medium
+150,Bex,5,25,1963,+1.0s Madness Duration,510,0.47,0.6314,Low
+155,Largo,3,10,1667,+15 Frogstomp Damage,557,0.8884,0.4865,Low
+155,Largo,3,10,1668,2.5x Catchy Lick Health Regen,70,0.1116,0.4857,Low
+155,Largo,3,15,1669,1% Croak of Genius Max Health DPS,465,0.8643,0.5376,Low
+155,Largo,3,15,1670,+100 Catchy Lick Cast Range / +50 Pull Distance,73,0.1357,0.5479,Low
+155,Largo,3,20,1674,2 Catchy Lick Charges,310,0.801,0.5839,Low
+155,Largo,3,20,1672,50% Groovin' Armor Aura,77,0.199,0.6753,Low
+155,Largo,3,25,1673,+30% Amphibian Rhapsody Song Effects,122,0.8079,0.7049,Low
+155,Largo,3,25,1671,2x Frogstomp Stomps/Interval,29,0.1921,0.5517,Low
+155,Largo,4,10,1667,+15 Frogstomp Damage,135,0.8133,0.4815,Low
+155,Largo,4,10,1668,2.5x Catchy Lick Health Regen,31,0.1867,0.4839,Low
+155,Largo,4,15,1669,1% Croak of Genius Max Health DPS,72,0.6,0.5556,Low
+155,Largo,4,15,1670,+100 Catchy Lick Cast Range / +50 Pull Distance,48,0.4,0.5625,Low
+155,Largo,4,20,1674,2 Catchy Lick Charges,58,0.716,0.6034,Low
+155,Largo,4,20,1672,50% Groovin' Armor Aura,23,0.284,0.5217,Low
+155,Largo,4,25,1673,+30% Amphibian Rhapsody Song Effects,16,0.7273,0.5625,Low
+155,Largo,4,25,1671,2x Frogstomp Stomps/Interval,6,0.2727,0.5,Low
+155,Largo,5,10,1667,+15 Frogstomp Damage,110,0.6627,0.5636,Low
+155,Largo,5,10,1668,2.5x Catchy Lick Health Regen,56,0.3373,0.5714,Low
+155,Largo,5,15,1670,+100 Catchy Lick Cast Range / +50 Pull Distance,72,0.5106,0.5694,Low
+155,Largo,5,15,1669,1% Croak of Genius Max Health DPS,69,0.4894,0.6232,Low
+155,Largo,5,20,1674,2 Catchy Lick Charges,63,0.6848,0.6825,Low
+155,Largo,5,20,1672,50% Groovin' Armor Aura,29,0.3152,0.7241,Low
+155,Largo,5,25,1673,+30% Amphibian Rhapsody Song Effects,23,0.7419,0.7826,Low
+155,Largo,5,25,1671,2x Frogstomp Stomps/Interval,8,0.2581,0.375,Low

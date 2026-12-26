@@ -1,0 +1,66 @@
+enemy_item,item,weight,reason
+Abyssal Blade,Linken's Sphere,1.5,Targeted control; Linken's Sphere blocks it
+Black King Bar,Abyssal Blade,1.5,Debuff immunity; physical damage and piercing stuns still land
+Blade Mail,Black King Bar,1.5,Returns your damage; Black King Bar stops it
+Bloodstone,Eye of Skadi,1.5,Healing; Spirit Vessel or Skadi cuts it
+Bloodstone,Spirit Vessel,1.5,Healing; Spirit Vessel or Skadi cuts it
+Bloodthorn,Black King Bar,1.5,Silence or root; a basic dispel removes it
+Bloodthorn,Linken's Sphere,1.5,Targeted control; Linken's Sphere blocks it
+Bloodthorn,Lotus Orb,1.5,Silence or root; a basic dispel removes it
+Bloodthorn,Manta Style,1.5,Silence or root; a basic dispel removes it
+Butterfly,Bloodthorn,1.5,Evasion; true strike ignores it
+Butterfly,Monkey King Bar,1.5,Evasion; true strike ignores it
+Caduceus,Eye of Skadi,1.5,Healing; Spirit Vessel or Skadi cuts it
+Caduceus,Spirit Vessel,1.5,Healing; Spirit Vessel or Skadi cuts it
+Crella's Crozier,Nullifier,1.5,Ghost form; a dispel on them ends it
+Ethereal Blade,Nullifier,1.5,Ghost form; a dispel on them ends it
+Eul's Scepter of Divinity,Linken's Sphere,1.5,Targeted control; Linken's Sphere blocks it
+Ghost Scepter,Nullifier,1.5,Ghost form; a dispel on them ends it
+Gleipnir,Black King Bar,1.5,Silence or root; a basic dispel removes it
+Gleipnir,Lotus Orb,1.5,Silence or root; a basic dispel removes it
+Gleipnir,Manta Style,1.5,Silence or root; a basic dispel removes it
+Glimmer Cape,Dust of Appearance,1.5,Invisibility; detection reveals it
+Glimmer Cape,Gem of True Sight,1.5,Invisibility; detection reveals it
+Glimmer Cape,Sentry Ward,1.5,Invisibility; detection reveals it
+Guardian Greaves,Eye of Skadi,1.5,Healing; Spirit Vessel or Skadi cuts it
+Guardian Greaves,Spirit Vessel,1.5,Healing; Spirit Vessel or Skadi cuts it
+Heart of Tarrasque,Eye of Skadi,1.5,Regenerates health; Spirit Vessel or Skadi cuts it
+Heart of Tarrasque,Spirit Vessel,1.5,Regenerates health; Spirit Vessel or Skadi cuts it
+Holy Locket,Eye of Skadi,1.5,Healing; Spirit Vessel or Skadi cuts it
+Holy Locket,Spirit Vessel,1.5,Healing; Spirit Vessel or Skadi cuts it
+Linken's Sphere,Force Staff,1.5,Blocks one spell; pop it with a cheap targeted item first
+Linken's Sphere,Orchid Malevolence,1.5,Blocks one spell; pop it with a cheap targeted item first
+Linken's Sphere,Rod of Atos,1.5,Blocks one spell; pop it with a cheap targeted item first
+Lotus Orb,Nullifier,1.5,Reflects targeted spells; dispel it before casting
+Manta Style,Mjollnir,1.5,Illusions; area damage clears them
+Manta Style,Shiva's Guard,1.5,Illusions; area damage clears them
+Mask of Madness,Eye of Skadi,1.5,Healing; Spirit Vessel or Skadi cuts it
+Mask of Madness,Spirit Vessel,1.5,Healing; Spirit Vessel or Skadi cuts it
+Mekansm,Eye of Skadi,1.5,Healing; Spirit Vessel or Skadi cuts it
+Mekansm,Spirit Vessel,1.5,Healing; Spirit Vessel or Skadi cuts it
+Orchid Malevolence,Black King Bar,1.5,Silence or root; a basic dispel removes it
+Orchid Malevolence,Linken's Sphere,1.5,Targeted control; Linken's Sphere blocks it
+Orchid Malevolence,Lotus Orb,1.5,Silence or root; a basic dispel removes it
+Orchid Malevolence,Manta Style,1.5,Silence or root; a basic dispel removes it
+Ristul's Devotion,Eye of Skadi,1.5,Healing; Spirit Vessel or Skadi cuts it
+Ristul's Devotion,Spirit Vessel,1.5,Healing; Spirit Vessel or Skadi cuts it
+Rod of Atos,Black King Bar,1.5,Silence or root; a basic dispel removes it
+Rod of Atos,Linken's Sphere,1.5,Targeted control; Linken's Sphere blocks it
+Rod of Atos,Lotus Orb,1.5,Silence or root; a basic dispel removes it
+Rod of Atos,Manta Style,1.5,Silence or root; a basic dispel removes it
+Satanic,Eye of Skadi,1.5,Healing; Spirit Vessel or Skadi cuts it
+Satanic,Spirit Vessel,1.5,Healing; Spirit Vessel or Skadi cuts it
+Scythe of Vyse,Linken's Sphere,1.5,Targeted control; Linken's Sphere blocks it
+Shadow Blade,Dust of Appearance,1.5,Invisibility; detection reveals it
+Shadow Blade,Gem of True Sight,1.5,Invisibility; detection reveals it
+Shadow Blade,Sentry Ward,1.5,Invisibility; detection reveals it
+Silver Edge,Dust of Appearance,1.5,Invisibility; detection reveals it
+Silver Edge,Gem of True Sight,1.5,Invisibility; detection reveals it
+Silver Edge,Sentry Ward,1.5,Invisibility; detection reveals it
+Skypiercer,Bloodthorn,1.5,Evasion; true strike ignores it
+Skypiercer,Monkey King Bar,1.5,Evasion; true strike ignores it
+Spirit Vessel,Lotus Orb,1.5,Cuts your healing; a basic dispel removes it
+Spirit Vessel,Manta Style,1.5,Cuts your healing; a basic dispel removes it
+Vladmir's Offering,Eye of Skadi,1.5,Healing; Spirit Vessel or Skadi cuts it
+Vladmir's Offering,Spirit Vessel,1.5,Healing; Spirit Vessel or Skadi cuts it
+Wind Waker,Linken's Sphere,1.5,Targeted control; Linken's Sphere blocks it

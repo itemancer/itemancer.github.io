@@ -1,0 +1,12 @@
+{
+  "curve_rows": 23040,
+  "lane_rows": 32434,
+  "failed": 0,
+  "collected_utc": "2026-12-21T21:03:13Z",
+  "item_timing": {
+    "rows": 45544,
+    "failed": 1,
+    "ranked": true,
+    "collected_utc": "2026-12-21T21:07:12Z"
+  }
+}
