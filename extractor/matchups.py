@@ -143,6 +143,7 @@ def hero_facts(cards, abilities):
             if "PASSIVES_DISABLED" in s or "MODIFIER_PASSIVES_DISABLED" in s:
                 add("break", name, condition(card, "break"))
         hard = disables & HARD or any(stuck(s) for _, s in debuffs)
+        hard = hard and key not in OWN_STUNS
         if hard and through in ("yes", "no", ""):
             add("pierce" if through == "yes" else "disable", name, upgrade)
         aims = "enem" in (card.get("affect0") or "").lower()
@@ -192,6 +193,9 @@ INVISIBLE = {"bounty_hunter_wind_walk", "clinkz_wind_walk", "invoker_ghost_walk"
              "treant_natures_guise", "weaver_shukuchi"}
 # Valve's text says heal, but healing cuts do little against these
 MINOR_HEALS = {"gyrocopter_flak_cannon", "pugna_decrepify", "ringmaster_summon_unicycle"}
+# These stun or hex their own hero or an ally, not you
+OWN_STUNS = {"rattletrap_overclocking", "dazzle_nothl_projection", "monkey_king_tree_dance", "nyx_assassin_burrow",
+             "pangolier_rollup", "shadow_shaman_fowl_play", "winter_wyvern_cold_embrace", "tusk_launch_snowball"}
 MOVES = r"teleport|leap|dash|blink|rush|roll|jump|dive|transport|warp|haul|swing|travel|charg|relocat|lunge|step"
 # Abilities that dispel enemy heroes (their buffs end), read from the cards one by one: the text says "dispel" for
 # cleaning yourself, for being dispelled and for this alike. Value = what it needs.

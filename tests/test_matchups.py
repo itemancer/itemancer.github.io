@@ -32,6 +32,13 @@ class Condition(unittest.TestCase):
         self.assertIs(matchups.condition({"desc0": "Deals damage."}, "silence"), False)
 
 
+class OwnStun(unittest.TestCase):
+    def test_a_stun_on_the_hero_itself_is_no_threat(self):
+        card = {"name": "X", "affect0": "Self", "debuffmp1": "MODIFIER_STATE_STUNNED"}
+        self.assertEqual(matchups.hero_facts([("dazzle_nothl_projection", card)], {}), [])
+        self.assertEqual(matchups.hero_facts([("lion_impale", card)], {}), [["disable", "X", None]])
+
+
 class Numbers(unittest.TestCase):
     def test_lift_and_usual_share(self):
         rows = games(150, 2, [1]) + games(50, 2, [9]) + games(20, 3, [1]) + games(180, 3, [9])
