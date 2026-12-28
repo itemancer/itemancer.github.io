@@ -8,6 +8,8 @@
 <meta name="description" content="Item, skill and talent builds for your Dota 2 hero, position and draft.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
+<link rel="preload" href="fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/grenze-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
 // Phone layout (html.app): in the Android app (it opens the page with ?src=app; remembered for this session)
@@ -83,7 +85,7 @@ td.num{text-align:right;color:var(--gold2);white-space:nowrap}
 .up{color:var(--ally)}.down{color:var(--foe)}
 .muted{color:var(--muted)}
 footer{font-size:12px;color:var(--dim)}
-#status{font-size:13px;color:var(--muted)}
+#status{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:5;padding:8px 16px;border:1px solid var(--gold);background:var(--deep);font-size:16px}
 .pickbtn{width:100%;min-height:36px;border-radius:6px;border:1px solid var(--line2);background:var(--well);color:var(--text);font:inherit;font-size:12px;padding:4px 6px;cursor:pointer;text-align:left}
 .slot .imgbtn{padding:0;border:0;background:none;cursor:pointer;display:block;width:100%}
 dialog{width:min(960px,94vw);max-height:86vh;border:1px solid var(--line2);border-radius:14px;background:var(--panel);color:var(--text);padding:16px}
@@ -156,10 +158,13 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 /* Teams on two rows: "VS" goes between them, not beside the first */
 @media (max-width:1164px){.draft>.vs{width:100%;justify-content:center}}.busy .row2,.busy #tiles{opacity:.35}
 /* Keep room for the draft and the build until the data is in, so the page does not jump */
-html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{min-height:155px}.loading #phases{min-height:330px}.loading #updated{min-width:222px}
-@media (max-width:1200px){html:not(.app) .loading #ours{min-height:212px}html:not(.app) .loading #theirs{min-height:194px}}
-@media (max-width:900px){html:not(.app) .loading #ours{min-height:187px}html:not(.app) .loading #theirs{min-height:165px}}
-@media (max-width:600px){html.app .loading #ours,html.app .loading #theirs{min-height:calc(20vw + 55px)}}
+/* space kept while the data loads, so nothing jumps: measured heights */
+.loading #ours{min-height:min(160px,calc(6.67vw + 63.6px))}.loading #theirs{min-height:min(139px,calc(6.67vw + 42.6px))}.loading #phases{min-height:290px}.loading #lead{min-height:119px}.loading #updated{min-width:180px}
+@media (max-width:1200px){.loading #lead{min-height:165px}}
+@media (max-width:1000px){.loading #ours{min-height:calc(13.95vw + 67.5px)}.loading #theirs{min-height:calc(13.95vw + 46.5px)}.loading #lead{min-height:173px}}
+@media (max-width:900px){.loading #phases{min-height:498px}.loading #lead{min-height:204px}}
+@media (max-width:760px){.loading #lead{min-height:298px}}
+@media (max-width:600px){.loading #ours,.loading #theirs{min-height:calc(21.4vw + 67px)}.loading #lead{min-height:200px}}
 @media (max-width:900px){
  .items{grid-template-columns:repeat(5,minmax(0,1fr))}
  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -281,6 +286,10 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
 #photoDlg h2{margin:0}.prow{font-size:16px;border-color:var(--line)}.prow img{border-radius:0}.phero,.prow select{border-radius:3px;background:var(--panel2);font-size:15px}.pt .use,.or .use{font-size:14px}.tile .c{font-size:14px;color:var(--muted)}
 .busy .lead,.busy #buildCard{opacity:.6}
 .prow .me,.prow .chk{font-size:14px}.prow .chk{border-radius:3px;border-color:var(--gold)}.tr2 .muted{color:var(--muted)}
+.pt:focus-visible,.ct:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media (max-width:600px){html.app .slot .imgbtn{min-height:44px}html.app .slot .pickbtn{min-height:26px;margin-top:2px}html.app .slot select{margin-top:-4px}html.app .slot select{width:100%;height:36px;font-size:16px;background-position:right 16px center,right 12px center}html.app .rank select,html.app input,html.app .bought select,html.app .lkt select{font-size:16px}.ptips summary{padding:6px 0}footer{line-height:2}footer a{padding:4px 0}}
+.slot:not(.you) .imgbtn::after{border-bottom:4px solid var(--bg);box-sizing:content-box}
+@media (min-width:961px) and (max-width:1180px){header{flex-wrap:nowrap}.pills{flex-wrap:nowrap;gap:14px;white-space:nowrap}}
 </style>
 </head>
 <body class="loading">
@@ -451,7 +460,7 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
 <script src="shared.js?v=14"></script>
 <script src="matchups.js?v=1"></script>
 <script src="plan.js?v=5"></script>
-<script src="tip.js?v=2"></script>
+<script src="tip.js?v=3"></script>
 <script>
 const DATA = 'data/', CONST = 'data/const/';   // published with the site; openData (shared.js) knows the backup address
 const CDN = 'https://cdn.cloudflare.steamstatic.com';
@@ -474,28 +483,34 @@ function readHash() {
   split(p.get('a')).slice(0, 4).forEach((v, i) => state.allies[i] = v);
   split(p.get('e')).slice(0, 5).forEach((v, i) => state.enemies[i] = v);
 }
-function writeHash() {
+const draftHash = () => {
   const j = (list) => list.map((s) => s.hero ? `${s.hero}:${s.pos}` : '').join(',');
-  history.replaceState(null, '', `#h=${encodeURIComponent(state.you.hero)}:${state.you.pos}&a=${encodeURIComponent(j(state.allies))}&e=${encodeURIComponent(j(state.enemies))}${state.rank ? '&r=' + state.rank : ''}`);
-}
+  return `h=${encodeURIComponent(state.you.hero)}:${state.you.pos}&a=${encodeURIComponent(j(state.allies))}&e=${encodeURIComponent(j(state.enemies))}${state.rank ? '&r=' + state.rank : ''}`;
+};
+function writeHash() { history.replaceState(null, '', '#' + draftHash()); }
+// After a pick the draft is drawn again: put the keyboard back on the same hero
+const focusSlot = () => document.querySelector(`.imgbtn[data-pick="${pickTarget}"]`)?.focus({ preventScroll: true });
 
 function heroImg(name) { const h = D.heroImg[name]; return h ? CDN + h : ''; }
 function itemImg(name) { const h = D.itemImg[name]; return h ? CDN + h : ''; }
 
 function slotHTML(side, i, s, you) {
   const img = heroImg(s.hero);
-  const narrow = document.documentElement.classList.contains('app') && window.matchMedia('(max-width: 600px)').matches;
-  const pos = ['', '1', '2', '3', '4', '5'].map((p) => `<option value="${p}"${p === s.pos ? ' selected' : ''}>${narrow ? (p || '?') : (p ? 'Pos ' + p : 'Pos ?')}</option>`).join('');
+  const pos = ['', '1', '2', '3', '4', '5'].map((p) => `<option value="${p}"${p === s.pos ? ' selected' : ''}>Pos ${p || '?'}</option>`).join('');
   return `<div class="slot${you ? ' you' : ''}">
-    <button class="imgbtn" data-pick="${side}:${i}" aria-label="Choose ${side} hero ${i + 1}">${img ? `<img src="${img}" alt="">` : '<div class="empty" aria-hidden="true">+</div>'}</button>
+    <button class="imgbtn" data-pick="${side}:${i}" aria-label="Choose ${WHO[side]} hero${side === 'you' ? '' : ' ' + (i + 1)}${s.hero ? ', now ' + esc(s.hero) : ''}">${img ? `<img src="${img}" alt="">` : '<div class="empty" aria-hidden="true">+</div>'}</button>
     <button class="pickbtn" data-pick="${side}:${i}">${esc(s.hero) || 'Pick hero…'}</button>
-    <select aria-label="${side} position ${i + 1}" data-side="${side}" data-i="${i}" data-f="pos">${pos}</select>
+    <select aria-label="${WHO[side]}${side === 'you' ? '' : ' ' + (i + 1)} position" data-side="${side}" data-i="${i}" data-f="pos">${pos}</select>
     ${you ? '<span class="you-tag">You</span>' : ''}
   </div>`;
 }
+const WHO = { you: 'your', ally: 'ally', enemy: 'enemy' };
 function renderSlots() {
+  // The slots are drawn again after every change: keep the keyboard where it was
+  const a = document.activeElement, back = a && a.closest('.slot') && (a.dataset.pick ? `.imgbtn[data-pick="${a.dataset.pick}"]` : a.dataset.side ? `select[data-side="${a.dataset.side}"][data-i="${a.dataset.i}"]` : '');
   $('ours').innerHTML = slotHTML('you', 0, state.you, true) + state.allies.map((s, i) => slotHTML('ally', i, s)).join('');
   $('theirs').innerHTML = state.enemies.map((s, i) => slotHTML('enemy', i, s)).join('');
+  if (back) document.querySelector(back)?.focus({ preventScroll: true });
 }
 // Positions stay 1-5 unique per team: choosing a position a teammate has gives them your old one (a swap),
 // and a newly picked hero takes its most played position that is still free.
@@ -550,15 +565,15 @@ document.addEventListener('click', (ev) => {
   if (open) { pickTarget = open.dataset.pick; $('pickSearch').value = ''; renderPicker(); $('picker').showModal(); $('pickSearch').focus(); return; }
   const cell = ev.target.closest('.hcell');
   if (cell && !cell.disabled && pickCb) { const cb = pickCb; $('picker').close(); cb(cell.dataset.hero); return; }
-  if (cell && !cell.disabled) { const slot = slotOf(pickTarget); slot.hero = cell.dataset.hero; if (!slot.pos) slot.pos = freePos(slot, slot.hero); $('picker').close(); writeHash(); renderSlots(); refresh(); return; }
+  if (cell && !cell.disabled) { const slot = slotOf(pickTarget); slot.hero = cell.dataset.hero; if (!slot.pos) slot.pos = freePos(slot, slot.hero); $('picker').close(); writeHash(); renderSlots(); focusSlot(); refresh(); return; }
   const chip = ev.target.closest('.chip[data-attr]');
   if (chip) { pickAttr = chip.dataset.attr; document.querySelectorAll('.chip[data-attr]').forEach((c) => c.setAttribute('aria-pressed', c === chip)); renderPicker(); return; }
-  if (ev.target.id === 'pickClear') { const slot = slotOf(pickTarget); slot.hero = ''; slot.pos = ''; $('picker').close(); writeHash(); renderSlots(); refresh(); }
+  if (ev.target.id === 'pickClear') { const slot = slotOf(pickTarget); slot.hero = ''; slot.pos = ''; $('picker').close(); writeHash(); renderSlots(); focusSlot(); refresh(); }
   if (ev.target.id === 'pickClose') $('picker').close();
 });
 document.addEventListener('input', (ev) => { if (ev.target.id === 'pickSearch') renderPicker(); });
 document.addEventListener('keydown', (ev) => {
-  if (ev.target.id === 'pickSearch' && ev.key === 'Enter') { const first = $('pickGrid').querySelector('.hcell:not([disabled])'); if (first) first.click(); }
+  if (ev.target.id === 'pickSearch' && ev.key === 'Enter') { ev.preventDefault(); const first = $('pickGrid').querySelector('.hcell:not([disabled])'); if (first) first.click(); }
 });
 
 // Data is loaded per hero (out/hero/<slug>.json, plus <slug>_<rank>.json for a rank),
@@ -787,7 +802,7 @@ function renderCounters() {
   $('likelyRows').innerHTML = t < 8 && now ? '<p class="muted">Shows from minute 8.</p>'
     : by.map((e) => `<div class="lkr"><img class="lkh" src="${esc(heroImg(e.hero))}" alt="${esc(e.hero)}" ${tipAttr({ t: e.hero })}><div>${e.items.map(chip).join('') || '<span class="muted">nothing sure yet</span>'}</div></div>`).join('');
   const face = (n) => { const h = D.heroImg[n], i = h ? heroImg(n) : itemImg(n.replace(/ \(likely\)$/, '')); return i ? `<img src="${esc(i)}" alt="${esc(n)}">` : ''; };
-  const row = ({ name, text, faces, tip, note, seen = [], bad }, i) => `<div class="ct${i >= COUNTERS_FIRST && !seen.length ? ' more' : ''}${seen.length ? ' seen' : ''}" ${tipAttr({ t: name, i: itemImg(name), r: tip, n: note, w: 1 })}>${itemImg(name) ? `<img class="ci" src="${esc(itemImg(name))}" alt="">` : ''}<div><b>${esc(name)}</b><span>${seen.length ? `Answers ${esc(seen.join(', '))}` : esc(text)}</span>${bad ? `<span class="cw">${esc(bad)}</span>` : ''}</div><div class="cf">${faces.map(face).join('')}</div></div>`;
+  const row = ({ name, text, faces, tip, note, seen = [], bad }, i) => `<div tabindex="0" class="ct${i >= COUNTERS_FIRST && !seen.length ? ' more' : ''}${seen.length ? ' seen' : ''}" ${tipAttr({ t: name, i: itemImg(name), r: tip, n: note, w: 1 })}>${itemImg(name) ? `<img class="ci" src="${esc(itemImg(name))}" alt="">` : ''}<div><b>${esc(name)}</b><span>${seen.length ? `Answers ${esc(seen.join(', '))}` : esc(text)}</span>${bad ? `<span class="cw">${esc(bad)}</span>` : ''}</div><div class="cf">${faces.map(face).join('')}</div></div>`;
   const me = { pos, fit: fitOf(hero) }, foes = enemies.map((e) => ({ hero: e.hero, pos: e.pos, fit: fitOf(e.hero) })), bought = state.bought || [];
   let rows, careful = [];
   if (me.fit && me.fit.u[pos] && foes.some((f) => f.fit)) {
@@ -892,7 +907,7 @@ function renderPlan() {
     // Finish minute against win rate (STRATZ), only when later finishes win clearly less
     const late = tm && tm.win_after !== '' && +tm.win_by_aim - +tm.win_after >= 0.03 && +tm.games_after >= Math.max(100, 0.05 * +tm.games);
     const rows = [...tip, v && ['Winners who end with it', share(v.s)], late && [`Done by ${tm.aim_by} min`, `${share(+tm.win_by_aim)} won`, 'up'], late && ['Done later', `${share(+tm.win_after)} won`, 'down']].filter(Boolean);
-    return `<div class="pt ${cls}" data-min="${at}" data-item="${esc(n(k))}" ${tipAttr({ t: n(k), i: itemImg(n(k)), r: rows })}><div class="mi">${esc(when)}</div>${pic(k)}<div class="nm">${esc(n(k))}</div>${after}</div>`;
+    return `<div class="pt ${cls}" tabindex="0" data-min="${at}" data-item="${esc(n(k))}" ${tipAttr({ t: n(k), i: itemImg(n(k)), r: rows })}><div class="mi">${esc(when)}</div>${pic(k)}<div class="nm">${esc(n(k))}</div>${after}</div>`;
   };
   const mins = (m) => `${Math.round(m)} min`, vsFace = (h) => `<img class="vf" src="${esc(heroImg(h))}" alt="${esc(h)}">`;
   const reason = (k, foe) => { const e = enemies.find((x) => x.hero === foe), r = e && fitReasons(FIT_ANSWERS, k, { hero: foe, pos: e.pos, fit: fitOf(foe) }).find((x) => !x.needs); return r ? r.text : ''; };
@@ -962,7 +977,8 @@ function layClock() {
 }
 addEventListener('resize', layClock);
 
-$('buildCard').addEventListener('click', (ev) => {
+// The style buttons stand beside the hero name, the swaps inside the build card: listen on the whole view
+$('buildView').addEventListener('click', (ev) => {
   const t = ev.target.closest('[data-style],[data-swap],[data-undo]'); if (!t) return;
   const { style, swap, to, undo } = t.dataset, choice = choiceOf(state.you.hero, state.you.pos);
   if (style) { choice.style = style; choice.swap = {}; } else if (swap) choice.swap[swap] = to; else delete choice.swap[undo];
@@ -970,7 +986,7 @@ $('buildCard').addEventListener('click', (ev) => {
   renderPlan();
   if (window.liveRedraw) window.liveRedraw();
   const back = style ? `[data-style="${CSS.escape(style)}"]` : swap ? `[data-undo="${CSS.escape(swap)}"]` : `[data-swap="${CSS.escape(undo)}"]`;
-  document.querySelector('#buildCard ' + back)?.focus({ preventScroll: true });
+  document.querySelector('#buildView ' + back)?.focus({ preventScroll: true });
 });
 
 
@@ -1036,7 +1052,7 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').inn
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=10"></script>
-<script src="review.js?v=16"></script>
+<script src="review.js?v=17"></script>
 <script src="live-core.js?v=22"></script>
 <script src="live.js?v=29"></script>
 </body>

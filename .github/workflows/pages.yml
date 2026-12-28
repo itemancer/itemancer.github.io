@@ -62,6 +62,8 @@ jobs:
         with:
           path: docs
           include-hidden-files: true   # docs/.well-known/assetlinks.json (Android app link)
+      # GitHub sometimes does not list the upload yet when the next step asks for it right away ("0 artifacts found", 4 runs)
+      - run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v5
       - name: Check the published data

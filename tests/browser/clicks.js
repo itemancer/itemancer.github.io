@@ -1,0 +1,58 @@
+// Clicks the main controls on the real page and checks that each one does something. Run before every push that
+// changes the page (needs Chrome and Playwright, and the build data in docs/data: tools/site_data.sh):
+//   cd docs && python3 -m http.server 8765 &   then   node tests/browser/clicks.js
+// Exit code 1 when a control does nothing. Added after the build style buttons were dead on the live site (Dec 28, 2026).
+const { chromium } = require('playwright');
+const URL = process.env.SITE || 'http://localhost:8765/';
+const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assassin:1,Windranger:2,Doom:3,Lion:4,Silencer:5';
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome' });
+  const page = await (await browser.newContext({ viewport: { width: 1400, height: 1000 }, serviceWorkers: 'block' })).newPage();
+  let bad = 0;
+  const check = (name, ok, more = '') => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : ' ' + more)); };
+  page.on('pageerror', (e) => check('no page error', false, e.message));
+  const open = async (hash) => { await page.goto('about:blank'); await page.goto(URL + hash); await page.waitForSelector('#phases .pt'); await page.waitForTimeout(500); };
+  const plan = () => page.$$eval('#phases .nm', (l) => l.map((x) => x.textContent).join());
+  await open(DRAFT);
+
+  const before = await plan();
+  await page.click('#styleBtns .chip:nth-child(2)'); await page.waitForTimeout(300);
+  check('build style button changes the plan', await plan() !== before && await page.getAttribute('#styleBtns .chip:nth-child(2)', 'aria-pressed') === 'true');
+
+  // an "or" item: the first hero and position that has one
+  const swapped = await page.evaluate(async () => {
+    for (const h of ['Lion', 'Drow Ranger', 'Sniper', 'Axe', 'Zeus']) for (const pos of ['1', '2', '3', '4', '5']) {
+      state.you = { hero: h, pos }; await refresh();
+      const or = document.querySelector('#phases .or'); if (!or) continue;
+      const a = document.getElementById('phases').innerText; or.click(); await new Promise((r) => setTimeout(r, 200));
+      const b = document.getElementById('phases').innerText, undo = document.querySelector('#phases [data-undo]'); if (undo) undo.click(); await new Promise((r) => setTimeout(r, 200));
+      return { changed: a !== b, back: document.getElementById('phases').innerText === a };
+    }
+    return null;
+  });
+  check('"or" item goes into the plan, and Undo takes it out', !swapped || (swapped.changed && swapped.back), JSON.stringify(swapped));
+
+  await open(DRAFT);
+  if (await page.$('#countersMore')) { const n = await page.$$eval('.ct', (l) => l.filter((x) => x.offsetParent).length); await page.click('#countersMore'); check('Show more counters', await page.$$eval('.ct', (l) => l.filter((x) => x.offsetParent).length) > n); }
+
+  await page.focus('.imgbtn[data-pick="enemy:0"]'); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+  await page.keyboard.type('axe'); await page.keyboard.press('Enter'); await page.waitForTimeout(900);
+  check('hero picker by keyboard: picks, closes, keeps the focus', await page.evaluate(() => state.enemies[0].hero === 'Axe' && !document.getElementById('picker').open && document.activeElement.dataset.pick === 'enemy:0'));
+
+  await page.selectOption('select[data-side="enemy"][data-i="0"]', '3'); await page.waitForTimeout(300);
+  check('position change swaps with the teammate', await page.evaluate(() => state.enemies[0].pos === '3' && state.enemies[2].pos === '1'));
+
+  await page.focus('#phases .pt'); await page.keyboard.press('Tab'); await page.waitForTimeout(200);
+  check('item info card opens by keyboard', await page.evaluate(() => !document.getElementById('tip').hidden));
+
+  for (const v of ['review', 'live', 'build']) { await page.click(`[data-view="${v}"]`); check(`${v} tab opens`, await page.isVisible(`#${v}View`)); }
+
+  // Reviewing a match keeps the draft after a refresh (saved match, no request to OpenDota)
+  const match = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../review/matches/9039280243.json')));
+  await page.route(/api\.opendota\.com/, (r) => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(match) }));
+  await page.click('[data-view="review"]'); await page.fill('#rvId', '9039280243'); await page.click('#rvForm button'); await page.waitForSelector('.rvrow');
+  await page.reload(); await page.waitForSelector('.rvrow');
+  check('refresh on a review keeps the review and the draft', await page.evaluate(() => state.you.hero === 'Juggernaut' && state.enemies.filter((e) => e.hero).length === 5));
+  await browser.close();
+  console.log(bad ? bad + ' failed' : 'all good'); process.exit(bad ? 1 : 0);
+})();

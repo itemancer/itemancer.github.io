@@ -32,6 +32,8 @@ const tipAttr = (t) => `data-tip="${esc(JSON.stringify({ ...t, r: (t.r || []).fi
     hide();
     if (el && el !== was && !ev.target.closest('button, a, select, summary') && matchMedia('(hover: none)').matches) show(el);
   });
+  document.addEventListener('focusin', (ev) => { const el = ev.target.closest('[data-tip]'); if (el && el.matches(':focus-visible')) { hide(); show(el); } });   // keyboard
+  document.addEventListener('focusout', hide);
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') hide(); });
   addEventListener('scroll', hide, { passive: true, capture: true });
   new MutationObserver(() => { if (on && !on.isConnected) hide(); }).observe(document.body, { childList: true, subtree: true });   // a live update redrew the card

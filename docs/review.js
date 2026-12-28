@@ -29,7 +29,8 @@
     const notes = [];
     await Promise.all(ids.filter((id) => !rv.matches.has(id) || rv.matches.get(id).unparsed).map(async (id) => {
       const r = await fetch(OD + 'matches/' + id).catch(() => null);
-      if (!r || r.status === 429) return notes.push(`${id}: OpenDota is busy, try again in a minute.`);
+      if (!r) return notes.push(`${id}: OpenDota cannot be reached. Check your internet, then try again.`);
+      if (r.status === 429) return notes.push(`${id}: OpenDota is busy, try again in a minute.`);
       const m = r.ok ? await r.json() : null;
       if (!m || !m.players || m.players.length !== 10) return notes.push(`${id}: OpenDota does not have it. If the game just ended, try again in 5 minutes. Bot, practice and private games never show up there.`);
       if (!m.duration || m.players.some((p) => !p.hero_id)) return notes.push(`${id}: OpenDota does not have the full details yet. Try again shortly.`);
@@ -37,7 +38,7 @@
       rv.matches.set(id, { m, pos: guessPositions(m.players), unparsed: !m.players[0].purchase_log });
     }));
     const ok = ids.filter((id) => rv.matches.has(id));
-    history.replaceState(null, '', '#m=' + ok.join(','));
+    if (ok.length) history.replaceState(null, '', `#m=${ok.join(',')}&${draftHash()}`);   // the draft stays in the address, so a refresh keeps it
     msg(notes.join(' '));
     if (!ok.length) return;
     renderMatches(ok);
