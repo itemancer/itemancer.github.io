@@ -152,15 +152,15 @@
     const item = (k) => { const n = D.itemByKey[k] || k; return `<div class="it"><img src="${esc(itemImg(n))}" alt="">${esc(n)}${s.bought && s.bought[k] != null ? `<br>${mmss(s.bought[k])}` : ''}</div>`; };
     // Live tab: only the game status, and the way to Draft builds (next items and spoken tips live there)
     $('lvGame').innerHTML = `<div class="card"${stale ? ' style="opacity:.6"' : ''}>
-      <h2>${stale ? '<span class="muted" style="font-size:13px;font-weight:400">Last game · </span>' : ''}${hero ? `<img src="${esc(heroImg(hero))}" alt="" style="width:46px;height:26px;border-radius:5px;vertical-align:middle;margin-right:8px">${esc(hero)}` : 'Waiting for your hero'}</h2>
+      <h2>${stale ? '<span class="muted" style="font-size:15px;font-weight:400">Last game · </span>' : ''}${hero ? `<img src="${esc(heroImg(hero))}" alt="" style="width:46px;height:26px;border-radius:5px;vertical-align:middle;margin-right:8px">${esc(hero)}` : 'Waiting for your hero'}</h2>
       ${noticeHTML(s) ? `<p class="upd" role="status">${noticeHTML(s)}</p>` : ''}
-      ${stale ? `<p class="muted" style="margin:0 0 6px;font-size:13px">No update for ${ago(Date.now() - lv.last.t)}: the game ended or Dota was closed. This clears when your next game starts.</p>` : ''}
+      ${stale ? `<p class="muted" style="margin:0 0 6px;font-size:15px">No update for ${ago(Date.now() - lv.last.t)}: the game ended or Dota was closed. This clears when your next game starts.</p>` : ''}
       <p style="margin:0">${esc(stale && s.phase === 'playing' ? 'Last seen in game' : PHASE[s.phase] || s.phase)}${s.phase === 'playing' || s.phase === 'postgame' ? ` · ${mmss(s.clock)}` : ''}${s.level ? ` · level ${s.level}` : ''} · ${s.kda.join('/')} · ${s.lh}/${s.dn} last hits · ${s.gpm} GPM</p>
       <div class="lvitems">${(s.items || []).filter(Boolean).map(item).join('')}${(s.backpack || []).filter(Boolean).map(item).join('')}</div>
-      ${s.neutral || s.enchant ? `<p class="muted" style="margin:4px 0 0;font-size:13px">Neutral: ${esc(D.itemByKey[s.neutral] || s.neutral || 'none')}${s.enchant ? ' · enchantment: ' + esc(D.itemByKey[s.enchant] || s.enchant) : ' · enchantment: not reported by Dota'}</p>` : ''}
-      ${hero && !stale && s.phase !== 'postgame' ? `<p style="margin:12px 0 0"><button class="chip" id="lvDraft" aria-pressed="true">Open ${esc(hero)} in Draft builds</button> <span class="muted" style="font-size:13px">next items and spoken tips are there</span></p>` : ''}
+      ${s.neutral || s.enchant ? `<p class="muted" style="margin:4px 0 0;font-size:15px">Neutral: ${esc(D.itemByKey[s.neutral] || s.neutral || 'none')}${s.enchant ? ' · enchantment: ' + esc(D.itemByKey[s.enchant] || s.enchant) : ' · enchantment: not reported by Dota'}</p>` : ''}
+      ${hero && !stale && s.phase !== 'postgame' ? `<p style="margin:12px 0 0"><button class="chip" id="lvDraft" aria-pressed="true">Open ${esc(hero)} in Draft builds</button> <span class="muted" style="font-size:15px">next items and spoken tips are there</span></p>` : ''}
       </div>
-      ${s.phase !== 'postgame' ? '' : gameOver(s).review ? `<div class="card"><h2>Game over</h2><p class="muted" style="font-size:13px">OpenDota was asked to parse this match; full timings usually appear in 5–10 minutes.</p>
+      ${s.phase !== 'postgame' ? '' : gameOver(s).review ? `<div class="card"><h2>Game over</h2><p class="muted" style="font-size:15px">OpenDota was asked to parse this match; full timings usually appear in 5–10 minutes.</p>
         <button class="chip" data-livereview aria-pressed="true">Review match ${esc(s.match_id)}</button></div>` : `<div class="card"><p style="margin:0">${esc(gameOver(s).text)}</p></div>`}`;
     renderBuildLive(a);
     if (state.you.hero === hero) { renderPlan(); renderCounters(); renderMid(); renderTalents(); renderNeutrals(); }   // the cards follow your gold, items and the clock
@@ -187,7 +187,7 @@
     const same = state.you.hero === hero;
     if (same && state.you.pos && lv.pos[hero] !== state.you.pos) { lv.pos[hero] = state.you.pos; save(); }
     $('lcSwitch').hidden = same;
-    $('lcSwitch').innerHTML = same ? '' : `<button class="chip" id="lcShow" aria-pressed="true">Show the ${esc(hero)} build</button> <span class="muted" style="font-size:13px">you are looking at ${esc(state.you.hero || 'no hero')}</span>`;
+    $('lcSwitch').innerHTML = same ? '' : `<button class="chip" id="lcShow" aria-pressed="true">Show the ${esc(hero)} build</button> <span class="muted" style="font-size:15px">you are looking at ${esc(state.you.hero || 'no hero')}</span>`;
   }
   // Re-draw the live card when the Draft builds page re-draws (hero or position changed)
   if (typeof renderAll === 'function') { const base = renderAll; renderAll = function () { base(); try { renderBuildLive(); } catch (e) { /* data not ready */ } }; }

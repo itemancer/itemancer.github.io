@@ -64,8 +64,8 @@ function analyseMatch(m, mySlot, P, T, abil) {
 
   cards.push(`<div class="card"><h2>${esc(hero)} · pos ${pos} · ${won ? 'Win' : 'Loss'} in ${mmss(m.duration)}</h2>
     <p style="margin:0">${me.kills}/${me.deaths}/${me.assists} · ${me.gold_per_min} GPM · ${me.xp_per_min} XPM · ${me.last_hits} last hits</p>
-    ${m.game_mode === 23 ? '<p class="muted" style="font-size:13px">Turbo match: this site\u2019s data is from normal matchmaking, so timings and farm will look very different.</p>' : ''}
-    ${b ? '' : `<p class="muted" style="font-size:13px">No build data for ${esc(hero)} at pos ${pos} this week, so only the benchmarks below apply.</p>`}</div>`);
+    ${m.game_mode === 23 ? '<p class="muted" style="font-size:15px">Turbo match: this site\u2019s data is from normal matchmaking, so timings and farm will look very different.</p>' : ''}
+    ${b ? '' : `<p class="muted" style="font-size:15px">No build data for ${esc(hero)} at pos ${pos} this week, so only the benchmarks below apply.</p>`}</div>`);
 
   // 1. Benchmarks: OpenDota's percentile against other games on this hero
   const bm = me.benchmarks || {};
@@ -81,7 +81,7 @@ function analyseMatch(m, mySlot, P, T, abil) {
   if (tiles.length) {
     const low = Object.entries(bm).filter(([k, v]) => k !== 'deaths_per_min' && Number.isFinite(v.pct) && v.pct < 0.3).map(([k]) => k.replace(/_/g, ' '));
     cards.push(`<div class="card"><h2>Farm and impact</h2><div class="rvbench">${tiles.join('')}</div>
-      <p class="muted" style="font-size:13px;margin:10px 0 0">${low.length ? 'Weakest: ' + esc(low.join(', ')) + '. These are the first things to improve.' : 'No benchmark below the 30th percentile.'} Percentiles come from OpenDota: this player against recent games of this hero by all players, all ranks and all positions, not against their own past games.</p></div>`);
+      <p class="muted" style="font-size:15px;margin:10px 0 0">${low.length ? 'Weakest: ' + esc(low.join(', ')) + '. These are the first things to improve.' : 'No benchmark below the 30th percentile.'} Percentiles come from OpenDota: this player against recent games of this hero by all players, all ranks and all positions, not against their own past games.</p></div>`);
   }
 
   const dpm = me.deaths / Math.max(1, m.duration / 600);   // deaths per 10 min
@@ -136,7 +136,7 @@ function analyseMatch(m, mySlot, P, T, abil) {
     cards.push(`<div class="card"><h2>Laning and fights</h2>${pts.map((p) => `<div class="rvpoint">${p}</div>`).join('')}</div>`);
   } else {
     // Unparsed: say why the card is missing instead of leaving it out silently
-    cards.push(`<div class="card"><h2>Laning and fights</h2><p class="muted" style="margin:0;font-size:13px">Needs a parsed replay (last hits at 10 min, deaths, wards). OpenDota has not parsed match ${m.match_id} yet; a parse was requested. Parsing usually takes 5–10 minutes, longer at busy times.</p>
+    cards.push(`<div class="card"><h2>Laning and fights</h2><p class="muted" style="margin:0;font-size:15px">Needs a parsed replay (last hits at 10 min, deaths, wards). OpenDota has not parsed match ${m.match_id} yet; a parse was requested. Parsing usually takes 5–10 minutes, longer at busy times.</p>
       <p style="margin:10px 0 0"><button class="chip" data-recheck="${m.match_id}" aria-pressed="true">Check again</button></p></div>`);
   }
 
@@ -201,7 +201,7 @@ function analyseMatch(m, mySlot, P, T, abil) {
       pts.push(`<b>${esc(it)}</b>: a suggested counter for this draft you did not buy${why ? ' — ' + esc(why) : ''}.`);
     }
     cards.push(`<div class="card"><h2>Items</h2>${pts.map((p) => `<div class="rvpoint">${p}</div>`).join('') || '<p class="muted">Nothing to flag.</p>'}
-      ${me.purchase_log ? '' : '<p class="muted" style="font-size:13px;margin:8px 0 0">Not parsed: timings unknown, only final items are compared.</p>'}</div>`);
+      ${me.purchase_log ? '' : '<p class="muted" style="font-size:15px;margin:8px 0 0">Not parsed: timings unknown, only final items are compared.</p>'}</div>`);
   }
 
   // 4. Skills and talents (parsed matches only)
@@ -238,12 +238,12 @@ function analyseMatch(m, mySlot, P, T, abil) {
   }
 
   // Every point that applies, most important first (no cap)
-  const list = (xs, empty) => xs.sort((x, y) => y.w - x.w).map((x) => `<div class="rvpoint"><b>${x.cat}</b> — ${x.text}</div>`).join('') || `<p class="muted" style="font-size:13px">${empty}</p>`;
+  const list = (xs, empty) => xs.sort((x, y) => y.w - x.w).map((x) => `<div class="rvpoint"><b>${x.cat}</b> — ${x.text}</div>`).join('') || `<p class="muted" style="font-size:15px">${empty}</p>`;
   cards.splice(1, 0, `<div class="card"><h2>Summary</h2><div class="rvteams">
     <div><b class="up">What went well${good.length ? ` (${good.length})` : ''}</b>${list(good, 'Nothing stood out.')}</div>
     <div><b class="down">What to improve${bad.length ? ` (${bad.length})` : ''}</b>${list(bad, 'Nothing big to fix.')}</div></div>
-    ${me.lh_t ? '' : '<p class="muted" style="font-size:12px;margin:8px 0 0">Laning, fights and timing points need a parsed replay.</p>'}</div>`);
-  cards.push('<p class="muted" style="font-size:12px;margin:0">Comparisons use this site’s current data for all ranks. A different patch or rank can explain some differences.</p>');
+    ${me.lh_t ? '' : '<p class="muted" style="font-size:14px;margin:8px 0 0">Laning, fights and timing points need a parsed replay.</p>'}</div>`);
+  cards.push('<p class="muted" style="font-size:14px;margin:0">Comparisons use this site’s current data for all ranks. A different patch or rank can explain some differences.</p>');
   return { hero, pos, cards, good, bad };
 }
 

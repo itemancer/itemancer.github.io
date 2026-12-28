@@ -98,7 +98,7 @@
       <div class="nm">${esc(heroOf(p))}<small>${esc(p.personaname || 'Anonymous')} · ${p.kills}/${p.deaths}/${p.assists} · ${(p.net_worth || 0).toLocaleString()} NW</small></div>
       <select data-slot="${p.player_slot}" aria-label="Position of ${esc(heroOf(p))}">${[1, 2, 3, 4, 5].map((x) => `<option ${rv.pos[p.player_slot] === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>`).join('');
     $('rvPlayers').innerHTML = `<div class="card"><h2>Pick a player to review</h2>
-      <p class="muted" style="margin:-6px 0 8px;font-size:13px">Any of the 10 players. Fix any position that looks wrong first; positions are a guess from lanes and net worth.</p>
+      <p class="muted" style="margin:-6px 0 8px;font-size:15px">Any of the 10 players. Fix any position that looks wrong first; positions are a guess from lanes and net worth.</p>
       <div class="rvteams"><div><b>Radiant${m.radiant_win ? ' · won' : ''}</b>${team(true)}</div><div><b>Dire${m.radiant_win ? '' : ' · won'}</b>${team(false)}</div></div>
       </div>`;
   }

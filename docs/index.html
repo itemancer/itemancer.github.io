@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Itemancer – Dota 2 builds, drafts and match review</title>
-<meta name="theme-color" content="#0e1217">
+<meta name="theme-color" content="#211c18">
 <meta name="description" content="Item, skill and talent builds for your Dota 2 hero, position and draft.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -20,10 +20,10 @@
 })();
 </script>
 <style>
-:root{--bg:#12303a;--deep:#0c252d;--panel:#183c47;--panel2:#1d4552;--well:#0d2831;--line:#2a525e;--line2:#3d6b78;--text:#f4eddb;--muted:#abc3c4;--dim:#93adb0;--gold:#f0b84a;--gold2:#ffdc93;--ally:#a5d063;--foe:#f58570;--day:#dcbf78;--night:#1f2658;--head:Grenze,Georgia,serif}
+:root{--bg:#2e2823;--deep:#211c18;--panel:#3a332d;--panel2:#453c34;--well:#241f1a;--line:#4b4138;--line2:#6b5d50;--text:#f3ece0;--muted:#c0b3a3;--dim:#b0a393;--gold:#ffb347;--gold2:#ffd79a;--ally:#a9cf6a;--foe:#ff8468;--day:#e3c58a;--night:#2f3a6b;--head:Grenze,Georgia,serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 'Alegreya Sans',system-ui,sans-serif}
-a{color:var(--gold)}a:hover{color:#ffc46b}
+a{color:var(--gold)}a:hover{color:var(--gold2)}
 h1,h2{margin:0}
 h1{font:700 22px var(--head)}
 h2{font-size:16px;margin-bottom:12px}
@@ -31,9 +31,9 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .brand{display:flex;align-items:center;gap:12px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
 .pill{padding:6px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line2)}
-.conf-High{background:#16302a;border-color:#2f6b57;color:#7fe0b8}
-.conf-Medium{background:#2d2614;border-color:#6b5a2f;color:#f2d38a}
-.conf-Low,.conf-No{background:#2e1b1b;border-color:#6b2f2f;color:#f3a99c}
+.conf-High{background:#16302a;border-color:#2f6b57;color:var(--ally)}
+.conf-Medium{background:#2d2614;border-color:#6b5a2f;color:var(--gold2)}
+.conf-Low,.conf-No{background:#2e1b1b;border-color:#6b2f2f;color:var(--foe)}
 .cpill{font-size:12px;font-weight:500;padding:2px 9px;margin-left:10px;vertical-align:2px;white-space:nowrap}
 .conf-Rules{background:var(--panel2);border-color:var(--line2);color:var(--muted)}
 main{max-width:1440px;margin:0 auto;padding:20px 28px 28px;display:flex;flex-direction:column;gap:20px}
@@ -51,14 +51,9 @@ main{max-width:1440px;margin:0 auto;padding:20px 28px 28px;display:flex;flex-dir
 .theirs .slot{background:#2e1b1b;border:1px solid #4a2626}
 .slot img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--well)}
 .slot input,.slot select{width:100%;height:36px;border-radius:6px;border:1px solid var(--line2);background:var(--well);color:var(--text);font:inherit;font-size:12px;padding:0 6px;text-overflow:ellipsis}
-.slot .empty{width:100%;aspect-ratio:16/9;border-radius:6px;border:1px dashed #3a4654;display:flex;align-items:center;justify-content:center;color:#6b7785;font-size:22px}
-.slot .hn{font-size:12px;font-weight:600;line-height:1.2;min-height:15px;overflow-wrap:anywhere}
+.slot .empty{width:100%;aspect-ratio:16/9;border-radius:6px;border:1px dashed var(--line2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:22px}
 .slot .you-tag{font-size:11px;color:var(--gold2);font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.card{padding:16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}.card.kpi{padding:10px 14px}
-.kpi .k{font-size:12px;color:var(--muted)}
-.kpi .v{font:700 20px var(--head);margin-top:2px}
-.kpi .n{font-size:12px;color:var(--muted);margin-top:2px}
+.card{padding:16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
 .items{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
 .item{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .item img,.item .ph{width:100%;aspect-ratio:88/64;border-radius:8px;background:var(--well);object-fit:cover}
@@ -72,22 +67,20 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 th{color:var(--muted);font-weight:500;text-align:left;padding:6px 0}
 td{padding:8px 6px 8px 0;border-top:1px solid var(--line);vertical-align:top}
 td.num{text-align:right;color:var(--gold2);white-space:nowrap}
-.ic{width:28px;height:20px;border-radius:4px;object-fit:cover;vertical-align:middle;margin-right:8px;background:var(--well)}
-.nic{width:26px;height:19px;border-radius:4px;object-fit:cover;background:var(--well);display:inline-block;vertical-align:middle}.nic.sm{width:20px;height:15px}.nic.lg{width:44px;height:32px;border-radius:6px}
 .tr2{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);gap:10px;align-items:center;margin-top:10px;position:relative}.tr2:first-child{margin-top:0}
 .lv2{width:38px;height:38px;border-radius:50%;border:2px solid var(--line2);background:var(--panel2);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--gold2);z-index:1}.tr2:not(:first-child) .lv2::before{content:"";position:absolute;width:2px;top:-10px;height:calc(50% - 9px);background:var(--line2);z-index:-1}
 .tl2{height:100%;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:9px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line2)}.tl2:first-child{text-align:right;align-items:flex-end}.tl2 .tn{font-size:14px;font-weight:600;line-height:1.25}.tl2 .s{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:0 8px}.tl2:first-child .s{justify-content:flex-end}
-.tl2.best{border-color:#2f6b57;background:#14231e}.tl2.none{opacity:.7}.tr2.next .lv2{border-color:var(--gold);box-shadow:0 0 0 3px #f2a93b33}.tr2.got{opacity:.5}.tr2.got .lv2{border-color:#3fae7d;color:#7fe0b8}
+.tl2.best{border-color:#2f6b57;background:#14231e}.tl2.none{opacity:.7}.tr2.next .lv2{border-color:var(--gold);box-shadow:0 0 0 3px #f2a93b33}.tr2.got{opacity:.5}.tr2.got .lv2{border-color:var(--ally);color:var(--ally)}
 #neutrals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.nt{padding:10px 12px;border:1px solid var(--line);border-radius:10px}.nt.on{border-color:var(--gold)}.nth{font-size:14px;margin-bottom:8px}.nth .muted{font-size:12px}.nt.on .nth .muted{color:var(--gold)}
 .nrow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:12px}.nrow + .nrow{margin-top:10px}.nl{color:var(--muted);font-size:11px;padding-top:9px}.nrow>.muted{padding-top:8px}.nps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.np{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0}.np img,.np .noimg{width:46px;height:34px;object-fit:cover;border-radius:6px;background:var(--well)}.np.first img{outline:2px solid #3fae7d;outline-offset:1px}.np.have img{outline:2px solid var(--gold);outline-offset:1px}.np .nm{font-size:11px;font-weight:600;line-height:1.2}.np .ns{font-size:11px;color:var(--muted);line-height:1.2}
+.np{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-width:0}.np img,.np .noimg{width:46px;height:34px;object-fit:cover;border-radius:6px;background:var(--well)}.np.first img{outline:2px solid var(--ally);outline-offset:1px}.np.have img{outline:2px solid var(--gold);outline-offset:1px}.np .nm{font-size:11px;font-weight:600;line-height:1.2}.np .ns{font-size:11px;color:var(--muted);line-height:1.2}
 .tag{font-size:11px;padding:1px 6px;border-radius:999px;background:var(--line2);color:var(--text);margin-left:4px;white-space:nowrap}
 .tiles{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
 .tile{padding:10px 6px;border-radius:8px;text-align:center}
 .tile.foe{background:#2a1717}.tile.ally{background:#14231e}
 .tile .t{font-size:12px;line-height:1.2}
 .tile .l{font-weight:700;margin-top:4px}
-.up{color:#7fe0b8}.down{color:#f3a99c}
+.up{color:var(--ally)}.down{color:var(--foe)}
 .muted{color:var(--muted)}
 footer{font-size:12px;color:var(--dim)}
 #status{font-size:13px;color:var(--muted)}
@@ -104,44 +97,43 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .rvrow.on{background:rgba(242,165,65,.08)}.rvrow select{height:30px;background:var(--panel2);color:var(--text);border:1px solid var(--line2);border-radius:6px}
 .rvmatch{display:flex;flex-wrap:wrap;gap:6px}.rvmatch .chip{height:auto;padding:6px 10px;text-align:left;font-size:12px;line-height:1.35}
 .lvitems{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.lvitems .it{display:flex;flex-direction:column;align-items:center;width:52px;font-size:11px;text-align:center;color:var(--muted)}.lvitems img{width:44px;height:32px;border-radius:5px;object-fit:cover;background:var(--well)}
-.lvcore .rvpoint.done{color:var(--muted)}.lvcore .late{color:#f3a99c}.lvcore .due{color:#f2c46d}
-.pt.lv-done>img{outline:2px solid #3fae7d;outline-offset:-2px}.pt.lv-next>img{outline:3px solid var(--gold);outline-offset:-3px}
+.lvcore .rvpoint.done{color:var(--muted)}.lvcore .late{color:var(--foe)}
+.pt.lv-done>img{outline:2px solid var(--ally);outline-offset:-2px}.pt.lv-next>img{outline:3px solid var(--gold);outline-offset:-3px}
 .phase{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
 .phase:first-child{border-top:0;padding-top:2px}
-.phase .pl{font-size:13px;font-weight:600;line-height:1.3}.phase .pl span{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.tl{display:flex;flex-wrap:wrap;gap:16px 14px;margin:14px 0 12px}.tgl{font-size:12px;color:var(--muted);margin:0 0 9px}.tgi{display:flex;flex-wrap:wrap;row-gap:14px}
+.phase .pl{font-size:13px;font-weight:600;line-height:1.3}.phase .pl span{display:block;font-weight:400;font-size:12px;color:var(--muted)}.tgl{font-size:12px;color:var(--muted);margin:0 0 9px}.tgi{display:flex;flex-wrap:wrap;row-gap:14px}
 .pt{position:relative;width:84px;padding:9px 3px 0;border-top:2px solid var(--line2);display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
-.pt::before{content:"";position:absolute;top:-6px;width:10px;height:10px;border-radius:50%;background:#465463}.pt.lv-done::before{background:#3fae7d}.pt.lv-next::before{background:var(--gold)}
-.pt .mi{font-size:13px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}.pt.lv-done .mi{color:#7fe0b8}
+.pt::before{content:"";position:absolute;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--line2)}.pt.lv-done::before{background:var(--ally)}.pt.lv-next::before{background:var(--gold)}
+.pt .mi{font-size:13px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}.pt.lv-done .mi{color:var(--ally)}
 .pt>img,.pt>.ph{width:72px;aspect-ratio:88/64;border-radius:8px;background:var(--well);object-fit:cover}
 .pt .nm{font-size:13px;font-weight:600;line-height:1.2}.pt .mn{font-size:12px;color:var(--muted)}
-.pt.ctr>img{outline:2px solid #e0b040;outline-offset:1px;border-radius:6px}.pt .vs{display:block;font-family:inherit;font-size:12px;font-weight:600;color:var(--gold)}.vf{width:30px;height:17px;object-fit:cover;border-radius:3px;vertical-align:-3px}
+.pt.ctr>img{outline:2px solid var(--gold);outline-offset:1px;border-radius:6px}.pt .vs{display:block;font-family:inherit;font-size:12px;font-weight:600;color:var(--gold)}.vf{width:30px;height:17px;object-fit:cover;border-radius:3px;vertical-align:-3px}
 .pt .or{font:inherit;color:var(--text);cursor:pointer;margin-top:4px;width:78px}.pt .or:hover{border-color:var(--gold)}.pt .or:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.pt .or .ot{font-size:12px;color:var(--gold)}.pt .or>img{width:46px;aspect-ratio:88/64;border-radius:4px;object-fit:cover}.pt .or .nm{font-size:12px;font-weight:400}
 .ct{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.ct:first-child{border-top:0}.ct.seen{box-shadow:inset 3px 0 var(--gold);padding-left:10px}.ct.seen span{color:var(--gold)}.ct .ci{width:48px;aspect-ratio:88/64;object-fit:cover;border-radius:6px}.ct b{display:block;font-size:14px}.ct span{font-size:13px;color:var(--muted)}
 .cf{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:168px}.cf img{width:36px;height:21px;object-fit:cover;border-radius:3px}.ct.more{display:none}.all .ct.more{display:grid}.all #countersMore{display:none}
-.wy{font-size:11px;line-height:1.25;color:var(--muted);font-weight:400}.ct .cw{display:block;color:#f3a99c;font-size:12px;margin-top:2px}#careful{margin-top:12px;padding:10px 12px;border:1px solid #6b3a34;border-radius:10px;background:#211715;font-size:13px}#careful[hidden]{display:none}.cr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:8px}.cr>img{width:34px;aspect-ratio:88/64;object-fit:cover;border-radius:4px}.cr .muted{font-size:11px}
+.wy{font-size:11px;line-height:1.25;color:var(--muted);font-weight:400}.ct .cw{display:block;color:var(--foe);font-size:12px;margin-top:2px}#careful{margin-top:12px;padding:10px 12px;border:1px solid #6b3a34;border-radius:10px;background:#211715;font-size:13px}#careful[hidden]{display:none}.cr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:8px}.cr>img{width:34px;aspect-ratio:88/64;object-fit:cover;border-radius:4px}.cr .muted{font-size:11px}
 .palso{display:flex;flex-wrap:wrap;align-items:center}
 .mini{display:inline-flex;align-items:center;gap:5px;margin:3px 10px 3px 0;font-size:13px;vertical-align:middle}.mini img{width:26px;height:19px;border-radius:3px;object-fit:cover;background:var(--well)}.mini .s{font-size:11px;color:var(--muted)}
-.sk{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:0 6px 6px 0;font-size:11px;color:var(--muted);vertical-align:top;min-width:36px}.sk img{width:28px;height:28px;border-radius:6px;background:var(--well)}.sk .nm{color:var(--text,#e6e9ec);font-size:11px}.skrow{display:flex;flex-wrap:wrap;align-items:flex-start}.skarrow{align-self:center;margin:0 6px 18px 0;color:var(--muted)}
-html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{width:78px} html.app .tl{gap:14px 0} html.app .cf{max-width:122px}
+.sk{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:0 6px 6px 0;font-size:11px;color:var(--muted);vertical-align:top;min-width:36px}.sk img{width:28px;height:28px;border-radius:6px;background:var(--well)}.sk .nm{color:var(--text,var(--text));font-size:11px}.skrow{display:flex;flex-wrap:wrap;align-items:flex-start}.skarrow{align-self:center;margin:0 6px 18px 0;color:var(--muted)}
+html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{width:78px} html.app .cf{max-width:122px}
 .rvpoint{padding:8px 0;border-top:1px solid var(--line);font-size:13px}.rvpoint b{font-weight:600}
 .rvbench{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 .rvbench div{padding:10px;border-radius:8px;background:var(--panel2);font-size:12px}.rvbench strong{display:block;font:700 20px var(--head)}
 .photobar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px}
 .ptips{margin:-4px 0 12px;font-size:13px;color:var(--muted)}.ptips summary{cursor:pointer}.ptips ul{margin:6px 0 0;padding-left:20px}.ptips li{margin:3px 0}
-.phero{display:flex;align-items:center;gap:6px;min-width:0;flex:1;height:34px;padding:0 8px;background:var(--panel2);color:var(--text);border:1px solid var(--line2);border-radius:6px;font:inherit;font-size:13px;cursor:pointer;text-align:left}.phero img{width:34px;height:19px;border-radius:3px;object-fit:cover}.phero span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prow.unsure .phero{border-color:#f2a33a;box-shadow:0 0 0 1px #f2a33a inset}html.app .prow .chk{display:none}
+.phero{display:flex;align-items:center;gap:6px;min-width:0;flex:1;height:34px;padding:0 8px;background:var(--panel2);color:var(--text);border:1px solid var(--line2);border-radius:6px;font:inherit;font-size:13px;cursor:pointer;text-align:left}.phero img{width:34px;height:19px;border-radius:3px;object-fit:cover}.phero span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prow.unsure .phero{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}html.app .prow .chk{display:none}
 .pteams{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 .prow{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
 .prow img{width:52px;height:29px;border-radius:5px;object-fit:cover}
 .prow select{min-width:0;height:30px;background:var(--panel2);color:var(--text);border:1px solid var(--line2);border-radius:6px}.prow select[data-f=hero]{flex:1}
 .prow .me{font-size:12px;white-space:nowrap}
-.prow .chk{font-size:11px;color:#f2a541;border:1px solid #6b5326;border-radius:6px;padding:1px 6px}
+.prow .chk{font-size:11px;color:var(--gold);border:1px solid #6b5326;border-radius:6px;padding:1px 6px}
 .prow.unsure select[data-f=hero]{border-color:#a8792a}
 #barCanvas{width:100%;height:auto;touch-action:none;border-radius:8px;cursor:crosshair;display:block}
 .dlg-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .dlg-top input{flex:1 1 220px;height:40px;border-radius:8px;border:1px solid var(--line2);background:var(--well);color:var(--text);font:inherit;padding:0 12px}
 .chip{height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
-.upd{margin:6px 0 10px;padding:8px 10px;border-radius:8px;background:#3a2c10;border:1px solid #f2a33a;color:#ffe3b0;font-size:13px}.upd a{color:#ffd27a}
+.upd{margin:6px 0 10px;padding:8px 10px;border-radius:8px;background:#3a2c10;border:1px solid var(--gold);color:var(--gold2);font-size:13px}.upd a{color:var(--gold2)}
 .bought{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 10px}.bought select{height:30px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font:inherit;font-size:12px;padding:0 6px}
 .lkt{display:flex;gap:6px;align-items:center;font-size:13px;margin:0 0 6px}.lkt select{height:28px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font:inherit;font-size:12px}#likelyWhen[hidden]{display:none}
 #likelyBox{margin:0 0 12px;padding:10px;border:1px solid var(--line);border-radius:10px}#likelyBox[hidden]{display:none}#likelyRows p,#likelyHint{margin:0;font-size:12px}#likelyHint{margin-top:8px}
@@ -153,24 +145,22 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 .hcell img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
 .hcell:hover,.hcell:focus-visible{border-color:var(--gold)}
 .hcell[disabled]{opacity:.35;cursor:not-allowed}
-#tip{position:fixed;z-index:60;width:max-content;max-width:250px;padding:10px 12px;border-radius:10px;background:#0b0f14;border:1px solid #6b5a2f;box-shadow:0 8px 24px #000a;font-size:13px;pointer-events:none}#tip[hidden]{display:none}
-#tip .tt{display:flex;align-items:center;gap:8px;font-size:14px}#tip .tt img{width:34px;height:25px;object-fit:cover;border-radius:4px}#tip .tr{display:flex;justify-content:space-between;gap:18px;margin-top:6px}#tip .tr span{color:var(--muted)}#tip .tr b{font-variant-numeric:tabular-nums;white-space:nowrap}#tip.w{max-width:320px}#tip.w .tr b{white-space:normal;text-align:right;font-weight:500}#tip b.up{color:#7fe0b8}#tip b.down{color:#f3a99c}#tip p{margin:6px 0 0;color:var(--gold)}
-.tag.win{background:#16302a;color:#7fe0b8}
+#tip{position:fixed;z-index:60;width:max-content;max-width:250px;padding:10px 12px;border-radius:10px;background:var(--well);border:1px solid #6b5a2f;box-shadow:0 8px 24px #000a;font-size:13px;pointer-events:none}#tip[hidden]{display:none}
+#tip .tt{display:flex;align-items:center;gap:8px;font-size:14px}#tip .tt img{width:34px;height:25px;object-fit:cover;border-radius:4px}#tip .tr{display:flex;justify-content:space-between;gap:18px;margin-top:6px}#tip .tr span{color:var(--muted)}#tip .tr b{font-variant-numeric:tabular-nums;white-space:nowrap}#tip.w{max-width:320px}#tip.w .tr b{white-space:normal;text-align:right;font-weight:500}#tip b.up{color:var(--ally)}#tip b.down{color:var(--foe)}#tip p{margin:6px 0 0;color:var(--gold)}
+.tag.win{background:#16302a;color:var(--ally)}
 .use{font:inherit;font-size:12px;white-space:nowrap;color:var(--gold);background:none;border:1px solid currentColor;border-radius:999px;padding:3px 9px;min-height:26px;cursor:pointer}.use:focus-visible{outline:2px solid var(--gold);outline-offset:2px}html.app .use{padding:5px 12px;min-height:32px}
 #styles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}#styles[hidden]{display:none}#styleBtns{display:flex;flex-wrap:wrap;gap:8px}#styleWhy{margin:8px 0;font-size:13px;color:var(--gold)}#styleWhy:empty{display:none}
 #paceLine{margin:8px 0;padding:8px 12px;border-radius:8px;border:1px solid #2f6b57;background:#14271f;font-size:13px}#paceLine.behind{border-color:#5d4418;background:#2a2113}
 .rank{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .rank select{height:36px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font:inherit;padding:0 10px}
 /* Teams on two rows: "VS" goes between them, not beside the first */
-@media (max-width:1164px){.draft>.vs{width:100%;justify-content:center}}
-.busy .kpis,.busy .row2,.busy #tiles{opacity:.35}
+@media (max-width:1164px){.draft>.vs{width:100%;justify-content:center}}.busy .row2,.busy #tiles{opacity:.35}
 /* Keep room for the draft and the build until the data is in, so the page does not jump */
 html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{min-height:155px}.loading #phases{min-height:330px}.loading #updated{min-width:222px}
 @media (max-width:1200px){html:not(.app) .loading #ours{min-height:212px}html:not(.app) .loading #theirs{min-height:194px}}
 @media (max-width:900px){html:not(.app) .loading #ours{min-height:187px}html:not(.app) .loading #theirs{min-height:165px}}
 @media (max-width:600px){html.app .loading #ours,html.app .loading #theirs{min-height:calc(20vw + 55px)}}
 @media (max-width:900px){
- .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
  .items{grid-template-columns:repeat(5,minmax(0,1fr))}
  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
  .vs{width:100%;justify-content:center}
@@ -186,17 +176,14 @@ html:not(.app) .loading #ours{min-height:177px}html:not(.app) .loading #theirs{m
  html.app .team{flex-basis:100%;padding:10px}html.app .label{margin-bottom:6px}
  html.app .slots{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
  html.app .slot{padding:4px;gap:4px;border-radius:8px}
- html.app .slot img,html.app .slot .empty{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:5px}
- html.app .slot .hn,html.app .slot .you-tag{display:none}
+ html.app .slot img,html.app .slot .empty{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:5px}html.app .slot .you-tag{display:none}
  html.app .pickbtn{min-height:30px;font-size:10px;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  html.app .slot select{height:30px;font-size:12px;padding:0 4px;text-align:center}
  html.app .card{padding:12px;border-radius:10px}
- html.app .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- html.app .kpi .v{font-size:19px}
  html.app .items{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scroll-snap-type:x mandatory}
  html.app .item{flex:0 0 84px;scroll-snap-align:start}
  html.app .row2{gap:14px}
- html.app table{font-size:12px}html.app .ic{width:24px;height:17px}
+ html.app table{font-size:12px}
  html.app .tr2{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:7px} html.app #talentCard{order:-1} html.app #neutrals{grid-template-columns:minmax(0,1fr)} html.app .nt{padding:10px 8px} html.app .nrow{grid-template-columns:minmax(0,1fr);gap:5px} html.app .nl{padding:0} html.app .nps{gap:3px} html.app .lv2{width:34px;height:34px;font-size:13px} html.app .tl2{padding:8px 9px} html.app .tl2 .tn{font-size:13px}
  html.app .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
  html.app .hgrid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
@@ -289,6 +276,11 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
 .pt .mn{font-size:15px}.clk.stack .lane .pt.lv-done{flex:none;width:100%}
 .clk.stack.live .pt.lv-next{padding-top:36px;min-height:96px}.clk.stack.live .pt.lv-next>img{top:40px}.clk.stack.live .pt.lv-next .mi{top:30px}
 .clk.stack.live .pt.lv-next::before{display:block;content:"Now " attr(data-now);position:absolute;left:0;right:0;top:0;width:auto;height:28px;border-radius:0;background:var(--text);color:var(--deep);font:600 18px/28px var(--head);padding-left:10px}
+/* Live tab, photo window, leftovers */
+#lvPair,#photoDlg .card{max-width:820px}#lvPair p,#lvPair li,#lvPair summary{font-size:16px!important}#lvPair li{margin:6px 0}#lvPair b{color:var(--text)}#lvPair code{background:var(--well);padding:1px 5px;font-size:14px}a.chip[data-on]{padding:0 18px;height:44px;font-size:17px;color:#23190a}#lvQr{border-radius:0!important}
+#photoDlg h2{margin:0}.prow{font-size:16px;border-color:var(--line)}.prow img{border-radius:0}.phero,.prow select{border-radius:3px;background:var(--panel2);font-size:15px}.pt .use,.or .use{font-size:14px}.tile .c{font-size:14px;color:var(--muted)}
+.busy .lead,.busy #buildCard{opacity:.6}
+.prow .me,.prow .chk{font-size:14px}.prow .chk{border-radius:3px;border-color:var(--gold)}.tr2 .muted{color:var(--muted)}
 </style>
 </head>
 <body class="loading">
@@ -327,15 +319,15 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
 
   <section class="card lvcore" id="liveCard" hidden aria-label="Live game">
     <h2 id="lcTitle">Live game</h2>
-    <p id="lcLine" class="muted" style="margin:-4px 0 8px;font-size:13px"></p>
+    <p id="lcLine" class="muted" style="margin:-4px 0 8px;font-size:15px"></p>
     <p id="lcUpd" class="upd" role="status" hidden></p>
     <p id="lcLimit" class="upd" role="status" hidden></p>
     <h3 id="lcNext" style="margin:6px 0 4px;font-size:16px"></h3>
     <p id="lcThen" style="margin:0 0 4px" hidden></p>
-    <p id="lcReview" style="margin:8px 0 4px" hidden><button class="chip" data-livereview aria-pressed="true">Review this match</button> <span class="muted" style="font-size:13px">full timings appear 5–10 minutes after the game</span></p>
-    <div id="lcExtra" style="font-size:13px;margin:0 0 6px"></div>
-    <p class="muted" style="margin:4px 0 0;font-size:12px">Your progress shows on the clock below. The gold frame is your next item.</p>
-    <p style="margin:12px 0 0;font-size:14px"><label><input type="checkbox" id="lvSpeak"> Spoken tips</label> <span class="muted" style="font-size:13px">says your next item, the talent to take one level early, and which neutral and enchantment to craft when each tier opens; keeps the screen on during a game</span></p>
+    <p id="lcReview" style="margin:8px 0 4px" hidden><button class="chip" data-livereview aria-pressed="true">Review this match</button> <span class="muted" style="font-size:15px">full timings appear 5–10 minutes after the game</span></p>
+    <div id="lcExtra" style="font-size:15px;margin:0 0 6px"></div>
+    <p class="muted" style="margin:4px 0 0;font-size:14px">Your progress shows on the clock below. The gold frame is your next item.</p>
+    <p style="margin:12px 0 0;font-size:14px"><label><input type="checkbox" id="lvSpeak"> Spoken tips</label> <span class="muted" style="font-size:15px">says your next item, the talent to take one level early, and which neutral and enchantment to craft when each tier opens; keeps the screen on during a game</span></p>
     <p id="lcSwitch" style="margin:10px 0 0" hidden></p>
   </section>
 
@@ -382,7 +374,7 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
   <div class="row2">
     <section class="card wide" id="neutralCard" hidden>
       <h2>Neutral items, best first<span class="pill cpill" id="confNeutral" hidden></span></h2>
-      <p class="muted" style="margin:-6px 0 12px;font-size:12px">The game offers you only some of them. Take the one furthest left. The % is how often your hero keeps it to the end. The order also counts how much it wins on all heroes.</p>
+      <p class="muted" style="margin:-6px 0 12px;font-size:14px">The game offers you only some of them. Take the one furthest left. The % is how often your hero keeps it to the end. The order also counts how much it wins on all heroes.</p>
       <div id="neutrals"></div>
     </section>
   </div>
@@ -397,29 +389,29 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
   <section id="liveView" class="view" hidden aria-label="Live game">
     <div class="card" id="lvPair">
       <h2>Live game from your PC</h2>
-      <p class="muted" style="margin:-6px 0 14px;font-size:13px">Connect once and your game shows here. Next items and spoken tips appear on <b>Draft builds</b>, updated every 15 seconds, for the whole game.</p>
-      <p style="margin:0 0 8px;font-size:15px"><b>1. Set up Dota on your PC</b> <span class="muted" style="font-size:13px">once, about 2 minutes</span></p>
+      <p class="muted" style="margin:-6px 0 14px;font-size:15px">Connect once and your game shows here. Next items and spoken tips appear on <b>Draft builds</b>, updated every 15 seconds, for the whole game.</p>
+      <p style="margin:0 0 8px;font-size:15px"><b>1. Set up Dota on your PC</b> <span class="muted" style="font-size:15px">once, about 2 minutes</span></p>
       <p style="margin:0 0 6px;font-size:14px"><b>Windows:</b> get the free PC helper. It sets Dota up for you, with no files to copy.</p>
       <a class="chip" href="https://apps.microsoft.com/detail/9NLFTQNZGB4B" target="_blank" rel="noopener" data-on style="display:inline-flex;align-items:center;text-decoration:none">Get the helper (Microsoft Store)</a>
-      <ol class="muted" style="font-size:13px;margin:10px 0 0;padding-left:20px">
+      <ol class="muted" style="font-size:15px;margin:10px 0 0;padding-left:20px">
         <li>Start the helper. It shows your pairing code and a QR code.</li>
         <li><b>Fully restart Dota:</b> exit the game completely (not just leave the match), then start it again.</li>
         <li>Helper details on that PC: <a href="http://127.0.0.1:3713/" target="_blank" rel="noopener">status page</a> (pairing code, Dota check, Stop helper).</li>
       </ol>
       <details style="margin-top:12px"><summary style="cursor:pointer;font-size:14px">No helper? Set up by hand (Mac, Linux, or no install)</summary>
-      <p class="muted" style="margin:10px 0 8px;font-size:13px">Use the helper or this file, not both.</p>
+      <p class="muted" style="margin:10px 0 8px;font-size:15px">Use the helper or this file, not both.</p>
       <button class="chip" id="lvCfgBtn" aria-pressed="true">Get the config file</button>
-      <ol id="lvCfgSteps" class="muted" style="overflow-wrap:anywhere;font-size:13px;margin:10px 0 0;padding-left:20px">
+      <ol id="lvCfgSteps" class="muted" style="overflow-wrap:anywhere;font-size:15px;margin:10px 0 0;padding-left:20px">
         <li>Put the downloaded file <code>gamestate_integration_itemancer.cfg</code> in this folder: <b><code>...\steamapps\common\dota 2 beta\game\dota\cfg\gamestate_integration</code></b>. To open it: Steam → right-click Dota 2 → Manage → Browse local files → <code>game</code> → <code>dota</code> → <code>cfg</code>. Make the <code>gamestate_integration</code> folder if it is not there.</li>
         <li><b>Fully restart Dota:</b> exit the game completely (not just leave the match), then start it again. Dota reads the file only when it starts. <span id="lvCfgCodeLine" hidden>Your code is <b id="lvCfgCode"></b>: this page is already connected.</span></li>
         <li>Keep the file to yourself: it holds the key for your code. Getting a new file makes a new code.</li>
       </ol>
       </details>
-      <p class="muted" style="margin:10px 0 0;font-size:13px">Nothing showing up? See the <a href="faq.html#live">FAQ</a>.</p>
-      <p style="margin:18px 0 8px;font-size:15px"><b>2. Connect your phone</b> <span class="muted" style="font-size:13px">or any other browser: open this site and type the code from the helper (or from the config file)</span></p>
+      <p class="muted" style="margin:10px 0 0;font-size:15px">Nothing showing up? See the <a href="faq.html#live">FAQ</a>.</p>
+      <p style="margin:18px 0 8px;font-size:15px"><b>2. Connect your phone</b> <span class="muted" style="font-size:15px">or any other browser: open this site and type the code from the helper (or from the config file)</span></p>
       <form id="lvForm" class="rvform"><input id="lvCode" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="Pairing code, e.g. ABCD2345" aria-label="Pairing code"><button class="chip" aria-pressed="true">Connect</button></form>
-      <div id="lvQrBox" hidden style="margin:12px 0 0"><p class="muted" style="margin:0 0 6px;font-size:13px">Or scan this with your phone camera to open it already connected:</p><div id="lvQr" style="background:#fff;padding:8px;display:inline-block;border-radius:6px"></div></div>
-      <p id="lvMsg" class="muted" role="status" style="margin:10px 0 0;font-size:13px"></p>
+      <div id="lvQrBox" hidden style="margin:12px 0 0"><p class="muted" style="margin:0 0 6px;font-size:15px">Or scan this with your phone camera to open it already connected:</p><div id="lvQr" style="background:#fff;padding:8px;display:inline-block;border-radius:6px"></div></div>
+      <p id="lvMsg" class="muted" role="status" style="margin:10px 0 0;font-size:15px"></p>
       <p id="lvLimit" class="upd" role="status" hidden></p>
     </div>
     <div id="lvGame"></div>
@@ -428,9 +420,9 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
   <section id="reviewView" class="view" hidden aria-label="Match review">
     <div class="card">
       <h2>Post-match review</h2>
-      <p class="muted" style="margin:-6px 0 12px;font-size:13px">Paste one or more match IDs (up to 10, separated by spaces or commas) from the Dota client, Dotabuff, OpenDota or STRATZ. Match data comes from OpenDota, so the match must be public. Then pick any of the 10 players to review them, and fix any position that looks wrong. Nothing is stored.</p>
+      <p class="muted" style="margin:-6px 0 12px;font-size:15px">Paste one or more match IDs (up to 10, separated by spaces or commas) from the Dota client, Dotabuff, OpenDota or STRATZ. Match data comes from OpenDota, so the match must be public. Then pick any of the 10 players to review them, and fix any position that looks wrong. Nothing is stored.</p>
       <form id="rvForm" class="rvform"><input id="rvId" inputmode="numeric" autocomplete="off" placeholder="One or more match IDs, e.g. 8123456789 8123456790" aria-label="Match IDs"><button class="chip" aria-pressed="true">Review</button></form>
-      <p id="rvMsg" class="muted" role="status" style="margin:10px 0 0;font-size:13px"></p>
+      <p id="rvMsg" class="muted" role="status" style="margin:10px 0 0;font-size:15px"></p>
     </div>
     <div id="rvMatches"></div>
     <div id="rvPlayers"></div>
@@ -442,7 +434,7 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
 
 <dialog id="photoDlg" aria-labelledby="photoTitle">
   <h2 id="photoTitle" style="margin:0 0 6px;font-size:18px">Check the heroes</h2>
-  <p class="muted" id="photoMsg" style="margin:0 0 10px;font-size:13px"></p>
+  <p class="muted" id="photoMsg" style="margin:0 0 10px;font-size:15px"></p>
   <div id="photoTeams" class="pteams"></div>
   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="chip" id="photoCancel">Cancel</button><button class="chip" id="photoMark" hidden>Mark the bar myself</button><button class="chip" id="photoRead" aria-pressed="true" hidden>Read this bar</button><button class="chip" id="photoUse" aria-pressed="true">Use this draft</button></div>
 </dialog>
@@ -686,7 +678,7 @@ function renderAll() {
     return `<span class="sk" title="${esc(name)}">${key ? `<img src="${CDN}/apps/dota2/images/dota_react/abilities/${esc(key)}.png" alt="${esc(name)}">` : `<span class="nm">${esc(name)}</span>`}<span>${esc(label)}</span></span>`; };
   const prio = b ? b.skill_priority.split(' > ').filter(Boolean).map((x) => { const m = x.match(/^(.*) \(max (\d+)\)$/); return m ? sk(m[1], 'max ' + m[2]) : sk(x, ''); }) : [];
   $('skills').innerHTML = (prio.length ? `<div class="skrow">${prio.join('<span class="skarrow">›</span>')}</div>` : '–')
-    + (so ? `<div class="muted" style="font-size:12px;margin-top:8px">First 10 levels in most won games</div><div class="skrow">${so.order.split(' > ').map((n, i) => sk(n, String(i + 1))).join('')}</div>` : '');
+    + (so ? `<div class="muted" style="font-size:14px;margin-top:8px">First 10 levels in most won games</div><div class="skrow">${so.order.split(' > ').map((n, i) => sk(n, String(i + 1))).join('')}</div>` : '');
 
   renderTalents();
 
@@ -699,7 +691,7 @@ function renderAll() {
     for (const s of list) {
       const r = lookup(table, s);
       if (r && logit !== null) { logit += +r.log_odds_delta; known++; }
-      tiles.push(`<div class="tile ${cls}"><div class="t">${word} ${esc(s.hero)}</div><div class="l ${r ? (+r.lift >= 0 ? 'up' : 'down') : 'muted'}">${r ? signed(+r.lift) : 'no data'}</div><div class="t muted" style="font-size:11px">${r ? r.confidence : ''}</div></div>`);
+      tiles.push(`<div class="tile ${cls}"><div class="t">${word} ${esc(s.hero)}</div><div class="l ${r ? (+r.lift >= 0 ? 'up' : 'down') : 'muted'}">${r ? signed(+r.lift) : 'no data'}</div><div class="t muted" style="font-size:14px">${r ? r.confidence : ''}</div></div>`);
     }
   }
   $('tiles').innerHTML = tiles.join('') || '<span class="muted">Add allies and enemies above.</span>';
@@ -754,7 +746,7 @@ function renderTalents() {
       const tip = tipAttr({ t: o.talent, r: [['Win rate', pct(+o.win_rate)], full && ['Picked by', pct(+o.pick_rate_in_tier, 0)], ['Games', (+o.games).toLocaleString()], ['Confidence', o.confidence, o.confidence === 'High' ? 'up' : o.confidence === 'Low' ? 'down' : '']] });
       return `<div class="tl2${o === top ? ' best' : ''}" ${tip}><div class="tn">${esc(o.talent)}</div><div class="s">${o === top ? `<b class="up">Wins ${pct(gap)} more</b>` : full && !top && o === opts[0] ? '<b>About equal</b>' : ''}${full ? `<span>${pct(+o.pick_rate_in_tier, 0)} pick it</span>` : ''}</div></div>`; };
     return `<div class="tr2${got(tier) ? ' got' : tier === next ? ' next' : ''}">${cell(opts[0])}<div class="lv2">${got(tier) ? '✓' : tier}</div>${cell(opts[1])}</div>`;
-  }).join('') + `<p class="muted" style="font-size:12px;margin:10px 0 0">${tiers.includes('10') ? '' : 'Level 10: no data for this hero right now. '}Green = wins clearly more. About equal = take the one you like. Games that go well or badly also change what people pick, so use it as a hint.</p>` : '–';
+  }).join('') + `<p class="muted" style="font-size:14px;margin:10px 0 0">${tiers.includes('10') ? '' : 'Level 10: no data for this hero right now. '}Green = wins clearly more. About equal = take the one you like. Games that go well or badly also change what people pick, so use it as a hint.</p>` : '–';
 }
 
 // "Best mid-game item": of every big item bought in minutes 15 to 30. In a live game, the best one you do not own yet,
@@ -927,11 +919,11 @@ function renderPlan() {
     const done = [...new Set(p.live.own)].filter((k) => voc.has(k) || D.plan.big(k) || p.h.start.some(([x]) => x === k) || (D.plan.parts(k).length && D.plan.cost(k) >= 400))
       .sort((x, y) => (now.bought?.[x] ?? -1) - (now.bought?.[y] ?? -1));
     const at = (k) => (now.bought && now.bought[k] != null ? now.bought[k] / 60 : Math.max(0, p.live.t - 1));
-    const have = done.map((k) => tile(k, now.bought && now.bought[k] != null ? mmss(now.bought[k]) : 'bought', { cls: 'lv-done', at: at(k) }));
-    groups.push(clockHTML(have.join('') + p.steps.map(step).join(''), Math.max(...p.steps.map((x) => x.min), p.live.t + 5, 30), p.live.t));
+    const have = done.map((k) => [at(k), tile(k, now.bought && now.bought[k] != null ? mmss(now.bought[k]) : 'bought', { cls: 'lv-done', at: at(k) })]);
+    groups.push(clockHTML(byMinute(have) + byMinute(p.steps.map((x) => [x.min, step(x)])), Math.max(...p.steps.map((x) => x.min), p.live.t + 5, 30), p.live.t));
     if (!p.steps.length) rows.push('<p class="muted">No more big items to suggest for this build.</p>');
   } else {
-    groups.push(clockHTML(p.h.start.map(small).join('') + p.steps.map(step).join(''), Math.max(...p.steps.map((x) => x.min), 40)));
+    groups.push(clockHTML(byMinute([...p.h.start.map((x) => [x[1], small(x)]), ...p.steps.map((x) => [x.min, step(x)])]), Math.max(...p.steps.map((x) => x.min), 40)));
   }
   const top = groups[0];
   if (!p.live || p.live.t < 1) rows.push(line('Start', 'buy at 0:00', chips(names(b.starting_items))));
@@ -947,6 +939,7 @@ function renderPlan() {
 }
 // The match clock: day and night change every 5 minutes, neutral tiers open on it, and a line joins each item to its minute.
 // In a live game a needle marks the minute now: bought items stand before it, the plan after it.
+const byMinute = (list) => list.map((x, i) => [...x, i]).sort((a, b) => a[0] - b[0] || a[2] - b[2]).map((x) => x[1]).join('');
 function clockHTML(tiles, last, now = null) {
   const end = Math.ceil((last + 2) / 5) * 5, w = 100 / (end / 5), bands = [];
   for (let m = 0; m < end; m += 5) bands.push(`<span class="${m / 5 % 2 ? 'night' : 'day'}" style="width:${w}%"><b>${m}</b>${m < 10 ? (m ? 'Night' : 'Day') : ''}</span>`);
@@ -1042,9 +1035,9 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').inn
 </script>
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=9"></script>
-<script src="review-core.js?v=9"></script>
-<script src="review.js?v=15"></script>
+<script src="review-core.js?v=10"></script>
+<script src="review.js?v=16"></script>
 <script src="live-core.js?v=22"></script>
-<script src="live.js?v=28"></script>
+<script src="live.js?v=29"></script>
 </body>
 </html>
