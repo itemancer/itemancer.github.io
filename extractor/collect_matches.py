@@ -34,7 +34,7 @@ def main():
     state_dir = env("STATE_DIR", os.path.join("data", "state"))
     wait = float(env("STRATZ_WAIT", 1.5))
 
-    const = build.Constants(sources.load_constants())
+    const = build.Constants(sources.load_constants(state_dir))
     hero_pos = build.hero_pos_rows(sources.stratz(run.stats_query())["heroStats"]["stats"], const)
     matches = draft.load_matches(state_dir)
     details = match_details.load(state_dir)

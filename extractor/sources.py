@@ -5,6 +5,7 @@ The STRATZ token is read from the STRATZ_TOKEN environment variable and is
 never printed: every error message is scrubbed before it is logged.
 """
 
+import gzip
 import http.client
 import json
 import os
@@ -115,7 +116,20 @@ def stratz(query, retries=4, wait=10.0):
     return body.get("data") or {}
 
 
-def load_constants():
-    """Hero, item and ability names (no API quota used)."""
+def load_constants(state_dir):
+    """Hero, item and ability names (no API quota used). The last good set is kept in state_dir: when GitHub does
+    not answer, the run goes on with it. All seven files come from the same set, so they always fit together."""
     names = ["heroes", "items", "item_ids", "ability_ids", "abilities", "hero_abilities", "patch"]
-    return {name: get_json(f"{CONSTANTS_BASE}/{name}.json") for name in names}
+    copy = os.path.join(state_dir, "constants.json.gz")
+    try:
+        constants = {name: get_json(f"{CONSTANTS_BASE}/{name}.json") for name in names}
+    except RuntimeError as err:
+        if not os.path.exists(copy):
+            raise
+        print(f"::warning title=dotaconstants::not reachable, using the last good copy ({str(err)[:80]})")
+        with gzip.open(copy, "rt", encoding="utf-8") as f:
+            return json.load(f)
+    os.makedirs(state_dir, exist_ok=True)
+    with gzip.open(copy, "wt", encoding="utf-8") as f:
+        json.dump(constants, f, separators=(",", ":"))
+    return constants

@@ -227,12 +227,23 @@ class BuildTests(unittest.TestCase):
         self.assertEqual([r["pick_rate_in_tier"] for r in l20], [0.6, 0.4])   # complete tiers unchanged
 
     def test_matchups(self):
-        vs, with_ = build.matchup_rows(1, STRATZ["matchup_1"], 0.48, self.const)
+        vs, with_ = build.matchup_rows(1, STRATZ["matchup_1"], self.const)
         self.assertGreater(len(vs), 100)
         self.assertGreater(len(with_), 100)
         worst = min(vs, key=lambda r: r["lift"])
         self.assertLess(worst["lift"], 0)
         self.assertTrue(all(r["games"] >= build.MIN_MATCHUP_GAMES for r in vs))
+
+    def test_matchups_are_measured_against_the_same_table(self):
+        # a hero that wins 60% against everybody in this table has no good or bad matchup, whatever its win rate elsewhere
+        side = [{"heroId2": o, "matchCount": 1000, "winCount": 600} for o in (2, 3, 4)]
+        vs, with_ = build.matchup_rows(1, {"vs": side, "with": side}, self.const)
+        self.assertEqual([r["log_odds_delta"] for r in vs + with_], [0] * 6)
+        side[0] = {"heroId2": 2, "matchCount": 1000, "winCount": 700}
+        vs, _ = build.matchup_rows(1, {"vs": side}, self.const)
+        self.assertGreater(vs[0]["lift"], 0.05)
+        self.assertLess(vs[1]["lift"], 0)
+        self.assertEqual(build.matchup_rows(1, {}, self.const), ([], []))
 
     def test_summary_row(self):
         items = build.item_rows(1, 1, STRATZ["items_1_1"], *self.base, self.const)
@@ -315,7 +326,7 @@ class AnalyticsTests(unittest.TestCase):
         self.assertEqual({r["category"] for r in items.values()}, {"Core", "Situational", "Luxury"})
 
     def test_log_odds_agrees_with_lift_and_adds_up(self):
-        vs, _ = build.matchup_rows(1, STRATZ["matchup_1"], 0.48, self.const)
+        vs, _ = build.matchup_rows(1, STRATZ["matchup_1"], self.const)
         for r in vs:
             self.assertEqual(r["log_odds_delta"] > 0, r["lift"] > 0, r["enemy_hero"])
         # Draft win chance as the dashboard computes it:
@@ -330,6 +341,24 @@ class AnalyticsTests(unittest.TestCase):
         self.assertGreater(chance, 0.05)
         no_enemies = 1 / (1 + math.exp(-base))
         self.assertAlmostEqual(no_enemies, 0.48, places=6)
+
+
+class ConstantsTests(unittest.TestCase):
+    """The names files come from GitHub; the last good set is used when it does not answer (Dec 26, 2026: a whole run was lost)."""
+
+    def test_last_good_copy(self):
+        src = run.sources
+        with tempfile.TemporaryDirectory() as tmp:
+            state = os.path.join(tmp, "state")
+            down = mock.patch.object(src, "get_json", side_effect=RuntimeError("Request failed: HTTP 503"))
+            with down, self.assertRaises(RuntimeError):   # nothing saved yet: stop, do not publish without names
+                src.load_constants(state)
+            with mock.patch.object(src, "get_json", side_effect=lambda url: {"from": url.rsplit("/", 1)[-1]}):
+                good = src.load_constants(state)
+            part = mock.patch.object(src, "get_json", side_effect=[{"from": "new"}, RuntimeError("HTTP 503")])
+            with part, mock.patch("builtins.print"):      # one file of seven missing: the old set, not a mix
+                self.assertEqual(src.load_constants(state), good)
+            self.assertEqual(good["patch"], {"from": "patch.json"})
 
 
 class RunTests(unittest.TestCase):

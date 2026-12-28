@@ -363,7 +363,7 @@ def talent_rows(hero, pos, min_levels, const):
     return sorted(rows, key=lambda r: (r["tier"], -r["games"]))
 
 
-def matchup_rows(hero, matchup, hero_win_rate, const):
+def matchup_rows(hero, matchup, const):
     """vs/with rows from heroStats.matchUp. Not split by position (STRATZ
     doesn't offer that). lift = win rate in this pairing minus the hero's
     overall win rate; positive is good for the hero."""
@@ -371,6 +371,10 @@ def matchup_rows(hero, matchup, hero_win_rate, const):
     # Distinct column names (enemy_hero / ally_hero) so a Looker Studio
     # dropdown on one doesn't also filter the other table.
     for side, key in (("vs", "enemy"), ("with", "ally")):
+        # Measured against the hero's average in this same table. The hero table counts other games: its win rate
+        # differs by up to 6 points, and the draft win chance would add that difference once per pairing (9 times).
+        total = sum(r.get("matchCount") or 0 for r in matchup.get(side) or [])
+        hero_win_rate = sum(r.get("winCount") or 0 for r in matchup.get(side) or []) / total if total else 0
         for r in matchup.get(side) or []:
             g, w, other = r.get("matchCount") or 0, r.get("winCount") or 0, r.get("heroId2")
             if g < MIN_MATCHUP_GAMES or other is None:

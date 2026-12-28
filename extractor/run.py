@@ -112,10 +112,6 @@ def bracket_tables(bracket, heroes, const, wait):
     """build, skill, talent, matchup and ally rows for one rank group."""
     hero_pos = build.hero_pos_rows(sources.stratz(stats_query(bracket))["heroStats"]["stats"], const)
     t = {name: [] for name in ("build", "skill", "talent", "matchup", "ally")}
-    totals = {}
-    for r in hero_pos:
-        g, w = totals.get(r["hero_id"], (0, 0))
-        totals[r["hero_id"]] = (g + r["games"], w + r["wins"])
     for hero in heroes:
         mine = [r for r in hero_pos if r["hero_id"] == hero and r["games"] >= 100
                 and r["position_share"] >= MIN_POSITION_SHARE]
@@ -137,9 +133,8 @@ def bracket_tables(bracket, heroes, const, wait):
             t["talent"] += talents
             t["build"].append(build.build_summary_row(b, items, skills, talents, const.current_patch,
                                                   starting=build.starting_items(data.get(f"s{pos}") or [], sb[0] if sb else 0, const)))
-        g, w = totals[hero]
         for mu in data.get("mu") or []:
-            vs, with_ = build.matchup_rows(hero, mu, w / g, const)
+            vs, with_ = build.matchup_rows(hero, mu, const)
             t["matchup"] += vs
             t["ally"] += with_
     by_hero = build.positions_by_hero(hero_pos)
@@ -201,7 +196,7 @@ def main():
     stored_before, guide_failed = len(matches), 0
 
     print("Loading names (dotaconstants)...")
-    raw_constants = sources.load_constants()
+    raw_constants = sources.load_constants(state_dir)
     const = build.Constants(raw_constants)
     talent_fix = {}
     try:   # STRATZ's own talent ids; falls back to dotaconstants if this fails
@@ -265,9 +260,8 @@ def main():
                 except RuntimeError as err:
                     guide_failed += 1
                     print(f"  guides for hero {hero} failed: {str(err)[:120]}")
-        g, w = totals[hero]
         for mu in data.get("mu") or []:
-            vs, with_ = build.matchup_rows(hero, mu, w / g, const)
+            vs, with_ = build.matchup_rows(hero, mu, const)
             tables["matchup"] += vs
             tables["ally"] += with_
         if n % 20 == 0:

@@ -8,10 +8,20 @@
 
   // View switch: "Draft builds" / "Match review"
   // View switch for the header chips: Draft builds / Match review / Live
-  function show(view) {
+  // Each tab is a step in the browser history, so Back goes to the tab before and not away from the site.
+  function show(view, back) {
+    const now = $('reviewView').hidden ? $('liveView').hidden ? 'build' : 'live' : 'review';
     for (const v of ['build', 'review', 'live']) if ($(v + 'View')) $(v + 'View').hidden = v !== view;
     document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
+    if (!back && view !== now) history[document.readyState === 'loading' ? 'replaceState' : 'pushState']({ view }, '');   // a link that opens a tab is the first step
   }
+  history.replaceState({ view: 'build' }, '');
+  addEventListener('popstate', (ev) => {
+    if (!ev.state?.view) return;   // a link to another draft: the hashchange code loads it
+    show(ev.state.view, true);
+    const m = location.hash.match(/^#(m=[\d,]+&)/);   // Back changes the tab, never the heroes you picked since
+    history.replaceState(ev.state, '', '#' + (m ? m[1] : '') + draftHash());
+  });
   window.showView = show;
   document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-view]'); if (b) show(b.dataset.view); });
 
@@ -38,7 +48,7 @@
       rv.matches.set(id, { m, pos: guessPositions(m.players), unparsed: !m.players[0].purchase_log });
     }));
     const ok = ids.filter((id) => rv.matches.has(id));
-    if (ok.length) history.replaceState(null, '', `#m=${ok.join(',')}&${draftHash()}`);   // the draft stays in the address, so a refresh keeps it
+    if (ok.length) history.replaceState(history.state, '', `#m=${ok.join(',')}&${draftHash()}`);   // the draft stays in the address, so a refresh keeps it
     msg(notes.join(' '));
     if (!ok.length) return;
     renderMatches(ok);

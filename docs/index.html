@@ -487,7 +487,7 @@ const draftHash = () => {
   const j = (list) => list.map((s) => s.hero ? `${s.hero}:${s.pos}` : '').join(',');
   return `h=${encodeURIComponent(state.you.hero)}:${state.you.pos}&a=${encodeURIComponent(j(state.allies))}&e=${encodeURIComponent(j(state.enemies))}${state.rank ? '&r=' + state.rank : ''}`;
 };
-function writeHash() { history.replaceState(null, '', '#' + draftHash()); }
+function writeHash() { history.replaceState(history.state || { view: 'build' }, '', '#' + draftHash()); }   // the state names the open tab, for Back
 // After a pick the draft is drawn again: put the keyboard back on the same hero
 const focusSlot = () => document.querySelector(`.imgbtn[data-pick="${pickTarget}"]`)?.focus({ preventScroll: true });
 
@@ -769,11 +769,12 @@ function renderTalents() {
 function renderMid() {
   const { hero, pos } = state.you, now = window.liveNow && window.liveNow(hero);
   const rows = (H.get(hero + '|')?.item || []).filter((r) => r.pos === pos).map((r) => ({ item: D.keyByName[r.item], pick: +r.pick_rate, minute: +r.avg_minute, lift: +r.lift }));
-  const own = now ? [...now.items, ...now.backpack].filter(Boolean) : [], late = !!now && (now.clock || 0) >= 60 * LATE[0], range = late ? LATE : MID, best = D.plan.bestMid(rows, own, range);
+  const own = now ? [...now.items, ...now.backpack].filter(Boolean) : [], late = !!now && (now.clock || 0) >= 60 * LATE[0], range = late ? LATE : MID, best = D.plan.bestMid(rows, own, range), good = best && best.extra >= 0.0005;   // 0.0% does not stand out
   $('kEarlyK').textContent = `Best ${late ? 'late' : 'mid-game'} item${now && own.some(D.plan.big) ? ' left' : ''}`;
-  $('kEarly').textContent = best ? itemName(best.item) : '–';
+  $('kEarly').textContent = good ? itemName(best.item) : best ? 'None stands out' : '–';
   $('kEarlyN').innerHTML = !best ? `No big item is common between ${range[0]} and ${range[1]} min`
-    : `<span class="${best.extra >= 0 ? 'up' : 'down'}">${signed(best.extra)}</span> wins vs other items at ${Math.round(best.minute)} min`;
+    : !good ? 'The common ones do not win more than other items of their time'
+    : `<span class="up">${signed(best.extra)}</span> wins vs other items at ${Math.round(best.minute)} min`;
 }
 
 // Counters, with the items the enemies likely own at this minute of the live game (or the minute you choose)
@@ -1037,7 +1038,7 @@ document.addEventListener('click', (ev) => {
 });
 // A link opened in this same tab changes only the part after #: load that draft too
 addEventListener('hashchange', () => {
-  if (!D.heroNames || !/[#&]h=/.test(location.hash)) return;
+  if (!D.heroNames || !/[#&]h=/.test(location.hash) || location.hash.endsWith(draftHash())) return;
   state.you = { hero: '', pos: '' }; for (const l of [state.allies, state.enemies]) l.forEach((x, i) => { l[i] = { hero: '', pos: '' }; });
   readHash(); fixDraft(); renderSlots(); setRank(state.rank);
 });
@@ -1052,7 +1053,7 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').inn
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=10"></script>
-<script src="review.js?v=17"></script>
+<script src="review.js?v=18"></script>
 <script src="live-core.js?v=22"></script>
 <script src="live.js?v=29"></script>
 </body>

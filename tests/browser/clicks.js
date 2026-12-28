@@ -47,7 +47,17 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
 
   for (const v of ['review', 'live', 'build']) { await page.click(`[data-view="${v}"]`); check(`${v} tab opens`, await page.isVisible(`#${v}View`)); }
 
+  // Back goes to the tab before (it used to leave the site), and a hero picked since stays
+  await open(DRAFT);
+  await page.click('[data-view="review"]'); await page.click('[data-view="live"]'); await page.goBack(); const one = await page.isVisible('#reviewView');
+  await page.evaluate(() => { state.enemies[0].hero = 'Axe'; writeHash(); }); await page.goBack(); await page.waitForTimeout(500);
+  check('Back goes through the tabs and keeps the draft', one && await page.isVisible('#buildView') && await page.evaluate(() => state.enemies[0].hero === 'Axe' && location.hash.includes('Axe')));
+  await page.goForward(); check('Forward opens the next tab', await page.isVisible('#reviewView'));
+  await page.evaluate(() => { location.hash = '#h=Lion:5&a=&e='; }); await page.waitForTimeout(900);
+  check('a link to another draft still loads it', await page.evaluate(() => state.you.hero === 'Lion' && !state.enemies.some((e) => e.hero)));
+
   // Reviewing a match keeps the draft after a refresh (saved match, no request to OpenDota)
+  await open(DRAFT);
   const match = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../review/matches/9039280243.json')));
   await page.route(/api\.opendota\.com/, (r) => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(match) }));
   await page.click('[data-view="review"]'); await page.fill('#rvId', '9039280243'); await page.click('#rvForm button'); await page.waitForSelector('.rvrow');
