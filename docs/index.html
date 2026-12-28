@@ -271,6 +271,24 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
 .clk.stack .pt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;position:relative;min-height:62px;padding:3px 0 3px 134px}.clk.stack .pt .mi{position:absolute;left:0;top:0;bottom:0;width:48px;margin:0}.clk.stack .pt>img,.clk.stack .pt>.ph{position:absolute;left:58px;top:7px;width:66px}
 .slot select{padding:0 14px 0 2px!important}
 @media (max-width:600px){html.app .lead{align-items:flex-start}html.app .lead img{width:96px;margin-top:4px}.photobar .muted{display:none}.photobar{margin-top:0}.ptips{margin-top:-22px}html.app h2{font-size:25px}html.app .lead h2{font-size:38px}.cpill{margin-left:8px;font-size:14px}html.app .sk img{width:30px;height:30px}html.app .sk{min-width:30px;margin-right:4px}.row2{gap:34px}.ct .ci{width:54px}.ct,.ct:first-child{grid-template-columns:54px minmax(0,1fr) auto;padding:8px 0}}
+/* Live game on the clock */
+.axis{position:relative}.axis .now{position:absolute;top:-30px;bottom:-14px;width:4px;margin-left:-2px;background:var(--text);z-index:2}.axis .now b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin:0;padding:0 10px;background:var(--text);color:var(--deep);font:600 20px/28px var(--head)}.clk.live .tiers{margin-bottom:0;padding-top:26px;height:50px;box-sizing:border-box}
+.rope .done path{stroke:var(--line2)}.rope .done circle{fill:var(--line2)}
+.lane .pt.lv-done{flex-basis:78px;width:78px}.pt.lv-done>img{width:62px;outline:0;filter:saturate(.55) brightness(.8)}.pt.lv-done .mi{font-size:16px;color:var(--ally)}.pt.lv-done .nm{font-size:14px;font-weight:500;color:var(--muted)}
+.pt.lv-next>img{outline:4px solid var(--gold);outline-offset:0;border-radius:0}.pt.lv-next .mi{font-size:24px}
+#liveCard{border-left:6px solid var(--gold);padding-left:20px}#liveCard h3{font:600 34px/1.05 var(--head);margin:6px 0!important}#liveCard h2{font-size:22px;color:var(--muted);margin-bottom:4px}#liveCard p,#liveCard label,#lcExtra{font-size:16px!important}
+.clk.stack .pt.lv-done{min-height:48px;opacity:.9}.clk.stack .pt.lv-done>img{width:50px;left:66px;top:6px}.clk.stack .pt .mi{word-break:normal;padding:0 2px}
+/* Match review, Live tab, hero picker */
+#reviewView,#liveView{gap:34px}.rvform input,.dlg-top input{height:44px;border-radius:3px;font-size:17px}.rvform .chip{height:44px;padding:0 22px;font-size:17px}#rvMsg,#reviewView .muted,#liveView .muted,#liveView p,#liveView li{font-size:15px!important}
+.rvrow{font-size:16px;padding:8px 0}.rvrow img{width:64px;height:36px;border-radius:0}.rvrow .nm small{font-size:14px}.rvrow.on{background:none;box-shadow:inset 4px 0 var(--gold);padding-left:12px}.rvpoint{font-size:16px;padding:10px 0}.rvpoint b{font-weight:700}.rvbench div{border-radius:0;font-size:15px;background:var(--panel)}.rvbench strong{font:600 26px var(--head)}
+.rvteams{gap:14px 56px}dialog{background:var(--bg)}.hcell{border:0;background:none;border-radius:0;font-size:14px;padding:0}.hcell img{border-radius:0}.hcell:hover img,.hcell:focus-visible img{outline:3px solid var(--gold)}.hgrid{gap:12px 8px}.dlg-top h2{font-size:28px}
+#liveCard h3{font-size:32px!important}#neutrals{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+@media (min-width:1000px){#rvResult:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;align-items:start}#rvResult>:nth-child(-n+3),#rvResult>:last-child{grid-column:1/-1}}
+.rvrow select{border-radius:3px;font-size:15px;padding:0 4px}
+@media (max-width:600px){html.app #neutrals{grid-template-columns:minmax(0,1fr)}html.app #liveCard h3{font-size:26px!important}}
+.pt .mn{font-size:15px}.clk.stack .lane .pt.lv-done{flex:none;width:100%}
+.clk.stack.live .pt.lv-next{padding-top:36px;min-height:96px}.clk.stack.live .pt.lv-next>img{top:40px}.clk.stack.live .pt.lv-next .mi{top:30px}
+.clk.stack.live .pt.lv-next::before{display:block;content:"Now " attr(data-now);position:absolute;left:0;right:0;top:0;width:auto;height:28px;border-radius:0;background:var(--text);color:var(--deep);font:600 18px/28px var(--head);padding-left:10px}
 </style>
 </head>
 <body class="loading">
@@ -316,7 +334,7 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
     <p id="lcThen" style="margin:0 0 4px" hidden></p>
     <p id="lcReview" style="margin:8px 0 4px" hidden><button class="chip" data-livereview aria-pressed="true">Review this match</button> <span class="muted" style="font-size:13px">full timings appear 5–10 minutes after the game</span></p>
     <div id="lcExtra" style="font-size:13px;margin:0 0 6px"></div>
-    <p class="muted" style="margin:4px 0 0;font-size:12px">Your progress shows on the recommended build below: ✓ bought, gold border = next.</p>
+    <p class="muted" style="margin:4px 0 0;font-size:12px">Your progress shows on the clock below. The gold frame is your next item.</p>
     <p style="margin:12px 0 0;font-size:14px"><label><input type="checkbox" id="lvSpeak"> Spoken tips</label> <span class="muted" style="font-size:13px">says your next item, the talent to take one level early, and which neutral and enchantment to craft when each tier opens; keeps the screen on during a game</span></p>
     <p id="lcSwitch" style="margin:10px 0 0" hidden></p>
   </section>
@@ -894,7 +912,7 @@ function renderPlan() {
     if (s.instead) { after += `<div class="vs">for ${vsFace(s.instead.vs)}</div>`; tip.push(['Takes the place of', n(s.instead.item)]); const why = reason(s.item, s.instead.vs); if (why) { after += `<div class="wy">${esc(why)}</div>`; tip.push(['Why', why]); } }
     if (s.chosen) after += `<button class="use" data-undo="${esc(s.chosen)}" aria-label="Go back to ${esc(n(s.chosen))}">Undo</button>`;
     if (s.or) after += `<button class="or" data-swap="${esc(s.item)}" data-to="${esc(s.or.item)}" aria-label="Use ${esc(n(s.or.item))} instead of ${esc(n(s.item))}, against ${esc(s.or.vs)}" ${tipAttr({ t: n(s.or.item), i: itemImg(n(s.or.item)), r: [['Usually bought next', share(s.or.usual)], ['Against this draft', share(s.or.here), 'up'], ['Because of', s.or.vs], reason(s.or.item, s.or.vs) && ['Why', reason(s.or.item, s.or.vs)]].filter(Boolean), n: 'Click to put it in the plan.' })}><span class="ot">or ${vsFace(s.or.vs)}</span>${pic(s.or.item)}<span class="nm">${esc(n(s.or.item))}</span>${reason(s.or.item, s.or.vs) ? `<span class="wy">${esc(reason(s.or.item, s.or.vs))}</span>` : ''}</button>`;
-    return tile(s.item, s.now ? 'now' : mins(s.min), { cls: (next ? 'lv-next' : '') + (s.instead ? ' ctr' : ''), tip, after, at: s.min });
+    return tile(s.item, s.now ? 'Buy now' : mins(s.min), { cls: (next ? 'lv-next' : '') + (s.instead ? ' ctr' : ''), tip, after, at: s.min });
   };
   const small = ([k, m]) => tile(k, mins(m), { at: m, tip: [['Price', gold(D.plan.cost(k))]] });
   const row = (label, body) => (body ? `<div class="tg"><div class="tgl">${label}</div><div class="tgi">${body}</div></div>` : '');
@@ -908,15 +926,14 @@ function renderPlan() {
     // Built items you hold; loose parts and consumables stay out
     const done = [...new Set(p.live.own)].filter((k) => voc.has(k) || D.plan.big(k) || p.h.start.some(([x]) => x === k) || (D.plan.parts(k).length && D.plan.cost(k) >= 400))
       .sort((x, y) => (now.bought?.[x] ?? -1) - (now.bought?.[y] ?? -1));
-    const ready = p.steps.filter((s) => s.now), rest = p.steps.filter((s) => !s.now);
-    groups.push(row('Bought', done.map((k) => tile(k, `✓ ${now.bought && now.bought[k] != null ? mmss(now.bought[k]) : 'bought'}`, { cls: 'lv-done' })).join('')));
-    groups.push(row('Buy now: you have the gold', ready.map(step).join('')));
-    groups.push(row(ready.length ? 'After that' : 'Next: save gold for it', rest.map(step).join('')));
+    const at = (k) => (now.bought && now.bought[k] != null ? now.bought[k] / 60 : Math.max(0, p.live.t - 1));
+    const have = done.map((k) => tile(k, now.bought && now.bought[k] != null ? mmss(now.bought[k]) : 'bought', { cls: 'lv-done', at: at(k) }));
+    groups.push(clockHTML(have.join('') + p.steps.map(step).join(''), Math.max(...p.steps.map((x) => x.min), p.live.t + 5, 30), p.live.t));
     if (!p.steps.length) rows.push('<p class="muted">No more big items to suggest for this build.</p>');
   } else {
     groups.push(clockHTML(p.h.start.map(small).join('') + p.steps.map(step).join(''), Math.max(...p.steps.map((x) => x.min), 40)));
   }
-  const top = p.live ? `<div class="tl">${groups.join('')}</div>` : groups[0];
+  const top = groups[0];
   if (!p.live || p.live.t < 1) rows.push(line('Start', 'buy at 0:00', chips(names(b.starting_items))));
   // Also good: situational items and late items, none already in the plan
   const shown = new Set([...p.steps.flatMap((s) => [s.item, s.or?.item, s.instead?.item]), ...(p.live ? p.live.own : []), ...p.h.start.map(([k]) => k)].filter(Boolean).map(n));
@@ -929,24 +946,26 @@ function renderPlan() {
   layClock();
 }
 // The match clock: day and night change every 5 minutes, neutral tiers open on it, and a line joins each item to its minute.
-function clockHTML(tiles, last) {
+// In a live game a needle marks the minute now: bought items stand before it, the plan after it.
+function clockHTML(tiles, last, now = null) {
   const end = Math.ceil((last + 2) / 5) * 5, w = 100 / (end / 5), bands = [];
   for (let m = 0; m < end; m += 5) bands.push(`<span class="${m / 5 % 2 ? 'night' : 'day'}" style="width:${w}%"><b>${m}</b>${m < 10 ? (m ? 'Night' : 'Day') : ''}</span>`);
   const tiers = Object.entries(NEUTRAL_TIER_MIN).filter(([, m]) => m < end).map(([t, m]) => `<span style="left:${100 * m / end}%">Tier ${t} neutrals</span>`).join('');
-  return `<div class="clk" data-end="${end}"><div class="tiers">${tiers}</div><div class="axis">${bands.join('')}</div><svg class="rope" aria-hidden="true"></svg><div class="lane">${tiles}</div></div>`;
+  const needle = now === null ? '' : `<div class="now" style="left:${100 * Math.max(0, now) / end}%"><b>${mmss(Math.max(0, now) * 60)}</b></div>`;
+  return `<div class="clk${now === null ? '' : ' live'}" data-end="${end}" data-now="${now === null ? '' : mmss(Math.max(0, now) * 60)}"><div class="tiers">${tiers}</div><div class="axis">${bands.join('')}${needle}</div><svg class="rope" aria-hidden="true"></svg><div class="lane">${tiles}</div></div>`;
 }
 // Items go under their own minute; close ones move aside just enough. Too narrow for that: one row per item.
 function layClock() {
   const c = document.querySelector('.clk'); if (!c) return;
-  const t = [...c.querySelectorAll('.pt')], W = c.clientWidth, w = 108, x = [];
-  for (const e of t) { e.style.marginLeft = ''; e.classList.toggle('night', Math.floor(+e.dataset.min / 5) % 2 === 1); }
-  c.classList.toggle('stack', W < t.length * w || W < 700);
+  const t = [...c.querySelectorAll('.pt')], W = c.clientWidth, w = t.map((e) => (e.classList.contains('lv-done') ? 78 : 108)), x = [];
+  for (const e of t) { e.style.marginLeft = ''; e.dataset.now = c.dataset.now; e.classList.toggle('night', Math.floor(+e.dataset.min / 5) % 2 === 1); }
+  c.classList.toggle('stack', W < w.reduce((a, b) => a + b, 0) || W < 700);
   if (c.classList.contains('stack')) return;
-  const want = t.map((e) => (W * +e.dataset.min) / +c.dataset.end);
-  want.forEach((d, i) => { x[i] = Math.max(d - w / 2, i ? x[i - 1] + w : 0); });
-  for (let i = t.length - 1, hi = W - w; i >= 0; i--) { x[i] = Math.min(x[i], hi); hi = x[i] - w; }
-  t.forEach((e, i) => { e.style.marginLeft = `${x[i] - (i ? x[i - 1] + w : 0)}px`; });
-  c.querySelector('.rope').innerHTML = want.map((d, i) => `<path d="M${d} 0V8L${x[i] + w / 2} 26V34"/><circle cx="${d}" cy="3" r="3"/>`).join('');
+  const want = t.map((e) => (W * Math.max(0, +e.dataset.min)) / +c.dataset.end);
+  want.forEach((d, i) => { x[i] = Math.max(0, d - w[i] / 2, i ? x[i - 1] + w[i - 1] : 0); });
+  for (let i = t.length - 1, hi = W; i >= 0; i--) { x[i] = Math.min(x[i], hi - w[i]); hi = x[i]; }
+  t.forEach((e, i) => { e.style.marginLeft = `${x[i] - (i ? x[i - 1] + w[i - 1] : 0)}px`; });
+  c.querySelector('.rope').innerHTML = want.map((d, i) => `<g${t[i].classList.contains('lv-done') ? ' class="done"' : ''}><path d="M${d} 0V8L${x[i] + w[i] / 2} 26V34"/><circle cx="${d}" cy="3" r="3"/></g>`).join('');
 }
 addEventListener('resize', layClock);
 
