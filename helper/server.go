@@ -5,7 +5,8 @@ package main
 
 import (
 	"crypto/subtle"
-	_ "embed"
+	"embed"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"html/template"
@@ -20,6 +21,11 @@ import (
 
 //go:embed icon.png
 var iconPNG []byte // same rune icon as the site and the app (docs/icon-192.png)
+
+// The site's fonts, in the program so the page looks right without internet (licenses: helper/fonts)
+//
+//go:embed fonts/*.woff2
+var fonts embed.FS
 
 const siteURL = "https://itemancer.github.io/"
 
@@ -79,6 +85,10 @@ func (h *Helper) routes() *http.ServeMux {
 	m.HandleFunc("/icon.png", h.localOnly(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "image/png")
 		w.Write(iconPNG)
+	}))
+	m.HandleFunc("/fonts/", h.localOnly(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "max-age=86400") // the page loads again every 10 seconds
+		http.FileServer(http.FS(fonts)).ServeHTTP(w, r)
 	}))
 	return m
 }
@@ -249,7 +259,7 @@ func (h *Helper) handleAction(w http.ResponseWriter, r *http.Request) {
 	case "stop": // there is no window to close (built as a Windows app), so the page stops it
 		h.mu.Unlock()
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		fmt.Fprint(w, `<!doctype html><meta charset="utf-8"><title>Itemancer helper stopped</title><body style="font-family:system-ui;background:#0f1419;color:#e6e6e6;padding:40px"><h1>Itemancer helper stopped</h1><p>You can close this tab. Start the helper again before your next game.</p></body>`)
+		fmt.Fprint(w, pageHead+`<title>Itemancer helper stopped</title></head><body><header><img src="`+stoppedIcon()+`" alt=""><h1>Itemancer helper</h1></header><main><h2>The helper has stopped</h2><p>You can close this tab. Start the helper again before your next game.</p></main></body></html>`)
 		if f, ok := w.(http.Flusher); ok {
 			f.Flush()
 		}
@@ -272,36 +282,55 @@ func (h *Helper) handleAction(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
 
-var page = template.Must(template.New("p").Parse(`<!doctype html><html><head><meta charset="utf-8">
-<title>Itemancer helper</title><link rel="icon" href="/icon.png"><meta http-equiv="refresh" content="10">
-<style>body{font:15px system-ui,sans-serif;background:#12171d;color:#e6e9ec;max-width:720px;margin:24px auto;padding:0 16px}
-.card{background:#1b232c;border-radius:10px;padding:16px 18px;margin:14px 0}h1{font-size:20px}h2{font-size:16px;margin:0 0 8px}
-.code{font:700 34px ui-monospace,monospace;letter-spacing:4px}.ok{color:#7fe0b8}.bad{color:#f3a99c}.muted{color:#9aa4ad;font-size:13px}
-code{background:#0f151b;padding:2px 6px;border-radius:4px}button{background:#2a3540;color:#e6e9ec;border:1px solid #3a4652;border-radius:6px;padding:6px 12px;cursor:pointer}
-a.btn{display:inline-block;background:#3a2f12;color:#f2d38a;border:1px solid #6b5a2f;border-radius:6px;padding:7px 14px;text-decoration:none;font-weight:600}
-#qr{background:#fff;padding:8px;display:inline-block;border-radius:6px;margin-top:8px}</style></head><body>
-<h1><img src="/icon.png" width="28" height="28" alt="" style="vertical-align:-6px;border-radius:6px;margin-right:8px">Itemancer helper</h1>
-<div class="card"><h2>1. Dota 2</h2>
-{{if .S.DotaPath}}<p class="ok">Found: {{.S.DotaPath}}</p><p class="muted">Config written: game/dota/cfg/gamestate_integration/` + cfgName + `</p>
-{{else}}<p class="bad">{{.S.DotaErr}}</p><p class="muted">Set "dota_path" in {{.CfgFile}} to your "...\dota 2 beta\game\dota" folder, then restart the helper.</p>{{end}}</div>
-<div class="card"><h2>2. Game data</h2>
+// The look of the site (colors and fonts of docs/index.html).
+const pageHead = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Grenze;font-weight:600;font-display:swap;src:url(/fonts/grenze-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(/fonts/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(/fonts/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#2e2823;--deep:#211c18;--panel2:#453c34;--line:#4b4138;--line2:#6b5d50;--text:#f3ece0;--muted:#c0b3a3;--gold:#ffb347;--gold2:#ffd79a;--ok:#a9cf6a;--bad:#ff8468}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.45 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums}
+header{display:flex;align-items:center;gap:14px;background:var(--deep);padding:12px max(32px,calc((100% - 1016px)/2))}header img{width:36px;height:36px;border-radius:6px}header span{margin-left:auto;color:var(--muted);font-size:16px}
+h1,h2{font-family:Grenze,Georgia,serif;font-weight:600;line-height:1.1;margin:0}h1{font-size:30px}h2{font-size:27px}
+main{max-width:1080px;margin:0 auto;padding:32px}p{margin:10px 0 0}.ok{color:var(--ok)}.bad{color:var(--bad)}.muted{color:var(--muted);font-size:16px}.path{overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}section{border-top:1px solid var(--line);padding:22px 0 30px}.cols>section,.cols>div>section:first-child{border-top:0;padding-top:0}
+.btn,button{display:inline-block;border-radius:3px;font:inherit;cursor:pointer}.btn{background:var(--gold);color:var(--deep);font-weight:700;padding:10px 20px;text-decoration:none}.btn:hover{background:var(--gold2)}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--line2);padding:7px 14px;font-size:16px}button:hover{border-color:var(--gold2)}:is(a,button):focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.pair{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:20px}.code{font:700 38px/1.1 Consolas,ui-monospace,monospace;letter-spacing:4px;color:var(--gold2)}#qr{background:#fff;padding:8px;line-height:0}#qr:empty{display:none}
+form{display:inline-block;margin:12px 8px 0 0}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.cols>section{border-top:1px solid var(--line);padding-top:22px}header,main{padding-left:18px;padding-right:18px}}
+</style>`
+
+// The program is gone when the "stopped" page is shown, so its icon travels inside the page.
+func stoppedIcon() string {
+	return "data:image/png;base64," + base64.StdEncoding.EncodeToString(iconPNG)
+}
+
+var page = template.Must(template.New("p").Parse(pageHead + `
+<title>Itemancer helper</title><link rel="icon" href="/icon.png"><meta http-equiv="refresh" content="10"></head><body>
+<header><img src="/icon.png" alt=""><h1>Itemancer helper</h1><span>Version {{.Version}}</span></header>
+<main><div class="cols"><div>
+<section><h2>1. Dota 2</h2>
+{{if .S.DotaPath}}<p class="ok path">Found: {{.S.DotaPath}}</p><p class="muted path">The helper put its file in: cfg/gamestate_integration/` + cfgName + `</p>
+{{else}}<p class="bad">{{.S.DotaErr}}</p><p class="muted path">Set "dota_path" in {{.CfgFile}} to your "...\dota 2 beta\game\dota" folder, then restart the helper.</p>{{end}}</section>
+<section><h2>2. Your game</h2>
 {{if eq .S.LastGSI "never"}}<p class="bad">Nothing received from Dota yet.</p>
-<p><b>Fully restart Dota:</b> exit the game completely (not just the match), then start it again. Dota reads the config file only when it starts. Then start a match or a bot game.</p>
-{{else}}<p class="ok">Last update from Dota: {{.S.LastGSI}}</p><p>Phase: {{.S.Phase}} {{if .S.Hero}}· Hero: {{.S.Hero}}{{end}} {{if .S.MatchID}}· Match {{.S.MatchID}}{{end}}</p>{{end}}</div>
-<div class="card"><h2>3. Phone or this PC</h2>
-<p><a class="btn" href="{{.S.PCLink}}" target="_blank" rel="noopener">Open Itemancer in this browser</a>{{if .S.Code}} <span class="muted">opens the Live tab already paired</span>{{end}}</p>
-{{if .S.Code}}<p>Pairing code</p><div class="code">{{.S.Code}}</div>
-<p class="muted">In the app or site: Live → enter the code, or scan this QR with your phone camera.</p><div id="qr"></div>
-<p class="muted">Last sent to the phone: {{.S.LastSend}}{{if .S.SendErr}} · <span class="bad">{{.S.SendErr}}</span>{{end}}</p>
+<p><b>Fully restart Dota:</b> exit the game completely (not just the match), then start it again. Dota reads the file only when it starts. Then start a match or a bot game.</p>
+{{else}}<p class="ok">Last update from Dota: {{.S.LastGSI}}</p><p>Phase: {{.S.Phase}} {{if .S.Hero}}· Hero: {{.S.Hero}}{{end}} {{if .S.MatchID}}· Match {{.S.MatchID}}{{end}}</p>{{end}}</section>
+</div><section><h2>3. This PC or your phone</h2>
+<p style="margin-top:16px"><a class="btn" href="{{.S.PCLink}}" target="_blank" rel="noopener">Open Itemancer in this browser</a></p>{{if .S.Code}}<p class="muted">It opens the Live tab, already connected.</p>
+<div class="pair"><div id="qr"></div><div><p class="muted" style="margin:0">Pairing code</p><div class="code">{{.S.Code}}</div></div></div>
+<p class="muted">On your phone, scan the QR code with the camera, or open the Live tab of the site and type the code.</p>
+<p class="muted">Last sent: {{.S.LastSend}}{{if .S.SendErr}} · <span class="bad">{{.S.SendErr}}</span>{{end}}</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>try{new QRCode(document.getElementById('qr'),{text:{{.S.PhoneLink}},width:180,height:180})}catch(e){}</script>
-{{else}}<p class="muted">A pairing code appears after the first update from Dota (fully restart Dota and start a game).</p>{{end}}</div>
-<div class="card"><h2>Options</h2>
-<form method="post" action="/action" style="display:inline"><input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="do" value="newcode"><button>New pairing code</button></form>
-<form method="post" action="/action" style="display:inline"><input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="do" value="remove"><button>Remove from Dota</button></form>
-<form method="post" action="/action" style="display:inline"><input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="do" value="stop"><button>Stop helper</button></form>
-<p class="muted">The helper only reads what Dota's Game State Integration sends about your own hero. It never reads game memory or presses keys. Sent to the relay: hero, items, level, skills, KDA, gold and the match id. Never your name or Steam id.</p></div>
-</body></html>`))
+<script>try{new QRCode(document.getElementById('qr'),{text:{{.S.PhoneLink}},width:150,height:150})}catch(e){}</script>
+{{else}}<p class="muted">A pairing code appears after the first update from Dota (fully restart Dota and start a game).</p>{{end}}</section></div>
+<section><h2>Options</h2>
+<form method="post" action="/action"><input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="do" value="newcode"><button>New pairing code</button></form>
+<form method="post" action="/action"><input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="do" value="remove"><button>Remove from Dota</button></form>
+<form method="post" action="/action"><input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="do" value="stop"><button>Stop helper</button></form>
+<p class="muted">The helper only reads what Dota's Game State Integration sends about your own hero. It never reads game memory or presses keys. Sent to the relay: hero, items, level, skills, KDA, gold and the match id. Never your name or Steam id.</p></section>
+</main></body></html>`))
 
 func (h *Helper) handleStatus(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
@@ -309,5 +338,5 @@ func (h *Helper) handleStatus(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	page.Execute(w, map[string]any{"S": h.status(), "CSRF": h.csrf, "CfgFile": h.cfgFile})
+	page.Execute(w, map[string]any{"S": h.status(), "CSRF": h.csrf, "CfgFile": h.cfgFile, "Version": version})
 }

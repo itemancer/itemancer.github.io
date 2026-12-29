@@ -279,6 +279,16 @@ func TestStatusPageShowsCodeAndRestartHint(t *testing.T) {
 	if !strings.Contains(page, `href="`+siteURL+`#live=ABCD2345" target="_blank"`) {
 		t.Fatal("Open Itemancer link is not paired")
 	}
+	// The fonts are in the program, and like the page itself they answer only to this PC's own address
+	for host, want := range map[string]int{"127.0.0.1:3713": 200, "evil.example": 403} {
+		req := httptest.NewRequest(http.MethodGet, "/fonts/grenze-latin-600-normal.woff2", nil)
+		req.Host = host
+		w := httptest.NewRecorder()
+		h.routes().ServeHTTP(w, req)
+		if w.Code != want {
+			t.Fatalf("font for %s: %d, want %d", host, w.Code, want)
+		}
+	}
 }
 
 func TestStopButtonStopsTheHelper(t *testing.T) {
