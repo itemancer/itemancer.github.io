@@ -63,6 +63,12 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   const links = {}; for (const v of ['build', 'live', 'midway']) links[v] = await shared(v);
   check('Share copies the draft, the event hero, and never a Live code', /#h=Juggernaut/.test(links.build) && /#midway=oracle$/.test(links.midway) && !links.live.includes('#'), JSON.stringify(links));
   await open('#midway=kunkka'); await page.waitForSelector('.mwb'); check('a shared event link opens that hero', await page.isVisible('#midwayView') && (await page.innerText('#midwayBody h2')) === 'Kunkka');
+  for (const v of ['midway', 'live', 'review']) { await open('#' + v); check(`the link #${v} opens that tab`, await page.isVisible(`#${v}View`) && !(await page.isVisible('#buildView'))); }
+  await open(''); const go = (h) => page.evaluate((x) => { location.hash = x; }, h);
+  await go('midway'); await page.waitForSelector('.mwb'); const plain = await page.isVisible('#midwayView');
+  await go('midway=axe'); await page.waitForTimeout(300); const axe = await page.innerText('#midwayBody h2');
+  await page.goBack(); await page.goBack(); await page.waitForTimeout(300);
+  check('#midway typed while the site is open works too, and Back returns', plain && axe === 'Axe' && await page.isVisible('#buildView'), axe);
 
   // The browser may hold an old copy of the event data (it broke the tab after an update): the page must ask for the new one
   await page.route('**/midway.json', (r) => r.fulfill({ contentType: 'application/json', body: '{"heroes":{"npc_dota_hero_axe":{}},"antiques":{},"runs":1,"date":"2026-12-27"}' }), { times: 1 });

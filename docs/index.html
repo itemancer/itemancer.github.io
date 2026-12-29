@@ -1081,11 +1081,11 @@ document.addEventListener('click', (ev) => {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 load().catch((e) => { document.body.classList.remove('loading'); $('status').innerHTML = `Could not load the build data (${esc(e.message)}). Check your connection. <button class="chip" id="retryData">Try again</button>`; });
 </script>
-<script src="midway.js?v=5"></script>
+<script src="midway.js?v=6"></script>
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=10"></script>
-<script src="review.js?v=19"></script>
+<script src="review.js?v=20"></script>
 <script src="help.js?v=1"></script>
 <script src="live-core.js?v=22"></script>
 <script src="live.js?v=29"></script>

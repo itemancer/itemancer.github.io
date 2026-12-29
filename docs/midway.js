@@ -74,7 +74,7 @@
   });
   window.openMidway = open;
   window.midwayHero = () => hero.replace('npc_dota_hero_', '');
-  // A shared link: #midway=kunkka
-  const deep = (location.hash.match(/^#midway=([a-z_]+)/) || [])[1];
-  if (deep) { hero = 'npc_dota_hero_' + deep; addEventListener('DOMContentLoaded', () => showView('midway')); }
+  // A shared link: #midway=kunkka. Only the hero is read here; review.js opens the tab, right after this.
+  const pick = () => { const h = (location.hash.match(/^#midway=([a-z_]+)/i) || [])[1]; if (h) hero = 'npc_dota_hero_' + h.toLowerCase(); };
+  pick(); addEventListener('hashchange', pick);
 })();
