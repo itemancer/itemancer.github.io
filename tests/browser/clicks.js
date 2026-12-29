@@ -7,7 +7,7 @@ const URL = process.env.SITE || 'http://localhost:8765/';
 const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assassin:1,Windranger:2,Doom:3,Lion:4,Silencer:5';
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome',
-    args: ['--host-resolver-rules=MAP *.cloudflareinsights.com ~NOTFOUND, MAP cloudflareinsights.com ~NOTFOUND'] });   // a robot is not a visitor: the counter is not loaded
+    args: ['--host-resolver-rules=MAP *.cloudflareinsights.com ~NOTFOUND, MAP cloudflareinsights.com ~NOTFOUND, MAP *.goatcounter.com ~NOTFOUND'] });   // a robot is not a visitor: the counter is not loaded
   const page = await (await browser.newContext({ viewport: { width: 1400, height: 1000 }, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] })).newPage();
   let bad = 0;
   const check = (name, ok, more = '') => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : ' ' + more)); };

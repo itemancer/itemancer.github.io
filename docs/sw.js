@@ -1,6 +1,6 @@
 // Offline support. The page shell is cached; data is always fetched fresh
 // (falls back to the last copy when offline), so builds never go stale online.
-const CACHE = 'dota-builds-v86';
+const CACHE = 'dota-builds-v87';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './fonts/grenze-latin-600-normal.woff2', './fonts/alegreya-sans-latin-400-normal.woff2', './fonts/alegreya-sans-latin-500-normal.woff2', './fonts/alegreya-sans-latin-700-normal.woff2'];
 
