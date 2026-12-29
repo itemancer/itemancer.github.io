@@ -21,6 +21,7 @@ import enchant  # noqa: E402
 import hero_files  # noqa: E402
 import match_details  # noqa: E402
 import matchups  # noqa: E402
+import new_heroes  # noqa: E402
 import plan  # noqa: E402
 import purchases  # noqa: E402
 import run  # noqa: E402
@@ -83,6 +84,10 @@ def main():
     enchant_new = enchant.collect(enchants, sources.get_json, also=lambda k, m: turbo_days.add(turbo.add(turbos, k, m, items)))
     enchants = enchant.prune(enchants, int(time.time()), const.current_patch_start)
     enchant_filled, enchant_failed = enchant.fill(enchants, sources.stratz, time.sleep, wait, int(time.time()))
+    # Largo, Kez and Bex: STRATZ has no guides of them. In time for the next run, which reads the matches again
+    rare = new_heroes.without_guides({r["hero_id"] for r in hero_pos}, matches)
+    new_hero_matches = new_heroes.collect(matches, enchants, rare, sources.stratz, time.sleep, wait)
+    draft.save_matches(matches, state_dir)
     enchant.save(enchants, state_dir)
     turbo_days |= turbo.positions(turbos, enchants) | turbo.prune(turbos, int(time.time()), const.current_patch_start)
     purchases.save(turbos, state_dir, turbo_days - {None}, turbo.FOLDER)
@@ -131,6 +136,7 @@ def main():
                    "enchant_modes_known": sum("tb" in m for m in enchants.values()),
                    "enchant_history_matches": sum(any(len(p) > 5 and p[5] for p in m["p"]) for m in enchants.values()),
                    "skill_order_matches": sum(any(len(p) > 6 for p in m["p"]) for m in enchants.values()),
+                   "heroes_without_guides": sorted(const.hero_name.get(h, str(h)) for h in rare), "new_hero_matches_added": new_hero_matches,
                    "turbo_matches_stored": turbo.count(turbos),
                    "enchant_filled": enchant_filled, "enchant_fill_failed": enchant_failed,
                    "guide_matches_stored": len(matches), "guide_matches_new": max(len(matches) - before, 0),
