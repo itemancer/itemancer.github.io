@@ -1,10 +1,10 @@
 name: Update Midway event builds
 
-# Looks once a day if the event data set changed. If it did: makes docs/midway.json again and commits it.
-# The site shows it after the next publish (data runs publish every 6 hours). Nothing happens on the other days.
+# Looks once a week (Monday) if the event data set changed. If it did: makes docs/midway.json again and commits it.
+# The site shows it after the next publish (data runs publish every 6 hours). Nothing happens in the other weeks.
 on:
   schedule:
-    - cron: "52 4 * * *"
+    - cron: "52 4 * * 1"
   workflow_dispatch:
 
 permissions:
