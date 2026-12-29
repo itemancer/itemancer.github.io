@@ -705,7 +705,7 @@ function renderAll() {
   $('status').textContent = state.rank && all && !rb ? `No ${rankName} data for ${hero} pos ${pos} yet. Showing all ranks.` : b ? '' : (hero ? `No build data for ${hero} at pos ${pos || '?'} this week. Try another position.` : 'Pick your hero to start.');
   // Few stored wins at this position: say it, the build is a rough guide
   const wins = H.get(hero + '|')?.plan?.pos[pos]?.n;
-  if (b && wins < 100 && !$('status').textContent) $('status').textContent = `Little data for ${hero} pos ${pos}: ${wins ? `only ${wins} win${wins === 1 ? '' : 's'}` : 'no full matches'} so far, so this build is a rough guide. We are collecting more.${D.mainPos[hero] && D.mainPos[hero] !== pos ? ` ${hero} is played most at pos ${D.mainPos[hero]}.` : ''}`;
+  if (b && wins < 100 && !$('status').textContent) $('status').textContent = `Little data for ${hero} pos ${pos}. We are collecting more.${D.mainPos[hero] && D.mainPos[hero] !== pos ? ` ${hero} is played most at pos ${D.mainPos[hero]}.` : ''}`;
   const lost = picked().filter((n) => failed.has(n + '|') || (state.rank && failed.has(n + '|' + state.rank)));
   if (lost.length) $('status').innerHTML = `Could not download the data for ${esc(lost.join(', '))}. ${b ? 'Some tips are missing.' : 'This is a connection problem, not a missing build.'} <button class="chip" id="retryData">Try again</button>`;
 
