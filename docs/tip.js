@@ -1,5 +1,6 @@
 // Small info card on hover (mouse) or tap (phone), instead of the browser's plain tooltip.
 // An element carries data-tip = JSON { t: title, i: picture address, r: [[label, value, 'up' | 'down' | '']], n: note, w: 1 }.
+// ways: how to build an item, one row per way: [[{ i: picture, n: name }, ...], ...]; recipe: its price.
 // Kept short on purpose: at most 5 rows, only what the page does not already show there. w: long values wrap.
 const tipAttr = (t) => `data-tip="${esc(JSON.stringify({ ...t, r: (t.r || []).filter(Boolean).slice(0, 5) }))}"`;
 (() => {
@@ -11,9 +12,9 @@ const tipAttr = (t) => `data-tip="${esc(JSON.stringify({ ...t, r: (t.r || []).fi
   function show(el) {
     const t = JSON.parse(el.dataset.tip);
     on = el;
-    box.className = t.w ? 'w' : '';
+    box.className = t.w || t.ways ? 'w' : '';
     box.innerHTML = `<div class="tt">${t.i ? `<img src="${esc(t.i)}" alt="">` : ''}<b>${esc(t.t)}</b></div>` +
-      t.r.map(([l, v, c]) => `<div class="tr"><span>${esc(l)}</span><b class="${c || ''}">${esc(v)}</b></div>`).join('') + (t.n ? `<p>${esc(t.n)}</p>` : '');
+      t.r.map(([l, v, c]) => `<div class="tr"><span>${esc(l)}</span><b class="${c || ''}">${esc(v)}</b></div>`).join('') + (t.ways ? `<div class="tw">${t.ways.map((way) => `<div>${way.map((p) => `<span><img src="${esc(p.i)}" alt="">${esc(p.n)}</span>`).join('<i>+</i>')}</div>`).join('<em>or</em>')}${t.recipe ? `<div class="trc">+ recipe ${esc(t.recipe)}</div>` : ''}</div>` : '') + (t.n ? `<p>${esc(t.n)}</p>` : '');
     box.hidden = false;
     const a = el.getBoundingClientRect(), b = box.getBoundingClientRect(), gap = 8;
     const x = Math.max(gap, Math.min(innerWidth - b.width - gap, a.left + a.width / 2 - b.width / 2));

@@ -148,7 +148,7 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 .hcell:hover,.hcell:focus-visible{border-color:var(--gold)}
 .hcell[disabled]{opacity:.35;cursor:not-allowed}
 #tip{position:fixed;z-index:60;width:max-content;max-width:250px;padding:10px 12px;border-radius:10px;background:var(--well);border:1px solid #6b5a2f;box-shadow:0 8px 24px #000a;font-size:13px;pointer-events:none}#tip[hidden]{display:none}
-#tip .tt{display:flex;align-items:center;gap:8px;font-size:14px}#tip .tt img{width:34px;height:25px;object-fit:cover;border-radius:4px}#tip .tr{display:flex;justify-content:space-between;gap:18px;margin-top:6px}#tip .tr span{color:var(--muted)}#tip .tr b{font-variant-numeric:tabular-nums;white-space:nowrap}#tip.w{max-width:320px}#tip.w .tr b{white-space:normal;text-align:right;font-weight:500}#tip b.up{color:var(--ally)}#tip b.down{color:var(--foe)}#tip p{margin:6px 0 0;color:var(--gold)}
+#tip .tt{display:flex;align-items:center;gap:8px;font-size:14px}#tip .tt img{width:34px;height:25px;object-fit:cover;border-radius:4px}#tip .tr{display:flex;justify-content:space-between;gap:18px;margin-top:6px}#tip .tr span{color:var(--muted)}#tip .tr b{font-variant-numeric:tabular-nums;white-space:nowrap}#tip.w{max-width:min(320px,calc(100vw - 16px))}#tip.w .tr b{white-space:normal;text-align:right;font-weight:500}#tip b.up{color:var(--ally)}#tip b.down{color:var(--foe)}#tip p{margin:6px 0 0;color:var(--gold)}
 .tag.win{background:#16302a;color:var(--ally)}
 .use{font:inherit;font-size:12px;white-space:nowrap;color:var(--gold);background:none;border:1px solid currentColor;border-radius:999px;padding:3px 9px;min-height:26px;cursor:pointer}.use:focus-visible{outline:2px solid var(--gold);outline-offset:2px}html.app .use{padding:5px 12px;min-height:32px}
 #styles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}#styles[hidden]{display:none}#styleBtns{display:flex;flex-wrap:wrap;gap:8px}#styleWhy{margin:8px 0;font-size:13px;color:var(--gold)}#styleWhy:empty{display:none}
@@ -304,7 +304,11 @@ html.app .tools{order:0;margin-left:auto}@media (max-width:370px){html.app .tool
 .mwi{display:grid;grid-template-columns:repeat(6,minmax(0,112px));gap:10px 14px}.mwit{text-align:center;min-width:0}.mwit>img{display:block}.mwit>img{width:100%;aspect-ratio:88/64;object-fit:cover;border-bottom:4px solid transparent;box-sizing:border-box;border-radius:3px}.mwit.core>img{border-bottom-color:var(--gold)}.mwit .nm{font-size:15px;font-weight:500;line-height:1.15;margin-top:6px}.mwit .mn{font-size:14px;color:var(--muted)}
 .mwkey{border-bottom:4px solid var(--gold);color:var(--text)}
 .mwr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 28px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.mwrn{display:flex;gap:14px;align-items:center}.mwrn>img{flex:none;width:84px;aspect-ratio:88/64;object-fit:cover;border-radius:3px}.mwrn b{font-size:18px}.mwrn p{margin:2px 0 0;color:var(--muted)}
-.mwp{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-start}.mwp i{font-style:normal;color:var(--muted);font-size:20px;line-height:42px}.mwpt{width:84px;text-align:center;font-size:14px;line-height:1.15}.mwpt img{display:block;width:58px;height:42px;margin:0 auto 4px;object-fit:cover;border-radius:3px}.mwn{grid-column:1/-1;margin:0}
+.mwp{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-start}.mwp i{font-style:normal;color:var(--muted);font-size:20px;line-height:42px}.mwpt{width:84px;text-align:center;font-size:14px;line-height:1.15}.mwpt img{display:block;width:58px;height:42px;margin:0 auto 4px;object-fit:cover;border-radius:3px}
+.mwor{color:var(--gold2);font-weight:700;margin:6px 0}
+.mwfit{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px;font-size:15px}.mwf{display:inline-flex;align-items:center;gap:8px;cursor:help}.mwf img{width:34px;height:34px;object-fit:contain}
+.mwss{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:18px 14px}.mwso{text-align:center;min-width:0;cursor:help}.mwso img{width:72px;height:72px;object-fit:contain}.mwso .nm{font-size:15px;font-weight:500;line-height:1.15;margin-top:4px}.mwso .mn{font-size:14px;color:var(--muted)}.mwso .mn.up{color:var(--ally)}.mwso .mn.down{color:var(--foe)}
+#tip .tw{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}#tip .tw>div{display:flex;align-items:flex-start;gap:6px}#tip .tw span{width:64px;text-align:center;font-size:13px;line-height:1.1}#tip .tw img{display:block;width:40px;height:29px;object-fit:cover;border-radius:3px;margin:0 auto 3px}#tip .tw i{font-style:normal;color:var(--muted);line-height:29px}#tip .tw em{display:block;font-style:normal;color:var(--gold2);margin:4px 0}#tip .tw .trc{color:var(--muted);margin-top:6px}
 #midwayBody summary{cursor:pointer;color:var(--gold);padding:14px 0;font-size:17px}.mwsrc{font-size:14px;max-width:80ch}
 @media (max-width:760px){.mwb,.mwr{grid-template-columns:minmax(0,1fr);gap:10px}.mwh{display:flex;gap:14px;align-items:baseline}.mwi{grid-template-columns:repeat(3,minmax(0,1fr))}.mwheroes{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}}
 </style>
@@ -417,7 +421,7 @@ html.app .tools{order:0;margin-left:auto}@media (max-width:370px){html.app .tool
     <h2>Midway of Madness: winning builds for level 5 and above</h2>
     <div id="midwayHeroes" class="mwheroes" role="group" aria-label="Choose a hero"></div>
     <div id="midwayBody"><p class="muted">Loading the event builds…</p></div>
-    <p class="muted mwsrc">Level 5 is Puppet King, level 6 and up is Insanity. <span id="midwayRuns"></span> “Wins more” compares winners and losers with the same gold and level. Wins look too high here, because these are runs that somebody sent in to be analyzed: at level 5, 58% of them win, but only 37% in a <a href="https://github.com/madonchik123/dc-build-brain" target="_blank" rel="noopener">random sample</a>. The items that win more are nearly the same in both. Data: <a href="https://huggingface.co/datasets/CCMiles32/dota2-midway-of-madness" target="_blank" rel="noopener">dota2-midway-of-madness</a> by Miles Koehnemann (<a href="midway-license.txt">MIT</a>). Pictures: Valve.</p>
+    <p class="muted mwsrc">Level 5 is Puppet King, level 6 and up is Insanity. <span id="midwayRuns"></span> “Wins more” compares winners and losers with the same gold and level. Wins look too high here, because these are runs that somebody sent in to be analyzed: at level 5, 58% of them win, but only 37% in a <a href="https://github.com/madonchik123/dc-build-brain" target="_blank" rel="noopener">random sample</a>. The items that win more are nearly the same in both. Data: <a href="https://huggingface.co/datasets/CCMiles32/dota2-midway-of-madness" target="_blank" rel="noopener">dota2-midway-of-madness</a> by Miles Koehnemann (<a href="midway-license.txt">MIT</a>). Souvenir texts and pictures: Valve, collected by <a href="https://github.com/stasjan11/midway-of-madness-wiki" target="_blank" rel="noopener">midway-of-madness-wiki</a>.</p>
   </section>
 
   <section id="liveView" class="view" hidden aria-label="Live game">
@@ -486,7 +490,7 @@ html.app .tools{order:0;margin-left:auto}@media (max-width:370px){html.app .tool
 <script src="shared.js?v=14"></script>
 <script src="matchups.js?v=1"></script>
 <script src="plan.js?v=5"></script>
-<script src="tip.js?v=3"></script>
+<script src="tip.js?v=4"></script>
 <script>
 const DATA = 'data/', CONST = 'data/const/';   // published with the site; openData (shared.js) knows the backup address
 const CDN = 'https://cdn.cloudflare.steamstatic.com';
@@ -1076,7 +1080,7 @@ document.addEventListener('click', (ev) => {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 load().catch((e) => { document.body.classList.remove('loading'); $('status').innerHTML = `Could not load the build data (${esc(e.message)}). Check your connection. <button class="chip" id="retryData">Try again</button>`; });
 </script>
-<script src="midway.js?v=2"></script>
+<script src="midway.js?v=3"></script>
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=10"></script>

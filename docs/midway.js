@@ -7,32 +7,44 @@
   const heroName = (h) => (h === 'npc_dota_hero_bex' ? 'Bex & Bogg' : D.heroByNpc[h] || h);
   // Valve's pictures. Most event items were neutral items before, some under another name; two are only in the game files
   const OLD = { dc_arcanists_armor: 'force_field', dc_khanda: 'angels_demise', dc_fairy_trinket: 'mysterious_hat', necronomicon_4: 'demonicon' }, OWN = { dc_devils_will: 'devils_will', dc_vermillion_robe: 'vermillion_robe' };
-  const pic = (k) => `<img src="${OWN[k] ? `midway/${OWN[k]}` : `${CDN}/apps/dota2/images/dota_react/items/${OLD[k] || k.replace('dc_', '')}`}.png" alt="" loading="lazy">`;
+  const url = (k) => (OWN[k] ? `midway/${OWN[k]}` : `${CDN}/apps/dota2/images/dota_react/items/${OLD[k] || k.replace('dc_', '')}`) + '.png';
+  const pic = (k) => `<img src="${url(k)}" alt="" loading="lazy">`;
   const gold = (n) => n.toLocaleString('en-US');
 
+  const percent = (g) => Math.round(g * 100);
+  // Info card of a souvenir: what it does. s = [key, gain, runs] where the page knows them
+  const souvenirTip = (k, runs) => { const s = data.souvenirs[k]; return tipAttr({ t: s.name, w: 1, r: [runs && ['Runs', gold(runs)]], n: s.text }); };
+  const souvenirPic = (k) => `<img src="midway/s/${data.souvenirs[k].pic ? k : 'none'}.webp" alt="" loading="lazy">`;
+  const souvenir = ([k, gain, runs]) => { const g = percent(gain); return `<div class="mwso" ${souvenirTip(k, runs)}>${souvenirPic(k)}<div class="nm">${esc(data.souvenirs[k].name)}</div><div class="mn ${g > 0 ? 'up' : g < 0 ? 'down' : ''}">${g ? `Wins ${Math.abs(g)}% ${g > 0 ? 'more' : 'less'}` : 'Usual wins'}</div></div>`; };
+  const itemTip = (k, room) => { const a = data.antiques[k]; return tipAttr({ t: nameOf(k), r: [['Winners get it', `room ${room}`], a && ['Price', `${gold(a.gold)} gold`]], n: a?.text || '',
+    ...(a && { ways: a.ways.map((w) => w.map((p) => ({ i: url(p), n: nameOf(p) }))), recipe: a.recipe ? gold(a.recipe) : '' }) }); };
+
   const build = (b, i) => {
-    const more = Math.round(b.gain * 100);
+    const more = percent(b.gain);
     return `<li class="mwb"><div class="mwh"><b>Build ${i + 1}</b><span class="${more ? 'up' : 'muted'}">${more ? `Wins ${more}% more` : 'About the usual wins'}</span></div>
-      <div class="mwi">${b.items.map(([k, room, core]) => `<div class="mwit${core ? ' core' : ''}" ${tipAttr({ t: nameOf(k), r: [['Winners get it', `room ${room}`], data.antiques[k] && ['Price', `${gold(data.antiques[k].gold)} gold`]], n: data.antiques[k]?.text || '' })}>${pic(k)}<div class="nm">${esc(nameOf(k))}</div><div class="mn">room ${room}</div></div>`).join('')}</div></li>`;
+      <div><div class="mwi">${b.items.map(([k, room, core]) => `<div class="mwit${core ? ' core' : ''}" ${itemTip(k, room)}>${pic(k)}<div class="nm">${esc(nameOf(k))}</div><div class="mn">room ${room}</div></div>`).join('')}</div>
+      ${b.souvenirs.length ? `<div class="mwfit"><span class="muted">Souvenirs that fit</span>${b.souvenirs.map((k) => `<span class="mwf" ${souvenirTip(k)}>${souvenirPic(k)}${esc(data.souvenirs[k].name)}</span>`).join('')}</div>` : ''}</div></li>`;
   };
   const recipe = (k) => {
     const a = data.antiques[k];
     return `<li class="mwr"><div class="mwrn">${pic(k)}<div><b>${esc(a.name)}</b> <span class="muted">${gold(a.gold)} gold</span><p>${esc(a.text)}.</p></div></div>
-      <div class="mwp">${a.parts.map((p) => `<span class="mwpt">${pic(p)}<span>${esc(nameOf(p))}</span></span>`).join('<i>+</i>')}${a.recipe ? `<i>+</i><span class="mwpt"><img src="${CDN}/apps/dota2/images/dota_react/items/recipe.png" alt="" loading="lazy"><span>Recipe ${gold(a.recipe)}</span></span>` : ''}</div>${a.note ? `<p class="muted mwn">Parts you can use: ${esc(a.note)}.</p>` : ''}</li>`;
+      <div>${a.ways.map((w) => `<div class="mwp">${w.map((p) => `<span class="mwpt">${pic(p)}<span>${esc(nameOf(p))}</span></span>`).join('<i>+</i>')}${a.recipe ? `<i>+</i><span class="mwpt"><img src="${CDN}/apps/dota2/images/dota_react/items/recipe.png" alt="" loading="lazy"><span>Recipe ${gold(a.recipe)}</span></span>` : ''}</div>`).join('<div class="mwor">or</div>')}</div></li>`;
   };
 
   function render() {
     const name = heroName(hero), h = data.heroes[hero], used = [...new Set(h.builds.flatMap((b) => b.items.map(([k]) => k)))];
     const can = Object.keys(data.antiques).filter((k) => !data.antiques[k].heroes.length || data.antiques[k].heroes.includes(name));
-    // the parts of a shown item can be unique items too (Vambrace), so they are listed with it
-    const need = can.filter((k) => used.includes(k) || used.some((u) => data.antiques[u]?.parts.includes(k))), rest = can.filter((k) => !need.includes(k));
+    // the items of these builds first, then their parts that are unique items too (Vambrace), then the others
+    const rank = (k) => (used.includes(k) ? 0 : used.some((u) => data.antiques[u]?.ways.flat().includes(k)) ? 1 : 2);
+    const recipes = can.map((k) => [rank(k), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
     const all = Object.keys(data.heroes).sort((a, b) => heroName(a).localeCompare(heroName(b)));
     $('midwayHeroes').innerHTML = all.map((k) => `<button data-midway="${k}" aria-pressed="${k === hero}" title="${esc(heroName(k))}" aria-label="${esc(heroName(k))}"><img src="${CDN}${D.heroImg[D.heroByNpc[k]] || ''}" alt="" loading="lazy"></button>`).join('');
     $('midwayRuns').textContent = `From ${gold(data.runs)} runs that reached the final boss (data of ${new Date(data.date + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}).`;
     $('midwayBody').innerHTML = `<div class="lead"><img src="${CDN}${D.heroImg[D.heroByNpc[hero]] || ''}" alt=""><div><h2>${esc(name)}</h2><div class="facts"><p><span>Beats the final boss in this data</span> <b>${Math.round(h.boss * 100)}%</b></p><p><span>Runs that got there</span> <b>${gold(h.runs)}</b></p></div></div></div>
-      <section class="card"><h2>Best ${h.builds.length} builds</h2><p class="muted">Items in the order winners get them. <span class="mwkey">Gold line</span> = the three items that make this build. The other three are what winners add.</p><ol class="mwl">${h.builds.map(build).join('')}</ol></section>
-      <section class="card"><h2>How to build the unique items</h2>${need.length ? `<ul class="mwrs">${need.map(recipe).join('')}</ul>` : '<p class="muted">These builds use normal items only.</p>'}
-      ${rest.length ? `<details><summary>${rest.length} more unique items ${esc(name)} can build</summary><ul class="mwrs">${rest.map(recipe).join('')}</ul></details>` : ''}</section>`;
+      <section class="card"><h2>Best ${h.builds.length} builds</h2><p class="muted">Items in the order winners get them. <span class="mwkey">Gold line</span> = the three items that make this build. The other three are what winners add. Tap or point at a unique item to see how to build it.</p><ol class="mwl">${h.builds.map(build).join('')}</ol></section>
+      <section class="card"><h2>First souvenir</h2><p class="muted">You choose one of three in the first room. Take the one that comes first in this list. Tap or point at a souvenir to read what it does.</p><div class="mwss">${h.first.map(souvenir).join('')}</div></section>
+      <section class="card"><h2>Good souvenirs later</h2><div class="mwss">${h.later.map(souvenir).join('')}</div></section>
+      <section class="card"><details><summary>How to build all ${recipes.length} unique items of ${esc(name)}</summary><ul class="mwrs">${recipes.map(recipe).join('')}</ul></details></section>`;
   }
   async function open() {
     if (loading) return;

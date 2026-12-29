@@ -12,6 +12,13 @@ A build = three big items that winners hold together, plus what the winners with
 the sum of its items' effects (ridge) plus what the three do together, pulled to 0 when there are few runs.
 Tested on runs that were not used to choose (Dec 2026): the builds won 3.9% more there, the score said 6.6%.
 That is why the page shows SHOWN of the score.
+
+Souvenirs (names and texts: midway_souvenirs.json, keys = the game's class names in small letters):
+- first: the one taken in room 1, against all runs of the hero at that level. Tested the same way: said 4.9%, real 5.0%.
+- later: held at the final boss, compared like the builds. Said 3.3%, real 2.4%, so LATER of it is shown.
+- for a build: of the souvenirs that runs with this build really hold, the three that do best on the hero. On unseen runs
+  they won 2.0% more with the build (the three worst: 0.6% less). What one souvenir does for one build only could not be
+  told from luck, so it is not used.
 """
 import collections
 import itertools
@@ -25,9 +32,11 @@ import duckdb
 import numpy as np
 
 FINAL_ROUND, BIG, MIN_RUNS, MIN_SHARE, RIDGE, SHRINK, SHOWN = 15, 2500, 40, .01, 100, 400, .6
+SOUVENIR_SHRINK, FIRST_RUNS, LATER_RUNS, LATER = 100, 60, 40, .7
 BOOTS = {"phase_boots", "power_treads", "arcane_boots", "tranquil_boots", "travel_boots", "travel_boots_2", "guardian_greaves",
          "dc_boots_of_bearing", "boots_of_bearing", "berserkers_sabatons", "treads_of_ermacor", "slippers_of_the_abyss", "dc_force_boots"}
 SLOTS = re.compile(r'"inv_slot":(\d+),"entity_class":"[^"]*","item_name":"item_([a-z0-9_]+)"')   # plain names only: they become picture addresses on the page
+SOUVENIRS = re.compile(r'"entity_class":"CDOTA_Item_DarkCarnival_Relic_([A-Za-z0-9_]+)"')
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -51,7 +60,7 @@ def load(folder):
             for i in items:
                 seen.setdefault(i, room)
             if room == FINAL_ROUND:
-                heroes[hero].append((match, level, int(won), worth or 0, items))
+                heroes[hero].append((match, level, int(won), worth or 0, items, slot))
                 if won:
                     for i in items:
                         rooms[hero, i].append(seen[i])
@@ -89,6 +98,55 @@ def scores(runs, is_big):
     return out
 
 
+def load_souvenirs(folder, known):
+    """{(match, slot): (hero, level, won, first souvenirs, all souvenirs until the final boss)}"""
+    rows = duckdb.connect().execute(f"""select p.match_id, p.slot, p.hero_name, p.round_number, m.difficulty, m.radiant_win, p.souvenirs_acquired_json
+        from '{folder}/**/*player_round_states.parquet' p join '{folder}/**/*matches.parquet' m using (match_id)
+        where m.difficulty >= 5 and p.round_number <= {FINAL_ROUND}""")
+    out = {}
+    while chunk := rows.fetchmany(50000):
+        for match, slot, hero, room, level, won, text in chunk:
+            *_, first, held = out.setdefault((match, slot), (hero, level, int(won), set(), set()))
+            got = {n for n in (c.replace("_", "").lower() for c in SOUVENIRS.findall(text or "")) if n in known}
+            held |= got
+            if room == 1:
+                first |= got
+    return out
+
+
+def average(pairs, least):
+    """{souvenir: (gain pulled to 0 when there are few runs, runs)} from (souvenirs, extra wins) pairs"""
+    found = collections.defaultdict(list)
+    for names, extra in pairs:
+        for n in names:
+            found[n].append(extra)
+    return {n: (sum(v) / (len(v) + SOUVENIR_SHRINK), len(v)) for n, v in found.items() if len(v) >= least}
+
+
+def ranked(table, share=1):
+    return [[n, round(g * share, 3), k] for n, (g, k) in sorted(table.items(), key=lambda t: (-t[1][0], t[0]))]
+
+
+def souvenirs(hero, runs, players, cores):
+    """Best first and later souvenirs of a hero, and up to three that fit each build."""
+    mine = [p for p in players.values() if p[0] == hero]
+    level, won = np.array([min(p[1], 12) for p in mine], float), np.array([p[2] for p in mine], float)
+    x = np.c_[np.ones(len(mine)), level > 5, np.maximum(level - 6, 0)]
+    first = average(zip([p[3] for p in mine], won - x @ np.linalg.lstsq(x, won, rcond=None)[0]), FIRST_RUNS)
+    extra = np.array([r[2] for r in runs]) - expected(runs)
+    held = [players[r[0], r[5]] for r in runs]
+    later = average(zip([h[4] - h[3] for h in held], extra), LATER_RUNS)
+    both = average(zip([h[4] for h in held], extra), 1)
+    fits = []
+    for core in cores:
+        with_it = [h[4] for r, h in zip(runs, held) if set(core) <= set(r[4])]
+        use = collections.Counter(n for names in with_it for n in names)
+        # not one that does badly as the first souvenir: the page shows that number too
+        good = [n for n in use if use[n] >= max(3, .05 * len(with_it)) and both[n][0] > 0 and first.get(n, (0,))[0] > -.015]
+        fits.append(sorted(good, key=lambda n: (-both[n][0], n))[:3])
+    return ranked(first), [s for s in ranked(later, LATER) if s[1] > 0][:6], fits
+
+
 def six(core, runs, is_big, price):
     """The three items plus the boots and big items that winners with those three hold most often."""
     held = collections.Counter(i for r in runs if r[2] and set(core) <= set(r[4]) for i in r[4] if i not in core)
@@ -111,10 +169,12 @@ def builds(runs, is_big, price, count=5):
 def antiques(info):
     out = {}
     for line in open(os.path.join(HERE, "midway_antiques.txt"), encoding="utf-8"):
-        name, key, gold, parts, recipe, text, heroes = line.rstrip("\n").split("|")
+        # The last field is there only when there is more than one way to build it: "a + b / a + c"
+        name, key, gold, _, recipe, text, heroes, *choice = line.rstrip("\n").split("|")
         key = key[5:]
-        out[key] = {"name": name, "gold": int(gold), "recipe": int(recipe), "text": text, "note": parts if " or " in parts else "",
-                    "parts": [p[5:] for p in json.loads(info["item_" + key]["components_json"])],
+        out[key] = {"name": name, "gold": int(gold), "recipe": int(recipe), "text": text,
+                    "ways": [way.split(" + ") for way in choice[0].split(" / ")] if choice
+                    else [[p[5:] for p in json.loads(info["item_" + key]["components_json"])]],
                     "heroes": [] if heroes == "ALL" else heroes.split(", ")}
     return out
 
@@ -124,19 +184,24 @@ def main(folder, items_file, version):
     price = {k[5:]: v["cost"] for k, v in info.items()}
     def is_big(i):
         return price.get(i, 0) >= BIG and i not in BOOTS
+    texts = json.load(open(os.path.join(HERE, "midway_souvenirs.json"), encoding="utf-8"))
     runs_by_hero, rooms = load(folder)
+    players = load_souvenirs(folder, texts)
     heroes = {}
     for hero, runs in sorted(runs_by_hero.items()):
-        heroes[hero] = {"runs": len(runs), "boss": round(sum(r[2] for r in runs) / len(runs), 3), "builds": [
-            {"gain": round(score * SHOWN, 3), "runs": n,
+        best = builds(runs, is_big, price)
+        first, later, fits = souvenirs(hero, runs, players, [b[0] for b in best])
+        heroes[hero] = {"runs": len(runs), "boss": round(sum(r[2] for r in runs) / len(runs), 3), "first": first, "later": later, "builds": [
+            {"gain": round(score * SHOWN, 3), "runs": n, "souvenirs": fit,
              "items": sorted(([i, rooms.get((hero, i), FINAL_ROUND), int(i in core)] for i in items), key=lambda x: (x[1], -x[2], x[0]))}
-            for core, items, score, n in builds(runs, is_big, price)]}
+            for (core, items, score, n), fit in zip(best, fits)]}
+    used = {s for h in heroes.values() for s in [x[0] for x in h["first"] + h["later"]] + [n for b in h["builds"] for n in b["souvenirs"]]}
     total = len({r[0] for runs in runs_by_hero.values() for r in runs})
     # Runs without a person looking: a broken or half data set must not replace good builds
     good = sum(len(h["builds"]) >= 3 for h in heroes.values())
     if good < 28 or total < 20000:
         sys.exit(f"Not saved: only {good} heroes with 3 or more builds, {total} runs")
-    json.dump({"version": version, "date": version[:10], "runs": total, "heroes": heroes, "antiques": antiques(info)},
+    json.dump({"version": version, "date": version[:10], "runs": total, "heroes": heroes, "antiques": antiques(info), "souvenirs": {k: texts[k] for k in sorted(used)}},
               open(os.path.join(HERE, "..", "docs", "midway.json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
     print(total, "runs;", {h[14:]: len(v["builds"]) for h, v in heroes.items() if len(v["builds"]) < 5} or "5 builds for every hero")
 

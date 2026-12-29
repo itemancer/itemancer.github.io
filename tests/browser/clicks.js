@@ -51,6 +51,11 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   await page.click('[data-midway="npc_dota_hero_oracle"]');
   check('Midway tab: builds, recipes, and another hero', await event() !== was && await page.$$eval('.mwb', (l) => l.length) === 5 && await page.$$eval('.mwr', (l) => l.length) > 0);
 
+  await page.click('[data-midway="npc_dota_hero_marci"]'); const apex = page.locator(`#midwayBody [data-tip*='"t":"Apex"']`).first(); await apex.scrollIntoViewIfNeeded(); await page.waitForTimeout(300); await apex.hover(); await page.waitForTimeout(400);
+  check('info card of a unique item shows every way to build it', await page.$$eval('#tip .tw > div:not(.trc)', (l) => l.length) === 3 && /recipe 3,000/.test(await page.innerText('#tip')));
+  check('souvenirs: first ones, later ones, and for the builds', await page.$$eval('.mwss', (l) => l.length === 2 && l.every((x) => x.children.length > 0)) && await page.$$eval('.mwf', (l) => l.length) > 0);
+  await page.mouse.move(2, 2); await page.click('[data-midway="npc_dota_hero_oracle"]');
+
   // Questions under each tab, and the links that Share makes
   check('three questions under every tab', await page.$$eval('.ask', (l) => l.length === 4 && l.every((x) => x.querySelectorAll('details').length === 3)));
   const shared = async (v) => { await page.click(`[data-view="${v}"]`); await page.click('#share'); await page.waitForTimeout(150); return page.evaluate(() => navigator.clipboard.readText()); };
