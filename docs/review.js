@@ -24,8 +24,8 @@
     history.replaceState(ev.state, '', '#' + (m ? m[1] : '') + draftHash());
   });
   window.showView = show;
-  // A link to a tab: #midway, #midway=kunkka, #live, #review. It also works when the site is already open: then only the part after # changes.
-  const linked = () => (location.hash.match(/^#(midway|live$|review$)/i) || [])[1]?.toLowerCase();
+  // A link to a tab: #midway, #midway=kunkka, #live, #review, #build. It also works when the site is already open: then only the part after # changes.
+  const linked = () => (location.hash.match(/^#(midway|live$|review$|build$)/i) || [])[1]?.toLowerCase();
   if (linked()) show(linked());
   addEventListener('hashchange', () => { const v = linked(); if (v) { history.replaceState({ view: v }, ''); show(v, true); } });
   document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-view]'); if (b) show(b.dataset.view); });

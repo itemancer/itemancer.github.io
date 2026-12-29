@@ -67,7 +67,8 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   await open(''); const go = (h) => page.evaluate((x) => { location.hash = x; }, h);
   await go('midway'); await page.waitForSelector('.mwb'); const plain = await page.isVisible('#midwayView');
   await go('midway=axe'); await page.waitForTimeout(300); const axe = await page.innerText('#midwayBody h2');
-  await page.goBack(); await page.goBack(); await page.waitForTimeout(300);
+  await go('build'); await page.waitForTimeout(300); check('#build goes to Draft builds', await page.isVisible('#buildView') && !(await page.isVisible('#midwayView')));
+  await page.goBack(); await page.goBack(); await page.goBack(); await page.waitForTimeout(300);
   check('#midway typed while the site is open works too, and Back returns', plain && axe === 'Axe' && await page.isVisible('#buildView'), axe);
 
   // The browser may hold an old copy of the event data (it broke the tab after an update): the page must ask for the new one
