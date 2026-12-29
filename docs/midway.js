@@ -56,7 +56,9 @@
       if (!data) data = await fetch('midway.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => null);
       if (!data) throw new Error('not loaded');
       while (!D.heroByNpc || !D.itemByKey) await new Promise((r) => setTimeout(r, 100));   // names come from the page's own load()
-      if (!data.heroes[hero]) hero = Object.keys(data.heroes).find((k) => D.heroByNpc[k] === state.you.hero) || 'npc_dota_hero_legion_commander';   // your draft hero, if it is in the event
+      // A link may use the name people know: windranger, where Dota's files say windrunner
+      const letters = (s) => s.toLowerCase().replace(/[^a-z]/g, ''), typed = letters(hero.replace('npc_dota_hero_', ''));
+      if (!data.heroes[hero]) hero = Object.keys(data.heroes).find((k) => letters(heroName(k)) === typed) || Object.keys(data.heroes).find((k) => D.heroByNpc[k] === state.you.hero) || 'npc_dota_hero_legion_commander';   // your draft hero, if it is in the event
       render();
     } catch (e) {
       if (data) console.error(e);   // the file came, but this page cannot read it: the page itself is an older copy
@@ -73,8 +75,8 @@
     document.querySelector(`[data-midway="${hero}"]`).focus({ preventScroll: true });
   });
   window.openMidway = open;
-  window.midwayHero = () => hero.replace('npc_dota_hero_', '');
+  window.midwayHero = () => heroName(hero).replace('npc_dota_hero_', '').toLowerCase().replace(/[^a-z]+/g, '_');
   // A shared link: #midway=kunkka. Only the hero is read here; review.js opens the tab, right after this.
-  const pick = () => { const h = (location.hash.match(/^#midway=([a-z_]+)/i) || [])[1]; if (h) hero = 'npc_dota_hero_' + h.toLowerCase(); };
+  const pick = () => { const h = (location.hash.match(/^#midway=([a-z_-]+)/i) || [])[1]; if (h) hero = 'npc_dota_hero_' + h.toLowerCase(); };
   pick(); addEventListener('hashchange', pick);
 })();

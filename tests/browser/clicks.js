@@ -63,6 +63,9 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   const links = {}; for (const v of ['build', 'live', 'midway']) links[v] = await shared(v);
   check('Share copies the draft, the event hero, and never a Live code', /#h=Juggernaut/.test(links.build) && /#midway=oracle$/.test(links.midway) && !links.live.includes('#'), JSON.stringify(links));
   await open('#midway=kunkka'); await page.waitForSelector('.mwb'); check('a shared event link opens that hero', await page.isVisible('#midwayView') && (await page.innerText('#midwayBody h2')) === 'Kunkka');
+  for (const [link, name] of [['windranger', 'Windranger'], ['windrunner', 'Windranger'], ['timbersaw', 'Timbersaw'], ['bex_bogg', 'Bex & Bogg'], ['crystal-maiden', 'Crystal Maiden']]) { await open('#midway=' + link); await page.waitForSelector('.mwb'); const h = await page.innerText('#midwayBody h2'); check(`#midway=${link} opens ${name}`, h === name, h); }
+  await page.click('[data-midway="npc_dota_hero_windrunner"]'); await page.click('#share'); await page.waitForTimeout(150);
+  check('Share uses the name people know', /#midway=windranger$/.test(await page.evaluate(() => navigator.clipboard.readText())));
   for (const v of ['midway', 'live', 'review']) { await open('#' + v); check(`the link #${v} opens that tab`, await page.isVisible(`#${v}View`) && !(await page.isVisible('#buildView'))); }
   await open(''); const go = (h) => page.evaluate((x) => { location.hash = x; }, h);
   await go('midway'); await page.waitForSelector('.mwb'); const plain = await page.isVisible('#midwayView');
