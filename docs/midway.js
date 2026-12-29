@@ -50,14 +50,21 @@
     if (loading) return;
     loading = true;
     try {
-      if (!data) data = await (await fetch('midway.json')).json();
+      // no-cache: ask the site if the file changed. A browser may keep it for 10 minutes, and an old file broke the tab after an update (Dec 28, 2026)
+      if (!data) data = await fetch('midway.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => null);
+      if (!data) throw new Error('not loaded');
       while (!D.heroByNpc || !D.itemByKey) await new Promise((r) => setTimeout(r, 100));   // names come from the page's own load()
       if (!data.heroes[hero]) hero = Object.keys(data.heroes).find((k) => D.heroByNpc[k] === state.you.hero) || 'npc_dota_hero_legion_commander';   // your draft hero, if it is in the event
       render();
-    } catch { $('midwayBody').innerHTML = '<p>Could not load the event builds. Check your connection, then open this tab again.</p>'; }
+    } catch (e) {
+      if (data) console.error(e);   // the file came, but this page cannot read it: the page itself is an older copy
+      $('midwayBody').innerHTML = data ? '<p>Itemancer was just updated. Refresh the page to see the event builds. <button class="chip" id="midwayReload">Refresh</button></p>' : '<p>Could not load the event builds. Check your connection, then open this tab again.</p>';
+      data = null;
+    }
     loading = false;
   }
   document.addEventListener('click', (ev) => {
+    if (ev.target.id === 'midwayReload') return location.reload();
     const b = ev.target.closest('[data-midway]');
     if (!b) return;
     hero = b.dataset.midway; render();

@@ -63,6 +63,13 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   check('Share copies the draft, the event hero, and never a Live code', /#h=Juggernaut/.test(links.build) && /#midway=oracle$/.test(links.midway) && !links.live.includes('#'), JSON.stringify(links));
   await open('#midway=kunkka'); await page.waitForSelector('.mwb'); check('a shared event link opens that hero', await page.isVisible('#midwayView') && (await page.innerText('#midwayBody h2')) === 'Kunkka');
 
+  // The browser may hold an old copy of the event data (it broke the tab after an update): the page must ask for the new one
+  await page.route('**/midway.json', (r) => r.fulfill({ contentType: 'application/json', body: '{"heroes":{"npc_dota_hero_axe":{}},"antiques":{},"runs":1,"date":"2026-12-27"}' }), { times: 1 });
+  await open('#midway=axe'); await page.waitForSelector('#midwayReload'); check('data the page cannot read: it offers a refresh', /just updated/.test(await page.innerText('#midwayBody')));
+  await page.click('#midwayReload'); await page.waitForTimeout(500); await page.click('[data-view="midway"]').catch(() => {}); await page.waitForSelector('.mwb'); check('the refresh brings the builds', true);
+  await open(DRAFT); await page.evaluate(() => { const f = window.fetch; window.asked = []; window.fetch = (u, o) => { window.asked.push([String(u), o && o.cache]); return f(u, o); }; });
+  await page.click('[data-view="midway"]'); await page.waitForSelector('.mwb'); check('the event data is asked for anew, never an old copy', await page.evaluate(() => window.asked.some(([u, c]) => u === 'midway.json' && c === 'no-cache')));
+
   // Back goes to the tab before (it used to leave the site), and a hero picked since stays
   await open(DRAFT);
   await page.click('[data-view="review"]'); await page.click('[data-view="live"]'); await page.goBack(); const one = await page.isVisible('#reviewView');
