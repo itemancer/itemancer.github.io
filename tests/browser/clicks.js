@@ -7,11 +7,11 @@ const URL = process.env.SITE || 'http://localhost:8765/';
 const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assassin:1,Windranger:2,Doom:3,Lion:4,Silencer:5';
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome' });
-  const page = await (await browser.newContext({ viewport: { width: 1400, height: 1000 }, serviceWorkers: 'block' })).newPage();
+  const page = await (await browser.newContext({ viewport: { width: 1400, height: 1000 }, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] })).newPage();
   let bad = 0;
   const check = (name, ok, more = '') => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : ' ' + more)); };
   page.on('pageerror', (e) => check('no page error', false, e.message));
-  const open = async (hash) => { await page.goto('about:blank'); await page.goto(URL + hash); await page.waitForSelector('#phases .pt'); await page.waitForTimeout(500); };
+  const open = async (hash) => { await page.goto('about:blank'); await page.goto(URL + hash); await page.waitForSelector('#phases .pt', { state: 'attached' }); await page.waitForTimeout(500); };
   const plan = () => page.$$eval('#phases .nm', (l) => l.map((x) => x.textContent).join());
   await open(DRAFT);
 
@@ -50,6 +50,13 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   await page.click('[data-view="midway"]'); await page.waitForSelector('.mwb'); const event = () => page.innerText('#midwayBody'); const was = await event();
   await page.click('[data-midway="npc_dota_hero_oracle"]');
   check('Midway tab: builds, recipes, and another hero', await event() !== was && await page.$$eval('.mwb', (l) => l.length) === 5 && await page.$$eval('.mwr', (l) => l.length) > 0);
+
+  // Questions under each tab, and the links that Share makes
+  check('three questions under every tab', await page.$$eval('.ask', (l) => l.length === 4 && l.every((x) => x.querySelectorAll('details').length === 3)));
+  const shared = async (v) => { await page.click(`[data-view="${v}"]`); await page.click('#share'); await page.waitForTimeout(150); return page.evaluate(() => navigator.clipboard.readText()); };
+  const links = {}; for (const v of ['build', 'live', 'midway']) links[v] = await shared(v);
+  check('Share copies the draft, the event hero, and never a Live code', /#h=Juggernaut/.test(links.build) && /#midway=oracle$/.test(links.midway) && !links.live.includes('#'), JSON.stringify(links));
+  await open('#midway=kunkka'); await page.waitForSelector('.mwb'); check('a shared event link opens that hero', await page.isVisible('#midwayView') && (await page.innerText('#midwayBody h2')) === 'Kunkka');
 
   // Back goes to the tab before (it used to leave the site), and a hero picked since stays
   await open(DRAFT);

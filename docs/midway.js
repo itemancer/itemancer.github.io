@@ -40,7 +40,7 @@
     try {
       if (!data) data = await (await fetch('midway.json')).json();
       while (!D.heroByNpc || !D.itemByKey) await new Promise((r) => setTimeout(r, 100));   // names come from the page's own load()
-      hero ||= Object.keys(data.heroes).find((k) => D.heroByNpc[k] === state.you.hero) || 'npc_dota_hero_legion_commander';   // your draft hero, if it is in the event
+      if (!data.heroes[hero]) hero = Object.keys(data.heroes).find((k) => D.heroByNpc[k] === state.you.hero) || 'npc_dota_hero_legion_commander';   // your draft hero, if it is in the event
       render();
     } catch { $('midwayBody').innerHTML = '<p>Could not load the event builds. Check your connection, then open this tab again.</p>'; }
     loading = false;
@@ -52,4 +52,8 @@
     document.querySelector(`[data-midway="${hero}"]`).focus({ preventScroll: true });
   });
   window.openMidway = open;
+  window.midwayHero = () => hero.replace('npc_dota_hero_', '');
+  // A shared link: #midway=kunkka
+  const deep = (location.hash.match(/^#midway=([a-z_]+)/) || [])[1];
+  if (deep) { hero = 'npc_dota_hero_' + deep; addEventListener('DOMContentLoaded', () => showView('midway')); }
 })();

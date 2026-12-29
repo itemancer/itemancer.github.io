@@ -290,6 +290,13 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
 @media (max-width:600px){html.app .slot .imgbtn{min-height:44px}html.app .slot .pickbtn{min-height:26px;margin-top:2px}html.app .slot select{margin-top:-4px}html.app .slot select{width:100%;height:36px;font-size:16px;background-position:right 16px center,right 12px center}html.app .rank select,html.app input,html.app .bought select,html.app .lkt select{font-size:16px}.ptips summary{padding:6px 0}footer{line-height:2}footer a{padding:4px 0}}
 .slot:not(.you) .imgbtn::after{border-bottom:4px solid var(--bg);box-sizing:content-box}
 @media (min-width:961px) and (max-width:1180px){header{flex-wrap:nowrap}.pills{flex-wrap:nowrap;gap:14px;white-space:nowrap}}
+/* Questions under each tab, help next to the match ID box */
+.ask>div{border-bottom:1px solid var(--line);max-width:80ch}.ask details{border-top:1px solid var(--line);padding:12px 0}.ask summary,.where summary{cursor:pointer;font-size:17px;font-weight:700}.ask summary:hover,.where summary:hover{color:var(--gold2)}.ask summary::marker,.where summary::marker{color:var(--gold)}.ask :is(p,ul,ol){margin:10px 0 0;font-size:16px!important}.ask code{overflow-wrap:anywhere}.ask>p{margin-top:14px}
+.where{margin-top:16px}.where ol{margin:10px 0 6px;padding-left:22px}.where p{margin:0}.views button.chip:hover{color:var(--text)}
+.views{order:1}.pills{order:2}.tools{order:3;display:flex;align-items:center;gap:18px;font-size:17px}.tools a{color:var(--muted);text-decoration:none}.tools a:hover{color:var(--text)}#share{min-width:92px;height:36px;padding:0 12px;border:1px solid var(--line2);border-radius:3px;background:var(--panel2);color:var(--text);font:inherit;font-size:15px;cursor:pointer}#share:hover{border-color:var(--gold)}
+@media (min-width:901px) and (max-width:1320px){#updated{display:none}}@media (min-width:901px) and (max-width:1120px){header .pill{display:none}header .views{gap:18px}}
+@media (min-width:901px) and (max-width:980px){header{gap:10px;flex-wrap:nowrap}header .views{gap:14px}.views .chip{font-size:16px}#rank{max-width:104px}#share{min-width:0}.tools{gap:12px}}
+html.app .tools{order:0;margin-left:auto}@media (max-width:370px){html.app .tools{gap:12px}#share{min-width:0}html.app header .views{gap:10px;flex-wrap:nowrap}html.app .views .chip{font-size:15px;white-space:nowrap}}html.app header .views{flex:1 1 100%}
 /* Midway of Madness tab */
 #midwayView,#midwayBody{display:flex;flex-direction:column;gap:36px}#midwayView[hidden]{display:none}#midwayView>h2{margin:0 0 -18px}
 .mwheroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px 4px}.mwheroes button{padding:0;border:0;background:none;cursor:pointer;border-bottom:4px solid transparent}.mwheroes img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);opacity:.72}.mwheroes button:hover img,.mwheroes [aria-pressed="true"] img{opacity:1}.mwheroes [aria-pressed="true"]{border-color:var(--gold)}
@@ -309,6 +316,7 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
     <h1>Itemancer</h1>
   </div>
   <nav class="views" aria-label="Sections"><button class="chip" data-view="build" aria-pressed="true">Draft builds</button><button class="chip" data-view="review" aria-pressed="false">Match review</button><button class="chip" data-view="live" aria-pressed="false">Live</button><button class="chip" data-view="midway" aria-pressed="false">Midway event</button></nav>
+  <div class="tools"><a href="faq.html">FAQ</a><button id="share">Share</button></div>
   <div class="pills">
     <span class="pill">Patch <b id="patch">…</b></span>
     <span class="pill" id="updated">Loading data…</span>
@@ -448,6 +456,7 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
       <h2>Post-match review</h2>
       <p class="muted" style="margin:-6px 0 12px;font-size:15px">Paste one or more match IDs (up to 10, separated by spaces or commas) from the Dota client, Dotabuff, OpenDota or STRATZ. Match data comes from OpenDota, so the match must be public. Then pick any of the 10 players to review them, and fix any position that looks wrong. Nothing is stored.</p>
       <form id="rvForm" class="rvform"><input id="rvId" inputmode="numeric" autocomplete="off" placeholder="One or more match IDs, e.g. 8123456789 8123456790" aria-label="Match IDs"><button class="chip" aria-pressed="true">Review</button></form>
+      <details class="where"><summary>Where to find the match ID</summary><ol><li>In Dota 2, click your profile picture and open your match history.</li><li>Click the match to open its details.</li><li>Copy the long number called Match ID.</li></ol><p class="muted">The screen right after a match shows it too.</p></details>
       <p id="rvMsg" class="muted" role="status" style="margin:10px 0 0;font-size:15px"></p>
     </div>
     <div id="rvMatches"></div>
@@ -455,7 +464,7 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
     <div id="rvResult" class="view"></div>
   </section>
 
-  <footer>Stats powered by STRATZ · Game mechanics notes from <a href="https://liquipedia.net/dota2/" target="_blank" rel="noopener">Liquipedia</a> (CC-BY-SA) · Not affiliated with Valve · <span id="dataNote">Data from public matches.</span> <a href="https://github.com/itemancer/itemancer.github.io">Source</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a></footer>
+  <footer>Stats powered by STRATZ · Game mechanics notes from <a href="https://liquipedia.net/dota2/" target="_blank" rel="noopener">Liquipedia</a> (CC-BY-SA) · Not affiliated with Valve · <span id="dataNote">Data from public matches.</span> <a href="https://github.com/itemancer/itemancer.github.io">Source</a> · <a href="faq.html">FAQ</a> · <a href="https://github.com/itemancer/itemancer.github.io/issues/new" target="_blank" rel="noopener">Feedback</a> · <a href="privacy.html">Privacy</a></footer>
 </main>
 
 <dialog id="photoDlg" aria-labelledby="photoTitle">
@@ -1067,11 +1076,12 @@ document.addEventListener('click', (ev) => {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 load().catch((e) => { document.body.classList.remove('loading'); $('status').innerHTML = `Could not load the build data (${esc(e.message)}). Check your connection. <button class="chip" id="retryData">Try again</button>`; });
 </script>
-<script src="midway.js?v=1"></script>
+<script src="midway.js?v=2"></script>
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=10"></script>
 <script src="review.js?v=19"></script>
+<script src="help.js?v=1"></script>
 <script src="live-core.js?v=22"></script>
 <script src="live.js?v=29"></script>
 </body>

@@ -8,10 +8,10 @@ details{border-top:1px solid #4b4138;padding:12px 0}summary{cursor:pointer;font-
 <body><main>
 <p><a href="./">← Back to Itemancer</a></p>
 <h1>FAQ</h1>
-<p><a href="#draft">Draft</a> · <a href="#builds">Builds</a> · <a href="#review">Match review</a> · <a href="#live">Live game</a> · <a href="#other">Other</a></p>
+<p><a href="#draft">Draft</a> · <a href="#builds">Builds</a> · <a href="#review">Match review</a> · <a href="#live">Live game</a> · <a href="#midway">Midway event</a> · <a href="#other">Other</a></p>
 
 <h2 id="draft">Filling in the draft</h2>
-<details><summary>What is the fastest way to fill in all 10 heroes?</summary>
+<details id="fill"><summary>What is the fastest way to fill in all 10 heroes?</summary>
 <p>On a computer:</p>
 <ol>
 <li>Click <b>Read my screen</b> during the strategy screen or a game, and pick the Dota 2 window.</li>
@@ -71,10 +71,10 @@ details{border-top:1px solid #4b4138;padding:12px 0}summary{cursor:pointer;font-
 <details><summary>Why is an item in Counters but not in the build?</summary>
 <p>The build shows what winners on your hero buy in most games. Counters shows items that winners on your position buy more often against these enemies, even if only a few of them do. Use the list when a certain enemy is your problem.</p>
 </details>
-<details><summary>Why does the build change so little between drafts?</summary>
+<details id="little"><summary>Why does the build change so little between drafts?</summary>
 <p>Most of a hero's items stay the same whoever the enemies are, because that is what winners do. The draft changes the parts where the matches show a real difference: the suggested build style, the "OR" items, sometimes an item in the plan, and the counters list.</p>
 </details>
-<details><summary>Will I win if I follow the build?</summary>
+<details id="win"><summary>Will I win if I follow the build?</summary>
 <p>No build can promise that. A win depends mostly on how you and your team play. Itemancer shows what winning players buy, skill and pick, when they do it, and what answers the enemy heroes.</p>
 </details>
 <details><summary>What does the rank menu do?</summary>
@@ -83,7 +83,7 @@ details{border-top:1px solid #4b4138;padding:12px 0}summary{cursor:pointer;font-
 <details><summary>What does Confidence mean?</summary>
 <p>How sure the win rates are. High: within about 2 points. Medium: within about 4. Low: further off, because there are few games for that hero and position. A card shows the lowest level among its main items. For the recommended build it counts the wins it was learned from: High from 300, Medium from 100, Low below that.</p>
 </details>
-<details><summary>Where do the builds come from?</summary>
+<details id="from"><summary>Where do the builds come from?</summary>
 <p>Public match statistics from <a href="https://stratz.com" target="_blank" rel="noopener">STRATZ</a>. Win rates, talents, matchups and item times cover the last week and are checked every 6 hours. The recommended build, "OR" items and enemy effects are learned from full matches won in the current patch, with new ones added every 2 hours. Game rules come from Valve's own game files, and some mechanics notes from <a href="https://liquipedia.net/dota2/" target="_blank" rel="noopener">Liquipedia</a> (CC-BY-SA).</p>
 </details>
 <details><summary>What do the counter items and their reasons mean?</summary>
@@ -95,15 +95,15 @@ details{border-top:1px solid #4b4138;padding:12px 0}summary{cursor:pointer;font-
 </details>
 
 <h2 id="review">Match review</h2>
-<details><summary>Why does a match review not load?</summary>
+<details id="notload"><summary>Why does a match review not load?</summary>
 <p>Match data comes from OpenDota, so the match must be public and OpenDota must have it. Very recent matches can take a few minutes to appear.</p>
 </details>
-<details><summary>Why are timings, skills or talents missing from a review?</summary>
+<details id="missing"><summary>Why are timings, skills or talents missing from a review?</summary>
 <p>OpenDota has to read the replay first. Itemancer asks for that by itself; press <b>Review</b> again after 5–10 minutes.</p>
 </details>
 
 <h2 id="live">Live game</h2>
-<details><summary>My game does not show up on the Live tab</summary>
+<details id="noshow"><summary>My game does not show up on the Live tab</summary>
 <p><b>With the PC helper (Windows):</b></p>
 <ol>
 <li>Make sure the helper is running, then open its <a href="http://127.0.0.1:3713/">status page</a> on that PC. It should say it found Dota.</li>
@@ -125,10 +125,10 @@ details{border-top:1px solid #4b4138;padding:12px 0}summary{cursor:pointer;font-
 <details><summary>Where is the Dota folder?</summary>
 <p>In Steam: right-click Dota 2 → Manage → Browse local files. That opens <code>dota 2 beta</code>; go to <code>game</code> → <code>dota</code> → <code>cfg</code>. Make the <code>gamestate_integration</code> folder if it is not there.</p>
 </details>
-<details><summary>PC helper or config file: which one?</summary>
+<details id="which"><summary>PC helper or config file: which one?</summary>
 <p>On Windows, use the helper from the <a href="https://apps.microsoft.com/detail/9NLFTQNZGB4B" target="_blank" rel="noopener">Microsoft Store</a>: it puts its own file in Dota's folder and shows a pairing code and a QR code, so there is nothing to copy. On Mac or Linux, or if you'd rather not install anything, use the config file from the Live tab. Use one, not both: with both, Dota sends every update twice, to two codes.</p>
 </details>
-<details><summary>Is this allowed? Can I get banned?</summary>
+<details id="allowed"><summary>Is this allowed? Can I get banned?</summary>
 <p>It uses Game State Integration, a feature Valve built into Dota for tools like this. Dota sends the data out by itself; nothing reads game memory or changes game files, and nothing clicks or types for you. The only change is the config file you add.</p>
 </details>
 <details><summary>How often does it update?</summary>
@@ -142,6 +142,17 @@ details{border-top:1px solid #4b4138;padding:12px 0}summary{cursor:pointer;font-
 </details>
 <details><summary>I do not hear the spoken tips</summary>
 <p>Turn on <b>Spoken tips</b> on the Draft builds page while a game is running, and check the volume of that phone or computer. The page must stay open and in front: phones stop it in the background.</p>
+</details>
+
+<h2 id="midway">Midway event</h2>
+<details id="midway-line"><summary>What does the gold line under an item mean?</summary>
+<p>The three items with a gold line make the build: winners hold them together, and runs with all three win more. The other three are what winners most often add to them. If you cannot get one of the other three, take another item that fits.</p>
+</details>
+<details id="midway-high"><summary>Why do the wins look so high?</summary>
+<p>The data comes from runs that somebody sent in to be analyzed, and those win more than normal. At level 5, 58% of them win. In a random sample it is 37%. Use the numbers to compare builds with each other, not as your own chance to win. The items that win more are nearly the same in both.</p>
+</details>
+<details id="midway-level"><summary>I play a lower level. Do the builds still work?</summary>
+<p>They are counted only from level 5 (Puppet King) and above, so we did not test them on lower levels. The items do the same there, and the recipes are the same.</p>
 </details>
 
 <h2 id="other">Other</h2>
