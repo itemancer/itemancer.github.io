@@ -61,7 +61,7 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   check('three questions under every tab', await page.$$eval('.ask', (l) => l.length === 4 && l.every((x) => x.querySelectorAll('details').length === 3)));
   const shared = async (v) => { await page.click(`[data-view="${v}"]`); await page.click('#share'); await page.waitForTimeout(150); return page.evaluate(() => navigator.clipboard.readText()); };
   const links = {}; for (const v of ['build', 'live', 'midway']) links[v] = await shared(v);
-  check('Share copies the draft, the event hero, and never a Live code', /#h=Juggernaut/.test(links.build) && /#midway=oracle$/.test(links.midway) && !links.live.includes('#'), JSON.stringify(links));
+  check('Share copies the draft, the event hero, and never a Live code', /#h=Juggernaut/.test(links.build) && /#midway=oracle$/.test(links.midway) && /#live$/.test(links.live), JSON.stringify(links));
   await open('#midway=kunkka'); await page.waitForSelector('.mwb'); check('a shared event link opens that hero', await page.isVisible('#midwayView') && (await page.innerText('#midwayBody h2')) === 'Kunkka');
   for (const [link, name] of [['windranger', 'Windranger'], ['windrunner', 'Windranger'], ['timbersaw', 'Timbersaw'], ['bex_bogg', 'Bex & Bogg'], ['crystal-maiden', 'Crystal Maiden']]) { await open('#midway=' + link); await page.waitForSelector('.mwb'); const h = await page.innerText('#midwayBody h2'); check(`#midway=${link} opens ${name}`, h === name, h); }
   await page.click('[data-midway="npc_dota_hero_windrunner"]'); await page.click('#share'); await page.waitForTimeout(150);
@@ -90,6 +90,22 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   await page.evaluate(() => { location.hash = '#h=Lion:5&a=&e='; }); await page.waitForTimeout(900);
   check('a link to another draft still loads it', await page.evaluate(() => state.you.hero === 'Lion' && !state.enemies.some((e) => e.hero)));
 
+  // The address bar follows the tab and the hero, so it can be copied (Dec 28, 2026: it stayed the same)
+  const at = () => page.evaluate(() => location.hash);
+  await open(''); const seen = [];
+  for (const v of ['review', 'live', 'midway', 'build']) { await page.click(`[data-view="${v}"]`); await page.waitForTimeout(300); seen.push(await at()); }
+  check('the address follows the tabs', seen.join() === '#review,#live,#midway,#build', seen.join());
+  await open(DRAFT); await page.click('[data-view="midway"]'); await page.waitForSelector('.mwb'); seen.length = 0;
+  for (const h of ['mars', 'muerta', 'windrunner']) { await page.click(`[data-midway="npc_dota_hero_${h}"]`); seen.push(await at()); }
+  check('the address follows the event hero', seen.join() === '#midway=mars,#midway=muerta,#midway=windranger', seen.join());
+  await page.reload(); await page.waitForSelector('.mwb'); const again = await page.innerText('#midwayBody h2');
+  await page.click('[data-view="build"]'); await page.waitForTimeout(500);
+  check('a refresh on the event tab keeps the event hero and the draft', again === 'Windranger' && await page.evaluate(() => state.you.hero === 'Juggernaut' && state.enemies.filter((e) => e.hero).length === 5 && location.hash.startsWith('#h=Juggernaut')), again);
+  await page.reload(); await page.waitForTimeout(800); await page.goBack(); await page.waitForSelector('.mwb');
+  check('Back after a refresh opens the event hero again', await page.innerText('#midwayBody h2') === 'Windranger' && await at() === '#midway=windranger', await at());
+  await go('h=Lion:5&a=&e='); await page.waitForTimeout(900);
+  check('a draft link typed on the event tab opens Draft builds', await page.isVisible('#buildView') && await page.evaluate(() => state.you.hero === 'Lion' && location.hash.startsWith('#h=Lion')));
+
   // Reviewing a match keeps the draft after a refresh (saved match, no request to OpenDota)
   await open(DRAFT);
   const match = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../review/matches/9039280243.json')));
@@ -97,6 +113,10 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   await page.click('[data-view="review"]'); await page.fill('#rvId', '9039280243'); await page.click('#rvForm button'); await page.waitForSelector('.rvrow');
   await page.reload(); await page.waitForSelector('.rvrow');
   check('refresh on a review keeps the review and the draft', await page.evaluate(() => state.you.hero === 'Juggernaut' && state.enemies.filter((e) => e.hero).length === 5));
+  await page.click('[data-view="live"]'); const live = await at(); await page.click('[data-view="review"]'); await page.waitForTimeout(200);
+  check('the address shows the match again when you come back to its tab', live === '#live' && (await at()).startsWith('#m=9039280243&h=Juggernaut'), await at());
+  await open(''); await go('m=9039280243'); await page.waitForSelector('.rvrow').catch(() => {});
+  check('a match link typed while the site is open loads the match', await page.isVisible('.rvrow') && (await at()).startsWith('#m=9039280243'), await at());
   await browser.close();
   console.log(bad ? bad + ' failed' : 'all good'); process.exit(bad ? 1 : 0);
 })();

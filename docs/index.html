@@ -506,8 +506,8 @@ const D = {}; // loaded tables
 const state = { rank: '', you: { hero: 'Anti-Mage', pos: '1' }, allies: Array.from({ length: 4 }, () => ({ hero: '', pos: '' })), enemies: Array.from({ length: 5 }, () => ({ hero: '', pos: '' })) };
 
 function readHash() {
-  // #h=Anti-Mage:1&a=Mars:3,...&e=Lion:4,...
-  const p = new URLSearchParams(location.hash.slice(1));
+  // #h=Anti-Mage:1&a=Mars:3,...&e=Lion:4,... On the other tabs the address has no draft: after a refresh it comes from the browser's own note (saveStep in review.js)
+  const p = new URLSearchParams(/[#&]h=/.test(location.hash) ? location.hash.slice(1) : history.state?.draft || '');
   const split = (s) => (s || '').split(',').map((x) => { const [hero, pos] = x.split(':'); return { hero: hero || '', pos: pos || '' }; });
   if (p.get('h')) state.you = split(p.get('h'))[0];
   state.rank = p.get('r') || '';
@@ -518,7 +518,8 @@ const draftHash = () => {
   const j = (list) => list.map((s) => s.hero ? `${s.hero}:${s.pos}` : '').join(',');
   return `h=${encodeURIComponent(state.you.hero)}:${state.you.pos}&a=${encodeURIComponent(j(state.allies))}&e=${encodeURIComponent(j(state.enemies))}${state.rank ? '&r=' + state.rank : ''}`;
 };
-function writeHash() { history.replaceState(history.state || { view: 'build' }, '', '#' + draftHash()); }   // the state names the open tab, for Back
+const NO_DRAFT = draftHash();   // the page before you pick anything
+function writeHash() { saveStep(); }   // in review.js: the address of the open tab, and the draft
 // After a pick the draft is drawn again: put the keyboard back on the same hero
 const focusSlot = () => document.querySelector(`.imgbtn[data-pick="${pickTarget}"]`)?.focus({ preventScroll: true });
 
@@ -1067,12 +1068,12 @@ document.addEventListener('click', (ev) => {
   const c = ev.target.closest('[data-bought]');
   if (c) { state.bought = state.bought.filter((n) => n !== c.dataset.bought); renderBought(); refresh(); }
 });
-// A link opened in this same tab changes only the part after #: load that draft too
-addEventListener('hashchange', () => {
+// A link opened in this same tab changes only the part after #: review.js calls this to load that draft too
+function openDraftLink() {
   if (!D.heroNames || !/[#&]h=/.test(location.hash) || location.hash.endsWith(draftHash())) return;
   state.you = { hero: '', pos: '' }; for (const l of [state.allies, state.enemies]) l.forEach((x, i) => { l[i] = { hero: '', pos: '' }; });
   readHash(); fixDraft(); renderSlots(); setRank(state.rank);
-});
+}
 document.addEventListener('click', (ev) => {
   if (ev.target.id !== 'retryData') return;
   if (!D.heroNames) return location.reload();   // the first load failed: start over
@@ -1081,12 +1082,12 @@ document.addEventListener('click', (ev) => {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 load().catch((e) => { document.body.classList.remove('loading'); $('status').innerHTML = `Could not load the build data (${esc(e.message)}). Check your connection. <button class="chip" id="retryData">Try again</button>`; });
 </script>
-<script src="midway.js?v=6"></script>
+<script src="midway.js?v=7"></script>
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=10"></script>
-<script src="review.js?v=20"></script>
-<script src="help.js?v=1"></script>
+<script src="review.js?v=21"></script>
+<script src="help.js?v=2"></script>
 <script src="live-core.js?v=22"></script>
 <script src="live.js?v=29"></script>
 </body>

@@ -1,10 +1,10 @@
 // Midway of Madness tab: five winning builds per hero (level 5 and above) and how to build the event's unique items.
 // Data: midway.json, made by tools/midway_builds.py. Uses helpers from index.html, shared.js and tip.js: $, esc, D, CDN, itemName, tipAttr.
 (() => {
-  let data = null, hero = '', loading = false;
+  let data = null, hero = '', picked = false, loading = false;   // picked: the hero comes from a click or a link
   const NEW = { dc_quickening_charm: 'Quickening Charm', dc_fairy_trinket: "Fairy's Trinket", dc_keen_optic: 'Keen Optic', dc_enchanted_quiver: 'Enchanted Quiver', dc_boots_of_bearing: 'Boots of Bearing', pelt_of_the_old_wolf: 'Pelt of the Old Wolf', necronomicon_3: 'Necronomicon (level 3)', dagon_5: 'Dagon (level 5)' };
   const nameOf = (k) => data.antiques[k]?.name || NEW[k] || itemName(k);
-  const heroName = (h) => (h === 'npc_dota_hero_bex' ? 'Bex & Bogg' : D.heroByNpc[h] || h);
+  const heroName = (h) => (h === 'npc_dota_hero_bex' ? 'Bex & Bogg' : D.heroByNpc?.[h] || h);
   // Valve's pictures. Most event items were neutral items before, some under another name; two are only in the game files
   const OLD = { dc_arcanists_armor: 'force_field', dc_khanda: 'angels_demise', dc_fairy_trinket: 'mysterious_hat', necronomicon_4: 'demonicon' }, OWN = { dc_devils_will: 'devils_will', dc_vermillion_robe: 'vermillion_robe' };
   const url = (k) => (OWN[k] ? `midway/${OWN[k]}` : `${CDN}/apps/dota2/images/dota_react/items/${OLD[k] || k.replace('dc_', '')}`) + '.png';
@@ -47,8 +47,10 @@
       <section class="card"><h2>First souvenir</h2><p class="muted">You choose one of three in the first room. Take the one that comes first in this list. Tap or point at a souvenir to read what it does.</p><div class="mwss">${h.first.map(souvenir).join('')}</div></section>
       <section class="card"><h2>Good souvenirs later</h2><div class="mwss">${h.later.map(souvenir).join('')}</div></section>
       <section class="card"><details><summary>How to build all ${recipes.length} unique items of ${esc(name)}</summary><ul class="mwrs">${recipes.map(recipe).join('')}</ul></details></section>`;
+    if (!$('midwayView').hidden) saveStep();   // the address shows this hero
   }
   async function open() {
+    if (!picked) pick();
     if (loading) return;
     loading = true;
     try {
@@ -58,7 +60,7 @@
       while (!D.heroByNpc || !D.itemByKey) await new Promise((r) => setTimeout(r, 100));   // names come from the page's own load()
       // A link may use the name people know: windranger, where Dota's files say windrunner
       const letters = (s) => s.toLowerCase().replace(/[^a-z]/g, ''), typed = letters(hero.replace('npc_dota_hero_', ''));
-      if (!data.heroes[hero]) hero = Object.keys(data.heroes).find((k) => letters(heroName(k)) === typed) || Object.keys(data.heroes).find((k) => D.heroByNpc[k] === state.you.hero) || 'npc_dota_hero_legion_commander';   // your draft hero, if it is in the event
+      if (!data.heroes[hero]) hero = Object.keys(data.heroes).find((k) => letters(heroName(k)) === typed) || (picked = false) || Object.keys(data.heroes).find((k) => D.heroByNpc[k] === state.you.hero) || 'npc_dota_hero_legion_commander';   // your draft hero, if it is in the event
       render();
     } catch (e) {
       if (data) console.error(e);   // the file came, but this page cannot read it: the page itself is an older copy
@@ -71,12 +73,13 @@
     if (ev.target.id === 'midwayReload') return location.reload();
     const b = ev.target.closest('[data-midway]');
     if (!b) return;
-    hero = b.dataset.midway; render();
+    hero = b.dataset.midway; picked = true; render();
     document.querySelector(`[data-midway="${hero}"]`).focus({ preventScroll: true });
   });
   window.openMidway = open;
   window.midwayHero = () => heroName(hero).replace('npc_dota_hero_', '').toLowerCase().replace(/[^a-z]+/g, '_');
+  window.midwayLink = () => '#midway' + (picked && midwayHero() ? '=' + midwayHero() : '');   // the address of this tab
   // A shared link: #midway=kunkka. Only the hero is read here; review.js opens the tab, right after this.
-  const pick = () => { const h = (location.hash.match(/^#midway=([a-z_-]+)/i) || [])[1]; if (h) hero = 'npc_dota_hero_' + h.toLowerCase(); };
+  const pick = () => { const h = (location.hash.match(/^#midway=([a-z_-]+)/i) || [])[1]; if (h) { hero = 'npc_dota_hero_' + h.toLowerCase(); picked = true; } };
   pick(); addEventListener('hashchange', pick);
 })();

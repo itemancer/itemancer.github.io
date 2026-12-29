@@ -6,28 +6,45 @@
   const OD = 'https://api.opendota.com/api/';
   const rv = { match: null, me: null, pos: {}, abil: null, matches: new Map() };   // matches: id -> { m, pos } for every loaded match
 
-  // View switch: "Draft builds" / "Match review"
-  // View switch for the header chips: Draft builds / Match review / Live
+  // The tabs in the header: Draft builds / Match review / Live / Midway event
   // Each tab is a step in the browser history, so Back goes to the tab before and not away from the site.
+  const views = ['build', 'review', 'live', 'midway'], openTab = () => views.find((v) => !$(v + 'View').hidden);
+  // What the address bar shows on each tab, so it can be copied. Never the Live code: it shows your game.
+  const address = (v) => (v === 'midway' ? midwayLink() : v === 'live' ? '#live'
+    : v === 'review' ? (rv.ids ? `#m=${rv.ids}&${draftHash()}` : '#review')
+    : draftHash() === NO_DRAFT ? '#build' : '#' + draftHash());
+  const step = (view) => ({ view, draft: draftHash() });   // the draft is kept with every step: a refresh on any tab keeps your heroes
+  const save = () => { const v = openTab(); history.replaceState(step(v), '', address(v)); };
   function show(view, back) {
-    const views = ['build', 'review', 'live', 'midway'], now = views.find((v) => !$(v + 'View').hidden);
+    const now = openTab();
     for (const v of views) $(v + 'View').hidden = v !== view;
     if (view === 'midway') openMidway();
     document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
-    if (!back && view !== now) history[document.readyState === 'loading' ? 'replaceState' : 'pushState']({ view }, '');   // a link that opens a tab is the first step
+    if (back || view === now) return;
+    if (document.readyState === 'loading') history.replaceState(step(view), '');   // a link that opens a tab is the first step, its address stays
+    else history.pushState(step(view), '', address(view));
   }
-  history.replaceState({ view: 'build' }, '');
-  addEventListener('popstate', (ev) => {
-    if (!ev.state?.view) return;   // a link to another draft: the hashchange code loads it
-    show(ev.state.view, true);
-    const m = location.hash.match(/^#(m=[\d,]+&)/);   // Back changes the tab, never the heroes you picked since
-    history.replaceState(ev.state, '', '#' + (m ? m[1] : '') + draftHash());
-  });
-  window.showView = show;
-  // A link to a tab: #midway, #midway=kunkka, #live, #review, #build. It also works when the site is already open: then only the part after # changes.
-  const linked = () => (location.hash.match(/^#(midway|live$|review$|build$)/i) || [])[1]?.toLowerCase();
+  history.replaceState(step('build'), '');
+  const linkedMatches = () => (location.hash.match(/^#m=([\d,]+)/) || [])[1];
+  // Go to a tab by Back, Forward or a link. The matches in the address are loaded if they are not here yet.
+  function go(view, link) {
+    const ids = linkedMatches();
+    show(view, true);
+    if (link) openDraftLink();   // Back changes the tab, never the heroes you picked since
+    if (ids && ids !== rv.ids) openMatches(ids);
+    save();
+  }
+  function openMatches(ids) {
+    rv.ids = $('rvId').value = ids;
+    const wait = () => (D.heroById ? load(ids) : setTimeout(wait, 200));   // hero names come from the page's own load()
+    wait();
+  }
+  addEventListener('popstate', (ev) => { if (ev.state?.view) go(ev.state.view); });
+  window.showView = show; window.saveStep = save;
+  // A link to a tab: #midway, #midway=kunkka, #live, #review, #build, a draft or matches. It also works when the site is already open: then only the part after # changes.
+  const linked = () => (location.hash.match(/^#(midway|live$|review$|build$)/i) || [])[1]?.toLowerCase() || (linkedMatches() ? 'review' : /^#h=/.test(location.hash) ? 'build' : '');
   if (linked()) show(linked());
-  addEventListener('hashchange', () => { const v = linked(); if (v) { history.replaceState({ view: v }, ''); show(v, true); } });
+  addEventListener('hashchange', () => { if (linked()) go(linked(), true); });
   document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-view]'); if (b) show(b.dataset.view); });
 
   const msg = (t) => { $('rvMsg').textContent = t; };
@@ -53,7 +70,7 @@
       rv.matches.set(id, { m, pos: guessPositions(m.players), unparsed: !m.players[0].purchase_log });
     }));
     const ok = ids.filter((id) => rv.matches.has(id));
-    if (ok.length) history.replaceState(history.state, '', `#m=${ok.join(',')}&${draftHash()}`);   // the draft stays in the address, so a refresh keeps it
+    rv.ids = (ok.length ? ok : ids).join(','); save();   // the address shows these matches; a refresh tries again
     msg(notes.join(' '));
     if (!ok.length) return;
     renderMatches(ok);
@@ -165,10 +182,5 @@
   }
 
   // Deep link: #m=<match id>
-  const deep = (location.hash.match(/^#m=([\d,]+)/) || [])[1];
-  if (deep) {
-    show('review'); $('rvId').value = deep;
-    const wait = () => (D.heroById ? load(deep) : setTimeout(wait, 200));   // hero names come from the page's own load()
-    wait();
-  }
+  if (linkedMatches()) openMatches(linkedMatches());
 })();

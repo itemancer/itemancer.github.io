@@ -32,7 +32,7 @@
   // The address to share. Never the Live one: it holds the code that shows your game.
   const link = () => {
     const page = location.origin + location.pathname, v = openView(), match = location.hash.match(/^#m=[\d,]+/);
-    return v === 'review' && match ? page + match[0] : v === 'midway' && midwayHero() ? page + '#midway=' + midwayHero() : v === 'build' ? page + '#' + draftHash() : page;
+    return v === 'review' && match ? page + match[0] : v === 'midway' && midwayHero() ? page + '#midway=' + midwayHero() : v === 'build' ? page + '#' + draftHash() : page + '#' + v;
   };
   $('share').addEventListener('click', async () => {
     const b = $('share'), url = link(), said = (t) => { b.textContent = t; setTimeout(() => { b.textContent = 'Share'; }, 2500); };
