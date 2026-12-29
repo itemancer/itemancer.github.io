@@ -505,6 +505,12 @@ const must = (path) => openData(path).then((r) => { if (!r) throw new Error('fil
 const D = {}; // loaded tables
 const state = { rank: '', you: { hero: 'Anti-Mage', pos: '1' }, allies: Array.from({ length: 4 }, () => ({ hero: '', pos: '' })), enemies: Array.from({ length: 5 }, () => ({ hero: '', pos: '' })) };
 
+// "Back to Itemancer" on the FAQ and Privacy pages is a plain link: open the tab and the draft you came from
+try {
+  const last = JSON.parse(sessionStorage.getItem('last'));
+  if (last && !location.hash && !history.state && /\/(faq|privacy)\.html/.test(document.referrer)) history.replaceState(last.state, '', last.at);
+} catch { /* no storage: the first page opens */ }
+addEventListener('pagehide', () => { try { sessionStorage.setItem('last', JSON.stringify({ at: location.hash, state: history.state })); } catch { /* no storage */ } });
 function readHash() {
   // #h=Anti-Mage:1&a=Mars:3,...&e=Lion:4,... On the other tabs the address has no draft: after a refresh it comes from the browser's own note (saveStep in review.js)
   const p = new URLSearchParams(/[#&]h=/.test(location.hash) ? location.hash.slice(1) : history.state?.draft || '');
@@ -1086,7 +1092,7 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').inn
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=10"></script>
-<script src="review.js?v=21"></script>
+<script src="review.js?v=22"></script>
 <script src="help.js?v=2"></script>
 <script src="live-core.js?v=22"></script>
 <script src="live.js?v=29"></script>

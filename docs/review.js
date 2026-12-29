@@ -18,11 +18,13 @@
   function show(view, back) {
     const now = openTab();
     for (const v of views) $(v + 'View').hidden = v !== view;
-    if (view === 'midway') openMidway();
     document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
-    if (back || view === now) return;
-    if (document.readyState === 'loading') history.replaceState(step(view), '');   // a link that opens a tab is the first step, its address stays
-    else history.pushState(step(view), '', address(view));
+    if (!back && view !== now) {
+      if (document.readyState === 'loading') history.replaceState(step(view), '');   // a link that opens a tab is the first step, its address stays
+      else history.pushState(step(view), '', address(view));
+    }
+    // After the new step: with the data already here it draws at once and writes the address, which would overwrite the step before
+    if (view === 'midway') openMidway();
   }
   history.replaceState(step('build'), '');
   const linkedMatches = () => (location.hash.match(/^#m=([\d,]+)/) || [])[1];

@@ -106,6 +106,13 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   await go('h=Lion:5&a=&e='); await page.waitForTimeout(900);
   check('a draft link typed on the event tab opens Draft builds', await page.isVisible('#buildView') && await page.evaluate(() => state.you.hero === 'Lion' && location.hash.startsWith('#h=Lion')));
 
+  await open(DRAFT); const tabs = ['midway', 'build', 'midway', 'live'], back = [], tab = () => page.evaluate(() => ['build', 'review', 'live', 'midway'].find((v) => !document.getElementById(v + 'View').hidden));
+  for (const v of tabs) { await page.click(`[data-view="${v}"]`); if (v === 'midway') await page.waitForSelector('.mwb'); await page.waitForTimeout(200); }
+  for (let i = 0; i < 4; i++) { await page.goBack(); await page.waitForTimeout(300); back.push(await tab()); }
+  check('Back returns to every tab, also after a second visit to the event', back.join() === 'midway,build,midway,build', back.join());
+  await page.click('[data-view="midway"]'); await page.click('[data-midway="npc_dota_hero_muerta"]'); await page.click('.tools a[href="faq.html"]'); await page.click('a[href="#builds"]'); await page.click('text=Back to Itemancer'); await page.waitForSelector('.mwb');
+  check('"Back to Itemancer" on the FAQ opens the tab, hero and draft you left', await at() === '#midway=muerta' && await page.evaluate(() => state.you.hero === 'Juggernaut' && state.enemies.filter((e) => e.hero).length === 5), await at());
+
   // Reviewing a match keeps the draft after a refresh (saved match, no request to OpenDota)
   await open(DRAFT);
   const match = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../review/matches/9039280243.json')));
