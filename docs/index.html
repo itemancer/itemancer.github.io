@@ -10,6 +10,8 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preload" href="fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/grenze-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alegreya-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/alegreya-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
 // Phone layout (html.app): in the Android app (it opens the page with ?src=app; remembered for this session)
@@ -158,13 +160,12 @@ html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{w
 /* Teams on two rows: "VS" goes between them, not beside the first */
 @media (max-width:1164px){.draft>.vs{width:100%;justify-content:center}}.busy .row2,.busy #tiles{opacity:.35}
 /* Keep room for the draft and the build until the data is in, so the page does not jump */
-/* space kept while the data loads, so nothing jumps: measured heights */
+/* While the data loads nothing may jump. The heights of the cards below the draft depend on the hero (style buttons wrap or not), so those cards stay invisible until they are filled. The draft keeps measured heights. */
+.loading #status~*{visibility:hidden}
 .loading #ours{min-height:min(160px,calc(6.67vw + 63.6px))}.loading #theirs{min-height:min(139px,calc(6.67vw + 42.6px))}.loading #phases{min-height:290px}.loading #lead{min-height:119px}.loading #updated{min-width:180px}
-@media (max-width:1200px){.loading #lead{min-height:165px}}
-@media (max-width:1000px){.loading #ours{min-height:calc(13.95vw + 67.5px)}.loading #theirs{min-height:calc(13.95vw + 46.5px)}.loading #lead{min-height:173px}}
-@media (max-width:900px){.loading #phases{min-height:498px}.loading #lead{min-height:204px}}
-@media (max-width:760px){.loading #lead{min-height:298px}}
-@media (max-width:600px){.loading #ours,.loading #theirs{min-height:calc(21.4vw + 67px)}.loading #lead{min-height:200px}}
+@media (max-width:1000px){.loading #ours{min-height:calc(13.95vw + 67.5px)}.loading #theirs{min-height:calc(13.95vw + 46.5px)}}
+@media (max-width:900px){.loading #phases{min-height:498px}}
+@media (max-width:600px){.loading #ours,.loading #theirs{min-height:calc(21.4vw + 67px)}}
 @media (max-width:900px){
  .items{grid-template-columns:repeat(5,minmax(0,1fr))}
  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -252,7 +253,7 @@ footer{font-size:14px}#tip{border-radius:3px;background:var(--deep);border-color
  html.app .draft{gap:16px}html.app .draft>.vs{display:flex;order:3}html.app .team{padding:0}html.app .slot{padding:0}html.app .slots{gap:0 3px}html.app .slot img,html.app .slot .empty{border-radius:0;aspect-ratio:1/1}html.app .pickbtn{font-size:13px;padding:0;min-height:18px}html.app .slot select{font-size:14px;height:26px}
  html.app .card{padding:0}.photobar{margin-top:-12px}.ptips{margin-top:-24px}html.app .lead img{width:104px}html.app .lead{gap:12px 14px;flex-wrap:wrap}.lead>div:nth-child(2){flex:1 1 200px!important}html.app .lead h2{font-size:40px;margin:0}html.app .lead .facts{gap:2px}.facts p{width:100%}
  #counters{grid-template-columns:minmax(0,1fr)}html.app .phase{grid-template-columns:minmax(0,1fr)}html.app .nt{padding:10px 0 0}html.app .nps{grid-template-columns:repeat(4,minmax(0,1fr))}}
-body{font-variant-numeric:lining-nums}#status:empty{display:none}
+body{font-variant-numeric:lining-nums}#status:empty{display:none}.loading #status:empty{display:block}.loading #status:empty::before{content:"Loading the builds…"}
 .slots{padding:0 7px}.slot .pickbtn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
 .slot select{appearance:none;-webkit-appearance:none;width:auto;align-self:center;padding:0 14px 0 2px;background:linear-gradient(45deg,transparent 50%,var(--muted) 50%) right 5px center/4px 4px no-repeat,linear-gradient(-45deg,transparent 50%,var(--muted) 50%) right 1px center/4px 4px no-repeat}
 #buildView .card p.muted,#talents p,#skills>*{font-size:15px!important}

@@ -124,6 +124,45 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   check('the address shows the match again when you come back to its tab', live === '#live' && (await at()).startsWith('#m=9039280243&h=Juggernaut'), await at());
   await open(''); await go('m=9039280243'); await page.waitForSelector('.rvrow').catch(() => {});
   check('a match link typed while the site is open loads the match', await page.isVisible('.rvrow') && (await at()).startsWith('#m=9039280243'), await at());
+  // Fixes of the issue log that had no test (IT-075, 076, 077, 079, 085, 087, 088)
+  await page.unroute(/api\.opendota\.com/); await page.route(/api\.opendota\.com/, (r) => r.abort());
+  await open('#review'); await page.fill('#rvId', '1234567890'); await page.click('#rvForm button'); await page.waitForTimeout(600);
+  check('no internet and a busy OpenDota have their own message', /cannot be reached/.test(await page.innerText('#rvMsg')), await page.innerText('#rvMsg'));
+  await open(DRAFT); check('screen readers hear "your hero"', await page.getAttribute('[data-pick="you:0"]', 'aria-label') === 'Choose your hero, now Juggernaut');
+  await open(''); const best = await page.evaluate(() => [$('kEarly').textContent, $('kEarly').closest('p').querySelector('.up,.down')?.textContent || '']);
+  check('the best mid-game item never wins less', best[0] === 'None stands out' ? !best[1] : best[1].startsWith('+'), best.join(' '));
+  const wide = [];
+  for (const width of [320, 360, 390, 600, 768, 901, 950, 1050, 1120, 1200, 1320, 1400]) for (const hash of ['', '#midway=mars']) {
+    await page.setViewportSize({ width, height: 900 }); await open(hash); if (hash) await page.waitForSelector('.mwb');
+    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth || new Set([...document.querySelectorAll('.views [data-view]')].map((b) => Math.round(b.getBoundingClientRect().y))).size > 1)) wide.push(width + hash);
+  }
+  check('no page is wider than the screen, and the tabs stay in one row', !wide.length, wide.join());
+  await page.setViewportSize({ width: 390, height: 844 }); await open(DRAFT);
+  const pick = await page.$eval('.slot select', (x) => [x.offsetHeight, parseFloat(getComputedStyle(x).fontSize)]);
+  check('position buttons on a phone can be tapped and do not zoom', pick[0] >= 36 && pick[1] >= 16, pick.join());
+  await page.setViewportSize({ width: 1400, height: 1000 }); await open('#midway'); await page.waitForSelector('.mwb');
+  const ev = await page.evaluate(async () => {
+    const d = await (await fetch('midway.json')).json(), odd = [], src = new Set();
+    for (const [h, x] of Object.entries(d.heroes)) {
+      const weak = new Set(x.first.filter((s) => s[1] <= -0.015).map((s) => s[0]));
+      if (x.builds.some((b) => b.souvenirs.some((s) => weak.has(s)))) odd.push(h);
+      document.querySelector(`[data-midway="${h}"]`).click(); document.querySelectorAll('#midwayBody img').forEach((i) => src.add(i.src));
+    }
+    const broken = (await Promise.all([...src].map((u) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(''); i.onerror = () => ok(u); i.src = u; })))).filter(Boolean);
+    return { odd, broken, pictures: src.size };
+  });
+  check('every picture of the event tab loads', ev.pictures > 200 && !ev.broken.length, ev.pictures + ' ' + ev.broken.slice(0, 3));
+  check('no souvenir is weak and good at the same time', !ev.odd.length, ev.odd.join());
+
+  // Nothing jumps while the page loads (Google calls a shift under 0.1 good), for heroes with a low and a high card, at the widths that were bad
+  let worst = [0];
+  for (const width of [390, 1000, 1100, 1200, 1400]) for (const hash of ['', DRAFT]) {
+    const p = await (await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' })).newPage();
+    await p.addInitScript(() => { window.shift = 0; new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.shift += e.value; })).observe({ type: 'layout-shift', buffered: true }); });
+    await p.goto(URL + hash); await p.waitForSelector('#phases .pt'); await p.waitForTimeout(800);
+    const v = await p.evaluate(() => window.shift); if (v > worst[0]) worst = [v, width, hash.slice(0, 12)]; await p.context().close();
+  }
+  check('the page does not jump while it loads', worst[0] < 0.1, worst.join(' '));
   await browser.close();
   console.log(bad ? bad + ' failed' : 'all good'); process.exit(bad ? 1 : 0);
 })();
