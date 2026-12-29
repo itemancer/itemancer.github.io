@@ -308,7 +308,8 @@ html.app .tools{order:0;margin-left:auto}@media (max-width:370px){html.app .tool
 .mwor{color:var(--gold2);font-weight:700;margin:6px 0}
 .mwfit{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px;font-size:15px}.mwf{display:inline-flex;align-items:center;gap:8px;cursor:help}.mwf img{width:34px;height:34px;object-fit:contain}
 .mwss{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:18px 14px}.mwso{text-align:center;min-width:0;cursor:help}.mwso img{width:72px;height:72px;object-fit:contain}.mwso .nm{font-size:15px;font-weight:500;line-height:1.15;margin-top:4px}.mwso .mn{font-size:14px;color:var(--muted)}.mwso .mn.up{color:var(--ally)}.mwso .mn.down{color:var(--foe)}
-#tip .tw{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}#tip .tw>div{display:flex;align-items:flex-start;gap:6px}#tip .tw span{width:64px;text-align:center;font-size:13px;line-height:1.1}#tip .tw img{display:block;width:40px;height:29px;object-fit:cover;border-radius:3px;margin:0 auto 3px}#tip .tw i{font-style:normal;color:var(--muted);line-height:29px}#tip .tw em{display:block;font-style:normal;color:var(--gold2);margin:4px 0}#tip .tw .trc{color:var(--muted);margin-top:6px}
+.tw{margin-top:8px;font-size:13px}.tw>div{display:flex;align-items:flex-start;gap:6px}.tw span{width:64px;text-align:center;line-height:1.1}.tw img{display:block;width:40px;height:29px;object-fit:cover;border-radius:3px;margin:0 auto 3px}.tw i{font-style:normal;color:var(--muted);line-height:29px}.tw em{font-style:normal;color:var(--gold2)}.tw>em{display:block;margin:4px 0}.tw>div>em{line-height:29px}.tw .trc{color:var(--muted);margin-top:6px}
+#tip .tr+.tw,#tip h4{border-top:1px solid var(--line);padding-top:8px}#tip h4{margin:8px 0 0;font-size:14px}#tip h4+.tw{margin-top:6px}.mwsub{margin-top:12px;padding-left:14px;border-left:3px solid var(--line2)}
 #midwayBody summary{cursor:pointer;color:var(--gold);padding:14px 0;font-size:17px}.mwsrc{font-size:14px;max-width:80ch}
 @media (max-width:760px){.mwb,.mwr{grid-template-columns:minmax(0,1fr);gap:10px}.mwh{display:flex;gap:14px;align-items:baseline}.mwi{grid-template-columns:repeat(3,minmax(0,1fr))}.mwheroes{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}}
 </style>
@@ -490,7 +491,7 @@ html.app .tools{order:0;margin-left:auto}@media (max-width:370px){html.app .tool
 <script src="shared.js?v=14"></script>
 <script src="matchups.js?v=1"></script>
 <script src="plan.js?v=5"></script>
-<script src="tip.js?v=4"></script>
+<script src="tip.js?v=5"></script>
 <script>
 const DATA = 'data/', CONST = 'data/const/';   // published with the site; openData (shared.js) knows the backup address
 const CDN = 'https://cdn.cloudflare.steamstatic.com';
@@ -1080,7 +1081,7 @@ document.addEventListener('click', (ev) => {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 load().catch((e) => { document.body.classList.remove('loading'); $('status').innerHTML = `Could not load the build data (${esc(e.message)}). Check your connection. <button class="chip" id="retryData">Try again</button>`; });
 </script>
-<script src="midway.js?v=4"></script>
+<script src="midway.js?v=5"></script>
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=10"></script>

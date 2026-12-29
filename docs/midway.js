@@ -2,7 +2,7 @@
 // Data: midway.json, made by tools/midway_builds.py. Uses helpers from index.html, shared.js and tip.js: $, esc, D, CDN, itemName, tipAttr.
 (() => {
   let data = null, hero = '', loading = false;
-  const NEW = { dc_quickening_charm: 'Quickening Charm', dc_fairy_trinket: "Fairy's Trinket", dc_keen_optic: 'Keen Optic', dc_enchanted_quiver: 'Enchanted Quiver', dc_boots_of_bearing: 'Boots of Bearing', pelt_of_the_old_wolf: 'Pelt of the Old Wolf' };
+  const NEW = { dc_quickening_charm: 'Quickening Charm', dc_fairy_trinket: "Fairy's Trinket", dc_keen_optic: 'Keen Optic', dc_enchanted_quiver: 'Enchanted Quiver', dc_boots_of_bearing: 'Boots of Bearing', pelt_of_the_old_wolf: 'Pelt of the Old Wolf', necronomicon_3: 'Necronomicon (level 3)', dagon_5: 'Dagon (level 5)' };
   const nameOf = (k) => data.antiques[k]?.name || NEW[k] || itemName(k);
   const heroName = (h) => (h === 'npc_dota_hero_bex' ? 'Bex & Bogg' : D.heroByNpc[h] || h);
   // Valve's pictures. Most event items were neutral items before, some under another name; two are only in the game files
@@ -16,8 +16,10 @@
   const souvenirTip = (k, runs) => { const s = data.souvenirs[k]; return tipAttr({ t: s.name, w: 1, r: [runs && ['Runs', gold(runs)]], n: s.text }); };
   const souvenirPic = (k) => `<img src="midway/s/${data.souvenirs[k].pic ? k : 'none'}.webp" alt="" loading="lazy">`;
   const souvenir = ([k, gain, runs]) => { const g = percent(gain); return `<div class="mwso" ${souvenirTip(k, runs)}>${souvenirPic(k)}<div class="nm">${esc(data.souvenirs[k].name)}</div><div class="mn ${g > 0 ? 'up' : g < 0 ? 'down' : ''}">${g ? `Wins ${Math.abs(g)}% ${g > 0 ? 'more' : 'less'}` : 'Usual wins'}</div></div>`; };
-  const itemTip = (k, room) => { const a = data.antiques[k]; return tipAttr({ t: nameOf(k), r: [['Winners get it', `room ${room}`], a && ['Price', `${gold(a.gold)} gold`]], n: a?.text || '',
-    ...(a && { ways: a.ways.map((w) => w.map((p) => ({ i: url(p), n: nameOf(p) }))), recipe: a.recipe ? gold(a.recipe) : '' }) }); };
+  // How to build an item, for the info card and the list. Parts that must be built too come with it (Vambrace in Apex)
+  const howTo = (a) => ({ ways: a.ways.map((w) => w.map((p) => ({ i: url(p), n: nameOf(p) }))), recipe: a.recipe ? (a.times > 1 ? `${a.times} recipes, ${gold(a.recipe)} each` : `recipe ${gold(a.recipe)}`) : '' });
+  const builtParts = (a) => [...new Set(a.ways.flat())].filter((p) => data.parts[p] || data.antiques[p]).map((p) => ({ t: nameOf(p), ...howTo(data.parts[p] || data.antiques[p]) }));
+  const itemTip = (k, room) => { const a = data.antiques[k]; return tipAttr({ t: nameOf(k), r: [['Winners get it', `room ${room}`], a && ['Price', `${gold(a.gold)} gold`]], n: a?.text || '', ...(a && { ...howTo(a), sub: builtParts(a) }) }); };
 
   const build = (b, i) => {
     const more = percent(b.gain);
@@ -28,7 +30,7 @@
   const recipe = (k) => {
     const a = data.antiques[k];
     return `<li class="mwr"><div class="mwrn">${pic(k)}<div><b>${esc(a.name)}</b> <span class="muted">${gold(a.gold)} gold</span><p>${esc(a.text)}.</p></div></div>
-      <div>${a.ways.map((w) => `<div class="mwp">${w.map((p) => `<span class="mwpt">${pic(p)}<span>${esc(nameOf(p))}</span></span>`).join('<i>+</i>')}${a.recipe ? `<i>+</i><span class="mwpt"><img src="${CDN}/apps/dota2/images/dota_react/items/recipe.png" alt="" loading="lazy"><span>Recipe ${gold(a.recipe)}</span></span>` : ''}</div>`).join('<div class="mwor">or</div>')}</div></li>`;
+      <div>${a.ways.map((w) => `<div class="mwp">${w.map((p) => `<span class="mwpt">${pic(p)}<span>${esc(nameOf(p))}</span></span>`).join('<i>+</i>')}${a.recipe ? `<i>+</i><span class="mwpt"><img src="${CDN}/apps/dota2/images/dota_react/items/recipe.png" alt="" loading="lazy"><span>Recipe ${gold(a.recipe)}</span></span>` : ''}</div>`).join('<div class="mwor">or</div>')}${builtParts(a).map((p) => `<div class="mwsub"><b>${esc(p.t)}</b>${recipeRows(p)}</div>`).join('')}</div></li>`;
   };
 
   function render() {

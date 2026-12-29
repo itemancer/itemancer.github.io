@@ -179,6 +179,15 @@ def antiques(info):
     return out
 
 
+def built_parts():
+    """Parts of unique items that must be built too and have no normal Dota recipe: {part: ways, recipe price, how many recipes}"""
+    out = {}
+    for line in open(os.path.join(HERE, "midway_parts.txt"), encoding="utf-8"):
+        key, parts, recipe, times = line.rstrip("\n").split("|")
+        out[key] = {"ways": [parts.split(" + ")], "recipe": int(recipe), "times": int(times)}
+    return out
+
+
 def main(folder, items_file, version):
     info = {v["internal_name"]: v for v in json.load(open(items_file, encoding="utf-8")).values()}
     price = {k[5:]: v["cost"] for k, v in info.items()}
@@ -201,7 +210,7 @@ def main(folder, items_file, version):
     good = sum(len(h["builds"]) >= 3 for h in heroes.values())
     if good < 28 or total < 20000:
         sys.exit(f"Not saved: only {good} heroes with 3 or more builds, {total} runs")
-    json.dump({"version": version, "date": version[:10], "runs": total, "heroes": heroes, "antiques": antiques(info), "souvenirs": {k: texts[k] for k in sorted(used)}},
+    json.dump({"version": version, "date": version[:10], "runs": total, "heroes": heroes, "antiques": antiques(info), "parts": built_parts(), "souvenirs": {k: texts[k] for k in sorted(used)}},
               open(os.path.join(HERE, "..", "docs", "midway.json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
     print(total, "runs;", {h[14:]: len(v["builds"]) for h, v in heroes.items() if len(v["builds"]) < 5} or "5 builds for every hero")
 

@@ -1,0 +1,9 @@
+dc_quickening_charm|pers|600|1
+dc_fairy_trinket|fluffy_hat + mantle|460|1
+dc_keen_optic|sobi_mask + mantle|200|1
+dc_enchanted_quiver|broadsword + staff_of_wizardry|700|1
+pelt_of_the_old_wolf|wind_lace + ring_of_protection + talisman_of_evasion|0|1
+broom_handle|ring_of_protection + quelling_blade|325|1
+vampire_fangs|lifesteal + voodoo_mask|300|1
+necronomicon_3|staff_of_wizardry + belt_of_strength|1250|3
+dagon_5|point_booster + crown + wizard_hat|1100|5
