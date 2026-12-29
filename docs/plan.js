@@ -11,6 +11,10 @@ const STYLE_DRAFT = 0.75;                       // how far the draft moves the s
 const AIM = 2, KEEP = 0.5;                                 // push for the item of the chosen style until you own it;
                                                 // smaller push for the item already named as next, so it does not flip back and forth
 const BASIC_BOOTS = new Set(['boots', 'power_treads', 'phase_boots', 'arcane_boots', 'tranquil_boots']);
+// Boots of Speed and the first part of the finished boots, by the minute of the finished boots (a share of it). STRATZ counts
+// only finished items; these shares are from 920 players of normal games (OpenDota, Dec 2026). The boots minute was off by 1.1 (median)
+const EARLY = { power_treads: [0.56, 'gloves', 0.82], phase_boots: [0.5, 'chainmail', 0.84], arcane_boots: [0.52, 'ring_of_basilius', 0.75], tranquil_boots: [0.73, 'wind_lace', 0.82] };
+const FIRST_BOOTS_BY = 7;                      // who finishes them late still buys Boots of Speed early
 // Bought and used up, or kept outside the six slots
 const OUTSIDE = new Set(['ultimate_scepter_2', 'aghanims_shard', 'moon_shard']);
 const OPEN_MIN = 8, LAST_MIN = 70;              // big items start after the lane's small items and boots
@@ -141,6 +145,15 @@ function planner(items) {
     for (const s of steps) if (s.or && listed.has(s.or.item)) s.or = null;
     return { steps, pace, worth };
   }
+  // Before a game: Boots of Speed and a part, bought before the finished boots of h.start: [[item, minute, finished boots]].
+  // skip = the starting items: they are bought at 0:00 already
+  function early(h, skip = []) {
+    const done = h.start.find(([k]) => EARLY[k]);
+    if (!done) return [];
+    const [k, minute] = done, [first, part, share] = EARLY[k], taken = new Set([...skip, ...h.start.map(([x]) => x)]);
+    return [['boots', Math.round(Math.min(FIRST_BOOTS_BY, first * minute))], [part, Math.round(share * minute)]]
+      .filter(([x, m]) => parts(k).includes(x) && !taken.has(x) && m < minute).map(([x, m]) => [x, m, k]);
+  }
   // Items an enemy likely owns at minute t: [{ item, p }], likeliest first. rows = their hero and position's
   // [{ item, pick, minute }] (STRATZ), foes = the heroes they play against. Parts of a likely item are left out.
   function likely(rows, foes, t) {
@@ -160,7 +173,7 @@ function planner(items) {
     return (common.length ? common : mid)
       .map((r) => ({ item: r.item, minute: r.minute, extra: r.lift - usualGain(r.minute) })).sort((a, b) => b.extra - a.extra)[0] || null;
   }
-  return { cost, parts, deep, big, value, buy, gold, rank, styles, plan, likely, bestMid };
+  return { cost, parts, deep, big, value, buy, gold, rank, styles, plan, early, likely, bestMid };
 }
 
 if (typeof module !== 'undefined') module.exports = { planner, usualGain, PLAN_W };

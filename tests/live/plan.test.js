@@ -27,6 +27,16 @@ test('before a game: every item is paid for by the usual gold, in order, none tw
   }
 });
 
+test('early items: Boots of Speed and a part before the finished boots, nothing that is a starting item', () => {
+  assert.deepEqual(P.early(h).map(([k, , of]) => [k, of]), [['boots', 'power_treads'], ['gloves', 'power_treads']]);
+  const at = (start, skip) => P.early({ ...h, start }, skip).map(([k, m]) => k + m).join();
+  assert.equal(at([['magic_wand', 5], ['power_treads', 16]]), 'boots7,gloves13');
+  assert.equal(at([['ring_of_basilius', 7], ['arcane_boots', 12]]), 'boots6');            // the part is on the timeline already
+  assert.equal(at([['power_treads', 9]], ['gloves']), 'boots5');
+  assert.equal(at([['magic_wand', 5]]), '');
+  assert.ok(P.early(h).every(([k, m]) => items[k].qual !== 'consumable' && m < h.start.find(([x]) => x === 'power_treads')[1]));
+});
+
 test('a loose part is never a goal of its own', () => {
   const part = { ...h, voc: [...h.voc, ['hyperstone', 0.98, 12]], coh: [...h.coh.map((r) => [...r, 0]), Array(h.voc.length + 1).fill(0)] };
   assert.equal(items.hyperstone.qual, 'secret_shop');
