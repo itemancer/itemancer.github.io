@@ -10,8 +10,9 @@
   // View switch for the header chips: Draft builds / Match review / Live
   // Each tab is a step in the browser history, so Back goes to the tab before and not away from the site.
   function show(view, back) {
-    const now = $('reviewView').hidden ? $('liveView').hidden ? 'build' : 'live' : 'review';
-    for (const v of ['build', 'review', 'live']) if ($(v + 'View')) $(v + 'View').hidden = v !== view;
+    const views = ['build', 'review', 'live', 'midway'], now = views.find((v) => !$(v + 'View').hidden);
+    for (const v of views) $(v + 'View').hidden = v !== view;
+    if (view === 'midway') openMidway();
     document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
     if (!back && view !== now) history[document.readyState === 'loading' ? 'replaceState' : 'pushState']({ view }, '');   // a link that opens a tab is the first step
   }

@@ -290,6 +290,17 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
 @media (max-width:600px){html.app .slot .imgbtn{min-height:44px}html.app .slot .pickbtn{min-height:26px;margin-top:2px}html.app .slot select{margin-top:-4px}html.app .slot select{width:100%;height:36px;font-size:16px;background-position:right 16px center,right 12px center}html.app .rank select,html.app input,html.app .bought select,html.app .lkt select{font-size:16px}.ptips summary{padding:6px 0}footer{line-height:2}footer a{padding:4px 0}}
 .slot:not(.you) .imgbtn::after{border-bottom:4px solid var(--bg);box-sizing:content-box}
 @media (min-width:961px) and (max-width:1180px){header{flex-wrap:nowrap}.pills{flex-wrap:nowrap;gap:14px;white-space:nowrap}}
+/* Midway of Madness tab */
+#midwayView,#midwayBody{display:flex;flex-direction:column;gap:36px}#midwayView[hidden]{display:none}#midwayView>h2{margin:0 0 -18px}
+.mwheroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px 4px}.mwheroes button{padding:0;border:0;background:none;cursor:pointer;border-bottom:4px solid transparent}.mwheroes img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);opacity:.72}.mwheroes button:hover img,.mwheroes [aria-pressed="true"] img{opacity:1}.mwheroes [aria-pressed="true"]{border-color:var(--gold)}
+.mwl,.mwrs{list-style:none;margin:0;padding:0}.mwb{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}.mwh b{display:block;font:600 22px var(--head)}
+.mwi{display:grid;grid-template-columns:repeat(6,minmax(0,112px));gap:10px 14px}.mwit{text-align:center;min-width:0}.mwit>img{display:block}.mwit>img,.mwit>.mwtile{width:100%;aspect-ratio:88/64;object-fit:cover;border-bottom:4px solid transparent;box-sizing:border-box;border-radius:3px}.mwit.core>img,.mwit.core>.mwtile{border-bottom-color:var(--gold)}.mwit .nm{font-size:15px;font-weight:500;line-height:1.15;margin-top:6px}.mwit .mn{font-size:14px;color:var(--muted)}
+.mwtile{display:grid;place-items:center;background:var(--well);border:1px solid var(--line2);color:var(--gold2);font:600 14px/1.05 var(--head);text-align:center;padding:3px;overflow:hidden}.mwit .mwtile+.nm{visibility:hidden;white-space:nowrap;overflow:hidden}.mwit .mwtile{font-size:16px}.mwit:not(.core)>.mwtile{border-bottom:1px solid var(--line2);margin-bottom:0}
+.mwkey{border-bottom:4px solid var(--gold);color:var(--text)}
+.mwr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 28px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.mwrn{display:flex;gap:14px;align-items:center}.mwrn>img,.mwrn>.mwtile{flex:none;width:84px;aspect-ratio:88/64;object-fit:cover;border-radius:3px}.mwrn b{font-size:18px}.mwrn p{margin:2px 0 0;color:var(--muted)}
+.mwp{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-start}.mwp i{font-style:normal;color:var(--muted);font-size:20px;line-height:42px}.mwpt{width:84px;text-align:center;font-size:14px;line-height:1.15}.mwpt img,.mwpt .mwtile{display:grid;width:58px;height:42px;margin:0 auto 4px;object-fit:cover;border-radius:3px}.mwpt .mwtile{font-size:11px;padding:1px}.mwn{grid-column:1/-1;margin:0}
+#midwayBody summary{cursor:pointer;color:var(--gold);padding:14px 0;font-size:17px}.mwsrc{font-size:14px;max-width:80ch}
+@media (max-width:760px){.mwb,.mwr{grid-template-columns:minmax(0,1fr);gap:10px}.mwh{display:flex;gap:14px;align-items:baseline}.mwi{grid-template-columns:repeat(3,minmax(0,1fr))}.mwheroes{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}}
 </style>
 </head>
 <body class="loading">
@@ -298,7 +309,7 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
     <img src="icon-192.png" width="32" height="32" alt="" style="border-radius:7px">
     <h1>Itemancer</h1>
   </div>
-  <nav class="views" aria-label="Sections"><button class="chip" data-view="build" aria-pressed="true">Draft builds</button><button class="chip" data-view="review" aria-pressed="false">Match review</button><button class="chip" data-view="live" aria-pressed="false">Live</button></nav>
+  <nav class="views" aria-label="Sections"><button class="chip" data-view="build" aria-pressed="true">Draft builds</button><button class="chip" data-view="review" aria-pressed="false">Match review</button><button class="chip" data-view="live" aria-pressed="false">Live</button><button class="chip" data-view="midway" aria-pressed="false">Midway event</button></nav>
   <div class="pills">
     <span class="pill">Patch <b id="patch">…</b></span>
     <span class="pill" id="updated">Loading data…</span>
@@ -394,6 +405,13 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}
   </section>
 
   </div>
+
+  <section id="midwayView" class="view" hidden aria-label="Midway of Madness event">
+    <h2>Midway of Madness: winning builds for level 5 and above</h2>
+    <div id="midwayHeroes" class="mwheroes" role="group" aria-label="Choose a hero"></div>
+    <div id="midwayBody"><p class="muted">Loading the event builds…</p></div>
+    <p class="muted mwsrc">Level 5 is Puppet King, level 6 and up is Insanity. From 31,438 runs that reached the final boss, December 2026. “Wins more” compares winners and losers with the same gold and level. Data: <a href="https://huggingface.co/datasets/CCMiles32/dota2-midway-of-madness" target="_blank" rel="noopener">dota2-midway-of-madness</a> by Miles Koehnemann (<a href="midway-license.txt">MIT</a>). The runs in it were shared by players, so wins are more common than normal.</p>
+  </section>
 
   <section id="liveView" class="view" hidden aria-label="Live game">
     <div class="card" id="lvPair">
@@ -1050,10 +1068,11 @@ document.addEventListener('click', (ev) => {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 load().catch((e) => { document.body.classList.remove('loading'); $('status').innerHTML = `Could not load the build data (${esc(e.message)}). Check your connection. <button class="chip" id="retryData">Try again</button>`; });
 </script>
+<script src="midway.js?v=1"></script>
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=10"></script>
-<script src="review.js?v=18"></script>
+<script src="review.js?v=19"></script>
 <script src="live-core.js?v=22"></script>
 <script src="live.js?v=29"></script>
 </body>

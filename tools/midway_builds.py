@@ -1,0 +1,140 @@
+"""Five winning builds per hero for the Midway of Madness event (level 5 and above) -> docs/midway.json.
+
+Data: huggingface.co/datasets/CCMiles32/dota2-midway-of-madness (MIT, see docs/midway-license.txt). Only the tables
+matches and player_round_states are read; they hold no player names. Run by hand when the data set is updated:
+  python tools/midway_builds.py <folder with *_matches.parquet and *_player_round_states.parquet> <mom_items.json>
+(mom_items.json: data/ of github.com/CCMiles32/dota2_MOM. Needs: pip install duckdb numpy)
+
+Win rates of late items look too good, because only good runs live long enough to buy them. So only runs that reached
+the final boss (round 15) are compared, winners against losers, with the same gold and level.
+A build = three big items that winners hold together, plus what the winners with those three also hold. Its score is
+the sum of its items' effects (ridge) plus what the three do together, pulled to 0 when there are few runs.
+Tested on runs that were not used to choose (Dec 2026): the builds won 3.9% more there, the score said 6.6%.
+That is why the page shows SHOWN of the score.
+"""
+import collections
+import itertools
+import json
+import os
+import re
+import statistics
+import sys
+
+import duckdb
+import numpy as np
+
+FINAL_ROUND, BIG, MIN_RUNS, MIN_SHARE, RIDGE, SHRINK, SHOWN = 15, 2500, 40, .01, 100, 400, .6
+BOOTS = {"phase_boots", "power_treads", "arcane_boots", "tranquil_boots", "travel_boots", "travel_boots_2", "guardian_greaves",
+         "dc_boots_of_bearing", "boots_of_bearing", "berserkers_sabatons", "treads_of_ermacor", "slippers_of_the_abyss", "dc_force_boots"}
+SLOTS = re.compile(r'"inv_slot":(\d+),"entity_class":"[^"]*","item_name":"item_([^"]+)"')
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def main_items(inventory):
+    return sorted({name for slot, name in SLOTS.findall(inventory or "") if int(slot) <= 5})
+
+
+def load(folder):
+    """{hero: [(match, level, won, net worth, items at the final boss)]} and {(hero, item): usual room winners get it}."""
+    db = duckdb.connect()
+    rows = db.execute(f"""select p.match_id, p.slot, p.hero_name, p.round_number, m.difficulty, m.radiant_win, p.combat_nw_start,
+        p.inventory_after_offer_json from '{folder}/*_player_round_states.parquet' p join '{folder}/*_matches.parquet' m using (match_id)
+        where m.difficulty >= 5 and p.round_number <= {FINAL_ROUND} and (m.radiant_win or p.round_number = {FINAL_ROUND})
+        order by p.match_id, p.slot, p.round_number""")
+    heroes, rooms, player, seen = collections.defaultdict(list), collections.defaultdict(list), None, {}
+    while chunk := rows.fetchmany(50000):
+        for match, slot, hero, room, level, won, worth, inventory in chunk:
+            if player != (match, slot):
+                player, seen = (match, slot), {}
+            items = main_items(inventory)
+            for i in items:
+                seen.setdefault(i, room)
+            if room == FINAL_ROUND:
+                heroes[hero].append((match, level, int(won), worth or 0, items))
+                if won:
+                    for i in items:
+                        rooms[hero, i].append(seen[i])
+    return heroes, {k: int(statistics.median(v)) for k, v in rooms.items()}
+
+
+def expected(runs):
+    """Chance to win the final boss from gold and level alone (logistic regression per hero)."""
+    won, level = np.array([r[2] for r in runs], float), np.array([min(r[1], 12) for r in runs], float)
+    gold = np.log(np.maximum([r[3] for r in runs], 3000)) - 10
+    x = np.c_[np.ones(len(runs)), gold, gold * gold, level > 5, np.maximum(level - 6, 0)]
+    b = np.zeros(x.shape[1])
+    for _ in range(25):
+        p = 1 / (1 + np.exp(-x @ b))
+        b += np.linalg.solve((x * (p * (1 - p))[:, None]).T @ x + 1e-3 * np.eye(len(b)), x.T @ (won - p) - 1e-3 * b)
+    return 1 / (1 + np.exp(-x @ b))
+
+
+def scores(runs, is_big):
+    """{three items: (score, runs)} for every three big items with enough runs."""
+    extra = np.array([r[2] for r in runs]) - expected(runs)
+    items = sorted({i for r in runs for i in r[4] if is_big(i)})
+    has = np.array([[i in r[4] for i in items] for r in runs], float)
+    has -= has.mean(0)
+    effect = dict(zip(items, np.linalg.solve(has.T @ has + RIDGE * np.eye(len(items)), has.T @ extra)))
+    found = collections.defaultdict(list)
+    for r, e in zip(runs, extra):
+        for core in itertools.combinations([i for i in r[4] if is_big(i)], 3):
+            found[core].append(e)
+    out = {}
+    for core, gains in found.items():
+        if len(gains) >= max(MIN_RUNS, MIN_SHARE * len(runs)):
+            alone = sum(effect[i] for i in core)
+            out[core] = (alone + (sum(gains) - len(gains) * alone) / (len(gains) + SHRINK), len(gains))
+    return out
+
+
+def six(core, runs, is_big, price):
+    """The three items plus the boots and big items that winners with those three hold most often."""
+    held = collections.Counter(i for r in runs if r[2] and set(core) <= set(r[4]) for i in r[4] if i not in core)
+    boots = [i for i, _ in held.most_common() if i in BOOTS and price.get(i, 0) >= 1400][:1]
+    return list(core) + boots + [i for i, _ in held.most_common() if is_big(i)][:3 - len(boots)]
+
+
+def builds(runs, is_big, price, count=5):
+    """The best builds that are really different: at most one shared core item and four shared items in all
+    (five, when a hero has too few builds otherwise)."""
+    out, ranked = [], scores(runs, is_big)
+    options = [(c, six(c, runs, is_big, price), *ranked[c]) for c in sorted(ranked, key=lambda c: (-ranked[c][0], c)) if ranked[c][0] > 0]
+    for same in (4, 5):
+        for core, items, score, n in options:
+            if len(out) < count and all(len(set(core) & set(c)) <= 1 and len(set(items) & set(i)) <= same for c, i, *_ in out):
+                out.append((core, items, score, n))
+    return sorted(out, key=lambda b: -b[2])
+
+
+def antiques(info):
+    out = {}
+    for line in open(os.path.join(HERE, "midway_antiques.txt"), encoding="utf-8"):
+        name, key, gold, parts, recipe, text, heroes = line.rstrip("\n").split("|")
+        key = key[5:]
+        out[key] = {"name": name, "gold": int(gold), "recipe": int(recipe), "text": text, "note": parts if " or " in parts else "",
+                    "parts": [p[5:] for p in json.loads(info["item_" + key]["components_json"])],
+                    "heroes": [] if heroes == "ALL" else heroes.split(", ")}
+    return out
+
+
+def main(folder, items_file):
+    info = {v["internal_name"]: v for v in json.load(open(items_file, encoding="utf-8")).values()}
+    price = {k[5:]: v["cost"] for k, v in info.items()}
+    def is_big(i):
+        return price.get(i, 0) >= BIG and i not in BOOTS
+    runs_by_hero, rooms = load(folder)
+    heroes = {}
+    for hero, runs in sorted(runs_by_hero.items()):
+        heroes[hero] = {"runs": len(runs), "boss": round(sum(r[2] for r in runs) / len(runs), 3), "builds": [
+            {"gain": round(score * SHOWN, 3), "runs": n,
+             "items": sorted(([i, rooms.get((hero, i), FINAL_ROUND), int(i in core)] for i in items), key=lambda x: (x[1], -x[2], x[0]))}
+            for core, items, score, n in builds(runs, is_big, price)]}
+    total = len({r[0] for runs in runs_by_hero.values() for r in runs})
+    json.dump({"date": "2026-12-27", "runs": total, "heroes": heroes, "antiques": antiques(info)},
+              open(os.path.join(HERE, "..", "docs", "midway.json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
+    print(total, "runs;", {h[14:]: len(v["builds"]) for h, v in heroes.items() if len(v["builds"]) < 5} or "5 builds for every hero")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

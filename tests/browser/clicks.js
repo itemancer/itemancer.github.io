@@ -47,6 +47,10 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
 
   for (const v of ['review', 'live', 'build']) { await page.click(`[data-view="${v}"]`); check(`${v} tab opens`, await page.isVisible(`#${v}View`)); }
 
+  await page.click('[data-view="midway"]'); await page.waitForSelector('.mwb'); const event = () => page.innerText('#midwayBody'); const was = await event();
+  await page.click('[data-midway="npc_dota_hero_oracle"]');
+  check('Midway tab: builds, recipes, and another hero', await event() !== was && await page.$$eval('.mwb', (l) => l.length) === 5 && await page.$$eval('.mwr', (l) => l.length) > 0);
+
   // Back goes to the tab before (it used to leave the site), and a hero picked since stays
   await open(DRAFT);
   await page.click('[data-view="review"]'); await page.click('[data-view="live"]'); await page.goBack(); const one = await page.isVisible('#reviewView');
