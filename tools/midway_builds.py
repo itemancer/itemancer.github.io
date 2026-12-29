@@ -1,8 +1,9 @@
 """Five winning builds per hero for the Midway of Madness event (level 5 and above) -> docs/midway.json.
 
 Data: huggingface.co/datasets/CCMiles32/dota2-midway-of-madness (MIT, see docs/midway-license.txt). Only the tables
-matches and player_round_states are read; they hold no player names. Run by hand when the data set is updated:
-  python tools/midway_builds.py <folder with *_matches.parquet and *_player_round_states.parquet> <mom_items.json>
+matches and player_round_states are read; they hold no player names. .github/workflows/midway.yml runs it when the data
+set has changed:
+  python tools/midway_builds.py <folder with the .parquet files> <mom_items.json> <time of the last change of the data set>
 (mom_items.json: data/ of github.com/CCMiles32/dota2_MOM. Needs: pip install duckdb numpy)
 
 Win rates of late items look too good, because only good runs live long enough to buy them. So only runs that reached
@@ -26,7 +27,7 @@ import numpy as np
 FINAL_ROUND, BIG, MIN_RUNS, MIN_SHARE, RIDGE, SHRINK, SHOWN = 15, 2500, 40, .01, 100, 400, .6
 BOOTS = {"phase_boots", "power_treads", "arcane_boots", "tranquil_boots", "travel_boots", "travel_boots_2", "guardian_greaves",
          "dc_boots_of_bearing", "boots_of_bearing", "berserkers_sabatons", "treads_of_ermacor", "slippers_of_the_abyss", "dc_force_boots"}
-SLOTS = re.compile(r'"inv_slot":(\d+),"entity_class":"[^"]*","item_name":"item_([^"]+)"')
+SLOTS = re.compile(r'"inv_slot":(\d+),"entity_class":"[^"]*","item_name":"item_([a-z0-9_]+)"')   # plain names only: they become picture addresses on the page
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -38,8 +39,8 @@ def load(folder):
     """{hero: [(match, level, won, net worth, items at the final boss)]} and {(hero, item): usual room winners get it}."""
     db = duckdb.connect()
     rows = db.execute(f"""select p.match_id, p.slot, p.hero_name, p.round_number, m.difficulty, m.radiant_win, p.combat_nw_start,
-        p.inventory_after_offer_json from '{folder}/*_player_round_states.parquet' p join '{folder}/*_matches.parquet' m using (match_id)
-        where m.difficulty >= 5 and p.round_number <= {FINAL_ROUND} and (m.radiant_win or p.round_number = {FINAL_ROUND})
+        p.inventory_after_offer_json from '{folder}/**/*player_round_states.parquet' p join '{folder}/**/*matches.parquet' m using (match_id)
+        where regexp_full_match(p.hero_name, 'npc_dota_hero_[a-z_]+') and m.difficulty >= 5 and p.round_number <= {FINAL_ROUND} and (m.radiant_win or p.round_number = {FINAL_ROUND})
         order by p.match_id, p.slot, p.round_number""")
     heroes, rooms, player, seen = collections.defaultdict(list), collections.defaultdict(list), None, {}
     while chunk := rows.fetchmany(50000):
@@ -118,7 +119,7 @@ def antiques(info):
     return out
 
 
-def main(folder, items_file):
+def main(folder, items_file, version):
     info = {v["internal_name"]: v for v in json.load(open(items_file, encoding="utf-8")).values()}
     price = {k[5:]: v["cost"] for k, v in info.items()}
     def is_big(i):
@@ -131,7 +132,11 @@ def main(folder, items_file):
              "items": sorted(([i, rooms.get((hero, i), FINAL_ROUND), int(i in core)] for i in items), key=lambda x: (x[1], -x[2], x[0]))}
             for core, items, score, n in builds(runs, is_big, price)]}
     total = len({r[0] for runs in runs_by_hero.values() for r in runs})
-    json.dump({"date": "2026-12-27", "runs": total, "heroes": heroes, "antiques": antiques(info)},
+    # Runs without a person looking: a broken or half data set must not replace good builds
+    good = sum(len(h["builds"]) >= 3 for h in heroes.values())
+    if good < 28 or total < 20000:
+        sys.exit(f"Not saved: only {good} heroes with 3 or more builds, {total} runs")
+    json.dump({"version": version, "date": version[:10], "runs": total, "heroes": heroes, "antiques": antiques(info)},
               open(os.path.join(HERE, "..", "docs", "midway.json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
     print(total, "runs;", {h[14:]: len(v["builds"]) for h, v in heroes.items() if len(v["builds"]) < 5} or "5 builds for every hero")
 

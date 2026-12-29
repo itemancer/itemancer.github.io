@@ -5,9 +5,9 @@
   const NEW = { dc_quickening_charm: 'Quickening Charm', dc_fairy_trinket: "Fairy's Trinket", dc_keen_optic: 'Keen Optic', dc_enchanted_quiver: 'Enchanted Quiver', dc_boots_of_bearing: 'Boots of Bearing', pelt_of_the_old_wolf: 'Pelt of the Old Wolf' };
   const nameOf = (k) => data.antiques[k]?.name || NEW[k] || itemName(k);
   const heroName = (h) => (h === 'npc_dota_hero_bex' ? 'Bex & Bogg' : D.heroByNpc[h] || h);
-  // Valve has no public picture of the items made for this event: they get a tile with their name
-  const pic = (k) => (k.startsWith('dc_') && k !== 'dc_boots_of_bearing' ? `<span class="mwtile">${esc(nameOf(k))}</span>`
-    : `<img src="${CDN}/apps/dota2/images/dota_react/items/${k.replace('dc_', '')}.png" alt="" loading="lazy">`);
+  // Valve's pictures. Most event items were neutral items before, some under another name; two are only in the game files
+  const OLD = { dc_arcanists_armor: 'force_field', dc_khanda: 'angels_demise', dc_fairy_trinket: 'mysterious_hat', necronomicon_4: 'demonicon' }, OWN = { dc_devils_will: 'devils_will', dc_vermillion_robe: 'vermillion_robe' };
+  const pic = (k) => `<img src="${OWN[k] ? `midway/${OWN[k]}` : `${CDN}/apps/dota2/images/dota_react/items/${OLD[k] || k.replace('dc_', '')}`}.png" alt="" loading="lazy">`;
   const gold = (n) => n.toLocaleString('en-US');
 
   const build = (b, i) => {
@@ -28,7 +28,8 @@
     const need = can.filter((k) => used.includes(k) || used.some((u) => data.antiques[u]?.parts.includes(k))), rest = can.filter((k) => !need.includes(k));
     const all = Object.keys(data.heroes).sort((a, b) => heroName(a).localeCompare(heroName(b)));
     $('midwayHeroes').innerHTML = all.map((k) => `<button data-midway="${k}" aria-pressed="${k === hero}" title="${esc(heroName(k))}" aria-label="${esc(heroName(k))}"><img src="${CDN}${D.heroImg[D.heroByNpc[k]] || ''}" alt="" loading="lazy"></button>`).join('');
-    $('midwayBody').innerHTML = `<div class="lead"><img src="${CDN}${D.heroImg[D.heroByNpc[hero]] || ''}" alt=""><div><h2>${esc(name)}</h2><div class="facts"><p><span>Beats the final boss</span> <b>${Math.round(h.boss * 100)}%</b></p><p><span>Runs that got there</span> <b>${gold(h.runs)}</b></p></div></div></div>
+    $('midwayRuns').textContent = `From ${gold(data.runs)} runs that reached the final boss (data of ${new Date(data.date + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}).`;
+    $('midwayBody').innerHTML = `<div class="lead"><img src="${CDN}${D.heroImg[D.heroByNpc[hero]] || ''}" alt=""><div><h2>${esc(name)}</h2><div class="facts"><p><span>Beats the final boss in this data</span> <b>${Math.round(h.boss * 100)}%</b></p><p><span>Runs that got there</span> <b>${gold(h.runs)}</b></p></div></div></div>
       <section class="card"><h2>Best ${h.builds.length} builds</h2><p class="muted">Items in the order winners get them. <span class="mwkey">Gold line</span> = the three items that make this build. The other three are what winners add.</p><ol class="mwl">${h.builds.map(build).join('')}</ol></section>
       <section class="card"><h2>How to build the unique items</h2>${need.length ? `<ul class="mwrs">${need.map(recipe).join('')}</ul>` : '<p class="muted">These builds use normal items only.</p>'}
       ${rest.length ? `<details><summary>${rest.length} more unique items ${esc(name)} can build</summary><ul class="mwrs">${rest.map(recipe).join('')}</ul></details>` : ''}</section>`;
