@@ -22,7 +22,7 @@ jobs:
   test:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v7
@@ -41,6 +41,20 @@ jobs:
           python-version: "3.12"
       - name: Extractor tests
         run: python -m unittest discover -s tests
+      # The new page as a visitor sees it: clicks, every hero, a made-up live game. New build data alone (every 6 hours) skips it
+      - name: Copy the build data for the page check
+        if: github.event_name != 'workflow_run'
+        run: tools/site_data.sh
+      - name: Page check (Chrome)
+        if: github.event_name != 'workflow_run'
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"     # the runner has Chrome
+          SITE: http://localhost:8765/
+        run: |
+          npm install --prefix /tmp/node --no-audit --no-fund playwright@1.63.0
+          (cd docs && exec python3 -m http.server 8765 > /dev/null 2>&1) &
+          curl -sf --retry 10 --retry-connrefused --retry-delay 1 "$SITE" > /dev/null
+          NODE_PATH=/tmp/node/node_modules python3 tools/nightly_check.py --before-publish
 
   deploy:
     needs: test               # no publish unless every test passed

@@ -1,13 +1,12 @@
 // Opens every hero in every position it has a build for, and checks that nothing on its page is missing.
 //   SITE=https://itemancer.github.io/ node tests/browser/heroes.js      part of the nightly check (tools/nightly_check.py)
-const { chromium } = require('playwright');
+const { launch } = require('./open.js');
 const URL = process.env.SITE || 'http://localhost:8765/';
 const RARE = 0.06;   // a position in under 6% of the hero's games has few matches, and may lack an item or two
 // Seen on Dec 29, 2026 (number 21 of the open points): not reported again every night
 const KNOWN = { items: ['Largo 5'], start: ['Tiny 4'] };
 (async () => {
-  // The visitor counter is not loaded: a robot is not a visitor
-  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--host-resolver-rules=MAP *.cloudflareinsights.com ~NOTFOUND, MAP cloudflareinsights.com ~NOTFOUND, MAP *.goatcounter.com ~NOTFOUND'] });
+  const browser = await launch();
   const page = await (await browser.newContext({ viewport: { width: 1400, height: 1000 }, serviceWorkers: 'block' })).newPage();
   let bad = 0; const errors = [];
   const check = (name, list, ok = !list.length) => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : `: ${list.length}, ${list.slice(0, 5).join(', ')}${list.length > 5 ? '…' : ''}`)); };

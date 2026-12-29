@@ -1,6 +1,8 @@
 """The nightly check (tools/nightly_check.py): reading the results and judging the data. No internet."""
+import json
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
@@ -24,6 +26,32 @@ class NightlyTests(unittest.TestCase):
     def test_the_newest_day_and_a_new_patch_are_no_problem(self):
         self.assertTrue(nc.data(self.volume(days=(3112, 3223, 12)))[1][0])
         self.assertTrue(nc.data(self.volume(days=(0, 300, 12), oldest="2026-12-27"))[1][0])
+
+    def test_before_publish_uses_chrome_only_and_a_failure_stops_it(self):
+        asked, real = [], nc.browser
+        try:
+            nc.browser = lambda script, engine="chromium": asked.append((script, engine)) or [(script != "heroes.js", "x")]
+            self.assertFalse(nc.before_publish())
+            nc.browser = lambda script, engine="chromium": [(True, "x")]
+            self.assertTrue(nc.before_publish())
+        finally:
+            nc.browser = real
+        self.assertEqual(asked, [("clicks.js", "chromium"), ("heroes.js", "chromium"), ("live-game.js", "chromium")])
+
+    def test_safari_and_firefox_are_groups_of_their_own(self):
+        saved = nc.browser, nc.fresh, nc.services, os.environ.get("ENGINES")
+        path = os.path.join(tempfile.mkdtemp(), "last.json")
+        try:
+            os.environ["ENGINES"] = "webkit firefox"
+            nc.browser = lambda script, engine="chromium": [(not (engine == "webkit" and script == "clicks.js"), "a tab opens")]
+            nc.fresh = nc.services = lambda: [(True, "fine")]
+            nc.main(path)
+        finally:
+            nc.browser, nc.fresh, nc.services = saved[:3]
+            os.environ.pop("ENGINES") if saved[3] is None else os.environ.update(ENGINES=saved[3])
+        with open(path, encoding="utf-8") as f:
+            r = json.load(f)
+        self.assertEqual((r["checks"], r["problems"], r["groups"]["Safari"], r["groups"]["Firefox"]), (11, ["Safari: a tab opens"], "2 of 3", "3 of 3"))
 
 
 if __name__ == "__main__":

@@ -1,11 +1,10 @@
 // Two made-up bot games and the end of a real match through the page: hero pick, first items, lane, late game, game over,
 // menu, next game. The relay is a stand-in, so no code and none of the daily limit is used.
 //   SITE=https://itemancer.github.io/ node tests/browser/live-game.js      part of the nightly check. SHOW=1 prints every moment.
-const { chromium } = require('playwright');
+const { launch } = require('./open.js');
 const URL = process.env.SITE || 'http://localhost:8765/';
 (async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome',
-    args: ['--host-resolver-rules=MAP *.cloudflareinsights.com ~NOTFOUND, MAP cloudflareinsights.com ~NOTFOUND, MAP *.goatcounter.com ~NOTFOUND'] });
+  const browser = await launch();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' }), page = await ctx.newPage();
   let bad = 0, st = null, bought = {}; const errors = [], words = [];
   const check = (name, ok, more = '') => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : ': ' + JSON.stringify(more))); };

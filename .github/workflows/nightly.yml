@@ -47,16 +47,21 @@ jobs:
       - name: Check the site
         if: steps.guard.outputs.run == 'true'
         env:
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"     # the runner has Chrome
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"     # the runner has Chrome; the other two are added below
+          ENGINES: webkit firefox
         run: |
           mkdir -p /tmp/node /tmp/result
           npm install --prefix /tmp/node --no-audit --no-fund playwright@1.63.0
+          # Without them the check still runs, and says that Safari and Firefox could not be opened
+          env -u PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD /tmp/node/node_modules/.bin/playwright install --with-deps $ENGINES || echo "::warning::Safari's engine or Firefox was not installed"
           NODE_PATH=/tmp/node/node_modules python3 tools/nightly_check.py /tmp/result/last.json
       - name: Save the result
         if: steps.guard.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           cd /tmp/result
           git init -q -b checks
           git add last.json
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Nightly check"
-          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" checks
+          "$GITHUB_WORKSPACE/tools/push_branch.sh" checks

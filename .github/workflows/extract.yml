@@ -89,7 +89,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
           git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" data
+          "$GITHUB_WORKSPACE/tools/push_branch.sh" data
 
       # A patch can add a hero; the photo reader needs its portrait. Compare
       # dotaconstants' hero list (saved by run.py) with docs/heroes/index.json and start the

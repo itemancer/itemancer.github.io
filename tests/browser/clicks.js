@@ -2,12 +2,11 @@
 // changes the page (needs Chrome and Playwright, and the build data in docs/data: tools/site_data.sh):
 //   cd docs && python3 -m http.server 8765 &   then   node tests/browser/clicks.js
 // Exit code 1 when a control does nothing. Added after the build style buttons were dead on the live site (Dec 28, 2026).
-const { chromium } = require('playwright');
+const { launch, engine } = require('./open.js');
 const URL = process.env.SITE || 'http://localhost:8765/';
 const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assassin:1,Windranger:2,Doom:3,Lion:4,Silencer:5';
 (async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome',
-    args: ['--host-resolver-rules=MAP *.cloudflareinsights.com ~NOTFOUND, MAP cloudflareinsights.com ~NOTFOUND, MAP *.goatcounter.com ~NOTFOUND'] });   // a robot is not a visitor: the counter is not loaded
+  const browser = await launch();
   const page = await (await browser.newContext({ viewport: { width: 1400, height: 1000 }, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] })).newPage();
   let bad = 0;
   const check = (name, ok, more = '') => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : ' ' + more)); };
@@ -156,15 +155,16 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   check('every picture of the event tab loads', ev.pictures > 200 && !ev.broken.length, ev.pictures + ' ' + ev.broken.slice(0, 3));
   check('no souvenir is weak and good at the same time', !ev.odd.length, ev.odd.join());
 
-  // Nothing jumps while the page loads (Google calls a shift under 0.1 good), for heroes with a low and a high card, at the widths that were bad
+  // Nothing jumps while the page loads (Google calls a shift under 0.1 good), for heroes with a low and a high card, at the widths that were bad.
+  // Only Chrome can measure it
   let worst = [0];
-  for (const width of [390, 1000, 1100, 1200, 1400]) for (const hash of ['', DRAFT]) {
+  if (engine === 'chromium') for (const width of [390, 1000, 1100, 1200, 1400]) for (const hash of ['', DRAFT]) {
     const p = await (await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' })).newPage();
     await p.addInitScript(() => { window.shift = 0; new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.shift += e.value; })).observe({ type: 'layout-shift', buffered: true }); });
     await p.goto(URL + hash); await p.waitForSelector('#phases .pt'); await p.waitForTimeout(800);
     const v = await p.evaluate(() => window.shift); if (v > worst[0]) worst = [v, width, hash.slice(0, 12)]; await p.context().close();
   }
-  check('the page does not jump while it loads', worst[0] < 0.1, worst.join(' '));
+  if (engine === 'chromium') check('the page does not jump while it loads', worst[0] < 0.1, worst.join(' '));
   await browser.close();
   console.log(bad ? bad + ' failed' : 'all good'); process.exit(bad ? 1 : 0);
 })();

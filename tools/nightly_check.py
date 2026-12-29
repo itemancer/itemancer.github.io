@@ -2,6 +2,8 @@
 """The nightly check of the real site (.github/workflows/nightly.yml): clicks, every hero, a made-up live game,
 fresh data, outside services. Changes nothing on the site. Writes the result for the 1 AM message:
   python3 tools/nightly_check.py result.json        SITE=<address> checks another copy
+ENGINES="webkit firefox" also runs the browser checks in Safari's engine and in Firefox (Playwright must have them).
+  python3 tools/nightly_check.py --before-publish   only the browser checks in Chrome; exit code 1 stops the publish (pages.yml)
 """
 import json
 import os
@@ -16,6 +18,7 @@ SITE = os.environ.get("SITE", "https://itemancer.github.io/")
 RELAY = "https://dota2-live-relay.dota2-live.workers.dev"
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BROWSER = {"Buttons, tabs and links": "clicks.js", "Every hero": "heroes.js", "Made-up live game": "live-game.js"}
+ENGINES = {"webkit": "Safari", "firefox": "Firefox"}
 MAX_HOURS = 14          # the main data run is every 6 hours
 MIN_MATCHES = 1000      # a full day; normal is about 2,500 to 3,000
 WAIT = int(os.environ.get("WAIT", 30))
@@ -26,15 +29,16 @@ def lines(text):
     return [(m[1] == "ok", m[2].strip()[:200]) for m in re.finditer(r"^(ok|FAIL)\s+(.+)$", text, re.M)]
 
 
-def browser(script):
+def browser(script, engine="chromium"):
     """Run one browser check. A failed one runs once more: a slow network is no bug."""
     for again in (True, False):
         try:
             p = subprocess.run(["node", os.path.join(HERE, "tests", "browser", script)], capture_output=True, text=True,
-                               timeout=600, env={**os.environ, "SITE": SITE})
+                               timeout=600, env={**os.environ, "SITE": SITE, "ENGINE": engine})
             out = lines(p.stdout)
             if p.returncode and all(ok for ok, _ in out):
-                out.append((False, f"{script} stopped: {(p.stderr.strip().splitlines() or ['no message'])[-1][:200]}"))
+                said = p.stderr.strip().splitlines() or ["no message"]
+                out.append((False, f"{script} stopped: {next((x for x in said if 'Error' in x), said[-1]).strip()[:200]}"))
         except subprocess.TimeoutExpired:
             out = [(False, f"{script} took over 10 minutes")]
         if out and all(ok for ok, _ in out) or not again:
@@ -82,8 +86,17 @@ def services():
             (relay == 200 and code == 404, "the Live connection answers" + ("" if relay == 200 and code == 404 else f": {relay or 'no answer'}, {code or 'no answer'}"))]
 
 
+def before_publish():
+    """Chrome only, on the copy at SITE. True when nothing failed."""
+    bad = [f"{name}: {what}" for name, script in BROWSER.items() for ok, what in browser(script) if not ok]
+    print("\n".join(f"::error::{x}" for x in bad) or "The page is fine")
+    return not bad
+
+
 def main(path):
     groups = {name: browser(script) for name, script in BROWSER.items()}
+    for engine in os.environ.get("ENGINES", "").split():
+        groups[ENGINES[engine]] = [x for script in BROWSER.values() for x in browser(script, engine)]
     groups["Fresh data"], groups["Outside services"] = fresh(), services()
     every = [x for g in groups.values() for x in g]
     result = {"checked_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "site": SITE, "checks": len(every),
@@ -95,4 +108,6 @@ def main(path):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--before-publish"]:
+        sys.exit(not before_publish())
     main(sys.argv[1] if len(sys.argv) > 1 else "nightly.json")
