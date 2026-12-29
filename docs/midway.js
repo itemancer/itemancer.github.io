@@ -13,18 +13,24 @@
 
   const percent = (g) => Math.round(g * 100);
   // Info card of a souvenir: what it does. s = [key, gain, runs] where the page knows them
-  const souvenirTip = (k, runs) => { const s = data.souvenirs[k]; return tipAttr({ t: s.name, w: 1, r: [runs && ['Runs', gold(runs)]], n: s.text }); };
+  const souvenirTip = (k, runs) => { const s = data.souvenirs[k]; return tipAttr({ t: s.name, w: 1, r: [runs && ['Runs', gold(runs)]], n: s.text + (s.augments ? ` Its own augments can improve: ${s.augments}.` : '') }); };
   const souvenirPic = (k) => `<img src="midway/s/${data.souvenirs[k].pic ? k : 'none'}.webp" alt="" loading="lazy">`;
   const souvenir = ([k, gain, runs]) => { const g = percent(gain); return `<div class="mwso" ${souvenirTip(k, runs)}>${souvenirPic(k)}<div class="nm">${esc(data.souvenirs[k].name)}</div><div class="mn ${g > 0 ? 'up' : g < 0 ? 'down' : ''}">${g ? `Wins ${Math.abs(g)}% ${g > 0 ? 'more' : 'less'}` : 'Usual wins'}</div></div>`; };
   // How to build an item, for the info card and the list. Parts that must be built too come with it (Vambrace in Apex)
   const howTo = (a) => ({ ways: a.ways.map((w) => w.map((p) => ({ i: url(p), n: nameOf(p) }))), recipe: a.recipe ? (a.times > 1 ? `${a.times} recipes, ${gold(a.recipe)} each` : `recipe ${gold(a.recipe)}`) : '' });
   const builtParts = (a) => [...new Set(a.ways.flat())].filter((p) => data.parts[p] || data.antiques[p]).map((p) => ({ t: nameOf(p), ...howTo(data.parts[p] || data.antiques[p]) }));
-  const itemTip = (k, room) => { const a = data.antiques[k]; return tipAttr({ t: nameOf(k), r: [['Winners get it', `room ${room}`], a && ['Price', `${gold(a.gold)} gold`]], n: a?.text || '', ...(a && { ...howTo(a), sub: builtParts(a) }) }); };
+  // Augments: the one that wins most in an item, and three for the hero's abilities. The pictures are the game's own.
+  // Four event abilities have no picture on Steam's server (empty name in the data): the hero's face stands in
+  const AUGMENTS = { stat: ['Base Stats', 'Base Stats makes its stats and passive 25, 50, 75 or 100% stronger, by augment level.'], active: ['Active Ability', 'Active Ability makes its active 30, 55, 80 or 105% stronger, by augment level.'], charge: ['Extra Charge', 'Extra Charge gives its active a second charge. Only a level 4 augment does this.'] };
+  const augment = (k) => { const g = data.augments.items[k]; return g && { pic: g[0], name: AUGMENTS[g[0]][0], text: AUGMENTS[g[0]][1], more: percent(g[1]) }; };
+  const augmentOf = (k) => { const g = augment(k); return g ? `<div class="mwau"><img src="midway/a/${g.pic}.webp" alt="" loading="lazy">${g.name}</div>` : ''; };
+  const abilities = ({ sure, best }) => `<h3>${sure ? 'Ability augments that did best' : 'Ability augments winners hold most often'}</h3><p class="muted">They work the same in any item.</p><div class="mwab">${best.map((k) => { const [key, name, text] = data.augments.abilities[k]; return `<div><img src="${CDN}${key ? `/apps/dota2/images/dota_react/abilities/${key}.png` : D.heroImg[D.heroByNpc[hero]]}" alt="" loading="lazy"><div><b>${esc(name)}</b><span class="muted">${esc(text)}</span></div></div>`; }).join('')}</div>`;
+  const itemTip = (k, room) => { const a = data.antiques[k], g = augment(k); return tipAttr({ t: nameOf(k), r: [['Winners get it', `room ${room}`], g && ['Best augment', g.name], g && ['Wins with it', `${g.more}% more`, 'up'], a && ['Price', `${gold(a.gold)} gold`]], n: [a && a.text + (/[.!?]$/.test(a.text) ? '' : '.'), g?.text].filter(Boolean).join(' '), ...(a && { ...howTo(a), sub: builtParts(a) }) }); };
 
   const build = (b, i) => {
     const more = percent(b.gain);
     return `<li class="mwb"><div class="mwh"><b>Build ${i + 1}</b><span class="${more ? 'up' : 'muted'}">${more ? `Wins ${more}% more` : 'About the usual wins'}</span></div>
-      <div><div class="mwi">${b.items.map(([k, room, core]) => `<div class="mwit${core ? ' core' : ''}" ${itemTip(k, room)}>${pic(k)}<div class="nm">${esc(nameOf(k))}</div><div class="mn">room ${room}</div></div>`).join('')}</div>
+      <div><div class="mwi">${b.items.map(([k, room, core]) => `<div class="mwit${core ? ' core' : ''}" ${itemTip(k, room)}>${pic(k)}<div class="nm">${esc(nameOf(k))}</div><div class="mn">room ${room}</div>${augmentOf(k)}</div>`).join('')}</div>
       ${b.souvenirs.length ? `<div class="mwfit"><span class="muted">Souvenirs that fit</span>${b.souvenirs.map((k) => `<span class="mwf" ${souvenirTip(k)}>${souvenirPic(k)}${esc(data.souvenirs[k].name)}</span>`).join('')}</div>` : ''}</div></li>`;
   };
   const recipe = (k) => {
@@ -43,7 +49,7 @@
     $('midwayHeroes').innerHTML = all.map((k) => `<button data-midway="${k}" aria-pressed="${k === hero}" title="${esc(heroName(k))}" aria-label="${esc(heroName(k))}"><img src="${CDN}${D.heroImg[D.heroByNpc[k]] || ''}" alt="" loading="lazy"></button>`).join('');
     $('midwayRuns').textContent = `From ${gold(data.runs)} runs that reached the final boss (data of ${new Date(data.date + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}).`;
     $('midwayBody').innerHTML = `<div class="lead"><img src="${CDN}${D.heroImg[D.heroByNpc[hero]] || ''}" alt=""><div><h2>${esc(name)}</h2><div class="facts"><p><span>Beats the final boss in this data</span> <b>${Math.round(h.boss * 100)}%</b></p><p><span>Runs that got there</span> <b>${gold(h.runs)}</b></p></div></div></div>
-      <section class="card"><h2>Best ${h.builds.length} builds</h2><p class="muted">Items in the order winners get them. <span class="mwkey">Gold line</span> = the three items that make this build. The other three are what winners add. Tap or point at a unique item to see how to build it.</p><ol class="mwl">${h.builds.map(build).join('')}</ol></section>
+      <section class="card"><h2>Best ${h.builds.length} builds</h2><p class="muted">Items in the order winners get them. <span class="mwkey">Gold line</span> = the three items that make this build. The other three are what winners add. The small picture under an item is the augment that wins most in it (no picture: no clear best one). Tap or point at an item to see more.</p>${abilities(h.augments)}<ol class="mwl">${h.builds.map(build).join('')}</ol></section>
       <section class="card"><h2>First souvenir</h2><p class="muted">You choose one of three in the first room. Take the one that comes first in this list. Tap or point at a souvenir to read what it does.</p><div class="mwss">${h.first.map(souvenir).join('')}</div></section>
       <section class="card"><h2>Good souvenirs later</h2><div class="mwss">${h.later.map(souvenir).join('')}</div></section>
       <section class="card"><details><summary>How to build all ${recipes.length} unique items of ${esc(name)}</summary><ul class="mwrs">${recipes.map(recipe).join('')}</ul></details></section>`;

@@ -19,6 +19,14 @@ Souvenirs (names and texts: midway_souvenirs.json, keys = the game's class names
 - for a build: of the souvenirs that runs with this build really hold, the three that do best on the hero. On unseen runs
   they won 2.0% more with the build (the three worst: 0.6% less). What one souvenir does for one build only could not be
   told from luck, so it is not used.
+
+Augments (texts: midway_augments.json, made from the game's npc_items_affixes and npc_items_souvenir_affixes files), compared
+like the builds, and also at the same number of augment levels. They sit in items, but change different things:
+- item augments change their item: the best of the three is shown on items where runs with it clearly win more.
+- ability augments change an ability of the hero. The item they sit in makes no difference (checked on 3,422 pairs). A hero's
+  best three are chosen on half of the runs and checked on the other half, 20 times. Where they win 1% more or better there,
+  the page says they did best; for the other heroes it shows what winners hold most often.
+- souvenir augments change one souvenir. No clear best one was found, so the card only says what they change.
 """
 import collections
 import itertools
@@ -35,6 +43,8 @@ FINAL_ROUND, BIG, MIN_RUNS, MIN_SHARE, RIDGE, SHRINK, SHOWN = 15, 2500, 40, .01,
 SOUVENIR_SHRINK, FIRST_RUNS, LATER_RUNS, LATER = 100, 60, 40, .7
 BOOTS = {"phase_boots", "power_treads", "arcane_boots", "tranquil_boots", "travel_boots", "travel_boots_2", "guardian_greaves",
          "dc_boots_of_bearing", "boots_of_bearing", "berserkers_sabatons", "treads_of_ermacor", "slippers_of_the_abyss", "dc_force_boots"}
+ITEM_AUGMENTS = {"item_stat_bonus": "stat", "item_active_bonus": "active", "item_extra_charge": "charge"}
+AUGMENT_RUNS, AUGMENT_SHRINK, SURE = 160, 300, .01
 SLOTS = re.compile(r'"inv_slot":(\d+),"entity_class":"[^"]*","item_name":"item_([a-z0-9_]+)"')   # plain names only: they become picture addresses on the page
 SOUVENIRS = re.compile(r'"entity_class":"CDOTA_Item_DarkCarnival_Relic_([A-Za-z0-9_]+)"')
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -60,7 +70,7 @@ def load(folder):
             for i in items:
                 seen.setdefault(i, room)
             if room == FINAL_ROUND:
-                heroes[hero].append((match, level, int(won), worth or 0, items, slot))
+                heroes[hero].append((match, level, int(won), worth or 0, items, slot, hero))
                 if won:
                     for i in items:
                         rooms[hero, i].append(seen[i])
@@ -147,6 +157,71 @@ def souvenirs(hero, runs, players, cores):
     return ranked(first), [s for s in ranked(later, LATER) if s[1] > 0][:6], fits
 
 
+def load_augments(folder):
+    """{(match, slot): [(item, {augment: level})]} of the main items at the final boss"""
+    rows = duckdb.connect().execute(f"""select p.match_id, p.slot, p.inventory_after_offer_json from '{folder}/**/*player_round_states.parquet' p
+        join '{folder}/**/*matches.parquet' m using (match_id) where m.difficulty >= 5 and p.round_number = {FINAL_ROUND}""")
+    out = {}
+    while chunk := rows.fetchmany(50000):
+        for match, slot, text in chunk:
+            out[match, slot] = [(i["item_name"][5:], {a["augment_name"].replace("item_dark_carnival_affix_", ""): a["level"] for a in i.get("augments") or []})
+                                for i in json.loads(text or "[]") if i["inv_slot"] <= 5]
+    return out
+
+
+def augment_extra(runs, held):
+    """Wins above what gold, level and the number of augments and their levels explain."""
+    extra = np.array([r[2] for r in runs]) - expected(runs)
+    levels = np.array([sum(sum(a.values()) for _, a in h) for h in held], float)
+    x = np.c_[np.ones(len(runs)), levels, [sum(len(a) for _, a in h) for h in held], levels ** 2]
+    return extra - x @ np.linalg.lstsq(x, extra, rcond=None)[0]
+
+
+def item_augments(rows):
+    """{item: [best augment, gain]} from (item, its augments, extra wins): only where the gain is clearly more than luck"""
+    found = collections.defaultdict(list)
+    for item, augments, extra in rows:
+        for a in ITEM_AUGMENTS:
+            found[item, a, a in augments].append(extra)
+    best = {}
+    for item in sorted({k[0] for k in found}):
+        options = []
+        for a in ITEM_AUGMENTS:
+            yes, no = found[item, a, True], found[item, a, False]
+            if min(len(yes), len(no)) >= 60:
+                options.append(((np.mean(yes) - np.mean(no)) * len(yes) / (len(yes) + 150), 1.96 * (np.var(yes) / len(yes) + np.var(no) / len(no)) ** .5, len(yes), a))
+        gain, luck, n, a = max(options, default=(0, 0, 0, ""))
+        if gain >= .02 and gain > luck and n >= 300:
+            best[item] = [ITEM_AUGMENTS[a], round(float(gain), 3)]
+    return best
+
+
+def ability_augments(runs, held, extra, known):
+    """Three ability augments of a hero, and 1 when such a choice also wins on runs it was not made on."""
+    prefix = runs[0][6][14:] + "_"
+    mine = [{a for _, augments in h for a in augments if a.startswith(prefix) and a in known} for h in held]
+
+    def gains(side):
+        out = collections.defaultdict(list)
+        for k in side:
+            for a in mine[k]:
+                out[a].append(extra[k])
+        return out
+
+    def best(table, least):
+        return sorted((a for a in table if len(table[a]) >= least), key=lambda a: (-sum(table[a]) / (len(table[a]) + AUGMENT_SHRINK), a))[:3]
+    random, matches, seen = np.random.default_rng(1), sorted({r[0] for r in runs}), []
+    for _ in range(10):
+        half = dict(zip(matches, random.integers(0, 2, len(matches))))
+        sides = [gains([k for k, r in enumerate(runs) if half[r[0]] == s]) for s in (0, 1)]
+        for a, b in (sides, sides[::-1]):
+            seen += [e for x in best(a, AUGMENT_RUNS // 2) for e in b.get(x, [])]
+    if seen and np.mean(seen) >= SURE:
+        return best(gains(range(len(runs))), AUGMENT_RUNS), 1
+    winners = collections.Counter(a for r, m in zip(runs, mine) if r[2] for a in m)
+    return sorted(winners, key=lambda a: (-winners[a], a))[:3], 0
+
+
 def six(core, runs, is_big, price):
     """The three items plus the boots and big items that winners with those three hold most often."""
     held = collections.Counter(i for r in runs if r[2] and set(core) <= set(r[4]) for i in r[4] if i not in core)
@@ -196,11 +271,16 @@ def main(folder, items_file, version):
     texts = json.load(open(os.path.join(HERE, "midway_souvenirs.json"), encoding="utf-8"))
     runs_by_hero, rooms = load(folder)
     players = load_souvenirs(folder, texts)
+    words, held_at_boss, on_items = json.load(open(os.path.join(HERE, "midway_augments.json"), encoding="utf-8")), load_augments(folder), []
     heroes = {}
     for hero, runs in sorted(runs_by_hero.items()):
         best = builds(runs, is_big, price)
         first, later, fits = souvenirs(hero, runs, players, [b[0] for b in best])
-        heroes[hero] = {"runs": len(runs), "boss": round(sum(r[2] for r in runs) / len(runs), 3), "first": first, "later": later, "builds": [
+        held = [held_at_boss[r[0], r[5]] for r in runs]
+        extra = augment_extra(runs, held)
+        on_items += [(item, augments, e) for h, e in zip(held, extra) for item, augments in h]
+        top, sure = ability_augments(runs, held, extra, words["abilities"])
+        heroes[hero] = {"augments": {"sure": sure, "best": top}, "runs": len(runs), "boss": round(sum(r[2] for r in runs) / len(runs), 3), "first": first, "later": later, "builds": [
             {"gain": round(score * SHOWN, 3), "runs": n, "souvenirs": fit,
              "items": sorted(([i, rooms.get((hero, i), FINAL_ROUND), int(i in core)] for i in items), key=lambda x: (x[1], -x[2], x[0]))}
             for (core, items, score, n), fit in zip(best, fits)]}
@@ -210,7 +290,13 @@ def main(folder, items_file, version):
     good = sum(len(h["builds"]) >= 3 for h in heroes.values())
     if good < 28 or total < 20000:
         sys.exit(f"Not saved: only {good} heroes with 3 or more builds, {total} runs")
-    json.dump({"version": version, "date": version[:10], "runs": total, "heroes": heroes, "antiques": antiques(info), "parts": built_parts(), "souvenirs": {k: texts[k] for k in sorted(used)}},
+    shown = {i[0] for h in heroes.values() for b in h["builds"] for i in b["items"]}
+    augments = {"items": {k: v for k, v in item_augments(on_items).items() if k in shown},
+                "abilities": {a: words["abilities"][a] for a in sorted({a for h in heroes.values() for a in h["augments"]["best"]})}}
+    for k, s in texts.items():
+        if k in words["souvenirs"]:
+            s["augments"] = words["souvenirs"][k]
+    json.dump({"version": version, "date": version[:10], "runs": total, "heroes": heroes, "antiques": antiques(info), "parts": built_parts(), "augments": augments, "souvenirs": {k: texts[k] for k in sorted(used)}},
               open(os.path.join(HERE, "..", "docs", "midway.json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
     print(total, "runs;", {h[14:]: len(v["builds"]) for h, v in heroes.items() if len(v["builds"]) < 5} or "5 builds for every hero")
 

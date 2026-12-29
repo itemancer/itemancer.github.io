@@ -153,6 +153,8 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
     return { odd, broken, pictures: src.size };
   });
   check('every picture of the event tab loads', ev.pictures > 200 && !ev.broken.length, ev.pictures + ' ' + ev.broken.slice(0, 3));
+  await page.click('[data-midway="npc_dota_hero_kunkka"]'); const aug = await page.evaluate(() => ({ abilities: document.querySelectorAll('.mwab>div').length, items: [...document.querySelectorAll('.mwau')].map((x) => x.textContent), tip: document.querySelector('.mwau').closest('[data-tip]').dataset.tip, first: midwayView.querySelector('.mwso').dataset.tip }));
+  check('the event tab shows augments: three for abilities, the best one under items', aug.abilities === 3 && aug.items.length >= 5 && aug.items.every((x) => /^(Base Stats|Active Ability|Extra Charge)$/.test(x)) && /Best augment/.test(aug.tip) && /Its own augments can improve/.test(aug.first), JSON.stringify(aug).slice(0, 200));
   check('no souvenir is weak and good at the same time', !ev.odd.length, ev.odd.join());
 
   // Nothing jumps while the page loads (Google calls a shift under 0.1 good), for heroes with a low and a high card, at the widths that were bad.

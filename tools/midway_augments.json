@@ -1,0 +1,2964 @@
+{
+"abilities": {
+"arc_warden_flux_dc_AbilityCooldown_AbilityManaCost": [
+"arc_warden_flux",
+"Flux",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"arc_warden_flux_dc_damage_per_second": [
+"arc_warden_flux",
+"Flux",
+"Damage per second +20 to 50"
+],
+"arc_warden_flux_dc_duration": [
+"arc_warden_flux",
+"Flux",
+"Duration +1.5 to 6 s"
+],
+"arc_warden_flux_dc_level": [
+"arc_warden_flux",
+"Flux",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"arc_warden_magnetic_field_dc_AbilityCooldown_AbilityManaCost": [
+"arc_warden_magnetic_field",
+"Magnetic Field",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"arc_warden_magnetic_field_dc_attack_speed_bonus": [
+"arc_warden_magnetic_field",
+"Magnetic Field",
+"Attack speed +20 to 80"
+],
+"arc_warden_magnetic_field_dc_level": [
+"arc_warden_magnetic_field",
+"Magnetic Field",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"arc_warden_magnetic_field_dc_radius": [
+"arc_warden_magnetic_field",
+"Magnetic Field",
+"Radius +50 to 125, duration +0.5 to 2 s"
+],
+"arc_warden_spark_wraith_dc_AbilityCooldown_AbilityManaCost": [
+"arc_warden_spark_wraith",
+"Spark Wraith",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"arc_warden_spark_wraith_dc_damage_radius": [
+"arc_warden_spark_wraith",
+"Spark Wraith",
+"Damage radius +75 to 225, radius +75 to 225"
+],
+"arc_warden_spark_wraith_dc_level": [
+"arc_warden_spark_wraith",
+"Spark Wraith",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"arc_warden_spark_wraith_dc_maximum_targets": [
+"arc_warden_spark_wraith",
+"Spark Wraith",
+"Maximum targets +1 (at augment level 4)"
+],
+"arc_warden_spark_wraith_dc_spark_damage_base": [
+"arc_warden_spark_wraith",
+"Spark Wraith",
+"Damage +100 to 250"
+],
+"arc_warden_summon_runes_dc_num_runes": [
+"",
+"Runic Infusion",
+"Runes +1 to 2 (from augment level 3)"
+],
+"arc_warden_summon_runes_dc_rune_duration": [
+"",
+"Runic Infusion",
+"Rune duration +1.5 to 6 s"
+],
+"arc_warden_tempest_double_dc_AbilityCooldown_AbilityCastRange": [
+"arc_warden_tempest_double",
+"Tempest Double",
+"8 to 20% shorter cooldown, cast range +75 to 300"
+],
+"arc_warden_tempest_double_dc_duration": [
+"arc_warden_tempest_double",
+"Tempest Double",
+"Duration +3 to 7 s (from augment level 2)"
+],
+"axe_battle_hunger_dc_AbilityCooldown_AbilityManaCost": [
+"axe_battle_hunger",
+"Battle Hunger",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"axe_battle_hunger_dc_duration": [
+"axe_battle_hunger",
+"Battle Hunger",
+"Duration +2 to 5 s"
+],
+"axe_battle_hunger_dc_level": [
+"axe_battle_hunger",
+"Battle Hunger",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"axe_battle_hunger_dc_lifesteal_percent": [
+"axe_battle_hunger",
+"Battle Hunger",
+"Lifesteal +3 to 9%, heal per second +6 to 15"
+],
+"axe_berserkers_call_AbilityCooldown_AbilityManaCost": [
+"axe_berserkers_call",
+"Berserker's Call",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"axe_berserkers_call_bonus_armor": [
+"axe_berserkers_call",
+"Berserker's Call",
+"Radius +65 to 170, duration +0.7 to 1.6 s"
+],
+"axe_berserkers_call_level": [
+"axe_berserkers_call",
+"Berserker's Call",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"axe_berserkers_call_radius": [
+"axe_berserkers_call",
+"Berserker's Call",
+"Armor +8 to 20, self attack speed +20 to 80"
+],
+"axe_counter_helix_dc_damage": [
+"axe_counter_helix",
+"Counter Helix",
+"Damage +40 to 130"
+],
+"axe_counter_helix_dc_damage_reduction": [
+"axe_counter_helix",
+"Counter Helix",
+"Damage reduction +3 to 9%"
+],
+"axe_counter_helix_dc_level": [
+"axe_counter_helix",
+"Counter Helix",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"axe_counter_helix_dc_radius": [
+"axe_counter_helix",
+"Counter Helix",
+"Radius +50 to 125"
+],
+"axe_culling_blade_dc_damage": [
+"axe_culling_blade",
+"Culling Blade",
+"Damage +125 to 320"
+],
+"axe_culling_blade_dc_leap_distance": [
+"axe_culling_blade",
+"Culling Blade",
+"Leap distance +125 to 410, cast range +125 to 410"
+],
+"axe_culling_blade_dc_level": [
+"axe_culling_blade",
+"Culling Blade",
+"+1 ability level at augment level 4"
+],
+"axe_culling_blade_dc_speed_bonus_speed_duration": [
+"axe_culling_blade",
+"Culling Blade",
+"Speed bonus +12 to 24, speed duration +2 to 5 s"
+],
+"axe_one_man_army_armor_pct_as_strength": [
+"axe_one_man_army",
+"One Man Army",
+"Armor as strength +20 to 50%"
+],
+"bex_cosmic_horrors_AbilityCooldown_AbilityManaCost": [
+"bex_cosmic_horrors",
+"Cosmic Horrors",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"bex_cosmic_horrors_horror_stats": [
+"bex_cosmic_horrors",
+"Cosmic Horrors",
+"Horror health +80 to 200, horror damage min +15 to 30"
+],
+"bex_cosmic_horrors_impact": [
+"bex_cosmic_horrors",
+"Cosmic Horrors",
+"Impact damage +80 to 200, impact radius +50 to 125"
+],
+"bex_cosmic_horrors_level": [
+"bex_cosmic_horrors",
+"Cosmic Horrors",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"bex_eldritch_grasp_AbilityCooldown_AbilityManaCost": [
+"bex_eldritch_grasp",
+"Eldritch Grasp",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"bex_eldritch_grasp_damage": [
+"bex_eldritch_grasp",
+"Eldritch Grasp",
+"Damage per second +13 to 34, pull damage +100 to 250"
+],
+"bex_eldritch_grasp_level": [
+"bex_eldritch_grasp",
+"Eldritch Grasp",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"bex_eldritch_grasp_radius_slow_snap": [
+"bex_eldritch_grasp",
+"Eldritch Grasp",
+"Tentacle range +65 to 170, latch range +65 to 170"
+],
+"bex_howling_mass_AbilityCooldown_AbilityManaCost": [
+"bex_howling_mass",
+"The Howling Mass and Engorge",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"bex_howling_mass_damage": [
+"bex_howling_mass",
+"The Howling Mass and Engorge",
+"Damage per second +35 to 80, damage radius +50 to 125"
+],
+"bex_howling_mass_duration_barrier": [
+"bex_howling_mass",
+"The Howling Mass",
+"Duration +1 to 2.5 s, shield base +300 to 600"
+],
+"bex_howling_mass_horror_release_threshold": [
+"bex_howling_mass",
+"The Howling Mass",
+"Horror release threshold +8 to 20"
+],
+"bex_howling_mass_level": [
+"bex_howling_mass",
+"The Howling Mass",
+"+1 ability level at augment level 4"
+],
+"bex_madness_damage": [
+"bex_madness",
+"Mouth of Madness",
+"Magic damage +20 to 50, absolute no cc damage +80 to 200"
+],
+"bex_shriek_AbilityCooldown_AbilityManaCost": [
+"bex_shriek",
+"Shriek of Shuggoth",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"bex_shriek_damage_instances": [
+"bex_shriek",
+"Shriek of Shuggoth",
+"Damage +12 to 30, projectiles +4 to 7"
+],
+"bex_shriek_level": [
+"bex_shriek",
+"Shriek of Shuggoth",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"bex_shriek_radius": [
+"bex_shriek",
+"Shriek of Shuggoth",
+"Projectile width end +30 to 120, radial blast radius +30 to 120"
+],
+"bex_tendril_attack_range_slow": [
+"bex_tendril",
+"Tendril from Beyond",
+"Attack range +75 to 200, slow duration +0.2 to 0.5 s"
+],
+"bex_tendril_damage_attack_rate": [
+"bex_tendril",
+"Tendril from Beyond",
+"Damage +100 to 250"
+],
+"crystal_maiden_brilliance_aura_AbilityCooldown_AbilityManaCost": [
+"crystal_maiden_brilliance_aura",
+"Arcane Aura",
+"8 to 20% shorter cooldown"
+],
+"crystal_maiden_brilliance_aura_level": [
+"crystal_maiden_brilliance_aura",
+"Arcane Aura",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"crystal_maiden_brilliance_aura_mana_regen": [
+"crystal_maiden_brilliance_aura",
+"Arcane Aura",
+"Mana regeneration +1 to 1.75, mana amount +100 to 250"
+],
+"crystal_maiden_crystal_nova_AbilityCooldown_AbilityManaCost": [
+"crystal_maiden_crystal_nova",
+"Crystal Nova",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"crystal_maiden_crystal_nova_damage": [
+"crystal_maiden_crystal_nova",
+"Crystal Nova",
+"Nova damage +100 to 250"
+],
+"crystal_maiden_crystal_nova_duration": [
+"crystal_maiden_crystal_nova",
+"Crystal Nova",
+"Radius +50 to 125, move speed slow +10 to 22%"
+],
+"crystal_maiden_crystal_nova_level": [
+"crystal_maiden_crystal_nova",
+"Crystal Nova",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"crystal_maiden_freezing_field_AbilityCooldown_AbilityManaCost": [
+"crystal_maiden_freezing_field",
+"Freezing Field",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"crystal_maiden_freezing_field_damage": [
+"crystal_maiden_freezing_field",
+"Freezing Field",
+"Damage +60 to 150, explosions +12 to 24"
+],
+"crystal_maiden_freezing_field_level": [
+"crystal_maiden_freezing_field",
+"Freezing Field",
+"+1 ability level at augment level 4"
+],
+"crystal_maiden_freezing_field_radius_slows": [
+"crystal_maiden_freezing_field",
+"Freezing Field",
+"Radius +75 to 150, attack slow +40 to 100%"
+],
+"crystal_maiden_frostbite_AbilityCooldown_AbilityManaCost": [
+"crystal_maiden_frostbite",
+"Frostbite",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"crystal_maiden_frostbite_damage_per_second": [
+"crystal_maiden_frostbite",
+"Frostbite",
+"Damage per second +35 to 80"
+],
+"crystal_maiden_frostbite_duration": [
+"crystal_maiden_frostbite",
+"Frostbite",
+"Duration +1.75 to 2.5 s"
+],
+"crystal_maiden_frostbite_level": [
+"crystal_maiden_frostbite",
+"Frostbite",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"crystal_maiden_glacial_guard_mana_multiplier_barrier_duration": [
+"crystal_maiden_glacial_guard",
+"Glacial Guard",
+"Mana bonus +10 to 25"
+],
+"dark_seer_aggrandize_int_to_damage": [
+"dark_seer_aggrandize",
+"Quick Wit",
+"Attack speed per intelligence +0.25 to 1"
+],
+"dark_seer_ion_shell_AbilityCooldown_AbilityManaCost": [
+"dark_seer_ion_shell",
+"Ion Shell",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"dark_seer_ion_shell_damage_per_second": [
+"dark_seer_ion_shell",
+"Ion Shell",
+"Damage per second +24 to 60"
+],
+"dark_seer_ion_shell_level": [
+"dark_seer_ion_shell",
+"Ion Shell",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"dark_seer_ion_shell_radius": [
+"dark_seer_ion_shell",
+"Ion Shell",
+"Radius +30 to 60"
+],
+"dark_seer_normal_punch_dc_max_damage": [
+"dark_seer_normal_punch",
+"Normal Punch",
+"Max damage +100 to 325"
+],
+"dark_seer_normal_punch_dc_max_stun_knockback_distance": [
+"dark_seer_normal_punch",
+"Normal Punch",
+"Max stun +0.5 to 1.25 s, knockback distance +50 to 125"
+],
+"dark_seer_surge_AbilityCooldown_AbilityManaCost": [
+"dark_seer_surge",
+"Surge",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"dark_seer_surge_duration": [
+"dark_seer_surge",
+"Surge",
+"Duration +1 to 2.5 s"
+],
+"dark_seer_surge_level": [
+"dark_seer_surge",
+"Surge",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"dark_seer_surge_speed_boost": [
+"dark_seer_surge",
+"Surge",
+"Speed boost +50 to 125"
+],
+"dark_seer_surge_trail_damage": [
+"dark_seer_surge",
+"Surge",
+"Trail damage +30 to 75"
+],
+"dark_seer_surge_trail_radius_trail_move_slow": [
+"dark_seer_surge",
+"Surge",
+"Trail radius +30 to 75, trail move slow +10 to 25%"
+],
+"dark_seer_vacuum_dc_AbilityCooldown_AbilityManaCost": [
+"dark_seer_vacuum",
+"Vacuum",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"dark_seer_vacuum_dc_damage": [
+"dark_seer_vacuum",
+"Vacuum",
+"Damage +125 to 275"
+],
+"dark_seer_vacuum_dc_level": [
+"dark_seer_vacuum",
+"Vacuum",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"dark_seer_vacuum_dc_radius": [
+"dark_seer_vacuum",
+"Vacuum",
+"Radius +75 to 150"
+],
+"dark_seer_wall_of_replica_dc_AbilityCooldown_AbilityManaCost": [
+"dark_seer_wall_of_replica",
+"Wall of Replica",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"dark_seer_wall_of_replica_dc_duration": [
+"dark_seer_wall_of_replica",
+"Wall of Replica",
+"Replica damage outgoing +10 to 25, duration +3 to 6 s"
+],
+"dark_seer_wall_of_replica_dc_level": [
+"dark_seer_wall_of_replica",
+"Wall of Replica",
+"+1 ability level at augment level 4"
+],
+"dark_seer_wall_of_replica_dc_wall_damage_slow_duration": [
+"dark_seer_wall_of_replica",
+"Wall of Replica",
+"Wall damage +30 to 75, slow duration +0.5 to 1.25 s"
+],
+"dawnbreaker_break_of_dawn_damage": [
+"dawnbreaker_break_of_dawn",
+"Break of Dawn",
+"Damage per stack +0.1 to 0.4%"
+],
+"dawnbreaker_celestial_hammer_AbilityCooldown_AbilityManaCost": [
+"dawnbreaker_celestial_hammer",
+"Celestial Hammer",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"dawnbreaker_celestial_hammer_damage": [
+"dawnbreaker_celestial_hammer",
+"Celestial Hammer",
+"Hammer damage +65 to 170, burn damage +20 to 50"
+],
+"dawnbreaker_celestial_hammer_level": [
+"dawnbreaker_celestial_hammer",
+"Celestial Hammer",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"dawnbreaker_celestial_hammer_range_radius": [
+"dawnbreaker_celestial_hammer",
+"Celestial Hammer",
+"Range +190 to 475, flare radius +50 to 125"
+],
+"dawnbreaker_fire_wreath_AbilityCooldown_AbilityManaCost": [
+"dawnbreaker_fire_wreath",
+"Starbreaker",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"dawnbreaker_fire_wreath_damage": [
+"dawnbreaker_fire_wreath",
+"Starbreaker",
+"Swipe damage +40 to 100, smash damage +40 to 100"
+],
+"dawnbreaker_fire_wreath_level": [
+"dawnbreaker_fire_wreath",
+"Starbreaker",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"dawnbreaker_fire_wreath_radius_stun": [
+"dawnbreaker_fire_wreath",
+"Starbreaker",
+"Swipe radius +40 to 100, smash radius +40 to 100"
+],
+"dawnbreaker_luminosity_bonus_damage": [
+"dawnbreaker_luminosity",
+"Luminosity",
+"Damage +20 to 50"
+],
+"dawnbreaker_luminosity_heal": [
+"dawnbreaker_luminosity",
+"Luminosity",
+"Healing +4 to 16%, healing from units +2 to 8%"
+],
+"dawnbreaker_luminosity_level": [
+"dawnbreaker_luminosity",
+"Luminosity",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"dawnbreaker_solar_guardian_AbilityCooldown_AbilityManaCost": [
+"dawnbreaker_solar_guardian",
+"Solar Guardian",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"dawnbreaker_solar_guardian_level": [
+"dawnbreaker_solar_guardian",
+"Solar Guardian",
+"+1 ability level at augment level 4"
+],
+"dawnbreaker_solar_guardian_pulse": [
+"dawnbreaker_solar_guardian",
+"Solar Guardian",
+"Heal +45 to 80, damage +30 to 60"
+],
+"dawnbreaker_solar_guardian_radius_landing": [
+"dawnbreaker_solar_guardian",
+"Solar Guardian",
+"Radius +50 to 125, land stun duration +0.2 to 0.5 s"
+],
+"dawnbreaker_solar_guardian_scepter_aura_duration": [
+"dawnbreaker_solar_guardian",
+"Solar Guardian",
+"Scepter aura duration +1 to 2.5 s"
+],
+"dazzle_innate_weave_armor_change": [
+"dazzle_innate_weave",
+"Weave",
+"Armor change +0.2 to 0.5"
+],
+"dazzle_nothl_projection_AbilityCastRange_leash_start": [
+"dazzle_nothl_projection",
+"Nothl Projection",
+"Cast range +100 to 250"
+],
+"dazzle_nothl_projection_AbilityCooldown_AbilityManaCost": [
+"dazzle_nothl_projection",
+"Nothl Projection",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"dazzle_nothl_projection_level": [
+"dazzle_nothl_projection",
+"Nothl Projection",
+"+1 ability level at augment level 4"
+],
+"dazzle_nothl_projection_max_duration": [
+"dazzle_nothl_projection",
+"Nothl Projection",
+"Max duration +2 to 5 s"
+],
+"dazzle_poison_touch_AbilityCooldown_AbilityManaCost": [
+"dazzle_poison_touch",
+"Poison Touch",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"dazzle_poison_touch_damage": [
+"dazzle_poison_touch",
+"Poison Touch",
+"Damage +16 to 40"
+],
+"dazzle_poison_touch_level": [
+"dazzle_poison_touch",
+"Poison Touch",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"dazzle_poison_touch_targets": [
+"dazzle_poison_touch",
+"Poison Touch",
+"Targets +6 to 15"
+],
+"dazzle_shadow_wave_AbilityCooldown_AbilityManaCost": [
+"dazzle_shadow_wave",
+"Shadow Wave",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"dazzle_shadow_wave_damage": [
+"dazzle_shadow_wave",
+"Shadow Wave",
+"Damage +60 to 150"
+],
+"dazzle_shadow_wave_level": [
+"dazzle_shadow_wave",
+"Shadow Wave",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"dazzle_shadow_wave_max_targets": [
+"dazzle_shadow_wave",
+"Shadow Wave",
+"Max targets +2 to 5"
+],
+"dazzle_shallow_grave_AbilityCooldown_AbilityManaCost": [
+"dazzle_shallow_grave",
+"Shallow Grave",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"dazzle_shallow_grave_duration": [
+"dazzle_shallow_grave",
+"Shallow Grave",
+"Duration +0.4 to 1 s"
+],
+"dazzle_shallow_grave_heal_amplify": [
+"dazzle_shallow_grave",
+"Shallow Grave",
+"More healing +6 to 15%"
+],
+"dazzle_shallow_grave_level": [
+"dazzle_shallow_grave",
+"Shallow Grave",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"gyrocopter_afterburner_bonus_movement_speed": [
+"gyrocopter_afterburner",
+"Afterburner",
+"Move speed per hit +1 to 4, move speed per hit creep +0.5 to 2"
+],
+"gyrocopter_call_down_AbilityCooldown_AbilityManaCost": [
+"gyrocopter_call_down",
+"Call Down",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"gyrocopter_call_down_level": [
+"gyrocopter_call_down",
+"Call Down",
+"+1 ability level at augment level 4"
+],
+"gyrocopter_call_down_radius_slow": [
+"gyrocopter_call_down",
+"Call Down",
+"Radius +50 to 125, slow +15 to 30%"
+],
+"gyrocopter_call_down_total_strikes": [
+"gyrocopter_call_down",
+"Call Down",
+"Strikes +1 to 4, damage +200 to 425"
+],
+"gyrocopter_flak_cannon_AbilityCooldown_AbilityManaCost": [
+"gyrocopter_flak_cannon",
+"Flak Cannon",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"gyrocopter_flak_cannon_additional_targets": [
+"gyrocopter_flak_cannon",
+"Flak Cannon",
+"Targets +2 to 5"
+],
+"gyrocopter_flak_cannon_level": [
+"gyrocopter_flak_cannon",
+"Flak Cannon",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"gyrocopter_flak_cannon_max_attacks": [
+"gyrocopter_flak_cannon",
+"Flak Cannon",
+"Attacks +1 to 4"
+],
+"gyrocopter_homing_missile_AbilityChargeRestoreTime_AbilityManaCost": [
+"gyrocopter_homing_missile",
+"Homing Missile",
+"8 to 20% shorter charge time, 4 to 10% less mana"
+],
+"gyrocopter_homing_missile_damage": [
+"gyrocopter_homing_missile",
+"Homing Missile",
+"Hit damage +100 to 250"
+],
+"gyrocopter_homing_missile_damage_amplification": [
+"gyrocopter_homing_missile",
+"Homing Missile",
+"Damage amplification +3 to 6%, damage amplification duration +1.5 to 3% s"
+],
+"gyrocopter_homing_missile_level": [
+"gyrocopter_homing_missile",
+"Homing Missile",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"gyrocopter_rocket_barrage_AbilityCooldown_AbilityManaCost": [
+"gyrocopter_rocket_barrage",
+"Rocket Barrage",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"gyrocopter_rocket_barrage_level": [
+"gyrocopter_rocket_barrage",
+"Rocket Barrage",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"gyrocopter_rocket_barrage_radius": [
+"gyrocopter_rocket_barrage",
+"Rocket Barrage",
+"Radius +75 to 150"
+],
+"gyrocopter_rocket_barrage_rockets_per_second": [
+"gyrocopter_rocket_barrage",
+"Rocket Barrage",
+"Rockets per second +4 to 7"
+],
+"gyrocopter_side_gunner_spawn_ability_dc_num_sidegunners": [
+"gyrocopter_side_gunner_spawn_ability",
+"Side Gunner",
+"Side gunners +1 (at augment level 4)"
+],
+"gyrocopter_side_gunner_spawn_ability_dc_sidegunner_fire_rate": [
+"gyrocopter_side_gunner_spawn_ability",
+"Side Gunner",
+"Side gunner attack speed +10 to 20% (from augment level 2)"
+],
+"hoodwink_acorn_shot_AbilityCooldown_AbilityManaCost": [
+"hoodwink_acorn_shot",
+"Acorn Shot",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"hoodwink_acorn_shot_base_damage_pct": [
+"hoodwink_acorn_shot",
+"Acorn Shot",
+"Damage +60 to 150, share of attack damage +5 to 20%"
+],
+"hoodwink_acorn_shot_bounce_count": [
+"hoodwink_acorn_shot",
+"Acorn Shot",
+"Bounces +1 to 4"
+],
+"hoodwink_acorn_shot_level": [
+"hoodwink_acorn_shot",
+"Acorn Shot",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"hoodwink_bushwack_AbilityCooldown_AbilityManaCost": [
+"hoodwink_bushwhack",
+"Bushwhack",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"hoodwink_bushwack_total_damage": [
+"hoodwink_bushwhack",
+"Bushwhack",
+"Damage +125 to 320"
+],
+"hoodwink_bushwack_trap_radius": [
+"hoodwink_bushwhack",
+"Bushwhack",
+"Trap radius +65 to 170"
+],
+"hoodwink_bushwhack_level": [
+"hoodwink_bushwhack",
+"Bushwhack",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"hoodwink_decoy_AbilityCooldown_AbilityManaCost": [
+"hoodwink_decoy",
+"Decoy",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"hoodwink_decoy_sharpshooter_damage_pct_detonate_radius": [
+"hoodwink_decoy",
+"Decoy",
+"Sharpshooter damage +26 to 44%, detonate radius +65 to 170"
+],
+"hoodwink_hunters_boomerang_AbilityCooldown_AbilityManaCost": [
+"hoodwink_hunters_boomerang",
+"Hunter's Boomerang",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"hoodwink_hunters_boomerang_damage_spell_amp": [
+"hoodwink_hunters_boomerang",
+"Hunter's Boomerang",
+"Damage +100 to 250, spell amplification +2 to 5%"
+],
+"hoodwink_mistwoods_wayfarer_redirect_chance": [
+"hoodwink_mistwoods_wayfarer",
+"Mistwoods Wayfarer",
+"Chance to dodge an attack +5 to 20%"
+],
+"hoodwink_scurry_duration": [
+"hoodwink_scurry",
+"Scurry",
+"Duration +1.5 to 3 s"
+],
+"hoodwink_scurry_level": [
+"hoodwink_scurry",
+"Scurry",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"hoodwink_scurry_movement_speed_pct": [
+"hoodwink_scurry",
+"Scurry",
+"Move speed +10 to 16%"
+],
+"hoodwink_sharpshooter_AbilityCooldown_AbilityManaCost": [
+"hoodwink_sharpshooter",
+"Sharpshooter",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"hoodwink_sharpshooter_level": [
+"hoodwink_sharpshooter",
+"Sharpshooter",
+"+1 ability level at augment level 4"
+],
+"hoodwink_sharpshooter_max_damage": [
+"hoodwink_sharpshooter",
+"Sharpshooter",
+"Max damage +440 to 1100"
+],
+"invoker_alacrity_AbilityCooldown_AbilityManaCost": [
+"invoker_alacrity",
+"Alacrity",
+"8 to 20% shorter cooldown, 8 to 20% less mana"
+],
+"invoker_alacrity_bonus_attack_speed_duration": [
+"invoker_alacrity",
+"Alacrity",
+"Attack speed +16 to 40, damage +16 to 40"
+],
+"invoker_chaos_meteor_AbilityCooldown_AbilityManaCost": [
+"invoker_chaos_meteor",
+"Chaos Meteor",
+"8 to 20% shorter cooldown, 8 to 20% less mana"
+],
+"invoker_chaos_meteor_burn_dps_travel_distance": [
+"invoker_chaos_meteor",
+"Chaos Meteor",
+"Main damage +100 to 250, burn damage per second +8 to 40"
+],
+"invoker_cold_snap_dc_AbilityCooldown_AbilityManaCost": [
+"invoker_cold_snap",
+"Cold Snap",
+"10 to 25% shorter cooldown, 8 to 20% less mana"
+],
+"invoker_cold_snap_dc_freeze_damage_duration": [
+"invoker_cold_snap",
+"Cold Snap",
+"Freeze damage +10 to 40, duration +0.5 to 2 s"
+],
+"invoker_deafening_blast_AbilityCooldown_AbilityManaCost": [
+"invoker_deafening_blast",
+"Deafening Blast",
+"8 to 20% shorter cooldown, 8 to 20% less mana"
+],
+"invoker_deafening_blast_damage_knockback_duration": [
+"invoker_deafening_blast",
+"Deafening Blast",
+"Damage +100 to 250, knockback duration +0.4 to 1 s"
+],
+"invoker_emp_dc_AbilityCooldown_AbilityManaCost": [
+"invoker_emp",
+"E.M.P.",
+"8 to 20% shorter cooldown, 8 to 20% less mana"
+],
+"invoker_emp_dc_area_of_effect": [
+"invoker_emp",
+"E.M.P.",
+"Radius +100 to 175"
+],
+"invoker_emp_dc_mana_restore_damage": [
+"invoker_emp",
+"E.M.P.",
+"Mana restore per unit +2 to 5, mana restore per captain +20 to 50"
+],
+"invoker_exort_level": [
+"invoker_exort",
+"Exort",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"invoker_forge_spirit_AbilityCooldown_AbilityManaCost": [
+"invoker_forge_spirit",
+"Forge Spirit",
+"8 to 20% shorter cooldown, 8 to 20% less mana"
+],
+"invoker_forge_spirit_spirit_count": [
+"invoker_forge_spirit",
+"Forge Spirit",
+"Spirit count quas +1 (at augment level 4), spirit count exort +1 (at augment level 4)"
+],
+"invoker_forge_spirit_spirit_damage_spirit_hp": [
+"invoker_forge_spirit",
+"Forge Spirit",
+"Spirit damage +16 to 40, spirit health +200 to 500"
+],
+"invoker_ghost_walk_AbilityCooldown_AbilityManaCost": [
+"invoker_ghost_walk",
+"Ghost Walk",
+"10 to 25% shorter cooldown, 8 to 20% less mana"
+],
+"invoker_ghost_walk_self_slow_health_regen": [
+"invoker_ghost_walk",
+"Ghost Walk",
+"Self slow +5 to 20%, health regeneration +5 to 14"
+],
+"invoker_ice_wall_AbilityCooldown_AbilityManaCost": [
+"invoker_ice_wall",
+"Ice Wall",
+"10 to 25% shorter cooldown, 8 to 20% less mana"
+],
+"invoker_ice_wall_damage_per_second_duration": [
+"invoker_ice_wall",
+"Ice Wall",
+"Damage per second +20 to 50, duration +3.5 to 5 s"
+],
+"invoker_quas_level": [
+"invoker_quas",
+"Quas",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"invoker_sun_strike_dc_AbilityCooldown_AbilityManaCost": [
+"invoker_sun_strike",
+"Sun Strike",
+"8 to 20% shorter cooldown, 8 to 20% less mana"
+],
+"invoker_sun_strike_dc_area_of_effect_damage": [
+"invoker_sun_strike",
+"Sun Strike",
+"Radius +20 to 80, damage +45 to 165"
+],
+"invoker_tornado_dc_AbilityCooldown_AbilityManaCost": [
+"invoker_tornado",
+"Tornado",
+"10 to 25% shorter cooldown, 8 to 20% less mana"
+],
+"invoker_tornado_dc_base_damage_travel_distance": [
+"invoker_tornado",
+"Tornado",
+"Damage +125 to 320, travel distance +170 to 620"
+],
+"invoker_wex_level": [
+"invoker_wex",
+"Wex",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"keeper_of_the_light_blinding_light_AbilityCooldown_AbilityManaCost": [
+"keeper_of_the_light_blinding_light",
+"Blinding Light",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"keeper_of_the_light_blinding_light_damage": [
+"keeper_of_the_light_blinding_light",
+"Blinding Light",
+"Damage +100 to 250"
+],
+"keeper_of_the_light_blinding_light_duration": [
+"keeper_of_the_light_blinding_light",
+"Blinding Light",
+"Duration +1 to 2.5 s"
+],
+"keeper_of_the_light_blinding_light_level": [
+"keeper_of_the_light_blinding_light",
+"Blinding Light",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"keeper_of_the_light_bright_speed_movement_speed_bonus": [
+"keeper_of_the_light_bright_speed",
+"Bright Speed",
+"Move speed bonus +0.5 to 1.25"
+],
+"keeper_of_the_light_chakra_magic_AbilityCooldown": [
+"keeper_of_the_light_chakra_magic",
+"Chakra Magic",
+"8 to 20% shorter cooldown"
+],
+"keeper_of_the_light_chakra_magic_cooldown_reduction": [
+"keeper_of_the_light_chakra_magic",
+"Chakra Magic",
+"Cooldown reduction +0.5 to 1.25%"
+],
+"keeper_of_the_light_chakra_magic_level": [
+"keeper_of_the_light_chakra_magic",
+"Chakra Magic",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"keeper_of_the_light_chakra_magic_mana_restore": [
+"keeper_of_the_light_chakra_magic",
+"Chakra Magic",
+"Mana restore +100 to 250"
+],
+"keeper_of_the_light_illuminate_AbilityCooldown_AbilityManaCost": [
+"keeper_of_the_light_illuminate",
+"Illuminate",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"keeper_of_the_light_illuminate_range": [
+"keeper_of_the_light_illuminate",
+"Illuminate",
+"Range +200 to 500"
+],
+"keeper_of_the_light_illuminate_total_damage": [
+"keeper_of_the_light_illuminate",
+"Illuminate",
+"Damage +160 to 400"
+],
+"keeper_of_the_light_spirit_form_AbilityCooldown_AbilityManaCost": [
+"keeper_of_the_light_spirit_form",
+"Spirit Form",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"keeper_of_the_light_spirit_form_duration": [
+"keeper_of_the_light_spirit_form",
+"Spirit Form",
+"Duration +4 to 10 s, cast range +20 to 50"
+],
+"keeper_of_the_light_spirit_form_illuminate_heal": [
+"keeper_of_the_light_spirit_form",
+"Spirit Form",
+"Illuminate heal +20 to 50"
+],
+"keeper_of_the_light_spirit_form_level": [
+"keeper_of_the_light_spirit_form",
+"Spirit Form",
+"+1 ability level at augment level 4"
+],
+"keeper_of_the_light_will_o_wisp_wisp_damage": [
+"keeper_of_the_light_will_o_wisp",
+"Will-O-Wisp",
+"Wisp damage +100 to 250"
+],
+"kez_echo_slash_falcon_rush_AbilityCooldown_AbilityManaCost": [
+"kez_echo_slash",
+"Echo Slash and Falcon Rush",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"kez_echo_slash_falcon_rush_level": [
+"kez_echo_slash",
+"Echo Slash and Falcon Rush",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"kez_echo_slash_katana_echo_damage": [
+"kez_echo_slash",
+"Echo Slash",
+"Katana echo damage +10 to 25"
+],
+"kez_echo_slash_katana_strikes": [
+"kez_echo_slash",
+"Echo Slash",
+"Katana strikes +1 to 2 (from augment level 3)"
+],
+"kez_falcon_rush_base_echo_damage": [
+"kez_falcon_rush",
+"Falcon Rush",
+"Echo damage +6 to 15"
+],
+"kez_falcon_rush_duration": [
+"kez_falcon_rush",
+"Falcon Rush",
+"Duration +0.75 to 1.75 s"
+],
+"kez_grappling_claw_cast_range_speed": [
+"kez_grappling_claw",
+"Grappling Claw",
+"Cast range +100 to 400, grapple speed +400 to 1600"
+],
+"kez_grappling_claw_talon_toss_AbilityCooldown_AbilityManaCost": [
+"kez_grappling_claw",
+"Grappling Claw and Talon Toss",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"kez_grappling_claw_talon_toss_level": [
+"kez_grappling_claw",
+"Grappling Claw and Talon Toss",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"kez_kazurai_katana_katana_bleed_attack_damage_pct": [
+"kez_kazurai_katana",
+"Kazurai Katana",
+"Bleed damage +3 to 6%"
+],
+"kez_kazurai_katana_shodo_sai_AbilityCooldown_AbilityManaCost": [
+"kez_kazurai_katana",
+"Kazurai Katana and Shodo Sai",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"kez_kazurai_katana_shodo_sai_level": [
+"kez_kazurai_katana",
+"Kazurai Katana and Shodo Sai",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"kez_raptor_dance_damage": [
+"kez_raptor_dance",
+"Raptor Dance",
+"Damage +60 to 120"
+],
+"kez_raptor_dance_radius": [
+"kez_raptor_dance",
+"Raptor Dance",
+"Radius +50 to 200"
+],
+"kez_raptor_dance_ravens_veil_AbilityCooldown_AbilityManaCost": [
+"kez_raptor_dance",
+"Raptor Dance and Raven's Veil",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"kez_raptor_dance_ravens_veil_level": [
+"kez_raptor_dance",
+"Raptor Dance and Raven's Veil",
+"+1 ability level at augment level 4"
+],
+"kez_raptor_dance_strikes": [
+"kez_raptor_dance",
+"Raptor Dance",
+"Strikes +1 to 4"
+],
+"kez_ravens_veil_duration_ms": [
+"kez_ravens_veil",
+"Raven's Veil",
+"Buff duration +2 to 5 s, move speed +10 to 25"
+],
+"kez_shodo_sai_base_crit_pct": [
+"kez_shodo_sai",
+"Shodo Sai",
+"Critical damage +20 to 35%"
+],
+"kez_shodo_sai_sai_proc_vuln_chance": [
+"kez_shodo_sai",
+"Shodo Sai",
+"Sai proc vuln chance +3 to 9%"
+],
+"kez_talon_toss_bounces": [
+"kez_talon_toss",
+"Talon Toss",
+"Bounces +1 to 4"
+],
+"kez_talon_toss_damage": [
+"kez_talon_toss",
+"Talon Toss",
+"Damage +100 to 250"
+],
+"kunkka_admirals_rum_ghostship_absorb_AbilityCooldown": [
+"kunkka_admirals_rum",
+"Admiral's Rum",
+"Ghostship absorb +3 to 9, 8 to 20% shorter cooldown"
+],
+"kunkka_ghostship_AbilityCooldown_AbilityManaCost": [
+"kunkka_ghostship",
+"Ghostship",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"kunkka_ghostship_AbilityDamage": [
+"kunkka_ghostship",
+"Ghostship",
+"Damage +160 to 400"
+],
+"kunkka_ghostship_cannon_ball_damage_pct": [
+"kunkka_ghostship",
+"Ghostship",
+"Cannon ball damage +10 to 25%, cannon volleys +1 to 2 (from augment level 3)"
+],
+"kunkka_ghostship_fleet_count": [
+"kunkka_ghostship",
+"Ghostship",
+"+1 ship at augment level 4"
+],
+"kunkka_ghostship_level": [
+"kunkka_ghostship",
+"Ghostship",
+"+1 ability level at augment level 4"
+],
+"kunkka_ghostship_width_stun_duration": [
+"kunkka_ghostship",
+"Ghostship",
+"Width +50 to 125, stun duration +1 to 2.5 s"
+],
+"kunkka_tidal_wave_damage": [
+"kunkka_tidal_wave",
+"Tidal Wave",
+"Damage +100 to 250"
+],
+"kunkka_tidal_wave_radius_duration": [
+"kunkka_tidal_wave",
+"Tidal Wave",
+"Radius +75 to 150, duration +0.25 to 1 s"
+],
+"kunkka_tidebringer_AbilityCooldown": [
+"kunkka_tidebringer",
+"Tidebringer",
+"8 to 20% shorter cooldown"
+],
+"kunkka_tidebringer_cleave_distance": [
+"kunkka_tidebringer",
+"Tidebringer",
+"Cleave distance +125 to 200"
+],
+"kunkka_tidebringer_damage_bonus_cleave_damage": [
+"kunkka_tidebringer",
+"Tidebringer",
+"Damage bonus +40 to 130, cleave damage +25 to 40"
+],
+"kunkka_tidebringer_level": [
+"kunkka_tidebringer",
+"Tidebringer",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"kunkka_torrent_AbilityCooldown_AbilityManaCost": [
+"kunkka_torrent",
+"Torrent",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"kunkka_torrent_level": [
+"kunkka_torrent",
+"Torrent",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"kunkka_torrent_radius_movespeed_bonus": [
+"kunkka_torrent",
+"Torrent",
+"Radius +50 to 125, move speed +10 to 25"
+],
+"kunkka_torrent_torrent_damage": [
+"kunkka_torrent",
+"Torrent",
+"Damage +100 to 250"
+],
+"kunkka_x_marks_the_spot_ally_ms_armor": [
+"kunkka_x_marks_the_spot",
+"X Marks the Spot",
+"Ally move speed +8 to 20, ally armor +5 to 8"
+],
+"kunkka_x_marks_the_spot_level": [
+"kunkka_x_marks_the_spot",
+"X Marks the Spot",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"kunkka_x_marks_the_spot_return_damage": [
+"kunkka_x_marks_the_spot",
+"X Marks the Spot",
+"Return damage +125 to 320"
+],
+"largo_amphibian_rhapsody_level": [
+"largo_amphibian_rhapsody",
+"Amphibian Rhapsody",
+"+1 ability level at augment level 4"
+],
+"largo_catchy_lick_AbilityCooldown_AbilityManaCost": [
+"largo_catchy_lick",
+"Catchy Lick",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"largo_catchy_lick_damage": [
+"largo_catchy_lick",
+"Catchy Lick",
+"Dispel health regeneration +5 to 8, damage +125 to 320"
+],
+"largo_catchy_lick_level": [
+"largo_catchy_lick",
+"Catchy Lick",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"largo_catchy_lick_pull_cast_range": [
+"largo_catchy_lick",
+"Catchy Lick",
+"Cast range +125 to 320, pull distance +65 to 170"
+],
+"largo_croak_of_genius_damage_portion_pct": [
+"largo_croak_of_genius",
+"Croak of Genius",
+"Damage portion +4 to 7%"
+],
+"largo_croak_of_genius_level": [
+"largo_croak_of_genius",
+"Croak of Genius",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"largo_croak_of_genius_mana_cost_reduction": [
+"largo_croak_of_genius",
+"Croak of Genius",
+"Mana cost reduction +4 to 7%"
+],
+"largo_double_time": [
+"largo_song_double_time",
+"Hotfeet Hustle",
+"Move speed at the start +5 to 11"
+],
+"largo_encore_buff_amplification": [
+"largo_encore",
+"Encore",
+"Stronger songs +4 to 13%"
+],
+"largo_fight_song": [
+"largo_song_fight_song",
+"Bullbelly Blitz",
+"Burst damage +12 to 36"
+],
+"largo_frogstomp_AbilityCooldown_AbilityManaCost": [
+"largo_frogstomp",
+"Frogstomp",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"largo_frogstomp_level": [
+"largo_frogstomp",
+"Frogstomp",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"largo_frogstomp_radius": [
+"largo_frogstomp",
+"Frogstomp",
+"Radius +25 to 100"
+],
+"largo_frogstomp_total_ticks": [
+"largo_frogstomp",
+"Frogstomp",
+"Damage per stomp +12 to 30, stomps +1 to 3 (from augment level 2)"
+],
+"largo_healing_song": [
+"largo_song_good_vibrations",
+"Island Elixir",
+"Healing at the start +12 to 36"
+],
+"legion_commander_gladiators_unite_AbilityCooldown_AbilityManaCost": [
+"",
+"Gladiators, Unite!",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"legion_commander_gladiators_unite_bonus_damage": [
+"",
+"Gladiators, Unite!",
+"Damage per unit +1 (from augment level 2), damage per captain +3 to 9 (from augment level 2)"
+],
+"legion_commander_gladiators_unite_level": [
+"",
+"Gladiators, Unite!",
+"+1 ability level at augment level 4"
+],
+"legion_commander_gladiators_unite_radius_duration": [
+"",
+"Gladiators, Unite!",
+"Radius +125 to 200, duration +1 to 4 s"
+],
+"legion_commander_moment_of_courage_hp_leech_percent": [
+"legion_commander_moment_of_courage",
+"Moment of Courage",
+"Lifesteal +12 to 21%"
+],
+"legion_commander_moment_of_courage_level": [
+"legion_commander_moment_of_courage",
+"Moment of Courage",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"legion_commander_moment_of_courage_secondary_attack_damage": [
+"legion_commander_moment_of_courage",
+"Moment of Courage",
+"Secondary attack damage +20 to 50"
+],
+"legion_commander_outfight_them_armor": [
+"legion_commander_outfight_them",
+"Outfight Them!",
+"Armor +0.5 to 2"
+],
+"legion_commander_overwhelming_odds_dc_AbilityCooldown_AbilityManaCost": [
+"legion_commander_overwhelming_odds",
+"Overwhelming Odds",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"legion_commander_overwhelming_odds_dc_bonus_attack_speed": [
+"legion_commander_overwhelming_odds",
+"Overwhelming Odds",
+"Attack speed +25 to 100"
+],
+"legion_commander_overwhelming_odds_dc_damage_per_unit": [
+"legion_commander_overwhelming_odds",
+"Overwhelming Odds",
+"Damage per unit +6 to 12, damage per hero +30 to 75"
+],
+"legion_commander_overwhelming_odds_dc_level": [
+"legion_commander_overwhelming_odds",
+"Overwhelming Odds",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"legion_commander_overwhelming_odds_dc_shard_barrier_per_unit_shard_barrier_per_captain": [
+"legion_commander_overwhelming_odds",
+"Overwhelming Odds",
+"Shard barrier per unit +6 to 15, shard barrier per captain +30 to 90"
+],
+"legion_commander_overwhelming_odds_dc_shield_duration": [
+"legion_commander_overwhelming_odds",
+"Overwhelming Odds",
+"Shield duration +1 to 3 s (from augment level 2)"
+],
+"legion_commander_press_the_attack_duration": [
+"legion_commander_press_the_attack",
+"Press The Attack",
+"Duration +1 to 2 s (from augment level 2)"
+],
+"legion_commander_press_the_attack_hp_regen": [
+"legion_commander_press_the_attack",
+"Press The Attack",
+"Health regeneration +12 to 30"
+],
+"legion_commander_press_the_attack_level": [
+"legion_commander_press_the_attack",
+"Press The Attack",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"legion_commander_press_the_attack_move_speed": [
+"legion_commander_press_the_attack",
+"Press The Attack",
+"Move speed +6 to 12"
+],
+"legion_commander_press_the_attack_radius": [
+"legion_commander_press_the_attack",
+"Press The Attack",
+"Radius +50 to 125"
+],
+"lina_dragon_slave_AbilityCooldown_AbilityManaCost": [
+"lina_dragon_slave",
+"Dragon Slave",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"lina_dragon_slave_damage": [
+"lina_dragon_slave",
+"Dragon Slave",
+"Damage +125 to 320"
+],
+"lina_dragon_slave_level": [
+"lina_dragon_slave",
+"Dragon Slave",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"lina_dragon_slave_width": [
+"lina_dragon_slave",
+"Dragon Slave",
+"Width initial +40 to 160, width end +40 to 160"
+],
+"lina_fiery_soul_attack_speed_move_speed": [
+"lina_fiery_soul",
+"Fiery Soul",
+"Attack speed bonus +4 to 10, move speed bonus +0.5 to 1.25"
+],
+"lina_fiery_soul_level": [
+"lina_fiery_soul",
+"Fiery Soul",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"lina_fiery_soul_max_stacks": [
+"lina_fiery_soul",
+"Fiery Soul",
+"Stacks +1 to 4"
+],
+"lina_flame_cloak_flame_cloak_duration": [
+"lina_flame_cloak",
+"Flame Cloak",
+"Duration +1 to 3 s (from augment level 2)"
+],
+"lina_flame_cloak_spell_amp_magic_resistance": [
+"lina_flame_cloak",
+"Flame Cloak",
+"Spell amplification +3 to 9%, magic resistance +6 to 12%"
+],
+"lina_laguna_blade_AbilityCooldown_AbilityManaCost": [
+"lina_laguna_blade",
+"Laguna Blade",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"lina_laguna_blade_damage": [
+"lina_laguna_blade",
+"Laguna Blade",
+"Damage +150 to 375"
+],
+"lina_laguna_blade_level": [
+"lina_laguna_blade",
+"Laguna Blade",
+"+1 ability level at augment level 4"
+],
+"lina_light_strike_array_AbilityCooldown_AbilityManaCost": [
+"lina_light_strike_array",
+"Light Strike Array",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"lina_light_strike_array_aoe_stun_duration": [
+"lina_light_strike_array",
+"Light Strike Array",
+"Radius +50 to 125, stun duration +0.4 to 1 s"
+],
+"lina_light_strike_array_damage": [
+"lina_light_strike_array",
+"Light Strike Array",
+"Damage +100 to 250"
+],
+"lina_light_strike_array_level": [
+"lina_light_strike_array",
+"Light Strike Array",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"lina_slow_burn_burn_damage_pct": [
+"lina_slow_burn",
+"Slow Burn",
+"Burn damage +3 to 6%"
+],
+"marci_bodyguard_bonus_damage": [
+"marci_bodyguard",
+"Bodyguard",
+"Damage +9 to 18"
+],
+"marci_bodyguard_level": [
+"marci_bodyguard",
+"Bodyguard",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"marci_bodyguard_lifesteal_pct": [
+"marci_bodyguard",
+"Bodyguard",
+"Lifesteal +9 to 18%"
+],
+"marci_bodyguard_shared_barrier_duration": [
+"marci_bodyguard",
+"Bodyguard",
+"Shared barrier +60 to 180, duration +1.5 to 3 s"
+],
+"marci_companion_run_AbilityCastRange": [
+"marci_companion_run",
+"Rebound",
+"Cast range +125 to 320, max jump distance +125 to 320"
+],
+"marci_companion_run_AbilityCooldown_AbilityManaCost": [
+"marci_companion_run",
+"Rebound",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"marci_companion_run_impact_damage_debuff_duration": [
+"marci_companion_run",
+"Rebound",
+"Impact damage +125 to 320, debuff duration +0.7 to 1.6 s"
+],
+"marci_companion_run_level": [
+"marci_companion_run",
+"Rebound",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"marci_grapple_AbilityCooldown_AbilityManaCost": [
+"marci_grapple",
+"Dispose",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"marci_grapple_debuff_duration_movement_slow_pct_landing_radius": [
+"marci_grapple",
+"Dispose",
+"Debuff duration +0.7 to 1.6 s, movement slow +20 to 38%"
+],
+"marci_grapple_impact_damage": [
+"marci_grapple",
+"Dispose",
+"Impact damage +125 to 320"
+],
+"marci_grapple_level": [
+"marci_grapple",
+"Dispose",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"marci_special_delivery_dc_radius_damage": [
+"marci_special_delivery",
+"Special Delivery",
+"Radius +20 to 80, damage +100 to 250"
+],
+"marci_unleash_AbilityCooldown_AbilityManaCost": [
+"marci_unleash",
+"Unleash",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"marci_unleash_duration_charges_per_flurry": [
+"marci_unleash",
+"Unleash",
+"Duration +1 to 4 s, charges per flurry +1 to 4"
+],
+"marci_unleash_level": [
+"marci_unleash",
+"Unleash",
+"+1 ability level at augment level 4"
+],
+"marci_unleash_pulse_radius_pulse_damage": [
+"marci_unleash",
+"Unleash",
+"Pulse radius +50 to 125, pulse damage +50 to 125"
+],
+"mars_arena_of_blood_dc_AbilityCooldown_AbilityManaCost": [
+"mars_arena_of_blood",
+"Arena Of Blood",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"mars_arena_of_blood_dc_arena_kill_buff": [
+"mars_arena_of_blood",
+"Arena Of Blood",
+"Damage after a kill +10 to 25%, healing after a kill +5 to 20%"
+],
+"mars_arena_of_blood_dc_health_regen": [
+"mars_arena_of_blood",
+"Arena Of Blood",
+"Health regeneration +40 to 100"
+],
+"mars_arena_of_blood_dc_level": [
+"mars_arena_of_blood",
+"Arena Of Blood",
+"+1 ability level at augment level 4"
+],
+"mars_arena_of_blood_dc_spear_damage": [
+"mars_arena_of_blood",
+"Arena Of Blood",
+"Spear damage +80 to 200"
+],
+"mars_bulwark_dc_level": [
+"mars_bulwark",
+"Bulwark",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"mars_bulwark_dc_physical_damage_reduction": [
+"mars_bulwark",
+"Bulwark",
+"Physical damage reduction +2 to 5%, physical damage reduction side +1 to 4%"
+],
+"mars_bulwark_dc_redirect_speed_penatly": [
+"mars_bulwark",
+"Bulwark",
+"Redirect speed penatly +4 to 16, armor +3 to 9"
+],
+"mars_dauntless_dc_regen_pct": [
+"mars_dauntless",
+"Dauntless",
+"Regeneration per unit +0.5 to 2%, regeneration per captain +2.5 to 10%"
+],
+"mars_gods_rebuke_dc_AbilityCooldown_AbilityManaCost": [
+"mars_gods_rebuke",
+"God's Rebuke",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"mars_gods_rebuke_dc_crit_mult": [
+"mars_gods_rebuke",
+"God's Rebuke",
+"Critical damage +50 to 125%"
+],
+"mars_gods_rebuke_dc_level": [
+"mars_gods_rebuke",
+"God's Rebuke",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"mars_gods_rebuke_dc_radius": [
+"mars_gods_rebuke",
+"God's Rebuke",
+"Damage vs heroes +35 to 125"
+],
+"mars_spear_dc_AbilityCooldown_AbilityManaCost": [
+"mars_spear",
+"Spear of Mars",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"mars_spear_dc_damage": [
+"mars_spear",
+"Spear of Mars",
+"Damage +100 to 250"
+],
+"mars_spear_dc_level": [
+"mars_spear",
+"Spear of Mars",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"mars_spear_dc_shard_dps": [
+"mars_spear",
+"Spear of Mars",
+"Damage per second +6 to 15%, max impale captains +1 to 2 (from augment level 3)"
+],
+"mars_spear_dc_stun_duration": [
+"mars_spear",
+"Spear of Mars",
+"Stun duration +0.4 to 1 s, width +20 to 50"
+],
+"mirana_arrow_AbilityCooldown_AbilityManaCost": [
+"mirana_arrow",
+"Sacred Arrow",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"mirana_arrow_arrow_bonus_damage": [
+"mirana_arrow",
+"Sacred Arrow",
+"Damage +125 to 320"
+],
+"mirana_arrow_level": [
+"mirana_arrow",
+"Sacred Arrow",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"mirana_celestial_quiver_bonus_damage": [
+"mirana_celestial_quiver",
+"Celestial Quiver",
+"8 to 20% shorter cooldown, damage +12 to 30"
+],
+"mirana_leap_additional_charges": [
+"mirana_leap",
+"Leap",
+"Charges +1 to 2 (from augment level 3)"
+],
+"mirana_leap_level": [
+"mirana_leap",
+"Leap",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"mirana_leap_speedbonus": [
+"mirana_leap",
+"Leap",
+"Move speed +6 to 12, attack speed +20 to 50"
+],
+"mirana_solar_flare_AbilityCooldown_AbilityManaCost": [
+"mirana_solar_flare",
+"Solar Flare",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"mirana_solar_flare_duration": [
+"mirana_solar_flare",
+"Solar Flare",
+"Duration +1 to 4 s"
+],
+"mirana_solar_flare_level": [
+"mirana_solar_flare",
+"Solar Flare",
+"+1 ability level at augment level 4"
+],
+"mirana_solar_flare_max_attack_speed_increase_max_damage_increase": [
+"mirana_solar_flare",
+"Solar Flare",
+"Attack speed +20 to 50, damage +20 to 50"
+],
+"mirana_starfall_AbilityCooldown_AbilityManaCost": [
+"mirana_starfall",
+"Starstorm",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"mirana_starfall_damage": [
+"mirana_starfall",
+"Starstorm",
+"Damage +125 to 320"
+],
+"mirana_starfall_level": [
+"mirana_starfall",
+"Starstorm",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"mirana_starfall_radius": [
+"mirana_starfall",
+"Starstorm",
+"Radius +100 to 190, secondary radius +100 to 190"
+],
+"muerta_dead_shot_AbilityCooldown_AbilityManaCost": [
+"muerta_dead_shot",
+"Dead Shot",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"muerta_dead_shot_damage": [
+"muerta_dead_shot",
+"Dead Shot",
+"Damage +100 to 250"
+],
+"muerta_dead_shot_level": [
+"muerta_dead_shot",
+"Dead Shot",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"muerta_dead_shot_radius": [
+"muerta_dead_shot",
+"Dead Shot",
+"Radius +25 to 100, ricochet radius start +25 to 100"
+],
+"muerta_dead_shot_ricochet_radius_expansion_per_second": [
+"muerta_dead_shot",
+"Dead Shot",
+"Ricochet radius expansion per second +75 to 150"
+],
+"muerta_gunslinger_bonus_damage": [
+"muerta_gunslinger",
+"Gunslinger",
+"Damage +12 to 24"
+],
+"muerta_gunslinger_double_shot_chance": [
+"muerta_gunslinger",
+"Gunslinger",
+"Chance of a double shot +6 to 15%"
+],
+"muerta_gunslinger_level": [
+"muerta_gunslinger",
+"Gunslinger",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"muerta_pierce_the_veil_AbilityCooldown_AbilityManaCost": [
+"muerta_pierce_the_veil",
+"Pierce the Veil",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"muerta_pierce_the_veil_base_damage_percent": [
+"muerta_pierce_the_veil",
+"Pierce the Veil",
+"Damage +6 to 15%"
+],
+"muerta_pierce_the_veil_duration": [
+"muerta_pierce_the_veil",
+"Pierce the Veil",
+"Duration +0.5 to 1.25 s"
+],
+"muerta_pierce_the_veil_level": [
+"muerta_pierce_the_veil",
+"Pierce the Veil",
+"+1 ability level at augment level 4"
+],
+"muerta_spectral_blast_AbilityCooldown_AbilityManaCost": [
+"",
+"Spectral Blast",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"muerta_spectral_blast_damage_knockback_distance": [
+"",
+"Spectral Blast",
+"Damage +100 to 250, knockback distance +50 to 125"
+],
+"muerta_supernatural_spell_amp_per_round": [
+"muerta_supernatural",
+"Supernatural",
+"Spell amplification per round +0.4 to 1%"
+],
+"muerta_the_calling_AbilityCooldown_AbilityManaCost": [
+"muerta_the_calling",
+"The Calling",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"muerta_the_calling_damage": [
+"muerta_the_calling",
+"The Calling",
+"Damage +50 to 125"
+],
+"muerta_the_calling_dead_zone_distance": [
+"muerta_the_calling",
+"The Calling",
+"Dead zone distance +50 to 125"
+],
+"muerta_the_calling_level": [
+"muerta_the_calling",
+"The Calling",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"muerta_the_calling_num_revenants": [
+"muerta_the_calling",
+"The Calling",
+"Revenants +1 to 3 (from augment level 2), top speed +0.2 to 0.4 (from augment level 2)"
+],
+"oracle_diviners_deck_dc_cards_pulled": [
+"oracle_diviners_deck",
+"Diviner's Deck",
+"Stronger cards +50 to 125%"
+],
+"oracle_false_promise_dc_AbilityCooldown_AbilityManaCost": [
+"oracle_false_promise",
+"False Promise",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"oracle_false_promise_dc_duration": [
+"oracle_false_promise",
+"False Promise",
+"Duration +1 to 2.5 s"
+],
+"oracle_false_promise_dc_heal_amp_pct": [
+"oracle_false_promise",
+"False Promise",
+"Heal amplification +20 to 50%"
+],
+"oracle_false_promise_dc_level": [
+"oracle_false_promise",
+"False Promise",
+"+1 ability level at augment level 4"
+],
+"oracle_fates_edict_dc_AbilityCastRange_AbilityManaCost": [
+"oracle_fates_edict",
+"Fate's Edict",
+"Cast range +100 to 250, 4 to 10% less mana"
+],
+"oracle_fates_edict_dc_AbilityChargeRestoreTime": [
+"oracle_fates_edict",
+"Fate's Edict",
+"8 to 20% shorter charge time"
+],
+"oracle_fates_edict_dc_damage_reduction_pct": [
+"oracle_fates_edict",
+"Fate's Edict",
+"Damage reduction +1 to 4%"
+],
+"oracle_fates_edict_dc_duration": [
+"oracle_fates_edict",
+"Fate's Edict",
+"Duration +0.5 to 2 s"
+],
+"oracle_fortunes_end_dc_AbilityCooldown_AbilityManaCost": [
+"oracle_fortunes_end",
+"Fortune's End",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"oracle_fortunes_end_dc_damage": [
+"oracle_fortunes_end",
+"Fortune's End",
+"Damage +65 to 260"
+],
+"oracle_fortunes_end_dc_level": [
+"oracle_fortunes_end",
+"Fortune's End",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"oracle_fortunes_end_dc_purge_duration_radius": [
+"oracle_fortunes_end",
+"Fortune's End",
+"Minimum purge duration +0.35 to 1.25 s, maximum purge duration +0.35 to 1.25 s"
+],
+"oracle_purifying_flames_dc_AbilityCooldown_AbilityManaCost": [
+"oracle_purifying_flames",
+"Purifying Flames",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"oracle_purifying_flames_dc_damage": [
+"oracle_purifying_flames",
+"Purifying Flames",
+"Damage +125 to 320"
+],
+"oracle_purifying_flames_dc_heal_per_second": [
+"oracle_purifying_flames",
+"Purifying Flames",
+"Heal per second +15 to 30"
+],
+"oracle_purifying_flames_dc_level": [
+"oracle_purifying_flames",
+"Purifying Flames",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"oracle_rain_of_destiny_dc_AbilityCooldown_AbilityManaCost": [
+"oracle_rain_of_destiny",
+"Rain of Destiny",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"oracle_rain_of_destiny_dc_damage_duration_radius": [
+"oracle_rain_of_destiny",
+"Rain of Destiny",
+"Damage +5 to 20, duration +0.5 to 2 s"
+],
+"shredder_chakram_damage": [
+"shredder_chakram",
+"Chakram",
+"Damage when it passes +80 to 200, damage per second +40 to 100"
+],
+"shredder_chakram_level": [
+"shredder_chakram",
+"Chakram",
+"+1 ability level at augment level 4"
+],
+"shredder_chakram_radius": [
+"shredder_chakram",
+"Chakram",
+"Radius +50 to 125"
+],
+"shredder_exposure_therapy_mana_restore": [
+"shredder_exposure_therapy",
+"Exposure Therapy",
+"Mana restore +1 to 4"
+],
+"shredder_flamethrower_damage_per_second_width_length": [
+"shredder_flamethrower",
+"Flamethrower",
+"Damage per second +24 to 60, width +30 to 75"
+],
+"shredder_flamethrower_duration": [
+"shredder_flamethrower",
+"Flamethrower",
+"Duration +1.5 to 3 s"
+],
+"shredder_reactive_armor_bonus_armor_bonus_hp_regen": [
+"shredder_reactive_armor",
+"Reactive Armor",
+"Armor +0.15 to 0.45, health regeneration +0.15 to 0.45"
+],
+"shredder_reactive_armor_level": [
+"shredder_reactive_armor",
+"Reactive Armor",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"shredder_reactive_armor_stack_duration": [
+"shredder_reactive_armor",
+"Reactive Armor",
+"Stack duration +1.75 to 2.5 s"
+],
+"shredder_reactive_armor_stack_limit": [
+"shredder_reactive_armor",
+"Reactive Armor",
+"Stack limit +5 to 14"
+],
+"shredder_timber_chain_AbilityCastRange_speed": [
+"shredder_timber_chain",
+"Timber Chain",
+"Cast range +190 to 475, speed +375 to 945"
+],
+"shredder_timber_chain_AbilityCooldown_AbilityManaCost": [
+"shredder_timber_chain",
+"Timber Chain",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"shredder_timber_chain_level": [
+"shredder_timber_chain",
+"Timber Chain",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"shredder_timber_chain_radius_damage": [
+"shredder_timber_chain",
+"Timber Chain",
+"Radius +50 to 125, damage +100 to 250"
+],
+"shredder_whirling_death_AbilityCooldown_AbilityManaCost": [
+"shredder_whirling_death",
+"Whirling Death",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"shredder_whirling_death_damage_tree_damage_scale": [
+"shredder_whirling_death",
+"Whirling Death",
+"Whirling damage +100 to 250, tree damage scale +8 to 17"
+],
+"shredder_whirling_death_level": [
+"shredder_whirling_death",
+"Whirling Death",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"shredder_whirling_death_radius": [
+"shredder_whirling_death",
+"Whirling Death",
+"Whirling radius +65 to 170, attribute per unit +0.35 to 1.25"
+],
+"snapfire_boomstick_damage_amp_max": [
+"snapfire_boomstick",
+"Boomstick",
+"Damage amplification max +6 to 18%"
+],
+"snapfire_firesnap_cookie_AbilityCooldown_AbilityManaCost": [
+"snapfire_firesnap_cookie",
+"Firesnap Cookie",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"snapfire_firesnap_cookie_impact_damage_target_heal": [
+"snapfire_firesnap_cookie",
+"Firesnap Cookie",
+"Impact damage +125 to 320"
+],
+"snapfire_firesnap_cookie_impact_radius": [
+"snapfire_firesnap_cookie",
+"Firesnap Cookie",
+"Impact radius +65 to 170"
+],
+"snapfire_firesnap_cookie_level": [
+"snapfire_firesnap_cookie",
+"Firesnap Cookie",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"snapfire_lil_shredder_AbilityCooldown_AbilityManaCost": [
+"snapfire_lil_shredder",
+"Lil' Shredder",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"snapfire_lil_shredder_buffed_attacks": [
+"snapfire_lil_shredder",
+"Lil' Shredder",
+"Attacks +1 to 4"
+],
+"snapfire_lil_shredder_damage": [
+"snapfire_lil_shredder",
+"Lil' Shredder",
+"Damage +20 to 50, damage +4 to 10%"
+],
+"snapfire_lil_shredder_level": [
+"snapfire_lil_shredder",
+"Lil' Shredder",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"snapfire_mortimer_kisses_AbilityCooldown_AbilityManaCost": [
+"snapfire_mortimer_kisses",
+"Mortimer Kisses",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"snapfire_mortimer_kisses_burn_ground_duration_impact_radius": [
+"snapfire_mortimer_kisses",
+"Mortimer Kisses",
+"Burn ground duration +1.75 to 2.5 s, impact radius +40 to 160"
+],
+"snapfire_mortimer_kisses_damage_per_impact_burn_damage": [
+"snapfire_mortimer_kisses",
+"Mortimer Kisses",
+"Damage per impact +100 to 250, burn damage +45 to 105"
+],
+"snapfire_mortimer_kisses_level": [
+"snapfire_mortimer_kisses",
+"Mortimer Kisses",
+"+1 ability level at augment level 4"
+],
+"snapfire_mortimer_kisses_projectile_count": [
+"snapfire_mortimer_kisses",
+"Mortimer Kisses",
+"Projectiles +2 to 5"
+],
+"snapfire_scatterblast_AbilityCastRange": [
+"snapfire_scatterblast",
+"Scatterblast",
+"Cast range +130 to 220, point blank range +65 to 170"
+],
+"snapfire_scatterblast_AbilityCooldown_AbilityManaCost": [
+"snapfire_scatterblast",
+"Scatterblast",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"snapfire_scatterblast_damage": [
+"snapfire_scatterblast",
+"Scatterblast",
+"Damage +125 to 320"
+],
+"snapfire_scatterblast_level": [
+"snapfire_scatterblast",
+"Scatterblast",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"sniper_assassinate_AbilityCooldown_AbilityManaCost": [
+"sniper_assassinate",
+"Assassinate",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"sniper_assassinate_damage": [
+"sniper_assassinate",
+"Assassinate",
+"Damage +175 to 400"
+],
+"sniper_assassinate_level": [
+"sniper_assassinate",
+"Assassinate",
+"+1 ability level at augment level 4"
+],
+"sniper_concussive_grenade_damage_knockback_distance": [
+"sniper_concussive_grenade",
+"Concussive Grenade",
+"Damage +100 to 250, knockback distance +100 to 250"
+],
+"sniper_concussive_grenade_radius_slow_debuff_duration": [
+"sniper_concussive_grenade",
+"Concussive Grenade",
+"Radius +50 to 125, slow +10 to 25%"
+],
+"sniper_headshot_damage_knockback_distance": [
+"sniper_headshot",
+"Headshot",
+"Damage +30 to 75, knockback distance +15 to 30"
+],
+"sniper_headshot_level": [
+"sniper_headshot",
+"Headshot",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"sniper_headshot_proc_chance": [
+"sniper_headshot",
+"Headshot",
+"Chance +4 to 10%"
+],
+"sniper_keen_scope_bonus_damage_for_range": [
+"sniper_keen_scope",
+"Keen Scope",
+"Damage for range +0.25 to 1"
+],
+"sniper_shrapnel_AbilityChargeRestoreTime_AbilityManaCost": [
+"sniper_shrapnel",
+"Shrapnel",
+"10 to 25% shorter charge time, 7 to 16% less mana"
+],
+"sniper_shrapnel_damage": [
+"sniper_shrapnel",
+"Shrapnel",
+"Damage +25 to 85"
+],
+"sniper_shrapnel_level": [
+"sniper_shrapnel",
+"Shrapnel",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"sniper_shrapnel_radius": [
+"sniper_shrapnel",
+"Shrapnel",
+"Radius +65 to 170"
+],
+"sniper_take_aim_attack_range": [
+"sniper_take_aim",
+"Take Aim",
+"Active attack range bonus +75 to 150, passive attack range bonus +30 to 60"
+],
+"sniper_take_aim_duration": [
+"sniper_take_aim",
+"Take Aim",
+"Duration +1 to 4 s"
+],
+"sniper_take_aim_level": [
+"sniper_take_aim",
+"Take Aim",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"spirit_breaker_bull_rush_movespeed_percent": [
+"spirit_breaker_bull_rush",
+"Empowering Haste",
+"Hero move speed +2 to 5%, creep move speed +1 to 2.5%"
+],
+"spirit_breaker_bulldoze_AbilityCooldown_AbilityManaCost": [
+"spirit_breaker_bulldoze",
+"Bulldoze",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"spirit_breaker_bulldoze_damage_barrier": [
+"spirit_breaker_bulldoze",
+"Bulldoze",
+"Damage barrier +50 to 125"
+],
+"spirit_breaker_bulldoze_duration": [
+"spirit_breaker_bulldoze",
+"Bulldoze",
+"Duration +2 to 3.5 s"
+],
+"spirit_breaker_bulldoze_level": [
+"spirit_breaker_bulldoze",
+"Bulldoze",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"spirit_breaker_bulldoze_movement_speed": [
+"spirit_breaker_bulldoze",
+"Bulldoze",
+"Move speed +6 to 12"
+],
+"spirit_breaker_charge_of_darkness_AbilityCooldown_AbilityManaCost": [
+"spirit_breaker_charge_of_darkness",
+"Charge of Darkness",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"spirit_breaker_charge_of_darkness_level": [
+"spirit_breaker_charge_of_darkness",
+"Charge of Darkness",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"spirit_breaker_charge_of_darkness_movement_speed": [
+"spirit_breaker_charge_of_darkness",
+"Charge of Darkness",
+"Move speed +100 to 250"
+],
+"spirit_breaker_greater_bash_chance_pct": [
+"spirit_breaker_greater_bash",
+"Greater Bash",
+"Chance +2 to 5%"
+],
+"spirit_breaker_greater_bash_damage": [
+"spirit_breaker_greater_bash",
+"Greater Bash",
+"Damage +6 to 15"
+],
+"spirit_breaker_greater_bash_debuff_immune_bonus_damage_pct": [
+"spirit_breaker_greater_bash",
+"Greater Bash",
+"Damage to debuff immune enemies +10 to 25%"
+],
+"spirit_breaker_greater_bash_level": [
+"spirit_breaker_greater_bash",
+"Greater Bash",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"spirit_breaker_nether_strike_AbilityCastRange": [
+"spirit_breaker_nether_strike",
+"Nether Strike",
+"Cast range +100 to 250"
+],
+"spirit_breaker_nether_strike_AbilityCooldown_AbilityManaCost": [
+"spirit_breaker_nether_strike",
+"Nether Strike",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"spirit_breaker_nether_strike_damage": [
+"spirit_breaker_nether_strike",
+"Nether Strike",
+"Damage +150 to 300"
+],
+"spirit_breaker_nether_strike_level": [
+"spirit_breaker_nether_strike",
+"Nether Strike",
+"+1 ability level at augment level 4"
+],
+"techies_land_mines_AbilityCharges_AbilityManaCost": [
+"techies_land_mines",
+"Proximity Mines",
+"Charges +1 to 2 (from augment level 3), 8 to 10% less mana"
+],
+"techies_land_mines_damage": [
+"techies_land_mines",
+"Proximity Mines",
+"Damage +125 to 350"
+],
+"techies_land_mines_level": [
+"techies_land_mines",
+"Proximity Mines",
+"+1 ability level at augment level 4"
+],
+"techies_land_mines_radius": [
+"techies_land_mines",
+"Proximity Mines",
+"Radius +50 to 125"
+],
+"techies_mutually_assured_destruction_bonus_mana_as_mana_regen": [
+"techies_mutually_assured_destruction",
+"M.A.D.",
+"Mana as mana regeneration +0.05 to 0.2"
+],
+"techies_reactive_tazer_bonus_ms": [
+"techies_reactive_tazer",
+"Reactive Tazer",
+"Move speed +6 to 12"
+],
+"techies_reactive_tazer_damage": [
+"techies_reactive_tazer",
+"Reactive Tazer",
+"Damage +100 to 250"
+],
+"techies_reactive_tazer_duration": [
+"techies_reactive_tazer",
+"Reactive Tazer",
+"Duration +1 to 2.5 s"
+],
+"techies_reactive_tazer_level": [
+"techies_reactive_tazer",
+"Reactive Tazer",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"techies_sticky_bomb_AbilityCooldown_AbilityManaCost": [
+"techies_sticky_bomb",
+"Sticky Bomb",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"techies_sticky_bomb_damage": [
+"techies_sticky_bomb",
+"Sticky Bomb",
+"Damage +100 to 250"
+],
+"techies_sticky_bomb_level": [
+"techies_sticky_bomb",
+"Sticky Bomb",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"techies_sticky_bomb_radius": [
+"techies_sticky_bomb",
+"Sticky Bomb",
+"Radius +50 to 125, explosion radius +50 to 125"
+],
+"techies_suicide_AbilityCooldown_AbilityManaCost": [
+"techies_suicide",
+"Blast Off!",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"techies_suicide_damage": [
+"techies_suicide",
+"Blast Off!",
+"Damage +220 to 505"
+],
+"techies_suicide_level": [
+"techies_suicide",
+"Blast Off!",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"techies_suicide_radius": [
+"techies_suicide",
+"Blast Off!",
+"Radius +65 to 170"
+],
+"troll_warlord_battle_trance_AbilityCooldown_AbilityManaCost": [
+"troll_warlord_battle_trance",
+"Battle Trance",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"troll_warlord_battle_trance_attack_speed": [
+"troll_warlord_battle_trance",
+"Battle Trance",
+"Attack speed +15 to 30"
+],
+"troll_warlord_battle_trance_level": [
+"troll_warlord_battle_trance",
+"Battle Trance",
+"+1 ability level at augment level 4"
+],
+"troll_warlord_battle_trance_lifesteal": [
+"troll_warlord_battle_trance",
+"Battle Trance",
+"Lifesteal +6 to 15%"
+],
+"troll_warlord_battle_trance_trance_duration": [
+"troll_warlord_battle_trance",
+"Battle Trance",
+"Trance duration +1 s (at augment level 4)"
+],
+"troll_warlord_berserkers_rage_bonus_move_speed": [
+"troll_warlord_berserkers_rage",
+"Berserker's Rage",
+"Move speed +8 to 20"
+],
+"troll_warlord_berserkers_rage_chance": [
+"troll_warlord_berserkers_rage",
+"Berserker's Rage",
+"Ensnare chance +6 to 12%, maim chance +6 to 12%"
+],
+"troll_warlord_berserkers_rage_level": [
+"troll_warlord_berserkers_rage",
+"Berserker's Rage",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"troll_warlord_berserkers_rage_maim": [
+"troll_warlord_berserkers_rage",
+"Berserker's Rage",
+"Maim damage +6 to 15, maim attack slow +8 to 20%"
+],
+"troll_warlord_fervor_attack_speed": [
+"troll_warlord_fervor",
+"Fervor",
+"Attack speed +2 to 5"
+],
+"troll_warlord_fervor_level": [
+"troll_warlord_fervor",
+"Fervor",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"troll_warlord_fervor_max_stacks": [
+"troll_warlord_fervor",
+"Fervor",
+"Stacks +1 to 2 (from augment level 3)"
+],
+"troll_warlord_switch_stance_armor_per_interval": [
+"troll_warlord_switch_stance",
+"Battle Stance",
+"Armor per interval +0.2 to 0.5"
+],
+"troll_warlord_whirling_axes_AbilityCooldown_AbilityManaCost": [
+"troll_warlord_whirling_axes_ranged",
+"Whirling Axes (Ranged) and Whirling Axes (Melee)",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"troll_warlord_whirling_axes_damage": [
+"troll_warlord_whirling_axes_ranged",
+"Whirling Axes (Ranged) and Whirling Axes (Melee)",
+"Axe damage +100 to 250, damage +100 to 250"
+],
+"troll_warlord_whirling_axes_level": [
+"troll_warlord_whirling_axes_ranged",
+"Whirling Axes (Ranged) and Whirling Axes (Melee)",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"troll_warlord_whirling_axes_range_radius": [
+"troll_warlord_whirling_axes_ranged",
+"Whirling Axes (Ranged) and Whirling Axes (Melee)",
+"Axe range +150 to 375, axe slow duration +1.5 to 3 s"
+],
+"ursa_earthshock_AbilityCooldown_AbilityManaCost": [
+"ursa_earthshock",
+"Earthshock",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"ursa_earthshock_AbilityDamage": [
+"ursa_earthshock",
+"Earthshock",
+"Damage +125 to 320"
+],
+"ursa_earthshock_shock_radius_hop_distance": [
+"ursa_earthshock",
+"Earthshock",
+"Shock radius +65 to 170, hop distance +65 to 170"
+],
+"ursa_enrage_AbilityCooldown": [
+"ursa_enrage",
+"Enrage",
+"8 to 20% shorter cooldown"
+],
+"ursa_enrage_damage_reduction": [
+"ursa_enrage",
+"Enrage",
+"Damage reduction +2 to 5%"
+],
+"ursa_enrage_duration": [
+"ursa_enrage",
+"Enrage",
+"Duration +0.6 to 1.5 s"
+],
+"ursa_fury_swipes_dc_damage_per_stack": [
+"ursa_fury_swipes",
+"Fury Swipes",
+"Damage per stack +8 to 14"
+],
+"ursa_fury_swipes_dc_max_swipe_stack": [
+"ursa_fury_swipes",
+"Fury Swipes",
+"Stacks +1 to 4, reset time +1 to 2.5 s"
+],
+"ursa_maul_health_as_damage_pct": [
+"ursa_maul",
+"Maul",
+"Health as damage +0.2 to 0.5%"
+],
+"ursa_overpower_AbilityCooldown_AbilityManaCost": [
+"ursa_overpower",
+"Overpower",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"ursa_overpower_attack_speed_bonus_pct": [
+"ursa_overpower",
+"Overpower",
+"Attack speed bonus +40 to 100%"
+],
+"ursa_overpower_max_attacks": [
+"ursa_overpower",
+"Overpower",
+"Attacks +1 to 2 (from augment level 2)"
+],
+"venomancer_noxious_plague_AbilityCooldown_AbilityManaCost": [
+"venomancer_noxious_plague",
+"Noxious Plague",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"venomancer_noxious_plague_impact_damage": [
+"venomancer_noxious_plague",
+"Noxious Plague",
+"Impact damage +90 to 225, damage per second +60 to 120"
+],
+"venomancer_noxious_plague_level": [
+"venomancer_noxious_plague",
+"Noxious Plague",
+"+1 ability level at augment level 4"
+],
+"venomancer_noxious_plague_spread_count": [
+"venomancer_noxious_plague",
+"Noxious Plague",
+"Spread count +1 (at augment level 4)"
+],
+"venomancer_plague_ward_AbilityCooldown_AbilityManaCost": [
+"venomancer_plague_ward",
+"Plague Ward",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"venomancer_plague_ward_level": [
+"venomancer_plague_ward",
+"Plague Ward",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"venomancer_plague_ward_ward_base_damage": [
+"venomancer_plague_ward",
+"Plague Ward",
+"Ward damage +25 to 70, ward health +65 to 260"
+],
+"venomancer_poison_sting_damage": [
+"venomancer_poison_sting",
+"Poison Sting",
+"Damage +12 to 21"
+],
+"venomancer_snakekiss_attack_speed_movement_speed": [
+"",
+"Snakekiss",
+"Move speed +6 to 12, attack speed +6 to 18"
+],
+"venomancer_snakekiss_duration": [
+"",
+"Snakekiss",
+"Duration +1.5 to 3 s"
+],
+"venomancer_snakekiss_heal": [
+"",
+"Snakekiss",
+"Heal +20 to 35, tick heal +6 to 12"
+],
+"venomancer_snakekiss_level": [
+"",
+"Snakekiss",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"venomancer_venomous_gale_AbilityCooldown_AbilityManaCost": [
+"venomancer_venomous_gale",
+"Venomous Gale",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"venomancer_venomous_gale_cast_range_speed": [
+"venomancer_venomous_gale",
+"Venomous Gale",
+"Cast range +315 to 510, speed +410 to 750"
+],
+"venomancer_venomous_gale_level": [
+"venomancer_venomous_gale",
+"Venomous Gale",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"venomancer_venomous_gale_strike_damage_tick_damage": [
+"venomancer_venomous_gale",
+"Venomous Gale",
+"Strike damage +100 to 190, tick damage +40 to 100"
+],
+"void_spirit_aether_remnant_dc_AbilityCooldown_AbilityManaCost": [
+"void_spirit_aether_remnant",
+"Aether Remnant",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"void_spirit_aether_remnant_dc_impact_damage": [
+"void_spirit_aether_remnant",
+"Aether Remnant",
+"Impact damage +100 to 250"
+],
+"void_spirit_aether_remnant_dc_level": [
+"void_spirit_aether_remnant",
+"Aether Remnant",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"void_spirit_aether_remnant_dc_pull_duration": [
+"void_spirit_aether_remnant",
+"Aether Remnant",
+"Pull duration +0.6 to 1.2 s, remnant watch distance +60 to 150"
+],
+"void_spirit_astral_step_AbilityChargeRestoreTime_AbilityManaCost": [
+"void_spirit_astral_step",
+"Astral Step",
+"8 to 20% shorter charge time, 4 to 10% less mana"
+],
+"void_spirit_astral_step_level": [
+"void_spirit_astral_step",
+"Astral Step",
+"+1 ability level at augment level 4"
+],
+"void_spirit_astral_step_max_travel_distance": [
+"void_spirit_astral_step",
+"Astral Step",
+"Max travel distance +100 to 250, stronger effect +10 to 25"
+],
+"void_spirit_astral_step_pop_damage_movement_slow": [
+"void_spirit_astral_step",
+"Astral Step",
+"Pop damage +100 to 250, movement slow +20 to 35%"
+],
+"void_spirit_dissimilate_AbilityCooldown_AbilityManaCost": [
+"void_spirit_dissimilate",
+"Dissimilate",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"void_spirit_dissimilate_damage": [
+"void_spirit_dissimilate",
+"Dissimilate",
+"Damage +125 to 320"
+],
+"void_spirit_dissimilate_level": [
+"void_spirit_dissimilate",
+"Dissimilate",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"void_spirit_intrinsic_edge_dc_stat_bonus": [
+"void_spirit_intrinsic_edge",
+"Intrinsic Edge",
+"Other stats +6 to 15%, damage from stats +4 to 10%"
+],
+"void_spirit_resonant_pulse_dc_AbilityCooldown_AbilityManaCost": [
+"void_spirit_resonant_pulse",
+"Resonant Pulse",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"void_spirit_resonant_pulse_dc_barrier": [
+"void_spirit_resonant_pulse",
+"Resonant Pulse",
+"Absorb amount +80 to 200, absorb per hero hit +20 to 50"
+],
+"void_spirit_resonant_pulse_dc_damage": [
+"void_spirit_resonant_pulse",
+"Resonant Pulse",
+"Damage +100 to 250"
+],
+"void_spirit_resonant_pulse_dc_level": [
+"void_spirit_resonant_pulse",
+"Resonant Pulse",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"void_spirit_resonant_pulse_dc_max_charges": [
+"void_spirit_resonant_pulse",
+"Resonant Pulse",
+"Max charges +1 (at augment level 4)"
+],
+"void_spirit_resonant_pulse_dc_scepter_mark_pct": [
+"void_spirit_resonant_pulse",
+"Resonant Pulse",
+"Scepter mark +5 to 20%"
+],
+"windrunner_focusfire_dc_AbilityCooldown_AbilityManaCost": [
+"windrunner_focusfire",
+"Focus Fire",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"windrunner_focusfire_dc_AbilityDuration": [
+"windrunner_focusfire",
+"Focus Fire",
+"Duration +2 to 5"
+],
+"windrunner_focusfire_dc_focusfire_damage_reduction": [
+"windrunner_focusfire",
+"Focus Fire",
+"Damage penalty reduction +3 to 12%"
+],
+"windrunner_focusfire_dc_level": [
+"windrunner_focusfire",
+"Focus Fire",
+"+1 ability level at augment level 4"
+],
+"windrunner_powershot_dc_AbilityCooldown_AbilityManaCost": [
+"windrunner_powershot",
+"Powershot",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"windrunner_powershot_dc_arrow_width_arrow_range_AbilityCastRange": [
+"windrunner_powershot",
+"Powershot",
+"Arrow width +13 to 52, slow +13 to 34%"
+],
+"windrunner_powershot_dc_level": [
+"windrunner_powershot",
+"Powershot",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"windrunner_powershot_dc_slow_slow_duration": [
+"windrunner_powershot",
+"Powershot",
+"Damage +125 to 320"
+],
+"windrunner_shackleshot_dc_AbilityCooldown_AbilityManaCost": [
+"windrunner_shackleshot",
+"Shackleshot",
+"10 to 25% shorter cooldown, 7 to 16% less mana"
+],
+"windrunner_shackleshot_dc_damage_amplification": [
+"windrunner_shackleshot",
+"Shackleshot",
+"Damage +100 to 250"
+],
+"windrunner_shackleshot_dc_level": [
+"windrunner_shackleshot",
+"Shackleshot",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"windrunner_shackleshot_dc_stun_duration": [
+"windrunner_shackleshot",
+"Shackleshot",
+"Stun duration +1 to 2.5 s"
+],
+"windrunner_tailwind_dc_duration": [
+"windrunner_tailwind",
+"Tailwind",
+"Duration +0.5 to 1.25 s"
+],
+"windrunner_tailwind_dc_movespeed_bonus_max_movespeed": [
+"windrunner_tailwind",
+"Tailwind",
+"Move speed +4 to 10, max move speed +40 to 100"
+],
+"windrunner_windrun_dc_AbilityCooldown_AbilityManaCost": [
+"windrunner_windrun",
+"Windrun",
+"8 to 20% shorter cooldown, 4 to 10% less mana"
+],
+"windrunner_windrun_dc_AbilityDuration": [
+"windrunner_windrun",
+"Windrun",
+"Duration +0.75 to 1.5"
+],
+"windrunner_windrun_dc_level": [
+"windrunner_windrun",
+"Windrun",
+"+1 ability level at augment level 3, +2 at level 4"
+],
+"windrunner_windrun_dc_movespeed_bonus_pct": [
+"windrunner_windrun",
+"Windrun",
+"Move speed +10 to 25%"
+]
+},
+"souvenirs": {
+"adeptstalon": "lifesteal",
+"admiralscutlass": "damage bonus, cleave damage, cooldown",
+"aetherechoes": "remnant effectiveness",
+"aggronsluckytibia": "refresh",
+"arcanebolt": "damage, damage from Intelligence, cooldown",
+"arcticcoat": "cast range, center move speed",
+"attunementcore": "duration",
+"autocannon": "cooldown",
+"aviatorsradio": "call down power",
+"banditsnet": "tree duration, pulse interval",
+"barbedplate": "damage",
+"bearscoutssash": "cub swipes modifier",
+"behemothssinew": "damage per marked kill",
+"berserkersblood": "burn damage per stack, health regeneration per strength",
+"berserkerskit": "rage effect",
+"bladedance": "critical chance, agility critical bonus, swiftslash attack speed",
+"bladedfletchettes": "attack damage",
+"blastfirewraith": "spark damage",
+"bloatedbilesac": "impact, slow duration",
+"bloodystew": "ally heal, ally heal radius",
+"bombasticordnance": "radius",
+"boneguard": "warrior health, warrior damage, archer health",
+"boomstick": "explosion damage",
+"bottomlessgullet": "strength per kill, barrier strength bonus",
+"brightestcore": "projectiles",
+"bristleback": "side damage reduction, back damage reduction, quill base damage",
+"bronzelegionemblem": "odds factor, cooldown",
+"captainswheel": "torrent storm duration",
+"causticfinale": "explosion, radius",
+"celestialsaddle": "solar bind duration, move speed duration",
+"chaoticsacrifice": "golem health, golem health regeneration, golem damage",
+"chillingcane": "damage, mana cost",
+"claddishcutlass": "per stack, stacks, tidebringer charges",
+"clasuremecloak": "dodge chance, speed duration, move speed",
+"clustercharge": "bombs",
+"colosseum": "duration",
+"commanderswarhorn": "trooper count",
+"conifercaltrops": "tree distance, acorn bounce",
+"counterhelix": "damage, radius",
+"curiosity": "modifier amplification, radius bonus, per cast",
+"cursewhistle": "lifesteal",
+"damathryxbelt": "heal amount",
+"dancingdragon": "cast range, light strike array",
+"darkriftscythe": "distance per kill, stack duration, cleave damage",
+"deadeyeflintlocks": "bounce strength",
+"deathward": "damage, max bounces, ward duration",
+"deployturrets": "turret count, turret duration, missile damage",
+"dezuncharm": "barrier per weave stack",
+"dimensionalblade": "cleave distance, cleave ending width, cleave attacks",
+"dirtyclaws": "stacks applied, spell lifesteal",
+"doublebubble": "damage, attack range",
+"dragonshells": "charges",
+"drummagazine": "attack speed per attack",
+"eldwurmsheart": "duration, ranged splash radius, ranged splash damage",
+"emberfallgauntlets": "attack damage, burn duration, alacrity duration",
+"engorgersorb": "radius per kill",
+"executionerswhetstone": "damage per creep",
+"falseprophetsmanuscripts": "damage amplification",
+"fatalbonds": "damage share, bond duration",
+"fatespinnersthreads": "reflect damage",
+"fertilewraps": "spawn chance",
+"fireremnant": "remnant primary, immolation primary",
+"flakbombs": "damage, stun duration",
+"fluxrepulsor": "push damage bonus, knockback radius",
+"frenziedwhistle": "max charges",
+"froglingflippers": "damage per strength step",
+"froglings": "burst damage, move speed at the start, healing at the start",
+"frostbiteskull": "slow, duration, damage",
+"frostboundcompass": "icicle damage, icicle distance, ice wall damage",
+"frostylocket": "nova damage",
+"gatlingcore": "attack speed per stack, stacks",
+"gleaminghammer": "solar guardian",
+"goblinsgreed": "min bonus gold, max bonus gold",
+"gorgonsgem": "mana leech from spells",
+"gravediggerscloak": "max health heal",
+"gummyvitamin": "zombie count, zombie duration, zombie damage",
+"healinghammer": "heal, pure damage",
+"healingward": "healing, aura radius",
+"heavydice": "rebash chance, bash lifesteal",
+"hexbloomorchid": "trigger chance",
+"holypersuasion": "health, move speed, duration",
+"hypnoticsalts": "duration per kill, duration per captain kill",
+"imperatorsregalia": "bash effectiveness",
+"ishkafelskaleidoscope": "movement slow",
+"jawofthevile": "lifesteal, health per captain kill, health per creep kills",
+"juxtapose": "max illusions, proc chance, illusion damage out",
+"kazuraikatana": "bleed damage",
+"krakenshell": "damage block, damage cleanse, fish damage block",
+"krawsoldfaithful": "lifesteal, image radius",
+"legionstandard": "scepter bonus damage",
+"lifelinechain": "barrier, barrier duration",
+"lightninghands": "damage, damage from Intelligence, proc chance",
+"mark": "critical damage, stun duration, splash radius",
+"medicspring": "healing, cast range",
+"meteoriclodestone": "meteors",
+"miasmafang": "magic resistance reduction, cooldown",
+"miniatureigloo": "duration, healing, counter duration",
+"moonglaive": "bounces, damage reduction, range",
+"moonlitfletching": "damage per kill",
+"moonstridersaddle": "magic resistance",
+"napalmarray": "attack damage, trail duration, napalm volleys",
+"nestingurn": "health, damage",
+"nishaitotem": "stun duration, aftershock damage, body damage",
+"nothlsigil": "soul attack speed, soul lifesteal",
+"oldpebble": "armor, move speed, damage",
+"overload": "max mana damage, radius, charges per cast",
+"oyomaltdraught": "health threshold, status resistance, max health regeneration",
+"planeshiftinggauntlets": "ethereal duration, attack speed, move speed",
+"pocketmirror": "illusion duration",
+"portersgauntlets": "grab radius, throw range, damage per thrown enemy",
+"prayerbeads": "heroes",
+"proximitymine": "mine damage, magic resistance reduction, distance per mine",
+"pulsarexplosion": "hammer count, break of dawn duration",
+"purification": "heal to damage, radius",
+"pyrebrand": "burn regeneration, max health regeneration",
+"pyromancersflint": "efficacy",
+"quantumknuckles": "Intelligence per enemy, cleave",
+"rageband": "rage attack damage",
+"ragingrotor": "frenzy duration",
+"rampagepaws": "cooldown",
+"redmistwardrum": "active duration, armor per taunt",
+"resonantuchigatana": "katana radius",
+"resoundinggong": "confusion duration, confusion attack speed, confusion damage",
+"restlessround": "revenant duration, revenant hits",
+"revenantcharm": "attack time",
+"reverberatinggloves": "attack speed",
+"riftaidkit": "healing",
+"rocketrig": "duration",
+"royalescortsash": "barrier bonus",
+"runicinfusion": "cooldown, rune effectiveness",
+"sanctifiedshroud": "barrier",
+"sawedoffbarrel": "headshot bonus, headshot damage bonus, distance",
+"scatteringprism": "attacks per second",
+"sealegs": "torrent power",
+"seedrepeater": "acorn shot chance",
+"serpentlocket": "burst damage, dispel count",
+"shadowhawkscharm": "cooldown reduction, invis duration",
+"shadowwave": "damage, armor change, max targets",
+"sharpshredders": "stacks",
+"shopkeepersfavor": "free rerolls",
+"shukuchi": "damage, duration",
+"sidegunner": "side gunners, side gunner attack speed",
+"smolderingsoul": "burn power per stack",
+"solarbattery": "duration, attack speed",
+"solarmirror": "sun strike bonus radius, meteor burn",
+"sparecoil": "attack rate",
+"spectralprowlers": "move speed, damage per second, damage",
+"spitebloodgland": "plague damage, health loss",
+"splinteredbolt": "targets",
+"spreadshooter": "targets",
+"springstepboots": "fury effectiveness, unleash extend duration",
+"squirrelscope": "spell amplification per captain",
+"starcallerssight": "cast range, max channel time",
+"stompingmetronome": "frogstomp damage",
+"stonehallgauntlet": "courage chance",
+"stormcraftersarmor": "invulnerability duration, knockback distance, damage",
+"strygwyrstooth": "max health on kill, blood rite damage, cooldown",
+"sugarsnaps": "move speed, duration, strength",
+"sunbeam": "beam duration, damage per second, heal per second",
+"sunbreezetwine": "buff duration",
+"sunburstquiver": "quiver bonus",
+"sunwardarmor": "counter chance",
+"supernova": "burn damage per second, stun duration, egg attacks",
+"swansongscore": "explosion",
+"tagteam": "movement slow, kick critical, physical damage amplification",
+"tailwind": "move speed, evasion per stack, duration",
+"tempestwraps": "pulse cooldown reduction",
+"tether": "move speed, heal amplification, mana amplification",
+"tinyboat": "boat factor",
+"totalrebuke": "radius",
+"trainingscope": "captain agility gain, cone damage, captain damage gain",
+"tramplehooves": "attack reduction, radius, step distance",
+"trickhatchets": "radius bonus, axe count, cooldown",
+"unicycle": "damage, max speed",
+"veilofavernus": "health to barrier, cooldown, explosion damage",
+"veilwalkersshroud": "captain kill extension, kill extension",
+"wheeloffortune": "critical bonus",
+"whirlingdeath": "whirling damage, tree damage scale, armor per stack",
+"whirlwindrig": "whirling death",
+"wildraptors": "hawk count, dive damage, dive damage strength",
+"wingmansbadge": "wingman count",
+"wispspirits": "spirit count, explosion damage, explosion damage from attributes",
+"wizardsstaff": "empower, empower duration"
+}
+}
