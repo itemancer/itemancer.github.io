@@ -50,9 +50,9 @@ def day(match):
     return time.strftime("%Y-%m-%d", time.gmtime(match.get("t", 0)))
 
 
-def load(state_dir):
-    """{day: {match id as text: players or tries}}"""
-    folder, out = os.path.join(state_dir, FOLDER), {}
+def load(state_dir, folder=FOLDER):
+    """{day: {match id as text: players or tries}}. turbo.py keeps its days in another folder."""
+    folder, out = os.path.join(state_dir, folder), {}
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
         if name.endswith(".json.gz"):
             with gzip.open(os.path.join(folder, name), "rt", encoding="utf-8") as f:
@@ -60,8 +60,8 @@ def load(state_dir):
     return out
 
 
-def save(days, state_dir, changed):
-    folder = os.path.join(state_dir, FOLDER)
+def save(days, state_dir, changed, folder=FOLDER):
+    folder = os.path.join(state_dir, folder)
     os.makedirs(folder, exist_ok=True)
     for d in changed:
         path = os.path.join(folder, d + ".json.gz")

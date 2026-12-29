@@ -46,6 +46,7 @@ def main():
         "patch": run.get("patch"),
         "hours_since_data_update": round((now - time.mktime(time.strptime(run["run_utc"][:19], "%Y-%m-%dT%H:%M:%S")) + time.timezone) / 3600, 1),
         "matches_stored": len(matches),
+        "turbo_matches_stored": run.get("turbo_matches_stored", 0),
         "matches_played_in_last_3_days": sum(m["t"] > now - 3 * DAY for m in matches.values()),
         "matches_per_day_last_3_full_days": {d: per_day[d] for d in full_days},
         "oldest_match": min(per_day), "newest_match": max(per_day),

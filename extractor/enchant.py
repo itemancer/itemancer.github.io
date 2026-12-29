@@ -142,8 +142,9 @@ def fill(store, stratz, sleep, wait, now, requests=FILL_REQUESTS):
     return filled, failed
 
 
-def collect(store, get_json, wait=1.1, limit=MATCHES_PER_RUN):
-    """Add up to `limit` recent parsed matches to store. Returns how many were added."""
+def collect(store, get_json, wait=1.1, limit=MATCHES_PER_RUN, also=None):
+    """Add up to `limit` recent parsed matches to store. Returns how many were added.
+    also(match id, whole answer) lets another store keep more of the same download (turbo.py)."""
     ids = []
     for _ in range(PAGES):
         url = f"{OPENDOTA}/parsedMatches" + (f"?less_than_match_id={min(ids)}" if ids else "")
@@ -173,6 +174,8 @@ def collect(store, get_json, wait=1.1, limit=MATCHES_PER_RUN):
         if m and m.get("players"):
             store[str(mid)] = compact(m)
             added += 1
+            if also:
+                also(mid, m)
     return added
 
 

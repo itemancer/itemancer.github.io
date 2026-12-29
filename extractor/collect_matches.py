@@ -26,6 +26,7 @@ import purchases  # noqa: E402
 import run  # noqa: E402
 import sources  # noqa: E402
 import timings  # noqa: E402
+import turbo  # noqa: E402
 
 
 def main():
@@ -77,10 +78,14 @@ def main():
     run.write_csv(os.path.join(out_dir, "draft_buys.csv"), draft.draft_buys(matches, const, item_rows))
     # Enchantments: sample recent parsed matches from OpenDota (STRATZ has no enchantment field)
     enchants = enchant.load(state_dir)
-    enchant_new = enchant.collect(enchants, sources.get_json)
+    turbos, turbo_days = purchases.load(state_dir, turbo.FOLDER), set()      # Turbo matches in the same answers, for a later Turbo build
+    items = {key: (i, const.item_cost.get(i, 0)) for i, key in const.item_key.items()}
+    enchant_new = enchant.collect(enchants, sources.get_json, also=lambda k, m: turbo_days.add(turbo.add(turbos, k, m, items)))
     enchants = enchant.prune(enchants, int(time.time()), const.current_patch_start)
     enchant_filled, enchant_failed = enchant.fill(enchants, sources.stratz, time.sleep, wait, int(time.time()))
     enchant.save(enchants, state_dir)
+    turbo_days |= turbo.positions(turbos, enchants) | turbo.prune(turbos, int(time.time()), const.current_patch_start)
+    purchases.save(turbos, state_dir, turbo_days - {None}, turbo.FOLDER)
     neutral_text = sources.get_text(sources.NEUTRAL_ITEMS_URL)
     tiers = draft.neutral_tiers(neutral_text)
     if tiers:   # keep the last published neutral.csv if Valve's file cannot be read
@@ -126,6 +131,7 @@ def main():
                    "enchant_modes_known": sum("tb" in m for m in enchants.values()),
                    "enchant_history_matches": sum(any(len(p) > 5 and p[5] for p in m["p"]) for m in enchants.values()),
                    "skill_order_matches": sum(any(len(p) > 6 for p in m["p"]) for m in enchants.values()),
+                   "turbo_matches_stored": turbo.count(turbos),
                    "enchant_filled": enchant_filled, "enchant_fill_failed": enchant_failed,
                    "guide_matches_stored": len(matches), "guide_matches_new": max(len(matches) - before, 0),
                    "purchases_stored": purchases.count(buys), "purchases_missing": len(purchases.missing(matches, buys)),
