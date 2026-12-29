@@ -103,12 +103,13 @@ test('timer starts the right workflow with the token, and says what is missing',
   const fake = async (url, init) => { sent.push({ url, init }); return { status: 204 }; };
   assert.equal(await mod.startWorkflow('47 */2 * * *', { GH_DISPATCH_TOKEN: 't0k' }, fake), 'started collect.yml');
   assert.equal(await mod.startWorkflow('17 */6 * * *', { GH_DISPATCH_TOKEN: 't0k' }, fake), 'started extract.yml');
+  assert.equal(await mod.startWorkflow('30 4 * * *', { GH_DISPATCH_TOKEN: 't0k' }, fake), 'started nightly.yml');
   assert.match(sent[0].url, /\/actions\/workflows\/collect\.yml\/dispatches$/);
   assert.equal(sent[0].init.headers.Authorization, 'Bearer t0k');
   assert.deepEqual(JSON.parse(sent[0].init.body), { ref: 'main' });
   assert.equal(await mod.startWorkflow('47 */2 * * *', {}, fake), 'GH_DISPATCH_TOKEN is not set');
   assert.equal(await mod.startWorkflow('1 2 3 4 5', { GH_DISPATCH_TOKEN: 't' }, fake), 'unknown cron 1 2 3 4 5');
-  assert.equal(sent.length, 2);
+  assert.equal(sent.length, 3);
   // wrangler.toml lists the same crons
   const toml = require('node:fs').readFileSync(path.join(__dirname, '..', '..', 'relay', 'wrangler.toml'), 'utf8');
   for (const c of Object.keys(mod.CRON_WORKFLOWS)) assert.ok(toml.includes(`"${c}"`), c);

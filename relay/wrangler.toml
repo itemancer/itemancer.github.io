@@ -25,4 +25,4 @@ new_sqlite_classes = ["Meter"]
 # Starts the data workflows on time (GitHub's own schedules stay as a backup).
 # Must match CRON_WORKFLOWS in src/index.js. Times are UTC.
 [triggers]
-crons = ["47 */2 * * *", "17 */6 * * *"]
+crons = ["47 */2 * * *", "17 */6 * * *", "30 4 * * *"]

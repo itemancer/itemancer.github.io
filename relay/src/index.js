@@ -48,10 +48,10 @@ const json = (body, status, req) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...cors(req) } });
 
 // Timer: GitHub's own schedules are "best effort" and were skipped or hours late on busy days,
-// so Cloudflare's cron starts the data workflows (wrangler.toml [triggers]).
+// so Cloudflare's cron starts the data workflows and the nightly check (wrangler.toml [triggers]).
 // Needs the secret GH_DISPATCH_TOKEN: a fine-grained token for this repo with Actions read and write.
 const REPO = 'itemancer/itemancer.github.io';
-export const CRON_WORKFLOWS = { '47 */2 * * *': 'collect.yml', '17 */6 * * *': 'extract.yml' };
+export const CRON_WORKFLOWS = { '47 */2 * * *': 'collect.yml', '17 */6 * * *': 'extract.yml', '30 4 * * *': 'nightly.yml' };
 
 export async function startWorkflow(cron, env, fetchFn = fetch) {
   const wf = CRON_WORKFLOWS[cron];

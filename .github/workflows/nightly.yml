@@ -1,0 +1,62 @@
+name: Nightly check
+
+# Checks the real site once a night and saves the result as last.json on the branch "checks"
+# (one commit, replaced every night). The 1 AM message reads it. Nothing on the site changes.
+# Started by the Cloudflare timer at 04:30 UTC (relay/wrangler.toml), which is 11:30 PM in Toronto in winter
+# and 12:30 AM in summer. GitHub's own schedule is the backup.
+on:
+  schedule:
+    - cron: "10 5 * * *"
+  push:                      # the check itself changed: run it once
+    branches: [main]
+    paths: ["tools/nightly_check.py", "tests/browser/**", ".github/workflows/nightly.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write            # the branch "checks"
+  actions: read              # the backup run looks for a recent timer run
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            last=$(gh api "repos/${{ github.repository }}/actions/workflows/nightly.yml/runs?event=workflow_dispatch&per_page=1" --jq '.workflow_runs[0].created_at // ""')
+            if [ -n "$last" ] && [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt $(( 12 * 3600 )) ]; then
+              echo "The timer started the check at $last: no second one."
+              run=false
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+        if: steps.guard.outputs.run == 'true'
+      - uses: actions/setup-node@v7
+        if: steps.guard.outputs.run == 'true'
+        with:
+          node-version: "22"
+      - name: Check the site
+        if: steps.guard.outputs.run == 'true'
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"     # the runner has Chrome
+        run: |
+          mkdir -p /tmp/node /tmp/result
+          npm install --prefix /tmp/node --no-audit --no-fund playwright@1.63.0
+          NODE_PATH=/tmp/node/node_modules python3 tools/nightly_check.py /tmp/result/last.json
+      - name: Save the result
+        if: steps.guard.outputs.run == 'true'
+        run: |
+          cd /tmp/result
+          git init -q -b checks
+          git add last.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Nightly check"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" checks
