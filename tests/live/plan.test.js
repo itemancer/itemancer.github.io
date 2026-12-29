@@ -64,6 +64,8 @@ test('live: gold in the pocket is "now", more gold is earlier, less is later', (
 test('live: lane items come first while it is early, other boots count, eaten items stay owned', () => {
   const live = (t, own, had = own) => P.plan(h, [], { style: 'bfury', live: { t, gold: 600, own, had } });
   assert.deepEqual(names(live(0, [])).slice(0, 4), ['wraith_band', 'magic_wand', 'power_treads', 'bfury']);
+  for (const s of live(0, []).steps.filter((x) => x.small)) assert.ok(!s.now && s.min >= h.start.find(([k]) => k === s.item)[1]);   // 600 gold at 0:00 is for the starting items
+  assert.ok(live(1, []).steps[0].now);
   assert.ok(!names(live(9, ['arcane_boots', 'magic_wand'])).includes('power_treads'));
   assert.ok(!names(live(9, ['power_treads'], ['wraith_band', 'magic_wand', 'power_treads'])).includes('wraith_band'));   // sold: not again
   assert.ok(!names(live(25, ['power_treads', 'bfury'])).includes('magic_wand'));                                        // too late for it

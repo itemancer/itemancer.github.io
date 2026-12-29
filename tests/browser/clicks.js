@@ -42,6 +42,7 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   await page.selectOption('select[data-side="enemy"][data-i="0"]', '3'); await page.waitForTimeout(300);
   check('position change swaps with the teammate', await page.evaluate(() => state.enemies[0].pos === '3' && state.enemies[2].pos === '1'));
 
+  check('the starting items stand above the clock', await page.evaluate(() => document.querySelectorAll('#phases .phase:first-child .mini').length > 2 && document.querySelector('#phases .phase + .clk') !== null));
   await page.focus('#phases .pt'); await page.keyboard.press('Tab'); await page.waitForTimeout(200);
   check('item info card opens by keyboard', await page.evaluate(() => !document.getElementById('tip').hidden));
 

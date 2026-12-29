@@ -134,8 +134,8 @@
   // Tables for live advice, with the plan the Recommended build card shows (planFor in index.html)
   const liveTables = (hero, s) => {
     const pos = String(livePos(hero) || defaultPos(hero, D));
-    const playing = s && ['pregame', 'playing'].includes(s.phase);
-    return { ...D, ...reviewTables(rowsOf), plan: hero ? planFor(hero, pos, state.you.hero === hero ? state.enemies.filter((e) => e.hero) : [], playing ? s : null) : null };
+    const playing = s && ['strategy', 'pregame', 'playing'].includes(s.phase);
+    return { ...D, ...reviewTables(rowsOf), start: buildRowFor(hero, pos).b?.starting_items?.split(', ').filter(Boolean), plan: hero ? planFor(hero, pos, state.you.hero === hero ? state.enemies.filter((e) => e.hero) : [], playing ? s : null) : null };
   };
   // The live game for the card on Draft builds: only when it shows the hero you are playing
   window.liveNow = (hero) => { const s = liveState(); return s && liveHeroName(s) === hero && ['pregame', 'playing'].includes(s.phase) ? s : null; };

@@ -102,7 +102,7 @@ function planner(items) {
     if (live) for (const [k, minute] of h.start) {
       const has = (o) => o === k || deep(o).has(k) || (BASIC_BOOTS.has(k) && o !== 'boots' && (BASIC_BOOTS.has(o) || upBoots(o)));
       if (t0 > minute + 8 || own.some(has) || (live.had || []).some(has)) continue;
-      const next = buy(own, k), min = Math.max(t, when(t, spent + next.need));
+      const next = buy(own, k), min = Math.max(t, when(t, spent + next.need), live.t < 1 ? minute : 0);   // before 1:00 the gold is for the starting items
       steps.push({ item: k, min, need: next.need, now: min === t0, small: true, via: null, or: null, instead: null, chosen: null });
       spent += next.need; own = next.own; t = min;
     }

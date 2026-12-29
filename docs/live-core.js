@@ -22,8 +22,8 @@ function liveAdvice(s, T, pos) {
     .map((k) => ({ item: name(k), usual: usual.get(k), at: bought[k] ?? null, state: 'done' }));
   const open = (p ? p.steps : []).map((x) => ({ item: name(x.item), min: x.min, now: x.now, state: 'open', need: x.need,
     via: x.via && { item: name(x.via[0]), min: x.via[1] }, or: x.or && { item: name(x.or.item), vs: x.or.vs } }));
-  const next = open[0] || null;
-  return { hero, pos, clock: s.clock || 0, phase: s.phase || 'none', core: [...done, ...open], next, then: open[1] || null, planned: !!p,
+  const next = open[0] || null, start = (s.clock || 0) < 60 && T.start?.length ? T.start : null;   // the first gold goes to the starting items
+  return { start, hero, pos, clock: s.clock || 0, phase: s.phase || 'none', core: [...done, ...open], next, then: open[start ? 0 : 1] || null, planned: !!p,
     // Only 6 main slots: when they are full, name the held item players least often keep to the end
     room: next ? makeRoom(s, T, hero, pos, next.item) : null,
     talent: talentTip(s, T, hero, pos), neutral: neutralTip(s, T, hero, pos) };
@@ -113,6 +113,7 @@ function neutralTip(s, T, hero, pos) {
 // The lines at the top of the Live card: what to buy next, and what comes after it.
 const around = (x) => (x.now ? 'now' : `around ${Math.round(x.min)} min`);
 function nextItemText(a) {
+  if (a.start) return `Start with ${a.start.join(', ')}.`;
   if (!a.planned) return a.hero ? `No build data for ${a.hero} at pos ${a.pos} this week.` : 'Waiting for your hero…';
   const n = a.next;
   if (!n) return 'No more big items to suggest for this build.';
@@ -195,7 +196,8 @@ function spokenTips(prev, a, said) {
     once('done:' + c.item, `${c.item} done${diff == null ? '' : diff < -1 ? `, ${-diff} minutes ahead of usual` : diff > 1 ? `, ${diff} minutes behind usual` : ', right on time'}.`);
   }
   const n = a.next;
-  if (n) {
+  if (a.start) once('start', `Start with ${a.start.join(', ')}.`);
+  else if (n) {
     if (n.now) once('now:' + n.item, `You have the gold for ${n.item}.`);
     else once('next:' + n.item, `Next item: ${n.item}${n.or ? `, or ${n.or.item} against ${n.or.vs}` : ''}, around ${Math.round(n.min)} minutes.`);
     if (a.room) once('room:' + a.room.item, `Slots are full. Make room by selling ${a.room.item} or putting it in the backpack.`);

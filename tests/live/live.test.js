@@ -57,6 +57,15 @@ test('spoken tips: next item once, again when the gold is there, done with its t
   assert.deepEqual(tips(null, { ...a1, phase: 'strategy' }, new Set()), []);
 });
 
+test('the first minute: starting items first, then the first item of the plan', () => {
+  const tips = (...x) => [...vm.runInContext('spokenTips', ctx)(...x)];
+  const at = (clock) => liveAdvice({ ...state, clock, items: [], backpack: [], bought: {} }, { ...T, start: ['Tango', 'Iron Branch'], plan: planOf(step('magic_wand', 5), step('blink', 14)) }, '4'), said = new Set();
+  for (const clock of [-80, 0, 59]) assert.deepEqual([nextItemText(at(clock)), ctx.thenText(at(clock))], ['Start with Tango, Iron Branch.', 'Magic Wand around 5 min']);
+  assert.deepEqual([nextItemText(at(60)), ctx.thenText(at(60))], ['Next: Magic Wand around 5 min.', 'Blink Dagger around 14 min']);
+  assert.deepEqual(tips(null, { ...at(-80), phase: 'pregame' }, said), ['Start with Tango, Iron Branch.']);
+  assert.deepEqual(tips(null, at(70), said), ['Next item: Magic Wand, around 5 minutes.']);
+});
+
 test('slots full: sell or backpack the cheapest held item; Shard and upgrades need no slot', () => {
   const T2 = { ...T, itemCost: { 'Magic Wand': 450, 'Tranquil Boots': 925, 'Blink Dagger': 2250, 'Glimmer Cape': 1950, 'Force Staff': 2200, 'Ghost Scepter': 1500 },
     itemInto: { 'Force Staff': ['Hurricane Pike'], 'Dragon Lance': ['Hurricane Pike'] },
