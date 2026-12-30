@@ -84,7 +84,7 @@ const LANG = (() => {
     return list.some((x) => find(x) !== null) ? all(list, '{y}') : null;
   }
   function t(s) {
-    if (!/\p{L}/u.test(s)) return s;
+    if (!/\p{L}/u.test(s) || /^https?:/.test(s)) return s;      // no words, or an address (the QR code has one as its title)
     if (cache.has(s)) return cache.get(s);
     rest = [];
     const core = s.trim().replace(/\s+/g, ' '), to = find(core), out = to === null ? s : s.match(/^\s*/)[0] + to + s.match(/\s*$/)[0];

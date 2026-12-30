@@ -24,6 +24,7 @@ const SAY = { es: { tab: 'Builds', start: /^Empieza con /, item: 'Vara del Rey N
     await ctx.route(/dota2-live-relay/, (r) => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ t: Date.now() - 3000, state: st }) }));
     await ctx.route(/api\.opendota\.com\/api\/(matches|request)\/(\d+)/, (r) => { const f = path.join(MATCHES, r.request().url().match(/(\d+)$/)[1] + '.json'), there = fs.existsSync(f);
       return r.fulfill({ status: there ? 200 : 404, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: there ? fs.readFileSync(f) : '{}' }); });
+    await ctx.route(/cdnjs\.cloudflare\.com/, (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.QRCode = function (el, o) { el.title = o.text; };' }));   // the QR code library, without the internet
     await ctx.addInitScript(() => { window.SAID = [];
       Object.defineProperty(window, 'speechSynthesis', { value: { speak: (u) => SAID.push(u.text + '|' + u.lang), cancel() {} } }); window.SpeechSynthesisUtterance = function (t) { this.text = t; }; });
     // The texts of the info cards too: they are drawn only when one opens
