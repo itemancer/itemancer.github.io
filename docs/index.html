@@ -707,6 +707,7 @@ function renderAll() {
   const R = state.rank && D.rank[state.rank];
   const rankName = $('rank').selectedOptions[0]?.text || '';
   const allies = state.allies.filter((s) => s.hero), enemies = state.enemies.filter((s) => s.hero);
+  if (hero && enemies.length === 5) window.countOnce?.('draft-filled');
   $('status').textContent = state.rank && all && !rb ? `No ${rankName} data for ${hero} pos ${pos} yet. Showing all ranks.` : b ? '' : (hero ? `No build data for ${hero} at pos ${pos || '?'} this week. Try another position.` : 'Pick your hero to start.');
   // Few stored wins at this position: say it, the build is a rough guide
   const wins = H.get(hero + '|')?.plan?.pos[pos]?.n;
@@ -1101,11 +1102,11 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').inn
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=10"></script>
-<script src="review.js?v=22"></script>
+<script src="review.js?v=23"></script>
 <script src="help.js?v=2"></script>
 <script src="live-core.js?v=25"></script>
 <script src="live.js?v=31"></script>
-<script src="count.js?v=1"></script>
+<script src="count.js?v=2"></script>
 <!-- Cloudflare Web Analytics. spa off: one view per page open, not one per draft change -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fc3522fe0b644f25abdc8d257374def0", "spa": false}'></script>
 </body>

@@ -112,6 +112,7 @@
     await render();
     // Every 15 s while a game is running, every 2 min otherwise (waiting for a game, or the last one is over)
     const live = data.state && !isStale(data) && ['picking', 'strategy', 'loading', 'pregame', 'playing'].includes(data.state.phase);
+    if (live) window.countOnce?.('live-connected');
     schedule(live ? FAST_MS : SLOW_MS);
   }
 

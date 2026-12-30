@@ -181,6 +181,7 @@
     const abil = me.ability_upgrades_arr ? await abilities() : null;
     const T = { ...D, ...reviewTables(rowsOf), fit: fitOf };
     $('rvResult').innerHTML = analyseMatch(m, rv.me, rv.pos, T, abil).cards.join('');
+    window.countOnce?.('review-shown');
   }
 
   // Deep link: #m=<match id>
