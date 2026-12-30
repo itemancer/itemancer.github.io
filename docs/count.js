@@ -23,7 +23,7 @@ const COUNTED = [
   // questions, feedback, links
   ['details > summary', (e) => `question-${e.parentElement.dataset.q || e.parentElement.id || 'other'}`],
   ['[data-feedback]', (e) => `feedback-${e.dataset.feedback}`], ['a[href*="/issues"]', 'feedback-link'],
-  ['a[href^="faq.html"]', 'faq'], ['a[href^="privacy.html"]', 'privacy'], ['a[href="./"]', 'back-to-site'], ['a[href^="#"]', 'faq-chapter'],
+  ['a[href$="#new"]', 'whats-new'], ['a[href^="faq.html"]', 'faq'], ['a[href^="privacy.html"]', 'privacy'], ['a[href="./"]', 'back-to-site'], ['a[href^="#"]', 'faq-chapter'],
   ['a[href]', (e) => `link-${e.hostname}`],
 ];
 const CHANGED = [['#rank', 'rank'], ['#lang', 'language-menu'], ['.slot select', 'position'], ['#likelyAt', 'enemy-items-minute'], ['#boughtAdd', 'enemy-item-added'], ['.prow select', 'photo-position'], ['[data-slot]', 'review-position']];

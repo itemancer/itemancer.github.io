@@ -13,7 +13,7 @@
 <link rel="preload" href="fonts/alegreya-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/alegreya-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="lang.js?v=4"></script>
+<script src="lang.js?v=5"></script>
 <script>
 // Phone layout (html.app): in the Android app (it opens the page with ?src=app; remembered for this session)
 // and on any screen up to 600 px wide. Turning the phone sideways switches it.
@@ -499,7 +499,7 @@ html:has(#game[open]){overflow:hidden}#game{--u:max(.5px,calc(var(--k,1)*min(100
     <div id="rvResult" class="view"></div>
   </section>
 
-  <footer>Stats powered by STRATZ · Game mechanics notes from <a href="https://liquipedia.net/dota2/" target="_blank" rel="noopener">Liquipedia</a> (CC-BY-SA) · Not affiliated with Valve · <span id="dataNote">Data from public matches.</span> <a href="https://github.com/itemancer/itemancer.github.io">Source</a> · <a href="faq.html">FAQ</a> · <a href="https://github.com/itemancer/itemancer.github.io/issues/new" target="_blank" rel="noopener">Feedback</a> · <a href="privacy.html">Privacy</a></footer>
+  <footer>Stats powered by STRATZ · Game mechanics notes from <a href="https://liquipedia.net/dota2/" target="_blank" rel="noopener">Liquipedia</a> (CC-BY-SA) · Not affiliated with Valve · <span id="dataNote">Data from public matches.</span> <a href="https://github.com/itemancer/itemancer.github.io">Source</a> · <a href="faq.html">FAQ</a> · <a href="faq.html#new">What's new</a> · <a href="https://github.com/itemancer/itemancer.github.io/issues/new" target="_blank" rel="noopener">Feedback</a> · <a href="privacy.html">Privacy</a></footer>
 </main>
 
 <dialog id="game" aria-label="Game screen" tabindex="-1">
@@ -1144,7 +1144,7 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').inn
 <script src="game.js?v=1"></script>
 <script src="live.js?v=34"></script>
 <script src="feedback.js?v=1"></script>
-<script src="count.js?v=4"></script>
+<script src="count.js?v=5"></script>
 <!-- Cloudflare Web Analytics. spa off: one view per page open, not one per draft change -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fc3522fe0b644f25abdc8d257374def0", "spa": false}'></script>
 </body>
