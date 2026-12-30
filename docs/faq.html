@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FAQ – Itemancer</title><link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#211c18">
-<script src="lang.js?v=3"></script>
+<script src="lang.js?v=4"></script>
 <style>@font-face{font-family:Grenze;font-weight:600;font-display:swap;src:url(fonts/grenze-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2")}
 body{font:18px/1.5 'Alegreya Sans',system-ui,sans-serif;font-variant-numeric:lining-nums;background:#2e2823;color:#f3ece0;max-width:720px;margin:36px auto 60px;padding:0 18px}h1,h2{font-family:Grenze,Georgia,serif;font-weight:600;line-height:1.1}h1{font-size:42px;margin:0 0 14px}h2{font-size:28px;margin:44px 0 10px}a{color:#ffb347}.lang b{display:none}select{float:right;height:32px;font:inherit;font-size:16px;color:inherit;background:#211c18;border:1px solid #6b5d50;border-radius:3px}code{background:#211c18;padding:1px 5px;overflow-wrap:anywhere;font-size:15px}
 details{border-top:1px solid #4b4138;padding:12px 0}summary{cursor:pointer;font-weight:700}summary:hover{color:#ffd79a}summary::marker{color:#ffb347}details p,details ul,details ol{margin:10px 0 0}:is(a,summary):focus-visible{outline:3px solid #ffd79a;outline-offset:2px}</style></head>
@@ -132,6 +132,9 @@ details{border-top:1px solid #4b4138;padding:12px 0}summary{cursor:pointer;font-
 <details id="allowed"><summary>Is this allowed? Can I get banned?</summary>
 <p>It uses Game State Integration, a feature Valve built into Dota for tools like this. Dota sends the data out by itself; nothing reads game memory or changes game files, and nothing clicks or types for you. The only change is the config file you add.</p>
 </details>
+<details id="game-screen"><summary>What is the Game screen?</summary>
+<p>While you play, the page shows only what you need now, big enough to read at a glance: your next item, the one after it, the talent, the neutral item, and what is good against the enemies. It opens by itself when your game starts, and the screen stays on. <b>Full page</b> closes it for the rest of that game; <b>Game screen</b> at the top brings it back.</p>
+</details>
 <details><summary>How often does it update?</summary>
 <p>About every 15 seconds during a game. After 5 minutes with no update, the game is shown as over.</p>
 </details>
@@ -142,7 +145,7 @@ details{border-top:1px solid #4b4138;padding:12px 0}summary{cursor:pointer;font-
 <p>Yes. It holds the key for your pairing code. If you shared it, get a new file: that makes a new code and the old one stops getting your games.</p>
 </details>
 <details><summary>I do not hear the spoken tips</summary>
-<p>Turn on <b>Spoken tips</b> on the Draft builds page while a game is running, and check the volume of that phone or computer. The page must stay open and in front: phones stop it in the background.</p>
+<p>Turn on <b>Spoken tips</b> on the Draft builds page while a game is running, and check the volume of that phone or computer. On a computer the page may be behind the game. On a phone it must stay open and in front: phones stop it in the background.</p>
 </details>
 
 <h2 id="midway">Midway event</h2>
@@ -171,7 +174,7 @@ details{border-top:1px solid #4b4138;padding:12px 0}summary{cursor:pointer;font-
 <p>Open an issue at <a href="https://github.com/itemancer/itemancer.github.io/issues">github.com/itemancer/itemancer.github.io/issues</a>. Not affiliated with Valve.</p>
 </details>
 </main><script>LANG.start()</script><script>const open1=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}};addEventListener("hashchange",open1);open1();</script>
-<script src="count.js?v=3"></script>
+<script src="count.js?v=4"></script>
 <!-- Cloudflare Web Analytics. spa off: one view per page open, not one per draft change -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fc3522fe0b644f25abdc8d257374def0", "spa": false}'></script>
 </body></html>

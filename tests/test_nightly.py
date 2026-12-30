@@ -36,7 +36,7 @@ class NightlyTests(unittest.TestCase):
             self.assertTrue(nc.before_publish())
         finally:
             nc.browser = real
-        self.assertEqual(asked, [("clicks.js", "chromium"), ("heroes.js", "chromium"), ("live-game.js", "chromium"), ("lang.js", "chromium"), ("count.js", "chromium")])
+        self.assertEqual(asked, [("clicks.js", "chromium"), ("heroes.js", "chromium"), ("live-game.js", "chromium"), ("game-screen.js", "chromium"), ("lang.js", "chromium"), ("count.js", "chromium")])
 
     def test_safari_and_firefox_are_groups_of_their_own(self):
         saved = nc.browser, nc.fresh, nc.services, os.environ.get("ENGINES")
@@ -51,7 +51,7 @@ class NightlyTests(unittest.TestCase):
             os.environ.pop("ENGINES") if saved[3] is None else os.environ.update(ENGINES=saved[3])
         with open(path, encoding="utf-8") as f:
             r = json.load(f)
-        self.assertEqual((r["checks"], r["problems"], r["groups"]["Safari"], r["groups"]["Firefox"]), (17, ["Safari: a tab opens"], "4 of 5", "5 of 5"))
+        self.assertEqual((r["checks"], r["problems"], r["groups"]["Safari"], r["groups"]["Firefox"]), (20, ["Safari: a tab opens"], "5 of 6", "6 of 6"))
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@ test('a click on a counted part gives one short name', () => {
   assert.equal(clickName(el('[data-midway]', { dataset: { midway: 'npc_dota_hero_axe' } })), 'midway-axe');
   assert.equal(clickName(el('#photoUse')), 'use-this-draft');
   assert.equal(clickName(el('#lvSpeak', { checked: true })), 'spoken-tips-on');
+  assert.deepEqual(['#lcGame', '#gsFull', '#gsSpeak'].map((x) => clickName(el(x))), ['game-screen', 'game-full-page', 'game-spoken-tips']);
   assert.equal(clickName(el('[data-feedback]', { dataset: { feedback: 'a-little' } })), 'feedback-a-little');
   assert.equal(clickName(el('a[href]', { hostname: 'liquipedia.net' })), 'link-liquipedia.net');
   assert.equal(changeName(el('#rank')), 'rank');

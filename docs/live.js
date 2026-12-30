@@ -74,13 +74,24 @@
     if (lv.speak) { for (const line of spokenTips(lv.prevAdvice, a, lv.said)) say(line); }
     else spokenTips(lv.prevAdvice, a, lv.said);   // still mark them said, so turning tips on mid-game does not read out old news
     lv.prevAdvice = a;
-    keepAwake(lv.speak && (s.phase === 'playing' || s.phase === 'pregame'));
+    keepAwake((lv.speak || $('game').open) && (s.phase === 'playing' || s.phase === 'pregame'));
   }
 
   const FAST_MS = 15 * 1000, SLOW_MS = 2 * 60 * 1000;
-  // Poll while connected, on any tab (next items show on Draft builds), never while the page is hidden.
-  function schedule(ms) { clearTimeout(lv.timer); if (!document.hidden && lv.code) lv.timer = setTimeout(poll, ms); }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && lv.code) poll(); else clearTimeout(lv.timer); });
+  // Poll while connected, on any tab (next items show on Draft builds). A hidden page stops, except when it is reading
+  // spoken tips in a running game: with one screen Dota covers the page, and that counts as hidden.
+  const inGame = (d) => !!(d && d.state) && !isStale(d) && ['picking', 'strategy', 'loading', 'pregame', 'playing'].includes(d.state.phase);
+  const listening = () => !!lv.code && (!document.hidden || (lv.speak && inGame(lv.last)));
+  // The time runs in a worker: browsers slow down the timers of a hidden page to one a minute
+  function schedule(ms) {
+    if (!lv.timer) {
+      try { lv.timer = new Worker(URL.createObjectURL(new Blob(['let t; onmessage = (e) => { clearTimeout(t); if (e.data) t = setTimeout(postMessage, e.data, 0); };']))); }
+      catch (e) { let t; lv.timer = { postMessage: (n) => { clearTimeout(t); if (n) t = setTimeout(() => lv.timer.onmessage(), n); } }; }
+      lv.timer.onmessage = () => { if (listening()) poll(); };
+    }
+    lv.timer.postMessage(listening() ? ms : 0);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && lv.code) poll(); else if (!listening()) schedule(0); });
 
   // The daily limit line, on the Live tab and on the live card (empty = hidden)
   function showLimit(text) { for (const id of ['lvLimit', 'lcLimit']) { $(id).textContent = text; $(id).hidden = !text; } }
@@ -111,7 +122,7 @@
       : `Connected · updated ${Math.max(0, Math.round(age / 1000))} s ago`);
     await render();
     // Every 15 s while a game is running, every 2 min otherwise (waiting for a game, or the last one is over)
-    const live = data.state && !isStale(data) && ['picking', 'strategy', 'loading', 'pregame', 'playing'].includes(data.state.phase);
+    const live = inGame(data);
     if (live) window.countOnce?.('live-connected');
     // Won or lost: only that word, once per match. Dota says which team won; bot games have no match number and do not count
     const s = data.state;
@@ -144,10 +155,16 @@
   // The live game for the card on Draft builds: only when it shows the hero you are playing
   window.liveNow = (hero) => { const s = liveState(); return s && liveHeroName(s) === hero && ['pregame', 'playing'].includes(s.phase) ? s : null; };
   window.liveRedraw = () => renderBuildLive();
+  window.liveRefresh = () => render();
+  // Draft builds with the hero you are playing
+  async function showLiveHero(hero) {
+    if (state.you.hero !== hero) state.you = { hero, pos: lv.pos[hero] || defaultPos(hero, D) };
+    writeHash(); showView('build'); await refresh();
+  }
 
   async function render() {
     const s = lv.last && lv.last.state;
-    if (!s) { $('lvGame').innerHTML = ''; renderBuildLive(); if (state.you.hero) { renderPlan(); renderCounters(); renderMid(); renderTalents(); renderNeutrals(); } return; }
+    if (!s) { $('lvGame').innerHTML = ''; $('lcGame').hidden = true; closeGame(); renderBuildLive(); if (state.you.hero) { renderPlan(); renderCounters(); renderMid(); renderTalents(); renderNeutrals(); } return; }
     const hero = liveHeroName(s);
     if (hero && hero !== lv.loadedHero) { await loadHeroData([hero]); if (H.has(hero + '|')) lv.loadedHero = hero; }
     const a = liveAdvice(s, liveTables(hero, s), livePos(hero));
@@ -168,6 +185,15 @@
         <button class="chip" data-livereview aria-pressed="true">Review match ${esc(s.match_id)}</button></div>` : `<div class="card"><p style="margin:0">${esc(gameOver(s).text)}</p></div>`}`;
     renderBuildLive(a);
     if (state.you.hero === hero) { renderPlan(); renderCounters(); renderMid(); renderTalents(); renderNeutrals(); }   // the cards follow your gold, items and the clock
+    // The Game screen (game.js), on top of Draft builds
+    const running = !!hero && !stale && ['pregame', 'playing'].includes(s.phase);
+    $('lcGame').hidden = !running;
+    if (!running) return closeGame();
+    if (!gameWanted(s)) return;
+    if (state.you.hero !== hero || $('buildView').hidden) await showLiveHero(hero);
+    const T = liveTables(hero, s);
+    drawGame(s, liveAdvice(s, T, livePos(hero)), T.plan, lv.last.t);
+    keepAwake(true);
   }
 
   // Draft builds: the live card (next item for the whole game, items done, spoken tips)
@@ -198,10 +224,7 @@
 
   document.addEventListener('click', async (ev) => {
     const s = lv.last && lv.last.state, hero = s && D.heroByNpc[s.hero];
-    if ((ev.target.id === 'lvDraft' || ev.target.id === 'lcShow') && hero) {
-      state.you = { hero, pos: lv.pos[hero] || defaultPos(hero, D) };
-      writeHash(); showView('build'); await refresh();
-    }
+    if ((ev.target.id === 'lvDraft' || ev.target.id === 'lcShow') && hero) await showLiveHero(hero);
     if (ev.target.closest('[data-livereview]') && s) reviewMatchFor(s.match_id, hero);
     if (ev.target.closest('[data-view="live"]')) { if (lv.code) $('lvCode').value = lv.code; }
   });

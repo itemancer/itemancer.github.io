@@ -7,7 +7,7 @@
 // known here, which is translated by itself, {h} for heroes, which keep their names,
 // {y} for a list of such things, and {x} for anything (a date, an error).
 // <a>…</a> <b>…</b> stand for the elements inside a sentence, in their order in the English one.
-const LANG_VERSION = 3;    // raise it when a file in lang/ changes
+const LANG_VERSION = 4;    // raise it when a file in lang/ changes
 const LANGS = { en: 'English', es: 'Español', ru: 'Русский' };
 const LANG = (() => {
   const NUM = /\d+(?:[.,:\u00a0\u202f]\d+)*/g;
@@ -26,7 +26,7 @@ const LANG = (() => {
     }).sort((x, y) => y.size - x.size);   // the most exact sentence first
   }
   // What stands in a hole: its translation, or itself when it is a name (every big word starts with a capital), else null
-  const NAME = /^(?:(?:[\p{Lu}\d+×][^\s]*|of|the|in|to|and|for|from|with|a|&)(?: |$))+$/u;
+  const NAME = /^(?:(?:[\p{Lu}\d+×][^\s]*|of|the|in|to|and|for|from|with|a|de|&)(?: |$))+$/u;
   const exact = (hole) => /[abc]/.test(hole);
   function part(s, hole) {
     if (hole === '{h}') return s.split(', ').every((x) => NAME.test(x)) ? s : null;

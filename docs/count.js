@@ -16,7 +16,7 @@ const COUNTED = [
   // the build
   ['[data-style]', 'build-style'], ['[data-swap]', 'build-or-item'], ['[data-undo]', 'build-undo'], ['#countersMore', 'counters-more'], ['[data-likely]', 'enemy-item-seen'], ['[data-bought]', 'enemy-item-removed'],
   // live and review
-  ['#lvSpeak', (e) => `spoken-tips-${e.checked ? 'on' : 'off'}`], ['#lcShow', 'live-open-build'], ['#lvDraft', 'live-open-build'], ['#lvCfgBtn', 'live-config-file'], ['#lvForm button', 'live-connect'], ['#lvCode', 'live-code'], ['#lvPair summary', 'live-by-hand'],
+  ['#lvSpeak', (e) => `spoken-tips-${e.checked ? 'on' : 'off'}`], ['#lcGame', 'game-screen'], ['#gsFull', 'game-full-page'], ['#gsSpeak', 'game-spoken-tips'], ['#lcShow', 'live-open-build'], ['#lvDraft', 'live-open-build'], ['#lvCfgBtn', 'live-config-file'], ['#lvForm button', 'live-connect'], ['#lvCode', 'live-code'], ['#lvPair summary', 'live-by-hand'],
   ['a[href^="http://127.0.0.1"]', 'live-helper-page'], ['a[href^="https://apps.microsoft.com/"]', 'microsoft-store'],
   ['[data-livereview]', 'live-review'], ['#rvForm button', 'review-match'], ['#rvId', 'review-id'], ['.where > summary', 'review-where-id'], ['[data-rv]', 'review-player'], ['[data-match]', 'review-other-match'], ['[data-recheck]', 'review-check-again'],
   ['#midwayView .card > details > summary', 'midway-recipes'],
@@ -75,7 +75,7 @@ if (typeof document !== 'undefined') {
     if (typeof LANG !== 'undefined') countOnce(`language-${LANG.code}`);
   };
   start();
-  const tab = () => ['build', 'review', 'live', 'midway'].find((v) => document.getElementById(v + 'View')?.hidden === false) || 'faq';
+  const tab = () => (document.getElementById('game')?.open ? 'game' : ['build', 'review', 'live', 'midway'].find((v) => document.getElementById(v + 'View')?.hidden === false) || 'faq');
   window.countTime = (seconds) => {
     if (document.hidden || store.get('nocount')) return;      // only while the page is in front
     load();

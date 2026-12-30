@@ -17,7 +17,7 @@ import urllib.request
 SITE = os.environ.get("SITE", "https://itemancer.github.io/")
 RELAY = "https://dota2-live-relay.dota2-live.workers.dev"
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BROWSER = {"Buttons, tabs and links": "clicks.js", "Every hero": "heroes.js", "Made-up live game": "live-game.js", "Spanish and Russian": "lang.js", "Counter and feedback": "count.js"}
+BROWSER = {"Buttons, tabs and links": "clicks.js", "Every hero": "heroes.js", "Made-up live game": "live-game.js", "Game screen": "game-screen.js", "Spanish and Russian": "lang.js", "Counter and feedback": "count.js"}
 ENGINES = {"webkit": "Safari", "firefox": "Firefox"}
 MAX_HOURS = 14          # the main data run is every 6 hours
 MIN_MATCHES = 1000      # a full day; normal is about 2,500 to 3,000

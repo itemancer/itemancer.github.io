@@ -104,3 +104,4 @@ IT-101 | After a broken settings file the helper works without its key | TestBro
 IT-102 | Chrome translated our Spanish and Russian back into English | ${code}: the browser is told not to translate the page again, on FAQ and Privacy too
 IT-103 | Event texts and the date stayed English in Spanish and Russian | every souvenir and ability augment of the event has a translation; ${code}: the date in the header is in this language
 IT-104 | A data update stopped when GitHub refused one download | a_refused_download_is_tried_three_times; a_refused_question_never_looks_like_no_data_yet
+IT-105 | Spoken tips went silent when Dota covered the page (one screen) | spoken tips go on while the page is hidden
