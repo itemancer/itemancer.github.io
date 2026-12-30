@@ -9,10 +9,12 @@ neutral tier unlocked by the game length (Valve's neutral_items.txt start_time);
 the enchantment kept at the end is usually the one crafted at that tier.
 
 Turbo: tiers open at half the time, and OpenDota's parsed matches hold many Turbo
-games. New matches store the game mode. Matches stored before Dec 23 2026 have
+games. Ability Draft is left out: there a hero has other heroes' abilities (it was 37% of the matches that are not
+Turbo, until Dec 30 2026). New matches store the game mode. Matches stored before Dec 23 2026 have
 none, so fill() asks STRATZ for it, together with positions and artifacts.
 
-Stored per match id: t start, d seconds, rw radiant won, tb 1 = Turbo / 0 = not
+Stored per match id: t start, d seconds, rw radiant won, tb 1 = Turbo / 0 = not,
+nm 1 = heroes with their own abilities / 0 = Ability Draft and events (missing = not asked yet)
 (missing = unknown), x = STRATZ lookups done (LOOKED = answered),
 p players [hero, radiant, enchantment, artifact or 0, position or 0, history, skills]
 (older rows have only the first three; matches stored before Dec 25 2026 have no history or skills).
@@ -35,6 +37,10 @@ KEEP_DAYS = 14
 MIN_ENCHANT_GAMES = 30
 STORE = "enchant_matches.json.gz"
 TURBO = 23                    # OpenDota game_mode
+NORMAL = {1, 2, 3, 4, 5, 12, 16, 22, TURBO}   # All Pick, Captains Mode, the drafts, All Random, ranked All Pick
+NORMAL_WORDS = {"ALL_PICK", "CAPTAINS_MODE", "RANDOM_DRAFT", "SINGLE_DRAFT", "ALL_RANDOM", "LEAST_PLAYED", "CAPTAINS_DRAFT",
+                "ALL_PICK_RANKED", "TURBO"}                     # the same in STRATZ
+FILL_AGAIN = 40               # requests a run for matches that were stored without nm
 FILL_BATCH = 10               # single-match STRATZ lookups per request
 FILL_REQUESTS = 250           # 2,500 matches per run, about 13 min
 FILL_AFTER = 86400            # give STRATZ a day to parse a match before asking
@@ -100,6 +106,7 @@ def compact(match):
            "rw": 1 if match.get("radiant_win") else 0, "p": players}
     if match.get("game_mode") is not None:
         out["tb"] = int(match["game_mode"] == TURBO)
+        out["nm"] = int(match["game_mode"] in NORMAL)
     return out
 
 
@@ -112,8 +119,10 @@ def fill(store, stratz, sleep, wait, now, requests=FILL_REQUESTS):
     """Add game mode, positions and artifacts from STRATZ, newest first. Returns (filled, failed requests)."""
     todo = sorted((k for k, m in store.items() if m.get("x", 0) < FILL_TRIES and m.get("t", 0) < now - FILL_AFTER),
                   key=lambda k: -store[k].get("t", 0))
+    again = sorted((k for k, m in store.items() if m.get("x") == LOOKED and m.get("tb") == 0 and "nm" not in m), key=lambda k: -store[k].get("t", 0))
+    todo = todo[:requests * FILL_BATCH] + again[:FILL_AGAIN * FILL_BATCH]
     filled = failed = 0
-    for start in range(0, min(len(todo), requests * FILL_BATCH), FILL_BATCH):
+    for start in range(0, len(todo), FILL_BATCH):
         ids = todo[start:start + FILL_BATCH]
         sleep(wait * 2)
         try:
@@ -127,10 +136,13 @@ def fill(store, stratz, sleep, wait, now, requests=FILL_REQUESTS):
         for k in ids:
             m, extra = store[k], got.get(k)
             if not extra or not extra.get("gameMode"):
-                m["x"] = m.get("x", 0) + 1
+                if m.get("x") == LOOKED:
+                    m["nm"] = 1            # no answer the second time: keep it, do not ask again
+                else:
+                    m["x"] = m.get("x", 0) + 1
                 continue
             m["x"] = LOOKED
-            m["tb"] = int(extra["gameMode"] == "TURBO")
+            m["tb"], m["nm"] = int(extra["gameMode"] == "TURBO"), int(extra["gameMode"] in NORMAL_WORDS)
             by_hero = {p.get("heroId"): p for p in extra.get("players") or []}
             for p in m["p"]:
                 p += [0] * (5 - len(p))
@@ -179,9 +191,17 @@ def collect(store, get_json, wait=1.1, limit=MATCHES_PER_RUN, also=None):
     return added
 
 
-def prune(store, now, patch_start=None):
+def drafted(match, hero_skills):
+    """Ability Draft by its skills: most skills the players learned are not their hero's own"""
+    learned = [a in hero_skills.get(p[0], ()) for p in match["p"] if len(p) > 6 for a in p[6][:4]]
+    return len(learned) >= 20 and sum(learned) < len(learned) / 2
+
+
+def prune(store, now, patch_start=None, hero_skills=None):
+    """Forget old matches, and those where heroes had other abilities"""
     oldest = max(now - KEEP_DAYS * 86400, patch_start or 0)
-    return {k: v for k, v in store.items() if v.get("t", 0) >= oldest and v.get("p")}
+    return {k: v for k, v in store.items() if v.get("t", 0) >= oldest and v.get("p")
+            and v.get("nm", 1) and not (hero_skills and "nm" not in v and drafted(v, hero_skills))}
 
 
 def tiered(store, const, starts, offers=None):
