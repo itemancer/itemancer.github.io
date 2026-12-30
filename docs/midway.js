@@ -47,7 +47,7 @@
     const recipes = can.map((k) => [rank(k), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
     const all = Object.keys(data.heroes).sort((a, b) => heroName(a).localeCompare(heroName(b)));
     $('midwayHeroes').innerHTML = all.map((k) => `<button data-midway="${k}" aria-pressed="${k === hero}" title="${esc(heroName(k))}" aria-label="${esc(heroName(k))}"><img src="${CDN}${D.heroImg[D.heroByNpc[k]] || ''}" alt="" loading="lazy"></button>`).join('');
-    $('midwayRuns').textContent = `From ${gold(data.runs)} runs that reached the final boss (data of ${new Date(data.date + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}).`;
+    $('midwayRuns').textContent = `From ${gold(data.runs)} runs that reached the final boss (data of ${LANG.date(new Date(data.date + 'T12:00'))}).`;
     $('midwayBody').innerHTML = `<div class="lead"><img src="${CDN}${D.heroImg[D.heroByNpc[hero]] || ''}" alt=""><div><h2>${esc(name)}</h2><div class="facts"><p><span>Beats the final boss in this data</span> <b>${Math.round(h.boss * 100)}%</b></p><p><span>Runs that got there</span> <b>${gold(h.runs)}</b></p></div></div></div>
       <section class="card"><h2>Best ${h.builds.length} builds</h2><p class="muted">Items in the order winners get them. <span class="mwkey">Gold line</span> = the three items that make this build. The other three are what winners add. The small picture under an item is the augment that wins most in it (no picture: no clear best one). Tap or point at an item to see more.</p>${abilities(h.augments)}<ol class="mwl">${h.builds.map(build).join('')}</ol></section>
       <section class="card"><h2>First souvenir</h2><p class="muted">You choose one of three in the first room. Take the one that comes first in this list. Tap or point at a souvenir to read what it does.</p><div class="mwss">${h.first.map(souvenir).join('')}</div></section>
@@ -61,7 +61,7 @@
     loading = true;
     try {
       // no-cache: ask the site if the file changed. A browser may keep it for 10 minutes, and an old file broke the tab after an update (Dec 28, 2026)
-      if (!data) data = await fetch('midway.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => null);
+      if (!data) [data] = await Promise.all([fetch('midway.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => null), LANG.more('midway')]);
       if (!data) throw new Error('not loaded');
       while (!D.heroByNpc || !D.itemByKey) await new Promise((r) => setTimeout(r, 100));   // names come from the page's own load()
       // A link may use the name people know: windranger, where Dota's files say windrunner

@@ -7,7 +7,7 @@ const DOCS = path.join(__dirname, '..', '..', 'docs');
 const load = (code) => {
   delete require.cache[require.resolve('../../docs/lang.js')];
   const { LANG } = require('../../docs/lang.js');
-  for (const f of ['', 'names-']) new Function('LANG', fs.readFileSync(path.join(DOCS, 'lang', f + code + '.js'), 'utf8'))(LANG);
+  for (const f of ['', 'names-', 'midway-']) new Function('LANG', fs.readFileSync(path.join(DOCS, 'lang', f + code + '.js'), 'utf8'))(LANG);
   return LANG;
 };
 const es = load('es'), ru = load('ru');
@@ -28,6 +28,19 @@ test('numbers and names go into the sentence, names in the words of the game', (
   assert.equal(es.find('80% of winners build Battle Fury against this draft (79% usually).'), 'El 80% de los ganadores compra Furia de Batalla contra este draft (normalmente el 79%).');
   assert.equal(es.find('Start with 2 Iron Branches, Tango.'), 'Empieza con 2 Rama Férrea, Tango.');
   assert.equal(ru.find('+25 Damage'), ru.names['+# Damage'].replace(/#1?/, '25'));
+});
+test('every souvenir and ability augment of the event has a translation, also those that the next data may bring', () => {
+  const tool = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'tools', f), 'utf8'));
+  const souvenirs = tool('midway_souvenirs.json'), augments = tool('midway_augments.json');
+  const card = Object.entries(souvenirs).map(([k, s]) => s.text + (augments.souvenirs[k] ? ` Its own augments can improve: ${augments.souvenirs[k]}.` : ''));      // as docs/midway.js writes it
+  assert.ok(card.length > 180);
+  for (const l of [es, ru]) {
+    l.miss.clear();
+    for (const s of [...card, ...Object.values(augments.abilities).map((a) => a[2])]) assert.ok(l.t(s) !== s || !/\p{L}/u.test(s), s);
+    assert.deepEqual([...l.miss], []);
+  }
+  assert.equal(es.t('8 to 20% shorter cooldown, cast range +75 to 300'), 'de 8 a 20% menos recarga, alcance de lanzamiento: +75 a 300');
+  assert.match(es.t(souvenirs.adeptstalon.text), /^Sai de los Shodo puede desviar .* 50% de robo de vida\.$/);
 });
 test('a hero keeps its name, an ability with the same name does not', () => {
   assert.equal(es.t('Doom'), 'Doom');

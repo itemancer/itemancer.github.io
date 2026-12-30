@@ -1615,10 +1615,10 @@
 "Bulwark",
 "Physical damage reduction +2 to 5%, physical damage reduction side +1 to 4%"
 ],
-"mars_bulwark_dc_redirect_speed_penatly": [
+"mars_bulwark_dc_redirect_speed_penalty": [
 "mars_bulwark",
 "Bulwark",
-"Redirect speed penatly +4 to 16, armor +3 to 9"
+"Redirect speed penalty +4 to 16, armor +3 to 9"
 ],
 "mars_dauntless_dc_regen_pct": [
 "mars_dauntless",

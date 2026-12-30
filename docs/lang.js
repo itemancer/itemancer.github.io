@@ -7,11 +7,11 @@
 // known here, which is translated by itself, {h} for heroes, which keep their names,
 // {y} for a list of such things, and {x} for anything (a date, an error).
 // <a>…</a> <b>…</b> stand for the elements inside a sentence, in their order in the English one.
-const LANG_VERSION = 1;    // raise it when a file in lang/ changes
+const LANG_VERSION = 2;    // raise it when a file in lang/ changes
 const LANGS = { en: 'English', es: 'Español', ru: 'Русский' };
 const LANG = (() => {
   const NUM = /\d+(?:[.,:\u00a0\u202f]\d+)*/g;
-  const self = { code: 'en', texts: {}, names: {}, heroes: [], miss: new Set(), t: (s) => s, find, start };
+  const self = { code: 'en', texts: {}, names: {}, heroes: [], miss: new Set(), t: (s) => s, find, start, more, date };
   let patterns = null, cache = new Map(), rest = [];      // rest: the pieces of a text that stayed English
   const made = new Set();          // our translations: the scripts put some into new texts (the name of the rank)
 
@@ -139,6 +139,18 @@ const LANG = (() => {
     while (w.nextNode()) one(w.currentNode);
   }
 
+  // Texts that only one tab needs (lang/midway-es.js): loaded when it opens, so nobody else waits for them
+  function more(name) {
+    if (self.code === 'en') return null;
+    return new Promise((ok) => {
+      const s = document.createElement('script'); s.src = `lang/${name}-${self.code}.js?v=${LANG_VERSION}`;
+      s.onload = s.onerror = () => { patterns = null; cache = new Map(); ok(); };      // not there: the texts stay English
+      document.head.append(s);
+    });
+  }
+  // In Russian with numbers only: '30 дек. 2026 г.' has dots that look like the end of a sentence
+  function date(d, time) { return d.toLocaleString(self.code === 'en' ? [] : self.code, { dateStyle: self.code === 'ru' ? 'short' : 'medium', ...(time && { timeStyle: 'short' }) }); }
+
   function start() {               // after the fixed part of the page, before the other scripts
     if (self.code === 'en') return;
     try { document.title = t(document.title); sweep(document.body); } finally { document.documentElement.classList.remove('lang-wait'); }   // never leave the page hidden
@@ -163,6 +175,10 @@ const LANG = (() => {
     if (self.code !== 'en') {
       self.t = t;
       document.documentElement.lang = self.code; document.documentElement.classList.add('lang-wait');
+      // Our own translation: the browser must not translate it again. Chrome turned it back into English on every tab (IT-102).
+      // The English page stays open to it, for all the languages that we do not have.
+      document.documentElement.translate = false; document.documentElement.classList.add('notranslate');
+      document.write('<meta name="google" content="notranslate">');
       const cyr = [400, 500, 700].map((w) => `@font-face{font-family:"Alegreya Sans";font-weight:${w === 500 ? '500 600' : w};font-display:swap;src:url(fonts/alegreya-sans-cyrillic-${w}-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}`).join('');
       // Written, not added: these files must be here before the page is drawn, or English would flash first
       document.write(`<style>.lang-wait body{visibility:hidden}${self.code === 'ru' ? cyr + ':root{--head:"Alegreya Sans",sans-serif!important}h1,h2{font-family:"Alegreya Sans",sans-serif!important;font-weight:700!important}' : ''}</style>` +

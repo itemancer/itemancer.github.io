@@ -13,7 +13,7 @@
 <link rel="preload" href="fonts/alegreya-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/alegreya-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="lang.js?v=1"></script>
+<script src="lang.js?v=2"></script>
 <script>
 // Phone layout (html.app): in the Android app (it opens the page with ?src=app; remembered for this session)
 // and on any screen up to 600 px wide. Turning the phone sideways switches it.
@@ -1076,7 +1076,7 @@ async function load() {
   fixDraft();
   rebuild();
   $('patch').textContent = run?.patch || '?';
-  $('updated').textContent = run ? 'Updated ' + new Date(run.run_utc).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'Update time unknown';
+  $('updated').textContent = run ? 'Updated ' + LANG.date(new Date(run.run_utc), true) : 'Update time unknown';
   renderSlots();
   if (state.rank) await setRank(state.rank); else await refresh();
 }
@@ -1106,7 +1106,7 @@ document.addEventListener('click', (ev) => {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 load().catch((e) => { document.body.classList.remove('loading'); $('status').innerHTML = `Could not load the build data (${esc(e.message)}). Check your connection. <button class="chip" id="retryData">Try again</button>`; });
 </script>
-<script src="midway.js?v=8"></script>
+<script src="midway.js?v=9"></script>
 <script src="photo-bar.js?v=2"></script>
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=10"></script>

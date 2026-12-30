@@ -6,7 +6,7 @@
 },
 "admiralscutlass": {
 "name": "Admiral's Cutlass",
-"text": "Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area. Cooldown: 10s",
+"text": "Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area. Cooldown: 10s.",
 "pic": 1
 },
 "aetherechoes": {
@@ -76,7 +76,7 @@
 },
 "bladedance": {
 "name": "Yurnero's Katana",
-"text": "Your attacks have a 15% chance to critically strike. The critical strike deals 100% + 1% per point of Agility. Your next attack triggers a Swiftslash for 2s, granting 50 attack speed. Every Swiftslash attack critically strikes. You are invulnerable for 0.3s after it ends. Cooldown: 15s",
+"text": "Your attacks have a 15% chance to critically strike. The critical strike deals 100% + 1% per point of Agility. Your next attack triggers a Swiftslash for 2s, granting 50 attack speed. Every Swiftslash attack critically strikes. You are invulnerable for 0.3s after it ends. Cooldown: 15s.",
 "pic": 1
 },
 "bladedfletchettes": {
@@ -106,7 +106,7 @@
 },
 "boneguard": {
 "name": "Skeletal Grimoire",
-"text": "Each kill raises a Skeleton Warrior or Skeleton Archer for 10s. Skeletons fight on their own and cannot be controlled. Skeleton Warriors have 200 health and deal 30 damage. Skeleton Archers have 150 health and deal 25 damage. Max Skeletons: 20",
+"text": "Each kill raises a Skeleton Warrior or Skeleton Archer for 10s. Skeletons fight on their own and cannot be controlled. Skeleton Warriors have 200 health and deal 30 damage. Skeleton Archers have 150 health and deal 25 damage. Max Skeletons: 20.",
 "pic": 1
 },
 "boomstick": {
@@ -151,7 +151,7 @@
 },
 "chaoticsacrifice": {
 "name": "Chaotic Sacrifice",
-"text": "When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s. The Golem has 500 max health, 5 health regen, 8 armor, deals 50 attack damage,",
+"text": "When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s. The Golem has 500 max health, 5 health regen, 8 armor, deals 50 attack damage.",
 "pic": 1
 },
 "chillingcane": {
@@ -221,12 +221,12 @@
 },
 "deadeyeflintlocks": {
 "name": "Deadeye Flintlocks",
-"text": "When Gunslinger procs, hit targets fire off a Dead Shot with 50% of Dead Shot's damage. Cooldown: 2s",
+"text": "When Gunslinger procs, hit targets fire off a Dead Shot with 50% of Dead Shot's damage. Cooldown: 2s.",
 "pic": 1
 },
 "deathward": {
 "name": "Voodoo Staff",
-"text": "Casting your ultimate summons a Death Ward at your location for 7s. The ward attacks nearby enemies for 75 pure damage, and its attacks bounce up to 6 times between enemies within 575 units. Cooldown: 20",
+"text": "Casting your ultimate summons a Death Ward at your location for 7s. The ward attacks nearby enemies for 75 pure damage, and its attacks bounce up to 6 times between enemies within 575 units. Cooldown: 20.",
 "pic": 1
 },
 "deployturrets": {
@@ -711,7 +711,7 @@
 },
 "shukuchi": {
 "name": "Loomkeeper's Chausses",
-"text": "Press your neutral item key to gain max movement speed and become invisible for 4s. Passing through units deals 150 magical damage to each enemy you touch. Cooldown: 9s",
+"text": "Press your neutral item key to gain max movement speed and become invisible for 4s. Passing through units deals 150 magical damage to each enemy you touch. Cooldown: 9s.",
 "pic": 1
 },
 "sidegunner": {
@@ -791,7 +791,7 @@
 },
 "strygwyrstooth": {
 "name": "Strygwyr's Tooth",
-"text": "Heal 1% max health on killing a unit. Casting your first ability paints a Blood Rite with a 600 radius at its target. After 2.6s, it deals 150 + 10% of your current health as pure damage to enemies inside. Cooldown: 10s",
+"text": "Heal 1% max health on killing a unit. Casting your first ability paints a Blood Rite with a 600 radius at its target. After 2.6s, it deals 150 + 10% of your current health as pure damage to enemies inside. Cooldown: 10s.",
 "pic": 1
 },
 "sugarsnaps": {
@@ -871,7 +871,7 @@
 },
 "trickhatchets": {
 "name": "Trick Hatchets",
-"text": "After switching to Ranged Form, Troll Warlord's first attack also throws a Whirling Axe (Ranged) at each of up to 2 different random enemies within 875 range. After switching to Melee Form, his first attack releases a single Whirling Axe (Melee) that whirls around him. Cooldown: 2.25s",
+"text": "After switching to Ranged Form, Troll Warlord's first attack also throws a Whirling Axe (Ranged) at each of up to 2 different random enemies within 875 range. After switching to Melee Form, his first attack releases a single Whirling Axe (Melee) that whirls around him. Cooldown: 2.25s.",
 "pic": 1
 },
 "unicycle": {

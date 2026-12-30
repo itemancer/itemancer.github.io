@@ -12,10 +12,10 @@ const SAY = { es: { tab: 'Builds', start: /^Empieza con /, item: 'Vara del Rey N
   const browser = await launch();
   let bad = 0;
   const check = (name, ok, more = '') => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : ': ' + more)); };
-  const event = await fetch(URL + 'midway.json').then((r) => r.json());      // Valve has the texts of the event only in English
+  const event = await fetch(URL + 'midway.json').then((r) => r.json());      // the names of souvenirs are known only in English
   // Valve's names of abilities and talents: a few new ones have no translation yet (tools/lang_names.py)
   const abilities = await fetch(URL + 'data/const/abilities.json').then((r) => r.json());
-  const english = new Set([...Object.values(abilities).map((a) => (a.dname || '').trim()), ...Object.values(event.souvenirs).flatMap((s) => [s.name, s.text]), ...Object.values(event.augments.abilities).flat(), ...Object.values(event.antiques).map((a) => a.name)]);
+  const english = new Set([...Object.values(abilities).map((a) => (a.dname || '').trim()), ...Object.values(event.souvenirs).map((s) => s.name), ...Object.values(event.augments.abilities).map((a) => a[1]), ...Object.values(event.antiques).map((a) => a.name)]);
 
   for (const code of ['es', 'ru']) {
     const ctx = await browser.newContext({ viewport: { width: 1400, height: 1000 }, serviceWorkers: 'block' }), page = await ctx.newPage();
@@ -29,7 +29,7 @@ const SAY = { es: { tab: 'Builds', start: /^Empieza con /, item: 'Vara del Rey N
       Object.defineProperty(window, 'speechSynthesis', { value: { speak: (u) => SAID.push(u.text + '|' + u.lang), cancel() {} } }); window.SpeechSynthesisUtterance = function (t) { this.text = t; }; });
     // The texts of the info cards too: they are drawn only when one opens
     const take = async () => { for (const x of await page.evaluate(() => {
-      for (const e of document.querySelectorAll('[data-tip]')) { const t = JSON.parse(e.dataset.tip); for (const x of [t.t, ...(e.closest('.mwso,.mwf') ? [] : [t.n]), ...t.r.flat().filter((y) => y !== 'up' && y !== 'down')]) if (x) LANG.t(String(x)); }
+      for (const e of document.querySelectorAll('[data-tip]')) { const t = JSON.parse(e.dataset.tip); for (const x of [t.t, t.n, ...t.r.flat().filter((y) => y !== 'up' && y !== 'down')]) if (x) LANG.t(String(x)); }
       const talents = new Set(typeof D === 'undefined' || !D.talents ? [] : [...D.talents.values()].flat().map((r) => r.talent.trim()));
       return [...LANG.miss].filter((x) => !talents.has(x)); })) if (!english.has(x)) miss.add(x); };
     const open = async (at) => { await page.goto('about:blank'); await page.goto(URL + at); await page.waitForTimeout(600); };
@@ -42,6 +42,11 @@ const SAY = { es: { tab: 'Builds', start: /^Empieza con /, item: 'Vara del Rey N
     check(`${code}: an item chosen in a menu still counts`, await page.evaluate(() => state.bought?.[0] === 'Black King Bar' && document.querySelectorAll('#boughtChips .chip').length === 1));
     await take();
     for (const d of DRAFTS.slice(1)) { await open(d); await ready(); await page.evaluate(() => document.querySelector('#countersMore')?.click()); await page.waitForTimeout(200); await take(); }   // no ?lang: the choice is remembered
+    const mark = async () => page.evaluate(() => [document.documentElement.translate, !!document.querySelector('meta[name=google][content=notranslate]'), document.documentElement.classList.contains('notranslate')].join());
+    const marks = [await mark()]; await open('faq.html'); marks.push(await mark()); await open('privacy.html'); marks.push(await mark()); await open(DRAFTS[4]); await ready();
+    check(`${code}: the browser is told not to translate the page again, on FAQ and Privacy too`, marks.every((x) => x === 'false,true,true'), marks.join(' | '));
+    const date = await page.textContent('#updated');
+    check(`${code}: the date in the header is in this language`, /\d/.test(date) && !/\b(Jan|Feb|Apr|Aug|Dec|AM|PM)\b/.test(date) && (code === 'es' ? /^Actualizado: / : /^Обновлено: /).test(date), date);
     const word = await page.evaluate(() => document.querySelector('[data-view=build]').textContent);
     check(`${code}: the choice is remembered`, word === SAY[code].tab, word);
     for (const h of ['#midway=kunkka', '#midway=lina', '#midway=spirit_breaker']) { await open(h); await page.waitForSelector('.mwl'); await take(); }
