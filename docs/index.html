@@ -1024,7 +1024,7 @@ function layClock() {
 }
 // Its width changes with the window, and from 0 when its tab was hidden while it was drawn (a link to another tab)
 let clockWidth = -1;
-new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== clockWidth) { clockWidth = w; layClock(); } }).observe($('phases'));
+new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== clockWidth) { clockWidth = w; requestAnimationFrame(layClock); } }).observe($('phases'));   // next frame: Safari reports a size change made in here as an error
 
 // The style buttons stand beside the hero name, the swaps inside the build card: listen on the whole view
 $('buildView').addEventListener('click', (ev) => {
