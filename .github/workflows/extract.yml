@@ -61,14 +61,18 @@ jobs:
       # If the data branch exists but can't be downloaded, stop here rather
       # than start from empty and overwrite the history.
       - name: Restore collected matches (data branch)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if git ls-remote --exit-code --heads origin data > /dev/null; then
-            git clone --depth 1 --branch data "https://github.com/${{ github.repository }}.git" data
+          code=0; tools/get_branch.sh data data || code=$?
+          if [ "$code" = 0 ]; then
             # Liquipedia pages (own branch, read once per major patch) for the knowledge layer; optional
-            git clone -q --depth 1 --branch liquipedia "https://github.com/${{ github.repository }}.git" liquipedia || true
+            tools/get_branch.sh liquipedia liquipedia || true
             rm -rf data/.git data/out
-          else
+          elif [ "$code" = 2 ]; then      # there is really no such branch: the very first run
             mkdir -p data
+          else
+            exit 1
           fi
 
       - name: Pull STRATZ hero stats and build tables

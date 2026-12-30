@@ -50,8 +50,10 @@ jobs:
 
       # Unlike the main run, keep data/out: only the draft tables change here.
       - name: Restore data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git clone --depth 1 --branch data "https://github.com/${{ github.repository }}.git" data
+          tools/get_branch.sh data data
           rm -rf data/.git
 
       - name: Collect recent matches (STRATZ guides)

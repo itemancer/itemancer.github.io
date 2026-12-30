@@ -34,13 +34,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Restore the patch (data branch) and earlier progress (liquipedia branch)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p data/out data/state
-          git clone -q --depth 1 --branch data "https://github.com/${{ github.repository }}.git" d
+          tools/get_branch.sh data d
           cp d/out/last_run.json data/out/ && rm -rf d
-          if git clone -q --depth 1 --branch liquipedia "https://github.com/${{ github.repository }}.git" l; then
-            rm -rf l/.git && mv l data/state/liquipedia
-          fi
+          code=0; tools/get_branch.sh liquipedia l || code=$?
+          [ "$code" = 0 ] && rm -rf l/.git && mv l data/state/liquipedia
+          [ "$code" != 1 ]      # refused three times: stop, or everything read so far would be lost
       - name: Read Liquipedia (resumes; stops after 300 min and saves)
         id: run
         env:

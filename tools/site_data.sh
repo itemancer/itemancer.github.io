@@ -12,7 +12,11 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 rm -rf docs/data; mkdir -p docs/data/const
 
 # Only the files listed are downloaded, not the whole branch
-git clone -q --depth 1 --branch data --filter=blob:none --no-checkout "$repo" "$tmp/d"
+for n in 1 2 3; do      # GitHub refuses a download now and then
+  git clone -q --depth 1 --branch data --filter=blob:none --no-checkout "$repo" "$tmp/d" && break
+  [ "$n" = 3 ] && { echo "::error::the data could not be downloaded"; exit 1; }
+  rm -rf "$tmp/d"; sleep $((n * 20))
+done
 git -C "$tmp/d" sparse-checkout set --no-cone '/out/hero/' '/out/hero_pos.csv' '/out/item_counters.csv' '/out/last_run.json' '/out/ability_icons.json'
 git -C "$tmp/d" checkout -q
 cp -r "$tmp/d/out/." docs/data/
