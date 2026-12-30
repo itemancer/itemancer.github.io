@@ -84,12 +84,13 @@
   const listening = () => !!lv.code && (!document.hidden || (lv.speak && inGame(lv.last)));
   // The time runs in a worker: browsers slow down the timers of a hidden page to one a minute
   function schedule(ms) {
-    if (!lv.timer) {
+    if (!ms || !listening()) return void lv.timer?.postMessage(0);
+    if (!lv.timer) {      // made only when it is needed: Safari reports an error for one that starts while the page closes
       try { lv.timer = new Worker(URL.createObjectURL(new Blob(['let t; onmessage = (e) => { clearTimeout(t); if (e.data) t = setTimeout(postMessage, e.data, 0); };']))); }
       catch (e) { let t; lv.timer = { postMessage: (n) => { clearTimeout(t); if (n) t = setTimeout(() => lv.timer.onmessage(), n); } }; }
       lv.timer.onmessage = () => { if (listening()) poll(); };
     }
-    lv.timer.postMessage(listening() ? ms : 0);
+    lv.timer.postMessage(ms);
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && lv.code) poll(); else if (!listening()) schedule(0); });
 

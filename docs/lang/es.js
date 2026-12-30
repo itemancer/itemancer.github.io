@@ -861,7 +861,7 @@ LANG.texts={
 "<a>Deleting.</a> The counts are totals without a name, so we cannot find or delete yours. What your browser keeps goes away when you clear the data of this site.":"<a>Borrar.</a> Los conteos son totales sin nombre, así que no podemos encontrar ni borrar los tuyos. Lo que guarda tu navegador desaparece cuando borras los datos de este sitio.",
 "<a>Changes.</a> This page can change. The date at the top says when it last did.":"<a>Cambios.</a> Esta página puede cambiar. La fecha de arriba dice cuándo cambió por última vez.",
 "Game screen":"Pantalla de partida",
-"Full page":"Página completa",
+"Full page":"Ver todo",
 "Spoken tips off":"Consejos por voz: no",
 "Spoken tips on":"Consejos por voz: sí",
 "#% less gold":"-#% de oro",
@@ -886,7 +886,7 @@ LANG.texts={
 "Enchantment":"Encantamiento",
 "Not offered? Then:":"¿No sale? Entonces:",
 "Good against them":"Buenos contra ellos",
-"Add the enemy heroes on the full page to see it.":"Añade los héroes enemigos en la página completa para verlo.",
+"Add the enemy heroes on the full page to see it.":"Añade los héroes enemigos en la página normal para verlo.",
 "What is the Game screen?":"¿Qué es la pantalla de partida?",
-"While you play, the page shows only what you need now, big enough to read at a glance: your next item, the one after it, the talent, the neutral item, and what is good against the enemies. It opens by itself when your game starts, and the screen stays on. <a>Full page</a> closes it for the rest of that game; <b>Game screen</b> at the top brings it back.":"Mientras juegas, la página muestra solo lo que necesitas ahora, en grande para leerlo de un vistazo: tu siguiente objeto, el que viene después, el talento, el objeto neutral y lo que es bueno contra los enemigos. Se abre sola cuando empieza tu partida, y la pantalla no se apaga. <a>Página completa</a> la cierra hasta el final de esa partida; <b>Pantalla de partida</b>, arriba, la abre de nuevo."
+"While you play, the page shows only what you need now, big enough to read at a glance: your next item, the one after it, the talent, the neutral item, and what is good against the enemies. It opens by itself when your game starts, and the screen stays on. <a>Full page</a> closes it for the rest of that game; <b>Game screen</b> at the top brings it back.":"Mientras juegas, la página muestra solo lo que necesitas ahora, en grande para leerlo de un vistazo: tu siguiente objeto, el que viene después, el talento, el objeto neutral y lo que es bueno contra los enemigos. Se abre sola cuando empieza tu partida, y la pantalla no se apaga. <a>Ver todo</a> la cierra hasta el final de esa partida; <b>Pantalla de partida</b>, arriba, la abre de nuevo."
 };

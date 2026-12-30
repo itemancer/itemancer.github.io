@@ -105,3 +105,5 @@ IT-102 | Chrome translated our Spanish and Russian back into English | ${code}: 
 IT-103 | Event texts and the date stayed English in Spanish and Russian | every souvenir and ability augment of the event has a translation; ${code}: the date in the header is in this language
 IT-104 | A data update stopped when GitHub refused one download | a_refused_download_is_tried_three_times; a_refused_question_never_looks_like_no_data_yet
 IT-105 | Spoken tips went silent when Dota covered the page (one screen) | spoken tips go on while the page is hidden
+IT-106 | The new timer gave an error in Safari when the page closed | the_page_is_checked_in_three_browsers_before_a_publish
+IT-107 | In Firefox the Spanish header of the Game screen was wider than a phone | Game screen: every hero fits without scrolling
