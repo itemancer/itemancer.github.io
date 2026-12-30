@@ -54,6 +54,9 @@ test('several sentences in one text are translated one by one', () => {
   assert.equal(es.find('In game · 12:30 · updated 5 s ago'), 'En partida · 12:30 · actualizado hace 5 s');
   assert.equal(ru.find('Next: Yasha around 20 min. Slots are full: sell Bracer or move it to the backpack.'), 'Далее: Yasha примерно на 20 мин. Ячейки заняты: продайте Bracer или уберите в рюкзак.');
 });
+test('an address is not a text to translate', () => {
+  const missed = es.miss.size; assert.equal(es.t('http://localhost:8765/?src=app#live=ABCDEFGH'), 'http://localhost:8765/?src=app#live=ABCDEFGH'); assert.equal(es.miss.size, missed);
+});
 test('a sentence that is not ours stays English as a whole, never half translated', () => {
   for (const l of [es, ru]) for (const s of ['Blocks the next spell that hits you', 'You and your team are fast', 'Reveals enemies near the ship and burns them']) assert.equal(l.find(s), null, s);
 });

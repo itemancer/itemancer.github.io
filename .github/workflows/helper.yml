@@ -47,6 +47,14 @@ jobs:
         with:
           go-version: "1.24"
           cache: false   # standard library only: no go.sum to cache
+      - name: Stop now if this version was released before
+        if: inputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          last=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 --json tagName --jq '.[0].tagName')
+          if gh release view "helper-v$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then echo "::error::$VERSION was released before, the newest is $last: take the next number"; exit 1; fi
       - name: Embed the app icon in the .exe
         working-directory: helper
         run: |

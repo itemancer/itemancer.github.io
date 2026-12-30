@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write              # start the publish
 
 jobs:
   portraits:
@@ -23,6 +24,8 @@ jobs:
       - run: pip install pillow==11.*
       - run: python tools/hero_portraits.py
       - name: Commit changes (if any)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add docs/heroes
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
@@ -31,3 +34,4 @@ jobs:
           git commit -q -m "Update hero portraits"
           git pull -q --rebase origin main
           git push -q origin HEAD:main
+          gh workflow run pages.yml --ref main     # a push by a workflow starts no other workflow

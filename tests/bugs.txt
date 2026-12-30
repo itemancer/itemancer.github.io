@@ -1,0 +1,106 @@
+# Every bug of the issue log and the check that finds it again: number | bug | name of the check (more than one: "; ").
+# tests/test_bugs.py reads this list: a bug without a check, or with a check that is gone, stops the publish.
+IT-001 | No positions in the match data | empty_tables_are_found
+IT-002 | First full data run failed: 2 IP addresses only | ip_limit_waits_then_succeeds
+IT-003 | Test for the IP limit failed on GitHub | ip_limit_waits_then_succeeds
+IT-004 | Magic heroes got counters against physical damage | intelligence_carry_gets_no_physical_counters
+IT-005 | "Or" items that win less were offered | swaps: an evasive enemy offers Monkey King Bar; the best mid-game item never wins less
+IT-006 | Level 10 talents were missing | slots_map_to_tiers_and_names; missing_talent_option_is_filled_in_without_rates
+IT-007 | Win rates in the draft tables were too high | guide_hero_results_are_not_counted
+IT-008 | The Android app crashed when it started | app_colors_are_resources
+IT-009 | 3 talents in one level | shared_talent_id_uses_each_heroes_own_tier; three_talents_in_one_level_are_found
+IT-010 | Python cache files in the repository | no_computer_files_in_git
+IT-011 | Supports were told that they farm too little | supports never get low-farm points
+IT-012 | A support was compared with the enemy carry | Lion (pos 4): gold compared with Rubick
+IT-013 | Wrong positions guessed | positions: 9039280243 (OpenDota position_est is wrong here); positions: each team gets 1-5 exactly once
+IT-014 | New talents looked like "Picked 100%" | talents: no comparison when one option has no STRATZ stats
+IT-015 | Boots at 70273031 minutes | boots_come_from_their_own_list; impossible_minutes_are_found
+IT-016 | No neutral item data | guides_retry_without_the_neutral_field; every build has neutral items
+IT-017 | Sold or upgraded items were called skipped | unparsed match: cheap items (maybe sold) and upgraded items are not called skipped
+IT-018 | 5 heroes failed: too many requests | rate_limit_is_not_retried_with_fewer_fields; a_few_failures_still_publish
+IT-019 | Site publish failed: 0 artifacts found | publish_waits_and_may_read_the_upload
+IT-020 | First setup of the live relay failed twice | relay_setup_waits_and_checks_itself
+IT-021 | PC helper release failed: the version exists already | helper_release_looks_for_a_used_version_first
+IT-022 | Early items were suggested late in the game | 24 min: the plan goes on after an unusual item; slots full: sell or backpack the cheapest held item
+IT-023 | Publish failed after the move to itemancer | publish_waits_and_may_read_the_upload
+IT-024 | Data stopped updating on time | relay_keeps_its_settings; old_data_and_few_matches_are_problems
+IT-025 | Microsoft Store package failed | store_version_gets_four_numbers
+IT-026 | Aghanim's Shard and Blessing never counted as bought | TestUsedUpShardAndBlessingCountAsBought
+IT-027 | Upgraded items looked sold | recipes_follow_every_level
+IT-028 | A broken settings file stopped the helper | TestBrokenConfigStartsFresh
+IT-029 | An old game stayed on the page | no news for 5 minutes: the game no longer counts as running
+IT-030 | Live could use up its free daily limit | writes: unchanged updates are kept in memory; daily limit: nothing is said until under 20% is left
+IT-031 | Match details came back empty | number_keys_like_the_real_store
+IT-032 | Live could tell you to sell Aegis or Divine Rapier | slots full: never offers Aegis
+IT-033 | Abilities counted as healing by mistake | health_is_not_healing
+IT-034 | Linken's Sphere rule was wrong | earth_spike_and_finger
+IT-035 | Two heroes could have the same position | position change swaps with the teammate
+IT-036 | Spoken tips and the build card did not match | live advice: bought items with their time, then the plan, and what to say about it
+IT-037 | Publish and data run stopped by a test | nothing_is_published_without_its_tests
+IT-038 | Starting items cost more than you have | few_starts_or_too_much_gold_say_nothing; starting_gold_from_the_changelog
+IT-039 | Liquipedia copy could be erased | liquipedia_has_its_own_branch
+IT-040 | "Done by" minute moved by a few lucky games | summary_aim_is_last_step_at_or_above_average
+IT-041 | Two times on an item were not clear | one minute on an item, the second one only in its card with words
+IT-042 | Neutral item tip was repeated | neutral: best per tier by clock, and how the held one compares
+IT-043 | "Or" items got the wrong time and tick | swaps: an evasive enemy offers Monkey King Bar
+IT-044 | Late game items were missing | every_item_over_the_floor_is_listed_not_just_10
+IT-045 | Turbo games mixed into enchantments | turbo_games_use_half_times_and_old_tier_enchantments_are_left_out
+IT-046 | Collecting buy times stopped after a few errors | one_failure_moves_on_and_does_not_block_the_queue
+IT-047 | Screenshots of a window or a crop were not read | ${layout}: a small window in the corner of a bigger screen
+IT-048 | A slow download held up publishing | tests_never_use_the_internet
+IT-049 | Failed downloads looked like "no data" | a file that does not exist is null
+IT-050 | Live saved every minute again | after Cloudflare clears its memory, the once-a-minute save still comes due
+IT-051 | The old hero stayed on the page while a new one loaded | while a new hero loads, the page says so and dims the old cards
+IT-052 | Links could hold anything | links: any case works, unknown heroes, repeats and bad positions are dropped
+IT-053 | Very short builds looked complete | a build with few items does not say High
+IT-054 | The build did not fit the game | before a game: every item is paid for by the usual gold, in order, none twice
+IT-055 | Exact counter reasons disappeared every 6 hours | hero_files_carry_the_specific_counter_reasons
+IT-056 | Second bot game showed items of the first | TestTwoBotGamesInARow; second game: nothing left over from the first
+IT-057 | Parts like Hyperstone were shown as goals | a loose part is never a goal of its own
+IT-058 | "Better against this draft" said nothing true | removed_advice_stays_away
+IT-059 | Best mid-game item favored late items | best mid-game item: any big one of minutes 15 to 30
+IT-060 | Talent win rates were wrong | talents_taken_from_level_26_are_not_a_choice
+IT-061 | Neutral items in a poor order | neutral order: the score when there is one
+IT-062 | Only few enemy items could be tapped | counters: the best answer to an item you tapped is always in the list
+IT-063 | Arcane Blink had a healing counter | arcane_blink_is_not_a_healing_item
+IT-064 | Tier 1 neutral items and enchantments are missing | compact_keeps_what_was_crafted_at_every_tier
+IT-065 | Info cards missing on some items | every item has its info card
+IT-066 | Counters did not fit your position | counters fit your position: a carry gets Monkey King Bar
+IT-067 | 8 abilities shown as a danger by mistake | a_stun_on_the_hero_itself_is_no_threat
+IT-068 | A 6 hour data run failed completely | last_good_copy
+IT-069 | Items in the wrong place on the match clock | the starting items stand above the clock; the timeline fits the screen after a start on another tab
+IT-070 | Build style buttons do nothing | build style button changes the plan
+IT-071 | A review and a refresh delete your draft | refresh on a review keeps the review and the draft
+IT-072 | Keyboard jumps to the top after a pick | hero picker by keyboard: picks, closes, keeps the focus
+IT-073 | Info cards do not open with the keyboard | item info card opens by keyboard
+IT-074 | The page jumps while it loads on a computer | the page does not jump while it loads
+IT-075 | Position buttons too small on phones | position buttons on a phone can be tapped and do not zoom
+IT-076 | Wrong message without internet | no internet and a busy OpenDota have their own message
+IT-077 | Wrong words for screen readers | screen readers hear "your hero"
+IT-078 | The Back button leaves the site | Back goes through the tabs and keeps the draft
+IT-079 | "Best mid-game item" can be a losing one | the best mid-game item never wins less
+IT-080 | Win chance may be too extreme | matchups_are_measured_against_the_same_table
+IT-081 | Midway tab: "Could not load the event builds" | data the page cannot read: it offers a refresh; the event data is asked for anew, never an old copy
+IT-082 | The link #midway does not open the event tab | #midway typed while the site is open works too, and Back returns
+IT-083 | Event link with a hero's normal name opens another hero | #midway=${link} opens ${name}
+IT-084 | First way to choose event builds was mostly luck | event_builds_need_enough_runs
+IT-085 | 21 of 26 unique event items had no picture | every picture of the event tab loads
+IT-086 | Event win rates look higher than in real games | the event tab says that its win rates look too high
+IT-087 | Header too wide after adding FAQ and Share | no page is wider than the screen, and the tabs stay in one row
+IT-088 | A souvenir was called weak and good at the same time | no souvenir is weak and good at the same time
+IT-089 | Recipes did not show how to build the parts | a part that must be built too shows its own recipe
+IT-090 | The web address does not follow your clicks | the address follows the tabs
+IT-091 | Back skips a step after a second visit to the event tab | Back returns to every tab, also after a second visit to the event
+IT-092 | "Back to Itemancer" loses your tab and draft | "Back to Itemancer" on the FAQ opens the tab, hero and draft you left
+IT-093 | Starting items missing at the start of a live game | 0:00: starting items above the clock
+IT-094 | A data run lost its matches when saving failed | saving_the_data_is_tried_three_times
+IT-095 | Largo, Kez and Bex have builds from very few wins | only_heroes_that_never_have_a_guide
+IT-096 | The timeline is vertical on a wide screen | the timeline fits the screen after a start on another tab
+IT-097 | Starting items show one of each, never two or three | two_starts_that_differ_are_both_shown_the_common_one_first
+IT-098 | Ability Draft games count as normal games in the neutral enchantments | ability_draft_is_left_out_of_the_enchantments
+IT-099 | Safari reports a page error when the timeline is drawn | the_page_is_checked_in_three_browsers_before_a_publish
+IT-100 | The publish stopped: the address of the QR code counted as a text without translation | an address is not a text to translate
+IT-101 | After a broken settings file the helper works without its key | TestBrokenConfigStartsFresh
+IT-102 | Chrome translated our Spanish and Russian back into English | ${code}: the browser is told not to translate the page again, on FAQ and Privacy too
+IT-103 | Event texts and the date stayed English in Spanish and Russian | every souvenir and ability augment of the event has a translation; ${code}: the date in the header is in this language
+IT-104 | A data update stopped when GitHub refused one download | a_refused_download_is_tried_three_times; a_refused_question_never_looks_like_no_data_yet

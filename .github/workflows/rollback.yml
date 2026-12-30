@@ -1,0 +1,54 @@
+name: Roll back
+
+# One button to go back. GitHub -> Actions -> "Roll back" -> Run workflow.
+#   site: the page and its code as they were at a mark (site-2026-12-29-2137, see the list of tags) or a commit.
+#         A new commit on main; then the site is published, without the long page check: that version passed it before.
+#   data: the build data of the last clean night of a weekday (nightly.yml keeps one copy per weekday: 7 days back).
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What should go back?
+        type: choice
+        options: [site, data]
+        default: site
+      to:
+        description: "site: a mark like site-2026-12-29-2137. data: a weekday like mon"
+        required: true
+
+permissions:
+  contents: write          # the new commit on main, or the branch "data"
+  actions: write           # start the publish
+
+concurrency:
+  group: rollback
+
+jobs:
+  back:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TO: ${{ inputs.to }}                 # through the environment: a typed text never becomes part of a command
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none       # the history without every old file; what is needed is fetched
+      - name: The site
+        if: inputs.what == 'site'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tools/rollback.sh "$TO"
+          git push origin HEAD:main
+      - name: The data
+        if: inputs.what == 'data'
+        run: |
+          case "$TO" in mon|tue|wed|thu|fri|sat|sun) ;; *) echo "::error::Write a weekday: mon, tue, wed, thu, fri, sat or sun"; exit 1;; esac
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/data-$TO" --jq .object.sha) || { echo "::error::There is no copy of $TO"; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/commits/$sha" --jq '"Going back to: " + .commit.message'
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/data" -f sha="$sha" -F force=true --jq .object.sha
+      - name: Publish
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f quick=true

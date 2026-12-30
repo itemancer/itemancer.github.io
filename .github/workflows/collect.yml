@@ -55,11 +55,15 @@ jobs:
         run: |
           tools/get_branch.sh data data
           rm -rf data/.git
+          cp -r data/out /tmp/before             # what is online now, to compare with
 
       - name: Collect recent matches (STRATZ guides)
         env:
           STRATZ_TOKEN: ${{ secrets.STRATZ_TOKEN }}
         run: python extractor/collect_matches.py
+
+      - name: Compare with the data that is online
+        run: python tools/check_data.py /tmp/before data/out
 
       - name: Publish data branch (single commit, no history growth)
         env:

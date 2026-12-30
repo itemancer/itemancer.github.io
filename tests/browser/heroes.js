@@ -22,6 +22,8 @@ const KNOWN = { items: ['Largo 5'], start: ['Tiny 4'] };
         state.you = { hero, pos }; await refresh();
         const main = document.getElementById('buildView');
         out.push({ at: `${hero} ${pos}`, items: n('.clk .pt'), start: n('#phases .phase:first-child .mini'), skills: n('#skills .sk'), talents: n('#talents .tl, #talents .tr, #talents > *'), neutrals: n('#neutrals img'),
+          sure: document.getElementById('confBuild').textContent.trim(), noCard: [...main.querySelectorAll('img[src*="/items/"]')].filter((i) => !i.closest('[data-tip]') && (!i.closest('.mini') || i.closest('#extras'))).map((i) => i.src.split('/').pop())[0],
+          two: [...main.querySelectorAll('#phases .pt')].filter((x) => (x.innerText.match(/\d+ min/g) || []).length > 1).length,
           text: (main.innerText.match(/.{0,15}(undefined|NaN|\[object|Infinity).{0,15}/) || [''])[0], pics: [...main.querySelectorAll('img')].map((i) => i.src) });
       }
       return out.length ? out : [{ at: hero, none: true }];
@@ -34,6 +36,10 @@ const KNOWN = { items: ['Largo 5'], start: ['Tiny 4'] };
   check('every build has skills', at((x) => x.skills < 3));
   check('every build has talents', at((x) => x.talents < 3));
   check('every build has neutral items', at((x) => x.neutrals < 3));
+  check('a build with few items does not say High', at((x) => x.items < 6 && /high/i.test(x.sure)));
+  check('every item has its info card',   // starting items need none: their name stands beside the picture
+    built.filter((x) => x.noCard).map((x) => `${x.at} ${x.noCard}`));
+  check('one minute on an item, the second one only in its card with words', built.filter((x) => x.two).map((x) => x.at));
   check('no broken words like "undefined"', built.filter((x) => x.text).map((x) => `${x.at} "${x.text}"`));
   const pics = [...new Set(built.flatMap((x) => x.pics))];
   const broken = await page.evaluate(async (pics) => {

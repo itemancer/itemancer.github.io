@@ -3,7 +3,7 @@
 fresh data, outside services. Changes nothing on the site. Writes the result for the 1 AM message:
   python3 tools/nightly_check.py result.json        SITE=<address> checks another copy
 ENGINES="webkit firefox" also runs the browser checks in Safari's engine and in Firefox (Playwright must have them).
-  python3 tools/nightly_check.py --before-publish   only the browser checks in Chrome; exit code 1 stops the publish (pages.yml)
+  python3 tools/nightly_check.py --before-publish   only the browser checks, in the browser ENGINE; exit code 1 stops the publish (pages.yml)
 """
 import json
 import os
@@ -87,8 +87,9 @@ def services():
 
 
 def before_publish():
-    """Chrome only, on the copy at SITE. True when nothing failed."""
-    bad = [f"{name}: {what}" for name, script in BROWSER.items() for ok, what in browser(script) if not ok]
+    """One browser (ENGINE, Chrome if not said), on the copy at SITE. True when nothing failed."""
+    engine = os.environ.get("ENGINE", "chromium")
+    bad = [f"{name}: {what}" for name, script in BROWSER.items() for ok, what in browser(script, engine) if not ok]
     print("\n".join(f"::error::{x}" for x in bad) or "The page is fine")
     return not bad
 

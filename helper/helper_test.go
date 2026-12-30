@@ -128,6 +128,20 @@ func TestShouldSendOnlyOnRealChangesOrEvery15s(t *testing.T) {
 	}
 }
 
+func TestBrokenConfigStartsFresh(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "config.json")
+	if err := os.WriteFile(path, []byte(`{"gsi_token": "abc`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	c, err := loadConfig(path)
+	if err != nil || len(c.GSIToken) != 32 {
+		t.Fatalf("a broken settings file must give new settings with a key: %+v, %v", c, err)
+	}
+	if again, err := loadConfig(path); err != nil || again.GSIToken != c.GSIToken {
+		t.Fatalf("the new settings were not saved: %+v, %v", again, err)
+	}
+}
+
 func TestSteamLibraryDiscovery(t *testing.T) {
 	if got := regValue("\r\nHKEY_CURRENT_USER\\Software\\Valve\\Steam\r\n    SteamPath    REG_SZ    c:/program files (x86)/steam\r\n"); got != "c:/program files (x86)/steam" {
 		t.Fatalf("regValue: %q", got)

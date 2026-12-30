@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 */6 * * *"   # every 6 hours at :17 UTC (STRATZ updates its stats daily)
   workflow_dispatch:          # "Run workflow" button for manual runs
+    inputs:
+      anyway:
+        description: Publish even when many builds change (after a look at the list in the stopped run)
+        type: boolean
+        default: false
   push:                       # also refresh right after the extractor changes
     branches: [main]
     paths:
@@ -68,7 +73,8 @@ jobs:
           if [ "$code" = 0 ]; then
             # Liquipedia pages (own branch, read once per major patch) for the knowledge layer; optional
             tools/get_branch.sh liquipedia liquipedia || true
-            rm -rf data/.git data/out
+            mv data/out /tmp/before             # what is online now, to compare with
+            rm -rf data/.git
           elif [ "$code" = 2 ]; then      # there is really no such branch: the very first run
             mkdir -p data
           else
@@ -79,6 +85,11 @@ jobs:
         env:
           STRATZ_TOKEN: ${{ secrets.STRATZ_TOKEN }}
         run: python extractor/run.py
+
+      # Empty tables, impossible minutes or builds that all turn around at once: the data that is online stays
+      - name: Compare with the data that is online
+        if: ${{ !inputs.anyway }}
+        run: python tools/check_data.py /tmp/before data/out
 
       # Tables are rebuilt each run; data/state keeps the collected guide
       # matches. If the step above fails, this step is skipped and the

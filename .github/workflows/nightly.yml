@@ -7,9 +7,9 @@ name: Nightly check
 on:
   schedule:
     - cron: "10 5 * * *"
-  push:                      # the check itself changed: run it once
-    branches: [main]
-    paths: ["tools/nightly_check.py", "tests/browser/**", ".github/workflows/nightly.yml"]
+  workflow_run:              # a new version went live: look at the real site once (in Chrome; the three browsers had it before)
+    workflows: ["Test and publish site"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -22,6 +22,7 @@ concurrency:
 
 jobs:
   check:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -48,12 +49,12 @@ jobs:
         if: steps.guard.outputs.run == 'true'
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"     # the runner has Chrome; the other two are added below
-          ENGINES: webkit firefox
+          ENGINES: ${{ github.event_name != 'workflow_run' && 'webkit firefox' || '' }}
         run: |
           mkdir -p /tmp/node /tmp/result
           npm install --prefix /tmp/node --no-audit --no-fund playwright@1.63.0
           # Without them the check still runs, and says that Safari and Firefox could not be opened
-          env -u PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD /tmp/node/node_modules/.bin/playwright install --with-deps $ENGINES || echo "::warning::Safari's engine or Firefox was not installed"
+          [ -z "$ENGINES" ] || env -u PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD /tmp/node/node_modules/.bin/playwright install --with-deps $ENGINES || echo "::warning::Safari's engine or Firefox was not installed"
           NODE_PATH=/tmp/node/node_modules python3 tools/nightly_check.py /tmp/result/last.json
       - name: Save the result
         if: steps.guard.outputs.run == 'true'
@@ -65,3 +66,17 @@ jobs:
           git add last.json
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Nightly check"
           "$GITHUB_WORKSPACE/tools/push_branch.sh" checks
+      # One copy of the data per weekday, so "Roll back" can take the data up to 7 days back. Only on a night when the
+      # builds and their age are fine, so a copy is never of bad data. A branch name for a commit that is there already: no upload.
+      - name: Keep a copy of the data
+        if: steps.guard.outputs.run == 'true' && github.event_name != 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if jq -e '.problems | map(select(test("^(Every hero|Fresh data)"))) | length > 0' /tmp/result/last.json; then
+            echo "::warning::Not copied: tonight's check found a problem with the data"; exit 0
+          fi
+          copy=data-$(TZ=America/Toronto date +%a | tr '[:upper:]' '[:lower:]')
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/data" --jq .object.sha)
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/$copy" -f sha="$sha" -F force=true --jq .ref \
+            || gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$copy" -f sha="$sha" --jq .ref

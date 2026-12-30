@@ -1,7 +1,7 @@
 name: Update Midway event builds
 
 # Looks once a week (Monday) if the event data set changed. If it did: makes docs/midway.json again and commits it.
-# The site shows it after the next publish (data runs publish every 6 hours). Nothing happens in the other weeks.
+# Then it starts the publish, with the page check. Nothing happens in the other weeks.
 on:
   schedule:
     - cron: "52 4 * * 1"
@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: write              # start the publish
 
 jobs:
   builds:
@@ -30,6 +31,7 @@ jobs:
       - if: steps.check.outputs.new
         env:
           NEW: ${{ steps.check.outputs.new }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           pip install -q duckdb numpy
           data=https://huggingface.co/datasets/CCMiles32/dota2-midway-of-madness/resolve/main
@@ -45,3 +47,4 @@ jobs:
           git commit -q -m "Update Midway event builds"
           git pull -q --rebase origin main
           git push -q origin HEAD:main
+          gh workflow run pages.yml --ref main     # a push by a workflow starts no other workflow

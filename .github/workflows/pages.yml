@@ -10,6 +10,11 @@ on:
     workflows: ["Update Dota 2 build data"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      quick:
+        description: Without the page check in the three browsers (only for a version that passed it before)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,12 +24,34 @@ concurrency:
   cancel-in-progress: false   # let a publish finish; the next push publishes after it
 
 jobs:
-  test:
+  # New build data (every 6 hours) goes out with the last version that passed everything, never with a newer one on main
+  # that failed a check. A push publishes itself.
+  which:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ref: ${{ steps.ref.outputs.ref }}
+    steps:
+      - id: ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ref=$GITHUB_SHA
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            last=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/site-" --paginate --jq '.[].ref' | sort | tail -1)
+            [ -z "$last" ] || ref=$last
+          fi
+          echo "ref=$ref" | tee -a "$GITHUB_OUTPUT"
+
+  test:
+    needs: which
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.which.outputs.ref }}
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
@@ -41,23 +68,43 @@ jobs:
           python-version: "3.12"
       - name: Extractor tests
         run: python -m unittest discover -s tests
-      # The new page as a visitor sees it: clicks, every hero, a made-up live game. New build data alone (every 6 hours) skips it
+
+  # The new page as a visitor sees it: clicks, every hero, a made-up live game, the languages, the counter. In Chrome, in
+  # Safari's engine and in Firefox side by side: an error that only Safari showed was found after the push (Dec 29, 2026).
+  # New build data alone (every 6 hours) skips it.
+  page:
+    needs: which
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.quick)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit, firefox]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.which.outputs.ref }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
       - name: Copy the build data for the page check
-        if: github.event_name != 'workflow_run'
         run: tools/site_data.sh
-      - name: Page check (Chrome)
-        if: github.event_name != 'workflow_run'
+      - name: Page check
         env:
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"     # the runner has Chrome
+          ENGINE: ${{ matrix.engine }}
           SITE: http://localhost:8765/
         run: |
-          npm install --prefix /tmp/node --no-audit --no-fund playwright@1.63.0
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix /tmp/node --no-audit --no-fund playwright@1.63.0
+          # The runner has Chrome; the other two are downloaded
+          [ "$ENGINE" = chromium ] || /tmp/node/node_modules/.bin/playwright install --with-deps "$ENGINE"
           (cd docs && exec python3 -m http.server 8765 > /dev/null 2>&1) &
           curl -sf --retry 10 --retry-connrefused --retry-delay 1 "$SITE" > /dev/null
           NODE_PATH=/tmp/node/node_modules python3 tools/nightly_check.py --before-publish
 
   deploy:
-    needs: test               # no publish unless every test passed
+    needs: [which, test, page]       # no publish unless every test passed; "page" may be skipped, never failed
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.test.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.page.result) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -69,6 +116,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.which.outputs.ref }}
       - name: Copy the build data into the site
         run: tools/site_data.sh
       - uses: actions/configure-pages@v6
@@ -87,3 +136,19 @@ jobs:
               || { echo "::error::data/$f is not on the site"; exit 1; }
             echo "data/$f: $(wc -c < /tmp/f) bytes"
           done
+
+  # A mark on every version that went live, with the time in Toronto: site-2026-12-29-2137. "Roll back" takes it.
+  mark:
+    needs: deploy
+    if: ${{ !cancelled() && github.event_name != 'workflow_run' && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mark="site-$(TZ=America/Toronto date +%Y-%m-%d-%H%M)"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$mark" -f sha="$GITHUB_SHA" --jq .ref
+          echo "This version is **$mark**. To come back to it: Actions, Roll back, site, $mark" >> "$GITHUB_STEP_SUMMARY"

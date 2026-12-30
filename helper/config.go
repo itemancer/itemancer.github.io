@@ -9,6 +9,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
+	"log"
 	"os"
 	"path/filepath"
 )
@@ -42,7 +43,8 @@ func loadConfig(path string) (*Config, error) {
 	b, err := os.ReadFile(path)
 	if err == nil {
 		if err := json.Unmarshal(b, c); err != nil {
-			return nil, err
+			log.Printf("settings %s: %v", path, err)
+			c = &Config{} // a broken file: start fresh, with a new key, rather than stop with no window to explain why
 		}
 	} else if !os.IsNotExist(err) {
 		return nil, err

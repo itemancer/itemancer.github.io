@@ -6,10 +6,10 @@ const URL = process.env.SITE || 'http://localhost:8765/';
 (async () => {
   const browser = await launch();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' }), page = await ctx.newPage();
-  let bad = 0, st = null, bought = {}; const errors = [], words = [];
+  let bad = 0, st = null, age = 3000, bought = {}; const errors = [], words = [];
   const check = (name, ok, more = '') => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : ': ' + JSON.stringify(more))); };
   page.on('pageerror', (e) => errors.push(e.message));
-  await ctx.route(/dota2-live-relay/, (r) => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ t: Date.now() - 3000, state: st }) }));
+  await ctx.route(/dota2-live-relay/, (r) => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ t: Date.now() - age, state: st }) }));
   await ctx.addInitScript(() => { localStorage.setItem('liveCode', 'ABCDEFGH'); localStorage.setItem('liveSpeak', '1'); window.SAID = [];
     Object.defineProperty(window, 'speechSynthesis', { value: { speak: (u) => SAID.push(u.text), cancel() {} } }); window.SpeechSynthesisUtterance = function (t) { this.text = t; }; });
   await page.goto(URL); await page.waitForSelector('#phases .pt');
@@ -48,6 +48,10 @@ const URL = process.env.SITE || 'http://localhost:8765/';
   check('second game: nothing left over from the first', r.card && !r.done.some((x) => /Radiance|Blink/.test(x)) && r.done.length === 2, r);
   r = await see('real match over', game(2100, 500, ['bracer', 'magic_wand', 'blink'], { phase: 'postgame', match_id: '9039280243', level: 22 }));
   check('real match over: offers the review', r.review, r);
+  // Dota closed in the middle of a game: no news for 5 minutes, and the page no longer shows it as running
+  bought = {}; r = await see('a third game', game(600, 900, ['bracer'])); const running = r.card;
+  age = 6 * 60000; r = await see('no news for 6 minutes', st);
+  check('no news for 5 minutes: the game no longer counts as running', running && !r.card && /Last game/.test(await page.textContent('#lvGame')), r);
   check('no broken words like "undefined"', !words.length, words);
   check('no page error', !errors.length, errors);
   await browser.close(); process.exit(bad ? 1 : 0);

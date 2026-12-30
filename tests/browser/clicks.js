@@ -172,6 +172,17 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
     const v = await p.evaluate(() => window.shift); if (v > worst[0]) worst = [v, width, hash.slice(0, 12)]; await p.context().close();
   }
   if (engine === 'chromium') check('the page does not jump while it loads', worst[0] < 0.1, worst.join(' '));
+  // A slow hero file: the page says that it loads and dims the old cards, it does not show the last hero as the new one
+  { const p = await (await browser.newContext({ viewport: { width: 1200, height: 900 }, serviceWorkers: 'block' })).newPage();
+    await p.goto(URL + DRAFT); await p.waitForSelector('#phases .pt'); await p.waitForTimeout(500);
+    let go; const gate = new Promise((r) => { go = r; }); await p.route(/data\/hero\/pudge/, async (r) => { await gate; await r.continue(); });
+    await p.evaluate(() => { state.you.hero = 'Pudge'; renderSlots(); refresh(); }); await p.waitForTimeout(500);
+    const wait = await p.evaluate(() => [document.getElementById('status').textContent, buildView.classList.contains('busy')].join()); go(); await p.waitForTimeout(1500);
+    const after = await p.evaluate(() => buildView.classList.contains('busy'));
+    check('while a new hero loads, the page says so and dims the old cards', /Loading Pudge…,true/.test(wait) && !after, wait + ' ' + after); await p.context().close(); }
+  // Event data comes from runs that people sent in: the page must say that the win rates look too high
+  { const p = await (await browser.newContext({ serviceWorkers: 'block' })).newPage(); await p.goto(URL + '#midway'); await p.waitForSelector('.mwb');
+    check('the event tab says that its win rates look too high', /look too high[\s\S]*random sample/.test(await p.innerText('#midwayView'))); await p.context().close(); }
   await browser.close();
   console.log(bad ? bad + ' failed' : 'all good'); process.exit(bad ? 1 : 0);
 })();
