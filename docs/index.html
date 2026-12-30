@@ -116,7 +116,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .ct{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.ct:first-child{border-top:0}.ct.seen{box-shadow:inset 3px 0 var(--gold);padding-left:10px}.ct.seen span{color:var(--gold)}.ct .ci{width:48px;aspect-ratio:88/64;object-fit:cover;border-radius:6px}.ct b{display:block;font-size:14px}.ct span{font-size:13px;color:var(--muted)}
 .cf{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:168px}.cf img{width:36px;height:21px;object-fit:cover;border-radius:3px}.ct.more{display:none}.all .ct.more{display:grid}.all #countersMore{display:none}
 .wy{font-size:11px;line-height:1.25;color:var(--muted);font-weight:400}.ct .cw{display:block;color:var(--foe);font-size:12px;margin-top:2px}#careful{margin-top:12px;padding:10px 12px;border:1px solid #6b3a34;border-radius:10px;background:#211715;font-size:13px}#careful[hidden]{display:none}.cr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:8px}.cr>img{width:34px;aspect-ratio:88/64;object-fit:cover;border-radius:4px}.cr .muted{font-size:11px}
-.palso{display:flex;flex-wrap:wrap;align-items:center}
+.palso,.st1{display:flex;flex-wrap:wrap;align-items:center}.st1{width:100%}.sor{width:100%;color:var(--gold);font-weight:700;font-size:16px;line-height:1.2}
 .mini{display:inline-flex;align-items:center;gap:5px;margin:3px 10px 3px 0;font-size:13px;vertical-align:middle}.mini img{width:26px;height:19px;border-radius:3px;object-fit:cover;background:var(--well)}.mini .s{font-size:11px;color:var(--muted)}
 .sk{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:0 6px 6px 0;font-size:11px;color:var(--muted);vertical-align:top;min-width:36px}.sk img{width:28px;height:28px;border-radius:6px;background:var(--well)}.sk .nm{color:var(--text,var(--text));font-size:11px}.skrow{display:flex;flex-wrap:wrap;align-items:flex-start}.skarrow{align-self:center;margin:0 6px 18px 0;color:var(--muted)}
 html.app .phase{grid-template-columns:58px minmax(0,1fr);gap:8px} html.app .pt{width:78px} html.app .cf{max-width:122px}
@@ -694,8 +694,11 @@ function setConf(id, level, label) {
 function buildRowFor(hero, pos) {
   const all = D.build.find((r) => r.hero === hero && r.pos === pos);
   const rb = state.rank ? (D.rankBuild[state.rank] || []).find((r) => r.hero === hero && r.pos === pos && r.item_1) : null;
-  return { all, rb, b: all && rb ? { ...all, ...rb, skill_priority: rb.skill_priority || all.skill_priority, starting_items: rb.starting_items || all.starting_items, talents: rb.talents || all.talents, base_log_odds: rb.base_log_odds || all.base_log_odds } : all };
+  return { all, rb, b: all && rb ? { ...all, ...rb, skill_priority: rb.skill_priority || all.skill_priority, starting_items: rb.starting_items || all.starting_items, starts: all.starts, talents: rb.talents || all.talents, base_log_odds: rb.base_log_odds || all.base_log_odds } : all };
 }
+
+// The common ways to spend the first 600 gold: one, or two ("this or that"). Until enough whole starts are collected: STRATZ's list
+const startsOf = (b) => (b?.starts || b?.starting_items || '').split(' | ').map((s) => s.split(', ').filter(Boolean)).filter((s) => s.length);
 
 function renderAll() {
   document.body.classList.remove('loading');
@@ -969,7 +972,8 @@ function renderPlan() {
     return `<span class="mini" data-item="${esc(m[1])}">${img ? `<img src="${esc(img)}" alt="">` : ''}<span>${esc(m[1])}${m[2] ? ' ×' + m[2] : ''}</span>${extra}</span>`; }).join('');
   const line = (label, sub, body) => (body ? `<div class="phase"><div class="pl">${label}<span>${sub}</span></div><div class="palso">${body}</div></div>` : '');
   const names = (s) => (s || '').split(', ').filter(Boolean).map((x) => [x]);
-  const lane = [...p.h.start, ...(p.live ? [] : D.plan.early(p.h, names(b.starting_items).map(([x]) => D.keyByName[x.replace(/ x\d+$/, '')])))];
+  const firstBuy = (startsOf(b)[0] || []).map((x) => D.keyByName[x.replace(/ x\d+$/, '')]);   // bought at 0:00: not on the clock again
+  const lane = [...p.h.start.filter(([k]) => !firstBuy.includes(k)), ...(p.live ? [] : D.plan.early(p.h, firstBuy))];
 
   const groups = [], rows = [];
   if (p.live) {
@@ -983,7 +987,7 @@ function renderPlan() {
   } else {
     groups.push(clockHTML(byMinute([...lane.map((x) => [x[1], small(x)]), ...p.steps.map((x) => [x.min, step(x)])]), Math.max(...p.steps.map((x) => x.min), 40)));
   }
-  const top = (!p.live || p.live.t < 1 ? line('Start', 'buy at 0:00', chips(names(b.starting_items))) : '') + groups[0];
+  const top = (!p.live || p.live.t < 1 ? line('Start', 'buy at 0:00', startsOf(b).map((s) => `<div class="st1">${chips(s.map((x) => [x]))}</div>`).join('<div class="sor">or</div>')) : '') + groups[0];
   // Also good: situational items and late items, none already in the plan
   const shown = new Set([...p.steps.flatMap((s) => [s.item, s.or?.item, s.instead?.item]), ...(p.live ? p.live.own : []), ...lane.map(([k]) => k)].filter(Boolean).map(n));
   const seen = new Set(), also = [...names(b.situational_items).map(([x]) => x).filter((x) => !shown.has(x)), ...lateItems(rowsOf('item'), hero, pos, shown).map((x) => x.item)].filter((x) => !seen.has(x) && seen.add(x));
@@ -1017,7 +1021,9 @@ function layClock() {
   t.forEach((e, i) => { e.style.marginLeft = `${x[i] - (i ? x[i - 1] + w[i - 1] : 0)}px`; });
   c.querySelector('.rope').innerHTML = want.map((d, i) => `<g${t[i].classList.contains('lv-done') ? ' class="done"' : ''}><path d="M${d} 0V8L${x[i] + w[i] / 2} 26V34"/><circle cx="${d}" cy="3" r="3"/></g>`).join('');
 }
-addEventListener('resize', layClock);
+// Its width changes with the window, and from 0 when its tab was hidden while it was drawn (a link to another tab)
+let clockWidth = -1;
+new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== clockWidth) { clockWidth = w; layClock(); } }).observe($('phases'));
 
 // The style buttons stand beside the hero name, the swaps inside the build card: listen on the whole view
 $('buildView').addEventListener('click', (ev) => {
@@ -1097,8 +1103,8 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').inn
 <script src="review-core.js?v=10"></script>
 <script src="review.js?v=22"></script>
 <script src="help.js?v=2"></script>
-<script src="live-core.js?v=24"></script>
-<script src="live.js?v=30"></script>
+<script src="live-core.js?v=25"></script>
+<script src="live.js?v=31"></script>
 <script src="count.js?v=1"></script>
 <!-- Cloudflare Web Analytics. spa off: one view per page open, not one per draft change -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fc3522fe0b644f25abdc8d257374def0", "spa": false}'></script>

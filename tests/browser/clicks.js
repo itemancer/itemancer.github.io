@@ -43,6 +43,11 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   check('position change swaps with the teammate', await page.evaluate(() => state.enemies[0].pos === '3' && state.enemies[2].pos === '1'));
 
   check('the starting items stand above the clock', await page.evaluate(() => document.querySelectorAll('#phases .phase:first-child .mini').length > 2 && document.querySelector('#phases .phase + .clk') !== null));
+  // Opened on another tab, the timeline is drawn while it is hidden: it must not keep the phone layout (Dec 29, 2026)
+  const flat = []; for (const v of ['midway', 'live', 'review']) { await open('#' + v); await page.click('[data-view="build"]'); await page.waitForTimeout(400); flat.push(await page.evaluate(() => document.querySelector('.clk').classList.contains('stack') === (document.querySelector('.clk').clientWidth < 700))); }
+  check('the timeline fits the screen after a start on another tab', flat.every(Boolean), flat.join());
+  await open(DRAFT); const starts = await page.evaluate(() => { const b = D.build.find((r) => r.hero === state.you.hero && r.pos === state.you.pos), was = b.starts; b.starts = 'Boots of Speed, Blood Grenade | Tango, Iron Branch x2'; renderPlan(); const p = document.querySelector('#phases .phase'), out = [p.querySelectorAll('.st1').length, p.innerText.replace(/\s+/g, ' '), [...document.querySelectorAll('.clk .nm')].some((x) => x.textContent === 'Boots of Speed')]; b.starts = was; renderPlan(); return out; });
+  check('two common starts are shown as this or that, and the first one is not on the timeline again', starts[0] === 2 && /Blood Grenade or Tango Iron Branch ×2/.test(starts[1]) && !starts[2], starts.join());
   await page.focus('#phases .pt'); await page.keyboard.press('Tab'); await page.waitForTimeout(200);
   check('item info card opens by keyboard', await page.evaluate(() => !document.getElementById('tip').hidden));
 

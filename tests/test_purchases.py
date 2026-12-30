@@ -18,7 +18,7 @@ def answer(mid, stats=True):
 
 class PurchasesTests(unittest.TestCase):
     def test_parse_keeps_big_items_with_minute_and_gold_every_5_min(self):
-        self.assertEqual(P.parse(answer(5), COST), [[7, [[3, 0], [1, 15]], [6, 31, 56]]])
+        self.assertEqual(P.parse(answer(5), COST), [[7, [[3, 0], [1, 15]], [6, 31, 56], [[3, 1]]]])
         self.assertIsNone(P.parse(answer(5, stats=False), COST))
 
     def test_collect_newest_first_by_day_and_gives_up_after_two_tries(self):
@@ -36,6 +36,14 @@ class PurchasesTests(unittest.TestCase):
         self.assertNotIn("id: 12)", asked[1])
         self.assertEqual(P.missing(matches, days), [])
         self.assertEqual(P.count(days), 1)
+
+    def test_matches_without_starts_are_asked_once_more_after_the_new_ones(self):
+        old = [[7, [[1, 15]], [6, 31]]]                                       # stored before the starts were kept
+        matches, days = {1: {"t": 1}, 2: {"t": 2}, 3: {"t": 3}}, {"1970-01-01": {"2": old, "3": old}}
+        self.assertEqual((P.missing(matches, days), P.missing(matches, days, starts=True)), ([1], [3, 2]))
+        self.assertEqual(P.collect(matches, days, COST, lambda q: {"m0": answer(1), "m1": answer(3)}, lambda s: None, 0)[0], 2)
+        self.assertEqual(days["1970-01-01"]["2"], [[7, [[1, 15]], [6, 31], []]])     # no answer: keeps its purchases, not asked again
+        self.assertEqual((days["1970-01-01"]["3"][0][3], P.missing(matches, days, starts=True), P.count_starts(days)), ([[3, 1]], [], 2))
 
     def test_collect_stops_after_three_failures(self):
         def down(q):

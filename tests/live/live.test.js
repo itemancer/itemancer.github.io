@@ -63,6 +63,7 @@ test('the first minute: starting items first, then the first item of the plan', 
   for (const clock of [-80, 0, 59]) assert.deepEqual([nextItemText(at(clock)), ctx.thenText(at(clock))], ['Start with Tango, Iron Branch.', 'Magic Wand around 5 min']);
   assert.deepEqual([nextItemText(at(60)), ctx.thenText(at(60))], ['Next: Magic Wand around 5 min.', 'Blink Dagger around 14 min']);
   assert.deepEqual(tips(null, { ...at(-80), phase: 'pregame' }, said), ['Start with Tango, Iron Branch.']);
+  assert.equal(nextItemText({ ...at(0), start: ['Iron Branch x4', 'Tango', 'Circlet x2', 'Gauntlets of Strength x2'] }), 'Start with 4 Iron Branches, Tango, 2 Circlets, 2 Gauntlets of Strength.');
   assert.deepEqual(tips(null, at(70), said), ['Next item: Magic Wand, around 5 minutes.']);
 });
 

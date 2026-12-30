@@ -82,7 +82,7 @@ def main():
     turbos, turbo_days = purchases.load(state_dir, turbo.FOLDER), set()      # Turbo matches in the same answers, for a later Turbo build
     items = {key: (i, const.item_cost.get(i, 0)) for i, key in const.item_key.items()}
     enchant_new = enchant.collect(enchants, sources.get_json, also=lambda k, m: turbo_days.add(turbo.add(turbos, k, m, items)))
-    enchants = enchant.prune(enchants, int(time.time()), const.current_patch_start)
+    enchants = enchant.prune(enchants, int(time.time()), const.current_patch_start, const.hero_skills)
     enchant_filled, enchant_failed = enchant.fill(enchants, sources.stratz, time.sleep, wait, int(time.time()))
     # Largo, Kez and Bex: STRATZ has no guides of them. In time for the next run, which reads the matches again
     rare = new_heroes.without_guides({r["hero_id"] for r in hero_pos}, matches)
@@ -141,7 +141,7 @@ def main():
                    "enchant_filled": enchant_filled, "enchant_fill_failed": enchant_failed,
                    "guide_matches_stored": len(matches), "guide_matches_new": max(len(matches) - before, 0),
                    "purchases_stored": purchases.count(buys), "purchases_missing": len(purchases.missing(matches, buys)),
-                   "purchases_added": buys_added, "purchases_failed": buys_failed,
+                   "purchases_with_start": purchases.count_starts(buys), "purchases_added": buys_added, "purchases_failed": buys_failed,
                    "guide_heroes_failed": failed, "match_details_stored": len(details),
                    "match_details_missing": len(match_details.missing(matches, details)),
                    "match_details_added": details_added, "match_details_failed": details_failed, "matches_collected_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})

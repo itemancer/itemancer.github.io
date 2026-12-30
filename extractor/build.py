@@ -6,7 +6,7 @@ Positions come from STRATZ (Valve's data has no position field).
 
 import math
 from datetime import datetime
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 POSITIONS = {f"POSITION_{n}": n for n in range(1, 6)}
 SMOOTHING_GAMES = 50      # pulls small samples toward the baseline win rate
@@ -53,6 +53,9 @@ class Constants:
         # (Buckler -> Assault Cuirass; Phase Boots -> Sabatons of Mordiggian)
         id_of = {k: i for i, k in self.item_key.items()}
         into = defaultdict(set)
+        self.item_parts = {id_of[key]: Counter(id_of[c] for c in info["components"] if c in id_of)
+                           for key, info in raw["items"].items() if key in id_of and (info or {}).get("components")}
+        self.consumable = {key for key, info in raw["items"].items() if (info or {}).get("qual") == "consumable"}
         for key, info in raw["items"].items():
             for comp in (info or {}).get("components") or []:
                 if comp in id_of and key in id_of:
@@ -519,6 +522,7 @@ def build_summary_row(base, items, skills, talents, patch="", starting=""):
                       or "Not enough item data for this position",
         "has_item_data": bool(items),
         "starting_items": starting,
+        "starts": "",               # whole starts, filled in by starts.py
         "situational_items": ", ".join(r["item"] for r in situational),
         **item_columns,
         "base_log_odds": base["base_log_odds"],

@@ -33,9 +33,11 @@ import knowledge  # noqa: E402
 import match_details  # noqa: E402
 import hero_files  # noqa: E402
 import plan  # noqa: E402
+import purchases  # noqa: E402
 import rules  # noqa: E402
 import timings  # noqa: E402
 import sources  # noqa: E402
+import starts  # noqa: E402
 
 MIN_POSITION_GAMES = 300      # skip positions a hero is almost never played in
 MIN_POSITION_SHARE = 0.03
@@ -292,7 +294,8 @@ def main():
         # Enchantments come from OpenDota samples the collector stores (enchant.py); no fetching here
         tables["neutral"] = ((draft.neutral_rows(matches, const, tiers) if tiers else [])
                              + enchant.rows(enchant.load(state_dir), const, enchant.tier_starts(neutral_text), enchant.offered(neutral_text)))
-        draft_info = {"guide_matches_stored": len(matches),
+        whole_starts = starts.add(tables["build"], matches, purchases.load(state_dir), const)
+        draft_info = {"guide_matches_stored": len(matches), "builds_with_whole_starts": whole_starts,
                       "guide_matches_new": max(len(matches) - stored_before, 0),
                       "guide_heroes_failed": guide_failed,
                       "neutral_tiers_known": len(tiers),

@@ -112,8 +112,10 @@ function neutralTip(s, T, hero, pos) {
 
 // The lines at the top of the Live card: what to buy next, and what comes after it.
 const around = (x) => (x.now ? 'now' : `around ${Math.round(x.min)} min`);
+// 'Iron Branch x2' as people say it: 2 Iron Branches
+const inWords = (x) => x.replace(/^(.*?) x(\d+)$/, (_, name, n) => `${n} ${/ of |s$/.test(name) ? name : name + (/ch$/.test(name) ? 'es' : 's')}`);
 function nextItemText(a) {
-  if (a.start) return `Start with ${a.start.join(', ')}.`;
+  if (a.start) return `Start with ${a.start.map(inWords).join(', ')}.`;
   if (!a.planned) return a.hero ? `No build data for ${a.hero} at pos ${a.pos} this week.` : 'Waiting for your hero…';
   const n = a.next;
   if (!n) return 'No more big items to suggest for this build.';
@@ -196,7 +198,7 @@ function spokenTips(prev, a, said) {
     once('done:' + c.item, `${c.item} done${diff == null ? '' : diff < -1 ? `, ${-diff} minutes ahead of usual` : diff > 1 ? `, ${diff} minutes behind usual` : ', right on time'}.`);
   }
   const n = a.next;
-  if (a.start) once('start', `Start with ${a.start.join(', ')}.`);
+  if (a.start) once('start', `Start with ${a.start.map(inWords).join(', ')}.`);
   else if (n) {
     if (n.now) once('now:' + n.item, `You have the gold for ${n.item}.`);
     else once('next:' + n.item, `Next item: ${n.item}${n.or ? `, or ${n.or.item} against ${n.or.vs}` : ''}, around ${Math.round(n.min)} minutes.`);
