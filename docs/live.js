@@ -53,7 +53,7 @@
   });
 
   // Spoken tips (the browser's own voice). Turning it on is a tap, which phones need before they speak.
-  const say = (text) => { if (window.speechSynthesis) speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(text), { rate: 1 })); };
+  const say = (text) => { if (window.speechSynthesis) speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(LANG.t(text)), { rate: 1, lang: LANG.code === 'en' ? '' : LANG.code })); };
   $('lvSpeak').checked = lv.speak;
   $('lvSpeak').addEventListener('change', () => {
     lv.speak = $('lvSpeak').checked;

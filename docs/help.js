@@ -37,6 +37,6 @@
   $('share').addEventListener('click', async () => {
     const b = $('share'), url = link(), said = (t) => { b.textContent = t; setTimeout(() => { b.textContent = 'Share'; }, 2500); };
     if (navigator.share && matchMedia('(pointer:coarse)').matches) return navigator.share({ title: 'Itemancer', url }).catch(() => {});   // phones: their own share menu
-    try { await navigator.clipboard.writeText(url); said('Link copied'); } catch { prompt('Copy this link:', url); }
+    try { await navigator.clipboard.writeText(url); said('Link copied'); } catch { prompt(LANG.t('Copy this link:'), url); }
   });
 })();
