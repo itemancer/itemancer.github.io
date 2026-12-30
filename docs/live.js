@@ -113,6 +113,9 @@
     // Every 15 s while a game is running, every 2 min otherwise (waiting for a game, or the last one is over)
     const live = data.state && !isStale(data) && ['picking', 'strategy', 'loading', 'pregame', 'playing'].includes(data.state.phase);
     if (live) window.countOnce?.('live-connected');
+    // Won or lost: only that word, once per match. Dota says which team won; bot games have no match number and do not count
+    const s = data.state;
+    if (s?.phase === 'postgame' && !isStale(data) && s.match_id && s.team && s.win_team) window.countOnce?.(s.win_team === s.team ? 'live-won' : 'live-lost', 'match ' + s.match_id);
     schedule(live ? FAST_MS : SLOW_MS);
   }
 

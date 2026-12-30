@@ -13,7 +13,7 @@
 <link rel="preload" href="fonts/alegreya-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/alegreya-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="lang.js?v=2"></script>
+<script src="lang.js?v=3"></script>
 <script>
 // Phone layout (html.app): in the Android app (it opens the page with ?src=app; remembered for this session)
 // and on any screen up to 600 px wide. Turning the phone sideways switches it.
@@ -305,6 +305,7 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}.loading #statu
 @media (min-width:901px) and (max-width:1320px){#updated{display:none}}@media (min-width:901px) and (max-width:1120px){header .pill{display:none}header .views{gap:18px}}
 @media (min-width:901px) and (max-width:980px){header{gap:10px;flex-wrap:nowrap}header .views{gap:14px}.views .chip{font-size:16px}#rank{max-width:104px}#share{min-width:0}.tools{gap:12px}}
 html.app .tools{order:0;margin-left:auto}@media (max-width:370px){html.app .tools{gap:12px}#share{min-width:0}html.app header .views{gap:10px;flex-wrap:nowrap}html.app .views .chip{font-size:15px;white-space:nowrap}}html.app header .views{flex:1 1 100%}
+#feedback{position:fixed;right:18px;bottom:18px;z-index:6;max-width:calc(100vw - 36px);padding:14px 44px 14px 16px;border:1px solid var(--gold);border-radius:3px;background:var(--deep);box-shadow:0 8px 24px #000a;font-size:17px}#feedback p{margin:0}#feedback div{display:flex;gap:8px;margin-top:10px}#feedback .x{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;background:none;color:var(--muted);font:inherit;cursor:pointer}@media (max-width:600px){#feedback{left:12px;right:12px;bottom:12px}}
 /* Midway of Madness tab */
 #midwayView,#midwayBody{display:flex;flex-direction:column;gap:36px}#midwayView[hidden]{display:none}#midwayView>h2{margin:0 0 -18px}
 .mwheroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px 4px}.mwheroes button{padding:0;border:0;background:none;cursor:pointer;border-bottom:4px solid transparent}.mwheroes img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);opacity:.72}.mwheroes button:hover img,.mwheroes [aria-pressed="true"] img{opacity:1}.mwheroes [aria-pressed="true"]{border-color:var(--gold)}
@@ -502,7 +503,7 @@ html.app .tools{order:0;margin-left:auto}@media (max-width:370px){html.app .tool
 <script src="shared.js?v=14"></script>
 <script src="matchups.js?v=1"></script>
 <script src="plan.js?v=7"></script>
-<script src="tip.js?v=5"></script>
+<script src="tip.js?v=6"></script>
 <script>
 const DATA = 'data/', CONST = 'data/const/';   // published with the site; openData (shared.js) knows the backup address
 const CDN = 'https://cdn.cloudflare.steamstatic.com';
@@ -1111,10 +1112,11 @@ load().catch((e) => { document.body.classList.remove('loading'); $('status').inn
 <script src="photo.js?v=9"></script>
 <script src="review-core.js?v=10"></script>
 <script src="review.js?v=23"></script>
-<script src="help.js?v=3"></script>
+<script src="help.js?v=4"></script>
 <script src="live-core.js?v=25"></script>
-<script src="live.js?v=32"></script>
-<script src="count.js?v=2"></script>
+<script src="live.js?v=33"></script>
+<script src="feedback.js?v=1"></script>
+<script src="count.js?v=3"></script>
 <!-- Cloudflare Web Analytics. spa off: one view per page open, not one per draft change -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fc3522fe0b644f25abdc8d257374def0", "spa": false}'></script>
 </body>

@@ -19,6 +19,7 @@ const recipeRows = ({ ways, recipe }) => {
   function show(el) {
     const t = JSON.parse(el.dataset.tip);
     on = el;
+    window.countOnce?.('info-cards');
     box.className = t.w || t.ways ? 'w' : '';
     box.innerHTML = `<div class="tt">${t.i ? `<img src="${esc(t.i)}" alt="">` : ''}<b>${esc(t.t)}</b></div>` +
       t.r.map(([l, v, c]) => `<div class="tr"><span>${esc(l)}</span><b class="${c || ''}">${esc(v)}</b></div>`).join('') + (t.ways ? recipeRows(t) : '') + (t.n ? `<p>${esc(t.n)}</p>` : '') + (t.sub || []).map((p) => `<h4>${esc(p.t)}</h4>${recipeRows(p)}`).join('');

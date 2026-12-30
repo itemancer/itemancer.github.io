@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy – Itemancer</title><link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#211c18">
-<script src="lang.js?v=2"></script>
+<script src="lang.js?v=3"></script>
 <style>@font-face{font-family:Grenze;font-weight:600;font-display:swap;src:url(fonts/grenze-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2")}
-body{font:18px/1.5 'Alegreya Sans',system-ui,sans-serif;font-variant-numeric:lining-nums;background:#2e2823;color:#f3ece0;max-width:720px;margin:36px auto 60px;padding:0 18px}h1,h2{font-family:Grenze,Georgia,serif;font-weight:600;line-height:1.1}h1{font-size:42px;margin:0 0 14px}h2{font-size:28px;margin:44px 0 10px}a{color:#ffb347}.lang b{display:none}select{float:right;height:32px;font:inherit;font-size:16px;color:inherit;background:#211c18;border:1px solid #6b5d50;border-radius:3px}code{background:#211c18;padding:1px 5px;overflow-wrap:anywhere;font-size:15px}
+body{font:18px/1.5 'Alegreya Sans',system-ui,sans-serif;font-variant-numeric:lining-nums;background:#2e2823;color:#f3ece0;max-width:720px;margin:36px auto 60px;padding:0 18px}h1,h2{font-family:Grenze,Georgia,serif;font-weight:600;line-height:1.1}h1{font-size:42px;margin:0 0 14px}h2{font-size:28px;margin:44px 0 10px}a{color:#ffb347}.lang b{display:none}.fine{font-size:16px;color:#c0b3a3}.fine b{color:#f3ece0}#nocount{width:18px;height:18px;vertical-align:-3px;accent-color:#ffb347}select{float:right;height:32px;font:inherit;font-size:16px;color:inherit;background:#211c18;border:1px solid #6b5d50;border-radius:3px}code{background:#211c18;padding:1px 5px;overflow-wrap:anywhere;font-size:15px}
 details{border-top:1px solid #4b4138;padding:12px 0}summary{cursor:pointer;font-weight:700}summary:hover{color:#ffd79a}summary::marker{color:#ffb347}details p,details ul,details ol{margin:10px 0 0}:is(a,summary):focus-visible{outline:3px solid #ffd79a;outline-offset:2px}</style></head>
 <body><main>
 <p><a href="./">← Back to Itemancer</a> <script>LANG.menu()</script></p>
@@ -18,7 +18,9 @@ details{border-top:1px solid #4b4138;padding:12px 0}summary{cursor:pointer;font-
 <li>Match review loads public match data from OpenDota for the match ids you enter. Nothing about you is stored.</li>
 <li>The Live tab stores your pairing code in your browser and reads your game state from the relay described below.</li>
 <li>The site counts page views with Cloudflare Web Analytics. Cloudflare gets the address of the page without your draft, match ids or pairing code, the site you came from, your country, browser and device type, and how fast the page loaded. The counter uses no cookies and stores nothing in your browser. Cloudflare sees your IP address when the counter loads, and says it does not store it.</li>
-<li>The site also counts which parts are used, with GoatCounter: opening a tab or the FAQ, Share, the buttons that fill the draft from a picture, the Microsoft Store link, the hero you choose in the Midway event tab, and that a draft has all five enemies, a match review is shown or a live game is connected. Each sends only its name and whether you use a phone or a computer, never your draft, match ids or pairing code. It uses no cookies and stores nothing in your browser. GoatCounter also sees your browser and country, and says it keeps no personal data.</li>
+<li>The site also counts how it is used, with GoatCounter: each click on a button, link or menu, opened info cards, the hero you choose in the Midway event tab, how many minutes you stay on the site and on each tab, the language of the page, whether it is your 1st, 2nd, 3rd or a later visit, your answer on the small feedback card, and that a draft has all five enemies, a match review is shown or a live game is connected, won or lost. Each sends only a short name and whether you use a phone or a computer, never your draft, match ids, pairing code or anything you type. It uses no cookies. GoatCounter also sees your browser, country and region, and says it keeps no personal data.</li>
+<li>To know the number of your visit, your browser keeps a small note: that number, the time of your last visit, the minutes, what was already counted, and whether you answered the feedback card. The note stays in your browser. It also remembers the language you choose.</li>
+<li><label><input type="checkbox" id="nocount"> <b>Do not count me with GoatCounter.</b></label> <span>It works for this browser, also deletes the note, and the feedback card will not come.</span></li>
 </ul>
 
 <h2>Windows helper</h2>
@@ -41,4 +43,22 @@ details{border-top:1px solid #4b4138;padding:12px 0}summary{cursor:pointer;font-
 
 <h2>Contact</h2>
 <p>Questions or deletion requests: open an issue at <a href="https://github.com/itemancer/itemancer.github.io/issues">github.com/itemancer/itemancer.github.io/issues</a>. Not affiliated with Valve.</p>
-</main><script>LANG.start()</script></body></html>
+
+<section class="fine">
+<h2 id="fine">Fine print</h2>
+<ul>
+<li><b>No promises.</b> The builds are statistics from public matches. They can be wrong or out of date, and they do not guarantee a win. You use Itemancer at your own risk.</li>
+<li><b>Live and the rules of Dota.</b> Live uses only Game State Integration, which Valve built into Dota for tools like this. Only Valve decides what is allowed. If the rules change, Live may have to stop.</li>
+<li><b>Names and pictures.</b> Dota 2, its heroes, items and pictures belong to Valve. Itemancer is a fan project, not approved by Valve.</li>
+<li><b>Sources.</b> STRATZ, OpenDota, Liquipedia (CC-BY-SA), Valve's game files, and the event data of Miles Koehnemann (MIT).</li>
+<li><b>Money.</b> Itemancer earns nothing: no ads, and no data is sold. If that ever changes, this page says so first and asks for your consent where the law needs it.</li>
+<li><b>Deleting.</b> The counts are totals without a name, so we cannot find or delete yours. What your browser keeps goes away when you clear the data of this site.</li>
+<li><b>Changes.</b> This page can change. The date at the top says when it last did.</li>
+</ul>
+</section>
+</main><script>LANG.start()</script><script>
+// "Do not count me": count.js looks at this before it sends or keeps anything
+{ const box = document.getElementById('nocount');
+  try { box.checked = !!localStorage.getItem('nocount'); } catch { box.disabled = true; }
+  box.addEventListener('change', () => { if (box.checked) { localStorage.setItem('nocount', '1'); localStorage.removeItem('visit'); } else localStorage.removeItem('nocount'); }); }
+</script></body></html>

@@ -20,7 +20,7 @@
       for (const id of ASK[v]) {
         const q = faq.getElementById(id);
         if (!q) continue;
-        q.removeAttribute('id'); q.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
+        q.dataset.q = id; q.removeAttribute('id'); q.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
         q.querySelectorAll('a[href^="#"]').forEach((a) => a.setAttribute('href', 'faq.html' + a.getAttribute('href')));
         box.querySelector('div').append(document.importNode(q, true));
       }
