@@ -71,8 +71,8 @@
   function speakTips(s, a) {
     if (!sameGame(lv.saidIn, s)) { lv.said = new Set(); lv.prevAdvice = null; }
     lv.saidIn = s;
-    if (lv.speak) { for (const line of spokenTips(lv.prevAdvice, a, lv.said)) say(line); }
-    else spokenTips(lv.prevAdvice, a, lv.said);   // still mark them said, so turning tips on mid-game does not read out old news
+    if (lv.speak && $('midwayView').hidden) { for (const line of spokenTips(lv.prevAdvice, a, lv.said)) say(line); }
+    else spokenTips(lv.prevAdvice, a, lv.said);   // still mark them said, so turning tips on mid-game does not read out old news. The event has other items: on its page the tips are silent
     lv.prevAdvice = a;
     keepAwake((lv.speak || $('game').open) && (s.phase === 'playing' || s.phase === 'pregame'));
   }

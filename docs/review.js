@@ -24,7 +24,7 @@
       else history.pushState(step(view), '', address(view));
     }
     // After the new step: with the data already here it draws at once and writes the address, which would overwrite the step before
-    if (view === 'midway') openMidway();
+    if (view === 'midway') openMidway(); else closeEvent();
   }
   history.replaceState(step('build'), '');
   const linkedMatches = () => (location.hash.match(/^#m=([\d,]+)/) || [])[1];

@@ -7,7 +7,7 @@
 // known here, which is translated by itself, {h} for heroes, which keep their names,
 // {y} for a list of such things, and {x} for anything (a date, an error).
 // <a>…</a> <b>…</b> stand for the elements inside a sentence, in their order in the English one.
-const LANG_VERSION = 6;    // raise it when a file in lang/ changes
+const LANG_VERSION = 7;    // raise it when a file in lang/ changes
 const LANGS = { en: 'English', es: 'Español', ru: 'Русский' };
 const LANG = (() => {
   const NUM = /\d+(?:[.,:\u00a0\u202f]\d+)*/g;

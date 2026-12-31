@@ -52,6 +52,9 @@ const game = (more = {}) => ({ v: 1, kda: [3, 1, 4], lh: 110, dn: 6, gpm: 470, x
   await g.page.evaluate(() => { document.getElementById('gsSpeak').click(); Object.defineProperty(document, 'hidden', { get: () => window.HID !== false, configurable: true }); SAID.length = 0; });
   g.state = game({ clock: 1300, gold: 9000 }); g.asked = 0; await g.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await g.page.waitForTimeout(17000);
   const said = await g.page.evaluate(() => SAID.slice()); check('spoken tips go on while the page is hidden', g.asked >= 1 && said.some((x) => /You have the gold/.test(x)), { asked: g.asked, said });
+  await g.page.evaluate(() => { document.getElementById('game').close(); showView('midway'); SAID.length = 0; }); await g.set(game({ clock: 1500, gold: 20000, items: ['magic_wand', 'phase_boots', 'bracer', 'pers', 'manta', ''] }));
+  const quietEvent = await g.page.evaluate(() => { const said = SAID.slice(); showView('build'); document.getElementById('lcGame').click(); return said; });
+  check('spoken tips are silent on the event page', !quietEvent.length, quietEvent); await g.page.waitForSelector('#game[open]');
   await g.page.evaluate(() => { document.getElementById('gsSpeak').click(); document.dispatchEvent(new Event('visibilitychange')); }); await g.page.waitForTimeout(500); g.asked = 0; await g.page.waitForTimeout(16500);
   check('without spoken tips a hidden page asks for nothing', g.asked === 0, g.asked);
   await g.ctx.close();

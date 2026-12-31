@@ -8,7 +8,7 @@ const COUNT_AT = 'https://itemancer.goatcounter.com/count';
 // The first line that fits gives the name, so the last one (all links) is the rest. tests/browser/clicks.js: every button must have one
 const COUNTED = [
   ['[data-view]', (e) => `tab-${e.dataset.view}`], ['[data-midway]', (e) => `midway-${e.dataset.midway.replace('npc_dota_hero_', '')}`],
-  ['#share', 'share'], ['#retryData', 'try-again'], ['#midwayReload', 'midway-refresh'],
+  ['#share', 'share'], ['#retryData', 'try-again'], ['#midwayReload', 'midway-refresh'], ['#evOpen', 'event-screen'], ['#evFull', 'event-full-page'], ['#evHero', 'event-change-hero'], ['[data-build]', (e) => `event-build-${+e.dataset.build + 1}`],
   // the draft
   ['#photoUse', 'use-this-draft'], ['#photoScreenBtn', 'read-my-screen'], ['#photoBtn', 'fill-from-screenshot'], ['#photoCamBtn', 'take-photo'],
   ['#photoCancel', 'photo-cancel'], ['#photoMark', 'photo-mark-bar'], ['#photoRead', 'photo-read-bar'], ['.phero', 'photo-change-hero'], ['.me', 'photo-me'], ['.ptips > summary', 'photo-tips'],

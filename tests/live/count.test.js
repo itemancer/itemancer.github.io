@@ -17,7 +17,7 @@ test('a click on a counted part gives one short name', () => {
 });
 test('names never hold what somebody typed or picked: only event heroes and link hosts come from the page', () => {
   const made = [...COUNTED, ...CHANGED].filter(([, name]) => typeof name !== 'string').map(([where, name]) => [where, String(name)]);
-  assert.deepEqual(made.map(([w]) => w), ['[data-view]', '[data-midway]', '#lvSpeak', 'details > summary', '[data-feedback]', 'a[href]']);
+  assert.deepEqual(made.map(([w]) => w), ['[data-view]', '[data-midway]', '[data-build]', '#lvSpeak', 'details > summary', '[data-feedback]', 'a[href]']);
   for (const [, code] of made) assert.ok(!/\.value|textContent|href\b|search|hash/.test(code), code);
 });
 test('phone or computer stands in front', () => assert.deepEqual([device(true) + 'share', device(false) + 'share'], ['phone/share', 'computer/share']));

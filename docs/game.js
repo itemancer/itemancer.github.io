@@ -23,14 +23,14 @@
   $('gsSpeak').addEventListener('click', () => { $('lvSpeak').click(); speaking(); });
   const speaking = () => { const on = $('lvSpeak').checked; $('gsSpeak').setAttribute('aria-pressed', on); $('gsSpeak').textContent = `Spoken tips ${on ? 'on' : 'off'}`; };
 
-  // Long names and other languages: first the name of the item, then everything, a little smaller until it fits
-  const shrink = (name, min, fits) => { for (let k = 1; k > min; k -= 0.03) { box.style.setProperty(name, k); if (fits()) break; } };
-  const fit = () => {
-    const h = box.querySelector('h1'); box.style.setProperty('--k', 1);
+  // Long names and other languages: first the name of the item, then everything, a little smaller until it fits.
+  // The event screen (midway.js) uses it too
+  window.fitFull = (box) => {
+    const shrink = (name, min, fits) => { for (let k = 1; k > min; k -= 0.03) { box.style.setProperty(name, k); if (fits()) break; } }, h = box.querySelector('h1'); box.style.setProperty('--k', 1);
     shrink('--h', 0.5, () => !h || h.scrollWidth <= h.clientWidth); shrink('--k', 0.7, () => box.scrollHeight <= box.clientHeight);
   };
-  addEventListener('resize', () => { if (box.open) fit(); });
-  document.fonts?.ready.then(() => { if (box.open) fit(); });
+  const refit = () => document.querySelectorAll('.full[open]').forEach(fitFull);
+  addEventListener('resize', refit); document.fonts?.ready.then(refit);
   setInterval(() => { const m = Math.floor((Date.now() - gs.heard) / 60000); $('gsOld').hidden = m < 2; $('gsOld').textContent = `No update for ${m} min`; }, 5000);
 
   const pic = (name) => { const i = itemImg(name); return i ? `<img src="${esc(i)}" alt="">` : '<i class="ph"></i>'; };
@@ -88,6 +88,6 @@
     speaking();
     for (const [id, html] of [['gsNext', next(s, a, plan)], ['gsSide', side(s, a, careful[0])], ['gsNeutral', neutral(s, a)], ['gsGood', good(rows, own)], ['gsLine', line()]]) $(id).innerHTML = html;
     if (!box.open) { box.showModal(); box.focus(); }
-    requestAnimationFrame(fit);   // after the texts are translated
+    requestAnimationFrame(refit);   // after the texts are translated
   };
 })();
