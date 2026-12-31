@@ -8,10 +8,13 @@ set has changed:
 
 Win rates of late items look too good, because only good runs live long enough to buy them. So only runs that reached
 the final boss (round 15) are compared, winners against losers, with the same gold and level.
-A build = three big items that winners hold together, plus what the winners with those three also hold. Its score is
-the sum of its items' effects (ridge) plus what the three do together, pulled to 0 when there are few runs.
-Tested on runs that were not used to choose (Dec 2026): the builds won 3.9% more there, the score said 6.6%.
-That is why the page shows SHOWN of the score.
+The heroes help each other: what an item does for a hero is pulled to what it does for the other heroes, the more so the
+fewer runs there are. A build = three big items that winners hold together. Its score is the sum of its items' effects
+plus what the three do together. The other three items: of those that at least ADDED of the winners with the three hold,
+the ones with the best effect.
+Tested on runs that were not used to choose (Dec 31, 2026, three times, half against half), old way -> this way:
+the three items of build 1 win 7.1% -> 8.1% more, of all builds 4.7% -> 4.6%; with five of the six items 3.5% -> 5.4%.
+Twice the runs would have brought the three items of build 1 0.7% more. The score said 7.4%, so the page shows SHOWN of it.
 
 Souvenirs (names and texts: midway_souvenirs.json, keys = the game's class names in small letters):
 - first: the one taken in room 1, against all runs of the hero at that level. Tested the same way: said 4.9%, real 5.0%.
@@ -39,7 +42,8 @@ import sys
 import duckdb
 import numpy as np
 
-FINAL_ROUND, BIG, MIN_RUNS, MIN_SHARE, RIDGE, SHRINK, SHOWN = 15, 2500, 40, .01, 100, 400, .6
+FINAL_ROUND, BIG, MIN_RUNS, MIN_SHARE, RIDGE, SHRINK, SHOWN = 15, 2500, 40, .01, 100, 1000, .6
+DIFFER, OTHERS, ADDED, POPULAR = .02, 500, .08, .05    # how much an item differs between heroes; runs that count as 'no effect'
 SOUVENIR_SHRINK, FIRST_RUNS, LATER_RUNS, LATER = 100, 60, 40, .7
 BOOTS = {"phase_boots", "power_treads", "arcane_boots", "tranquil_boots", "travel_boots", "travel_boots_2", "guardian_greaves",
          "dc_boots_of_bearing", "boots_of_bearing", "berserkers_sabatons", "treads_of_ermacor", "slippers_of_the_abyss", "dc_force_boots"}
@@ -89,16 +93,36 @@ def expected(runs):
     return 1 / (1 + np.exp(-x @ b))
 
 
-def scores(runs, is_big):
-    """{three items: (score, runs)} for every three big items with enough runs."""
+def fit(runs, is_big):
+    """What the big items do for one hero alone: (items, runs with each, effects), and the numbers effects() goes on with."""
     extra = np.array([r[2] for r in runs]) - expected(runs)
     items = sorted({i for r in runs for i in r[4] if is_big(i)})
     has = np.array([[i in r[4] for i in items] for r in runs], float)
+    n = has.sum(0)
     has -= has.mean(0)
-    effect = dict(zip(items, np.linalg.solve(has.T @ has + RIDGE * np.eye(len(items)), has.T @ extra)))
+    both, wins = has.T @ has, has.T @ extra
+    return items, n, np.linalg.solve(both + RIDGE * np.eye(len(items)), wins), both, wins, extra
+
+
+def effects(fits):
+    """{hero: {item: effect}}: each item starts from what it does for the other heroes, and the hero's own runs move it."""
+    total, runs = collections.defaultdict(float), collections.defaultdict(float)
+    for items, n, alone, *_ in fits.values():
+        for i, k, e in zip(items, n, alone):
+            total[i] += e * k
+            runs[i] += k
+    out = {}
+    for hero, (items, n, alone, both, wins, extra) in fits.items():
+        start = np.array([(total[i] - e * k) / (runs[i] - k + OTHERS) for i, k, e in zip(items, n, alone)])
+        out[hero] = dict(zip(items, start + np.linalg.solve(both + extra.var() / DIFFER ** 2 * np.eye(len(items)), wins - both @ start)))
+    return out
+
+
+def scores(runs, extra, effect):
+    """{three items: (score, runs)} for every three big items with enough runs."""
     found = collections.defaultdict(list)
     for r, e in zip(runs, extra):
-        for core in itertools.combinations([i for i in r[4] if is_big(i)], 3):
+        for core in itertools.combinations([i for i in r[4] if i in effect], 3):
             found[core].append(e)
     out = {}
     for core, gains in found.items():
@@ -222,18 +246,20 @@ def ability_augments(runs, held, extra, known):
     return sorted(winners, key=lambda a: (-winners[a], a))[:3], 0
 
 
-def six(core, runs, is_big, price):
-    """The three items plus the boots and big items that winners with those three hold most often."""
-    held = collections.Counter(i for r in runs if r[2] and set(core) <= set(r[4]) for i in r[4] if i not in core)
+def six(core, runs, price, effect):
+    """The three items, the boots that winners with those three hold most often, and the best of the big items they add."""
+    with_it = [r[4] for r in runs if r[2] and set(core) <= set(r[4])]
+    held = collections.Counter(i for items in with_it for i in items if i not in core)
     boots = [i for i, _ in held.most_common() if i in BOOTS and price.get(i, 0) >= 1400][:1]
-    return list(core) + boots + [i for i, _ in held.most_common() if is_big(i)][:3 - len(boots)]
+    added = sorted((i for i in held if i in effect), key=lambda i: (held[i] < ADDED * len(with_it), -effect[i] - POPULAR * held[i] / len(with_it), i))
+    return list(core) + boots + added[:3 - len(boots)]
 
 
-def builds(runs, is_big, price, count=5):
+def builds(runs, extra, price, effect, count=5):
     """The best builds that are really different: at most one shared core item and four shared items in all
     (five, when a hero has too few builds otherwise)."""
-    out, ranked = [], scores(runs, is_big)
-    options = [(c, six(c, runs, is_big, price), *ranked[c]) for c in sorted(ranked, key=lambda c: (-ranked[c][0], c)) if ranked[c][0] > 0]
+    out, ranked = [], scores(runs, extra, effect)
+    options = [(c, six(c, runs, price, effect), *ranked[c]) for c in sorted(ranked, key=lambda c: (-ranked[c][0], c)) if ranked[c][0] > 0]
     for same in (4, 5):
         for core, items, score, n in options:
             if len(out) < count and all(len(set(core) & set(c)) <= 1 and len(set(items) & set(i)) <= same for c, i, *_ in out):
@@ -272,18 +298,19 @@ def main(folder, items_file, version):
     runs_by_hero, rooms = load(folder)
     players = load_souvenirs(folder, texts)
     words, held_at_boss, on_items = json.load(open(os.path.join(HERE, "midway_augments.json"), encoding="utf-8")), load_augments(folder), []
-    heroes = {}
+    heroes, fits = {}, {hero: fit(runs, is_big) for hero, runs in runs_by_hero.items()}
+    effect = effects(fits)
     for hero, runs in sorted(runs_by_hero.items()):
-        best = builds(runs, is_big, price)
-        first, later, fits = souvenirs(hero, runs, players, [b[0] for b in best])
+        best = builds(runs, fits[hero][-1], price, effect[hero])
+        first, later, fit_it = souvenirs(hero, runs, players, [b[0] for b in best])
         held = [held_at_boss[r[0], r[5]] for r in runs]
         extra = augment_extra(runs, held)
         on_items += [(item, augments, e) for h, e in zip(held, extra) for item, augments in h]
         top, sure = ability_augments(runs, held, extra, words["abilities"])
         heroes[hero] = {"augments": {"sure": sure, "best": top}, "runs": len(runs), "boss": round(sum(r[2] for r in runs) / len(runs), 3), "first": first, "later": later, "builds": [
-            {"gain": round(score * SHOWN, 3), "runs": n, "souvenirs": fit,
+            {"gain": round(score * SHOWN, 3), "runs": n, "souvenirs": these,
              "items": sorted(([i, rooms.get((hero, i), FINAL_ROUND), int(i in core)] for i in items), key=lambda x: (x[1], -x[2], x[0]))}
-            for (core, items, score, n), fit in zip(best, fits)]}
+            for (core, items, score, n), these in zip(best, fit_it)]}
     used = {s for h in heroes.values() for s in [x[0] for x in h["first"] + h["later"]] + [n for b in h["builds"] for n in b["souvenirs"]]}
     total = len({r[0] for runs in runs_by_hero.values() for r in runs})
     # Runs without a person looking: a broken or half data set must not replace good builds

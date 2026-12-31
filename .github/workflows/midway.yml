@@ -34,6 +34,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           pip install -q duckdb numpy
+          python -m unittest tests.test_midway
           data=https://huggingface.co/datasets/CCMiles32/dota2-midway-of-madness/resolve/main
           curl -sf --retry 3 https://huggingface.co/api/datasets/CCMiles32/dota2-midway-of-madness \
             | jq -r '.siblings[].rfilename | select(test("^parquet/batch_[0-9]+/(matches|player_round_states)[.]parquet$"))' > /tmp/files
