@@ -1,0 +1,151 @@
+{
+  "run_utc": "2027-01-01T00:36:07+00:00",
+  "source": "STRATZ heroStats (latest week), positions from STRATZ",
+  "patch": "7.42",
+  "heroes": 128,
+  "heroes_failed": {},
+  "stratz_error": null,
+  "rows_published": {
+    "hero_pos": 640,
+    "item": 5549,
+    "skill": 1647,
+    "talent": 3256,
+    "matchup": 44069,
+    "ally": 44066,
+    "build": 407,
+    "neutral": 22072,
+    "rule_counters": 9348,
+    "hero_timing": 2379,
+    "lane_impact": 1828,
+    "lane_matchup": 26828,
+    "power_curve": 640,
+    "item_timing": 3414,
+    "item_timing_herald_guardian": 343,
+    "item_timing_crusader_archon": 1429,
+    "item_timing_legend_ancient": 1728,
+    "item_timing_divine_immortal": 698,
+    "item_vs_enemy": 184343,
+    "item_with_ally": 147227,
+    "talent_vs_draft": 169630,
+    "skill_vs_draft": 63535,
+    "skill_order": 316,
+    "picks": 768,
+    "final": 11618,
+    "draft_buys": 28492
+  },
+  "guide_matches_stored": 72992,
+  "builds_with_whole_starts": 334,
+  "guide_matches_new": 170,
+  "guide_heroes_failed": 0,
+  "neutral_tiers_known": 48,
+  "guide_matches_with_neutral": 63570,
+  "bracket_refreshed": "HERALD_GUARDIAN",
+  "bracket_rows": {
+    "build": 454,
+    "skill": 1835,
+    "talent": 3632,
+    "matchup": 45467,
+    "ally": 43221
+  },
+  "stratz_talents_added": 1,
+  "talent_gaps": {
+    "Invoker 5": {
+      "tiers": [
+        25
+      ],
+      "unknown_ids": [
+        5003,
+        5347
+      ]
+    },
+    "Lone Druid 3": {
+      "tiers": [
+        25
+      ],
+      "unknown_ids": [
+        1687,
+        1688,
+        1690,
+        5917,
+        5931,
+        5937,
+        5939,
+        6235
+      ]
+    }
+  },
+  "boots_item_rows": 1516,
+  "boots_skipped_heroes": [],
+  "starting_skipped_heroes": [],
+  "builds_with_starting_items": 407,
+  "knowledge_heroes": 129,
+  "knowledge_abilities": 1321,
+  "knowledge_items": 432,
+  "knowledge_check_failures": [],
+  "liquipedia_pages": 4576,
+  "matchup_heroes": 128,
+  "matchup_facts": 868,
+  "liquipedia_abilities_matched": 808,
+  "liquipedia_items_matched": 277,
+  "liquipedia_disagree_count": 42,
+  "liquipedia_disagree": [
+    "Chilling Touch: Linken's True -> False (Liquipedia)",
+    "Brain Sap mana: Valve [105.0, 120.0, 135.0, 150.0] vs Liquipedia [105.0, 120.0, 135.0, 140.0] (Valve kept)",
+    "Eldritch Grasp cooldown: Valve [26.0, 22.0, 18.0, 14.0] vs Liquipedia [26.0, 22.0, 18.0, 16.0] (Valve kept)",
+    "Jinada: Linken's True -> False (Liquipedia)",
+    "Searing Arrows: Linken's True -> False (Liquipedia)",
+    "Kinetic Fence cooldown: Valve [0.0] vs Liquipedia [12.0] (Valve kept)",
+    "Devour: Linken's True -> False (Liquipedia)",
+    "Infernal Blade: Linken's True -> False (Liquipedia)",
+    "Boulder Smash: Linken's False -> True (Liquipedia)",
+    "Impetus: Linken's True -> False (Liquipedia)",
+    "Hunter's Boomerang: Linken's False -> True (Liquipedia)",
+    "Burning Spear: Linken's True -> False (Liquipedia)",
+    "Liquid Fire: Linken's True -> False (Liquipedia)",
+    "Will-O-Wisp cooldown: Valve [55.0] vs Liquipedia [60.0] (Valve kept)",
+    "Kazurai Katana cooldown: Valve [24.0, 18.0, 12.0, 6.0] vs Liquipedia [20.0, 15.0, 10.0, 5.0] (Valve kept)"
+  ],
+  "liquipedia_unmatched": 41,
+  "liquipedia_patch_heroes": 125,
+  "patch_notes_versions": [
+    "7.42",
+    "7.42a"
+  ],
+  "patch_notes_unmatched": 108,
+  "knowledge_counter_rows": 3654,
+  "item_counter_rows": 65,
+  "curves_curve_rows": 23040,
+  "curves_lane_rows": 32488,
+  "curves_failed": 0,
+  "curves_collected_utc": "2026-12-28T23:12:47Z",
+  "curves_item_timing": {
+    "rows": 76607,
+    "failed": 0,
+    "ranked": true,
+    "collected_utc": "2026-12-28T23:17:00Z"
+  },
+  "enchant_matches_stored": 26221,
+  "enchant_matches_new": 200,
+  "enchant_modes_known": 23556,
+  "enchant_history_matches": 10326,
+  "skill_order_matches": 10403,
+  "heroes_without_guides": [
+    "Bex",
+    "Kez",
+    "Largo"
+  ],
+  "new_hero_matches_added": 19,
+  "turbo_matches_stored": 1628,
+  "enchant_filled": 113,
+  "enchant_fill_failed": 0,
+  "purchases_stored": 72973,
+  "purchases_missing": 19,
+  "purchases_with_start": 38550,
+  "purchases_added": 1500,
+  "purchases_failed": 0,
+  "match_details_stored": 72973,
+  "match_details_missing": 19,
+  "match_details_added": 32,
+  "match_details_failed": 0,
+  "matches_collected_utc": "2027-01-01T03:10:21Z"
+}
