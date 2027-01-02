@@ -1,0 +1,1430 @@
+hero_id,hero,pos,item_id,item,games,aim_by,win_by_aim,win_after,games_after
+1,Anti-Mage,1,36,Magic Wand,22784,8,0.4654,,0
+1,Anti-Mage,1,69,Perseverance,36547,10,0.5117,0.4424,21156
+1,Anti-Mage,1,75,Wraith Band,17948,6,0.477,,0
+1,Anti-Mage,1,116,Black King Bar,6593,43,0.4688,,0
+1,Anti-Mage,1,135,Monkey King Bar,4636,37,0.5383,0.4724,1270
+1,Anti-Mage,1,139,Butterfly,15652,29,0.6867,0.5718,10995
+1,Anti-Mage,1,143,Skull Basher,21673,31,0.6166,0.5478,10785
+1,Anti-Mage,1,145,Battle Fury,36495,15,0.5487,0.3809,16767
+1,Anti-Mage,1,147,Manta Style,35170,23,0.5907,0.3411,14766
+1,Anti-Mage,1,160,Eye of Skadi,15738,42,0.6235,0.5525,610
+1,Anti-Mage,1,170,Yasha,35942,19,0.5654,0.3524,15333
+1,Anti-Mage,1,208,Abyssal Blade,13103,38,0.7111,0.6065,6056
+1,Anti-Mage,1,236,Dragon Lance,14357,38,0.698,0.5921,5580
+1,Anti-Mage,1,569,Orb of Corrosion,661,3,0.4962,,0
+1,Anti-Mage,1,4205,Great Healing Lotus,5984,32,0.4625,0.4419,912
+2,Axe,3,1,Blink Dagger,43513,17,0.5295,0.4267,9913
+2,Axe,3,36,Magic Wand,22449,10,0.5101,0.502,253
+2,Axe,3,73,Bracer,30932,7,0.4996,,0
+2,Axe,3,77,Null Talisman,1958,3,0.498,0.4197,436
+2,Axe,3,86,Buckler,3988,38,0.5569,0.5458,251
+2,Axe,3,108,Aghanim's Scepter,10455,38,0.672,0.5714,3516
+2,Axe,3,114,Heart of Tarrasque,7548,43,0.6796,0.5998,1222
+2,Axe,3,116,Black King Bar,25748,29,0.6077,0.4855,13933
+2,Axe,3,125,Vanguard,10130,24,0.5097,0.4431,255
+2,Axe,3,127,Blade Mail,42268,19,0.5414,0.4373,14058
+2,Axe,3,162,Sange,5391,35,0.634,0.553,1678
+2,Axe,3,178,Soul Ring,591,3,0.5025,,0
+2,Axe,3,242,Crimson Guard,1891,33,0.5563,,0
+2,Axe,3,259,Kaya,5294,33,0.6678,0.5769,2302
+2,Axe,3,273,Kaya and Sange,4415,35,0.6607,0.5612,1880
+2,Axe,3,609,Aghanim's Shard,6772,34,0.5565,0.5422,308
+2,Axe,3,4205,Great Healing Lotus,3990,34,0.5624,0.548,281
+3,Bane,4,36,Magic Wand,567,1,0.5236,0.4539,271
+3,Bane,4,88,Ring of Basilius,767,4,0.5236,0.4639,513
+3,Bane,5,36,Magic Wand,1157,1,0.4978,0.4824,711
+3,Bane,5,88,Ring of Basilius,2804,9,0.4782,,0
+4,Bloodseeker,1,36,Magic Wand,5320,4,0.5418,0.5037,409
+4,Bloodseeker,1,75,Wraith Band,5798,2,0.5529,0.523,1629
+4,Bloodseeker,1,116,Black King Bar,5952,28,0.5872,0.533,2471
+4,Bloodseeker,1,143,Skull Basher,3249,33,0.6638,0.5704,959
+4,Bloodseeker,1,154,Sange and Yasha,1940,24,0.6575,0.5843,854
+4,Bloodseeker,1,158,Mjollnir,4793,18,0.6504,0.5089,2739
+4,Bloodseeker,1,162,Sange,1710,21,0.6964,0.6069,1094
+4,Bloodseeker,1,166,Maelstrom,6891,15,0.5731,0.4336,1806
+4,Bloodseeker,1,170,Yasha,2242,21,0.6555,0.602,1284
+4,Bloodseeker,2,75,Wraith Band,924,2,0.5455,,0
+4,Bloodseeker,3,36,Magic Wand,570,3,0.5246,,0
+4,Bloodseeker,3,75,Wraith Band,597,1,0.5573,0.4927,274
+5,Crystal Maiden,4,1,Blink Dagger,7489,29,0.5592,,0
+5,Crystal Maiden,4,36,Magic Wand,6382,5,0.5305,0.5232,1705
+5,Crystal Maiden,4,77,Null Talisman,531,1,0.5333,0.5036,276
+5,Crystal Maiden,4,108,Aghanim's Scepter,2842,35,0.7008,0.6499,1428
+5,Crystal Maiden,4,116,Black King Bar,762,37,0.6365,,0
+5,Crystal Maiden,4,244,Wind Lace,577,5,0.5667,0.5199,277
+5,Crystal Maiden,4,254,Glimmer Cape,5085,25,0.5412,0.5072,556
+5,Crystal Maiden,5,1,Blink Dagger,20279,25,0.5743,0.5398,5893
+5,Crystal Maiden,5,36,Magic Wand,17658,9,0.5293,0.5113,1459
+5,Crystal Maiden,5,77,Null Talisman,2056,5,0.5302,,0
+5,Crystal Maiden,5,108,Aghanim's Scepter,9748,40,0.6973,0.6094,2322
+5,Crystal Maiden,5,116,Black King Bar,7824,43,0.6348,0.5828,882
+5,Crystal Maiden,5,244,Wind Lace,4503,6,0.5296,0.5025,1393
+5,Crystal Maiden,5,254,Glimmer Cape,16652,29,0.5326,0.4882,2038
+5,Crystal Maiden,5,609,Aghanim's Shard,933,16,0.5359,,0
+6,Drow Ranger,1,36,Magic Wand,14879,6,0.4881,0.4576,719
+6,Drow Ranger,1,75,Wraith Band,19587,6,0.4784,,0
+6,Drow Ranger,1,102,Force Staff,19105,27,0.54,0.4644,6327
+6,Drow Ranger,1,108,Aghanim's Scepter,7214,35,0.5484,0.4953,527
+6,Drow Ranger,1,116,Black King Bar,7053,39,0.532,0.4802,1668
+6,Drow Ranger,1,139,Butterfly,10198,35,0.6659,0.5662,4320
+6,Drow Ranger,1,141,Daedalus,5075,42,0.656,0.547,1616
+6,Drow Ranger,1,147,Manta Style,16100,23,0.5774,0.469,8298
+6,Drow Ranger,1,149,Crystalys,8203,37,0.6005,0.537,2959
+6,Drow Ranger,1,152,Shadow Blade,5664,30,0.4654,0.4498,578
+6,Drow Ranger,1,170,Yasha,18524,16,0.5318,0.459,8608
+6,Drow Ranger,1,236,Dragon Lance,25782,18,0.5036,0.444,5987
+6,Drow Ranger,1,249,Silver Edge,772,33,0.5816,,0
+6,Drow Ranger,1,263,Hurricane Pike,18896,26,0.5488,0.4717,8175
+6,Drow Ranger,1,596,Falcon Blade,10329,9,0.4925,0.4427,890
+6,Drow Ranger,1,609,Aghanim's Shard,526,37,0.6141,,0
+6,Drow Ranger,1,1076,Specialist's Array,1723,12,0.5918,0.4739,1380
+6,Drow Ranger,1,4205,Great Healing Lotus,558,24,0.5548,0.5263,266
+6,Drow Ranger,2,75,Wraith Band,2095,2,0.4881,0.4772,329
+6,Drow Ranger,2,236,Dragon Lance,1925,12,0.513,0.4811,1270
+7,Earthshaker,2,1,Blink Dagger,18007,11,0.5619,0.4702,9449
+7,Earthshaker,2,36,Magic Wand,9316,7,0.5128,,0
+7,Earthshaker,2,41,Bottle,1497,1,0.5083,0.473,537
+7,Earthshaker,2,73,Bracer,1344,4,0.4777,,0
+7,Earthshaker,2,108,Aghanim's Scepter,12904,23,0.6124,0.4808,6105
+7,Earthshaker,2,116,Black King Bar,10340,32,0.6004,0.4993,4302
+7,Earthshaker,2,129,Soul Booster,2441,34,0.7365,0.6424,1591
+7,Earthshaker,2,170,Yasha,5706,36,0.5722,,0
+7,Earthshaker,2,178,Soul Ring,5112,6,0.5458,0.4766,2096
+7,Earthshaker,2,235,Octarine Core,1982,38,0.7049,0.607,542
+7,Earthshaker,2,259,Kaya,6862,32,0.5383,,0
+7,Earthshaker,2,277,Yasha and Kaya,5678,36,0.5708,,0
+7,Earthshaker,3,1,Blink Dagger,15572,13,0.5229,0.4366,6049
+7,Earthshaker,3,36,Magic Wand,10538,8,0.4841,,0
+7,Earthshaker,3,73,Bracer,8613,5,0.4882,,0
+7,Earthshaker,3,88,Ring of Basilius,2158,4,0.5074,0.485,934
+7,Earthshaker,3,108,Aghanim's Scepter,7991,34,0.527,,0
+7,Earthshaker,3,116,Black King Bar,6091,34,0.5652,0.5054,2301
+7,Earthshaker,3,170,Yasha,4261,26,0.585,0.5179,1950
+7,Earthshaker,3,178,Soul Ring,5515,5,0.5038,0.4892,1200
+7,Earthshaker,3,259,Kaya,6201,25,0.5177,0.4606,584
+7,Earthshaker,3,277,Yasha and Kaya,4280,26,0.5877,0.5197,2005
+7,Earthshaker,4,1,Blink Dagger,9637,17,0.5666,0.4824,3889
+7,Earthshaker,4,36,Magic Wand,3737,9,0.5157,,0
+7,Earthshaker,4,88,Ring of Basilius,6579,9,0.5287,0.5061,328
+7,Earthshaker,4,259,Kaya,3223,26,0.6194,0.5555,1586
+7,Earthshaker,5,1,Blink Dagger,4031,20,0.5258,0.3954,349
+7,Earthshaker,5,36,Magic Wand,1170,3,0.5245,0.4963,272
+7,Earthshaker,5,88,Ring of Basilius,2714,9,0.5066,,0
+8,Juggernaut,1,1,Blink Dagger,21093,27,0.6012,0.5355,8676
+8,Juggernaut,1,36,Magic Wand,23156,7,0.5171,0.4751,722
+8,Juggernaut,1,69,Perseverance,27549,10,0.5598,0.4781,13105
+8,Juggernaut,1,75,Wraith Band,16063,6,0.5106,0.5,290
+8,Juggernaut,1,108,Aghanim's Scepter,6527,41,0.6336,0.59,261
+8,Juggernaut,1,135,Monkey King Bar,7164,34,0.572,0.5182,2526
+8,Juggernaut,1,139,Butterfly,15408,30,0.6884,0.5531,8217
+8,Juggernaut,1,143,Skull Basher,11746,35,0.6434,0.5641,3902
+8,Juggernaut,1,145,Battle Fury,27451,15,0.5893,0.4302,11487
+8,Juggernaut,1,147,Manta Style,23983,23,0.6219,0.4268,11029
+8,Juggernaut,1,154,Sange and Yasha,545,21,0.6431,0.5586,290
+8,Juggernaut,1,158,Mjollnir,3839,18,0.569,0.4776,2433
+8,Juggernaut,1,160,Eye of Skadi,3620,36,0.7182,0.6526,1402
+8,Juggernaut,1,162,Sange,548,21,0.614,0.5437,263
+8,Juggernaut,1,166,Maelstrom,6810,13,0.5578,0.4144,3895
+8,Juggernaut,1,170,Yasha,27750,18,0.6233,0.4473,15973
+8,Juggernaut,1,208,Abyssal Blade,5786,39,0.7521,0.6446,2293
+8,Juggernaut,1,236,Dragon Lance,6375,38,0.7412,0.6359,2615
+8,Juggernaut,1,244,Wind Lace,541,14,0.6299,0.6063,287
+8,Juggernaut,1,603,Swift Blink,4296,42,0.7557,0.6631,1668
+8,Juggernaut,1,4205,Great Healing Lotus,3316,24,0.5651,0.4843,1658
+9,Mirana,2,75,Wraith Band,591,2,0.5025,,0
+9,Mirana,4,36,Magic Wand,6193,9,0.5246,,0
+9,Mirana,4,75,Wraith Band,1344,3,0.5042,0.4469,273
+9,Mirana,4,88,Ring of Basilius,7332,9,0.5256,0.512,1461
+9,Mirana,4,92,Urn of Shadows,2714,9,0.5424,,0
+9,Mirana,4,108,Aghanim's Scepter,4415,35,0.6039,,0
+9,Mirana,4,206,Rod of Atos,1806,20,0.5619,0.511,272
+9,Mirana,5,36,Magic Wand,2967,4,0.5259,0.5041,611
+9,Mirana,5,88,Ring of Basilius,4103,9,0.5136,0.5076,719
+9,Mirana,5,92,Urn of Shadows,1140,6,0.513,0.4981,257
+10,Morphling,1,36,Magic Wand,5071,4,0.4904,,0
+10,Morphling,1,75,Wraith Band,4166,2,0.5086,0.4869,1598
+10,Morphling,1,81,Vladmir's Offering,8730,12,0.5658,0.4324,3675
+10,Morphling,1,86,Buckler,8621,10,0.5425,0.4703,3685
+10,Morphling,1,88,Ring of Basilius,8470,10,0.5479,0.4575,3639
+10,Morphling,1,139,Butterfly,3972,28,0.6884,0.5484,2345
+10,Morphling,1,147,Manta Style,9916,21,0.6003,0.4242,4590
+10,Morphling,1,160,Eye of Skadi,1766,36,0.7176,0.6656,314
+10,Morphling,1,170,Yasha,10653,16,0.5762,0.4338,5438
+10,Morphling,1,236,Dragon Lance,1090,25,0.6212,0.5897,290
+11,Shadow Fiend,1,36,Magic Wand,2014,3,0.4624,0.4577,260
+11,Shadow Fiend,1,75,Wraith Band,1289,2,0.4712,0.4432,370
+11,Shadow Fiend,1,170,Yasha,836,15,0.5433,0.4504,282
+11,Shadow Fiend,1,172,Mask of Madness,3102,10,0.5296,0.4466,2022
+11,Shadow Fiend,1,236,Dragon Lance,1999,15,0.5174,0.4296,938
+11,Shadow Fiend,1,596,Falcon Blade,839,4,0.5399,0.4653,576
+11,Shadow Fiend,2,1,Blink Dagger,20493,18,0.5297,0.4169,6273
+11,Shadow Fiend,2,36,Magic Wand,6069,4,0.505,0.4897,1899
+11,Shadow Fiend,2,41,Bottle,2313,1,0.5079,0.4544,1360
+11,Shadow Fiend,2,75,Wraith Band,1175,3,0.4523,0.4396,273
+11,Shadow Fiend,2,77,Null Talisman,2724,3,0.5357,0.4523,1561
+11,Shadow Fiend,2,100,Eul's Scepter of Divinity,4688,10,0.5408,0.436,2541
+11,Shadow Fiend,2,108,Aghanim's Scepter,12987,32,0.6472,0.5548,6227
+11,Shadow Fiend,2,116,Black King Bar,16769,26,0.586,0.4921,11696
+11,Shadow Fiend,2,143,Skull Basher,1456,40,0.6463,,0
+11,Shadow Fiend,2,170,Yasha,18757,14,0.5315,0.4788,10283
+11,Shadow Fiend,2,208,Abyssal Blade,502,39,0.7092,0.6494,251
+11,Shadow Fiend,2,236,Dragon Lance,1886,38,0.6703,0.6506,518
+11,Shadow Fiend,2,244,Wind Lace,3287,4,0.5073,0.4483,1499
+11,Shadow Fiend,2,259,Kaya,17960,16,0.5134,0.4708,5873
+11,Shadow Fiend,2,265,Infused Raindrops,1071,5,0.4967,,0
+11,Shadow Fiend,2,277,Yasha and Kaya,17254,14,0.568,0.4809,12247
+12,Phantom Lancer,1,36,Magic Wand,19439,2,0.5272,0.5039,9149
+12,Phantom Lancer,1,67,Oblivion Staff,15203,41,0.6458,0.6314,841
+12,Phantom Lancer,1,75,Wraith Band,14151,3,0.5198,0.483,1443
+12,Phantom Lancer,1,98,Orchid Malevolence,8819,38,0.6372,0.6053,1624
+12,Phantom Lancer,1,108,Aghanim's Scepter,19817,27,0.6284,0.4672,7171
+12,Phantom Lancer,1,114,Heart of Tarrasque,6770,40,0.7253,0.6663,2595
+12,Phantom Lancer,1,147,Manta Style,23350,22,0.5873,0.4473,8836
+12,Phantom Lancer,1,160,Eye of Skadi,11876,35,0.7627,0.6072,5690
+12,Phantom Lancer,1,170,Yasha,24482,17,0.5664,0.4335,7762
+12,Phantom Lancer,1,174,Diffusal Blade,22445,26,0.5225,,0
+12,Phantom Lancer,1,250,Bloodthorn,5985,38,0.7154,0.6434,2496
+12,Phantom Lancer,1,609,Aghanim's Shard,1938,37,0.6047,,0
+12,Phantom Lancer,1,4205,Great Healing Lotus,585,21,0.541,0.5394,317
+13,Puck,2,1,Blink Dagger,5740,19,0.5896,0.4023,2580
+13,Puck,2,36,Magic Wand,3905,3,0.5234,0.459,1706
+13,Puck,2,41,Bottle,614,1,0.4983,0.4698,315
+13,Puck,2,67,Oblivion Staff,6274,11,0.5528,0.4404,4085
+13,Puck,2,77,Null Talisman,1765,3,0.5024,0.4558,1132
+13,Puck,2,534,Witch Blade,6274,14,0.5611,0.4132,3289
+13,Puck,2,1806,Parasma,520,29,0.5918,0.5099,253
+14,Pudge,2,1,Blink Dagger,8297,12,0.5494,0.4669,4498
+14,Pudge,2,36,Magic Wand,3839,7,0.5129,,0
+14,Pudge,2,41,Bottle,682,1,0.5329,0.4971,348
+14,Pudge,2,73,Bracer,6965,6,0.5093,,0
+14,Pudge,2,108,Aghanim's Scepter,6161,24,0.6057,0.5062,2740
+14,Pudge,2,116,Black King Bar,533,33,0.5835,,0
+14,Pudge,3,1,Blink Dagger,14550,20,0.5031,0.4525,1907
+14,Pudge,3,36,Magic Wand,9847,7,0.4956,0.4946,370
+14,Pudge,3,73,Bracer,15748,6,0.4921,0.4697,577
+14,Pudge,3,108,Aghanim's Scepter,10682,25,0.5875,0.5021,4818
+14,Pudge,3,114,Heart of Tarrasque,1307,38,0.6885,0.6704,270
+14,Pudge,3,116,Black King Bar,3221,33,0.6073,0.4913,1268
+14,Pudge,3,127,Blade Mail,1660,20,0.4862,0.4425,574
+14,Pudge,4,1,Blink Dagger,23432,30,0.5044,,0
+14,Pudge,4,36,Magic Wand,12611,7,0.5048,0.4772,2802
+14,Pudge,4,73,Bracer,7109,6,0.502,0.483,973
+14,Pudge,4,92,Urn of Shadows,1181,11,0.5021,,0
+14,Pudge,4,108,Aghanim's Scepter,6589,33,0.6484,0.5804,2567
+14,Pudge,4,127,Blade Mail,4568,26,0.5183,0.4556,2004
+14,Pudge,4,232,Aether Lens,1447,18,0.4962,0.4811,264
+14,Pudge,4,244,Wind Lace,2605,6,0.4908,0.4887,311
+14,Pudge,4,1942,Bloodslinger,2877,9,0.4982,0.456,954
+14,Pudge,5,1,Blink Dagger,18502,28,0.499,0.4757,845
+14,Pudge,5,36,Magic Wand,9806,12,0.4842,,0
+14,Pudge,5,73,Bracer,4181,6,0.4983,0.4665,553
+14,Pudge,5,108,Aghanim's Scepter,3367,36,0.613,,0
+14,Pudge,5,127,Blade Mail,2331,26,0.5056,0.4554,1087
+14,Pudge,5,232,Aether Lens,526,17,0.4829,,0
+14,Pudge,5,244,Wind Lace,2253,7,0.466,,0
+14,Pudge,5,1942,Bloodslinger,1407,10,0.5032,0.4051,316
+15,Razor,1,36,Magic Wand,608,2,0.4884,0.4394,264
+15,Razor,1,75,Wraith Band,1146,2,0.4905,0.457,302
+15,Razor,2,36,Magic Wand,1354,3,0.5119,0.4886,307
+15,Razor,2,75,Wraith Band,2021,3,0.4978,,0
+15,Razor,2,170,Yasha,830,11,0.6175,0.5268,579
+15,Razor,3,36,Magic Wand,4960,7,0.5119,,0
+15,Razor,3,75,Wraith Band,4701,1,0.5295,0.49,3092
+15,Razor,3,116,Black King Bar,3036,27,0.5782,0.4789,1566
+15,Razor,3,170,Yasha,3479,14,0.5512,0.4869,1565
+15,Razor,3,596,Falcon Blade,1846,9,0.5313,0.4698,713
+16,Sand King,2,1,Blink Dagger,4890,22,0.5887,0.5122,1394
+16,Sand King,2,36,Magic Wand,5724,7,0.5671,,0
+16,Sand King,2,41,Bottle,822,1,0.5363,0.5113,354
+16,Sand King,2,73,Bracer,1177,3,0.5157,,0
+16,Sand King,2,100,Eul's Scepter of Divinity,2384,23,0.6619,0.5592,1207
+16,Sand King,2,108,Aghanim's Scepter,10105,18,0.6171,0.4602,3696
+16,Sand King,2,116,Black King Bar,2829,28,0.6102,0.5415,1590
+16,Sand King,3,1,Blink Dagger,8910,26,0.5231,0.4353,278
+16,Sand King,3,36,Magic Wand,9240,2,0.5313,0.5103,4687
+16,Sand King,3,73,Bracer,6065,1,0.517,0.5036,3912
+16,Sand King,3,77,Null Talisman,4220,2,0.5364,0.5262,1448
+16,Sand King,3,88,Ring of Basilius,3148,5,0.5222,0.4749,1074
+16,Sand King,3,100,Eul's Scepter of Divinity,2236,31,0.5823,,0
+16,Sand King,3,108,Aghanim's Scepter,11856,18,0.593,0.4886,6338
+16,Sand King,3,116,Black King Bar,2744,32,0.5464,0.5095,846
+16,Sand King,3,119,Shiva's Guard,1633,34,0.6826,0.6232,836
+17,Storm Spirit,2,36,Magic Wand,7683,7,0.4975,,0
+17,Storm Spirit,2,41,Bottle,1442,1,0.4823,0.4477,621
+17,Storm Spirit,2,67,Oblivion Staff,22233,28,0.4885,,0
+17,Storm Spirit,2,77,Null Talisman,2171,4,0.4925,0.3993,303
+17,Storm Spirit,2,98,Orchid Malevolence,6889,16,0.5437,0.4665,4864
+17,Storm Spirit,2,108,Aghanim's Scepter,1763,39,0.6773,0.6082,855
+17,Storm Spirit,2,116,Black King Bar,8854,29,0.5592,0.485,4852
+17,Storm Spirit,2,162,Sange,7031,33,0.5571,0.4739,268
+17,Storm Spirit,2,178,Soul Ring,7784,8,0.4983,0.434,1818
+17,Storm Spirit,2,259,Kaya,13809,19,0.5377,0.4583,6537
+17,Storm Spirit,2,273,Kaya and Sange,6789,33,0.5529,0.4796,269
+17,Storm Spirit,2,534,Witch Blade,13885,15,0.5615,0.4526,8485
+17,Storm Spirit,2,1806,Parasma,4806,34,0.7194,0.6392,2636
+17,Storm Spirit,2,1942,Bloodslinger,873,4,0.4722,0.4034,352
+18,Sven,1,1,Blink Dagger,23157,19,0.6169,0.4269,9335
+18,Sven,1,36,Magic Wand,15048,3,0.5237,0.4977,2429
+18,Sven,1,73,Bracer,5921,2,0.531,0.4958,1908
+18,Sven,1,75,Wraith Band,4669,2,0.5405,0.4883,1237
+18,Sven,1,116,Black King Bar,22060,25,0.6459,0.4708,12432
+18,Sven,1,135,Monkey King Bar,1894,35,0.554,0.4854,820
+18,Sven,1,141,Daedalus,17554,31,0.7152,0.5298,7877
+18,Sven,1,149,Crystalys,20738,27,0.6382,0.4815,7926
+18,Sven,1,156,Satanic,6037,39,0.7548,0.6066,2623
+18,Sven,1,172,Mask of Madness,23909,10,0.6038,0.4734,13671
+18,Sven,1,236,Dragon Lance,15432,32,0.6987,0.5719,5858
+18,Sven,1,252,Echo Sabre,25065,16,0.6119,0.4276,10332
+18,Sven,1,603,Swift Blink,3959,40,0.7995,0.6611,1366
+18,Sven,1,939,Harpoon,15349,33,0.6909,0.5647,4976
+18,Sven,1,4205,Great Healing Lotus,543,24,0.5304,,0
+18,Sven,3,36,Magic Wand,967,3,0.4654,,0
+18,Sven,3,73,Bracer,1000,1,0.5,0.4531,640
+18,Sven,3,172,Mask of Madness,603,11,0.5017,0.3878,312
+18,Sven,3,252,Echo Sabre,879,16,0.559,0.4417,557
+19,Tiny,1,1,Blink Dagger,3300,17,0.5977,0.4389,1734
+19,Tiny,1,36,Magic Wand,3941,4,0.4936,0.4592,294
+19,Tiny,1,75,Wraith Band,4144,2,0.5101,0.4756,778
+19,Tiny,1,152,Shadow Blade,1557,19,0.5919,0.4219,915
+19,Tiny,1,236,Dragon Lance,1732,22,0.6078,0.5216,855
+19,Tiny,1,252,Echo Sabre,5745,13,0.5843,0.4337,3039
+19,Tiny,1,939,Harpoon,1719,22,0.6149,0.5255,862
+19,Tiny,2,1,Blink Dagger,2112,15,0.5219,0.4525,579
+19,Tiny,2,36,Magic Wand,893,3,0.5071,0.4924,329
+19,Tiny,2,178,Soul Ring,607,4,0.5147,0.4933,300
+19,Tiny,2,252,Echo Sabre,807,21,0.5027,0.4008,252
+19,Tiny,3,1,Blink Dagger,4293,18,0.4785,0.4453,1572
+19,Tiny,3,36,Magic Wand,3060,2,0.4539,0.4213,1716
+19,Tiny,3,73,Bracer,1532,3,0.4321,,0
+19,Tiny,3,75,Wraith Band,1747,1,0.492,0.4498,936
+19,Tiny,3,178,Soul Ring,1443,4,0.4555,0.44,275
+19,Tiny,3,252,Echo Sabre,4419,20,0.4726,0.4512,297
+20,Vengeful Spirit,1,36,Magic Wand,1223,4,0.5683,,0
+20,Vengeful Spirit,1,75,Wraith Band,2392,3,0.5673,,0
+20,Vengeful Spirit,1,1076,Specialist's Array,1469,13,0.6436,0.5378,675
+20,Vengeful Spirit,2,36,Magic Wand,579,3,0.5699,,0
+20,Vengeful Spirit,2,75,Wraith Band,1213,1,0.5644,0.5455,506
+20,Vengeful Spirit,3,75,Wraith Band,782,2,0.5818,,0
+20,Vengeful Spirit,4,36,Magic Wand,4689,7,0.5285,,0
+20,Vengeful Spirit,4,75,Wraith Band,875,3,0.512,,0
+20,Vengeful Spirit,4,88,Ring of Basilius,2839,10,0.5224,,0
+20,Vengeful Spirit,4,1942,Bloodslinger,632,5,0.5443,,0
+20,Vengeful Spirit,5,36,Magic Wand,5263,6,0.5302,0.5105,570
+20,Vengeful Spirit,5,88,Ring of Basilius,3060,8,0.5277,0.5251,678
+20,Vengeful Spirit,5,1942,Bloodslinger,970,6,0.5381,,0
+21,Windranger,1,36,Magic Wand,2293,4,0.4845,,0
+21,Windranger,1,73,Bracer,904,3,0.5086,0.4368,261
+21,Windranger,1,75,Wraith Band,697,2,0.4929,0.4765,277
+21,Windranger,1,77,Null Talisman,2053,2,0.4935,0.4624,971
+21,Windranger,1,166,Maelstrom,2592,13,0.5246,0.4521,1555
+21,Windranger,2,1,Blink Dagger,1837,20,0.5646,0.5188,266
+21,Windranger,2,36,Magic Wand,6659,7,0.5148,,0
+21,Windranger,2,41,Bottle,1075,2,0.4912,,0
+21,Windranger,2,73,Bracer,1771,2,0.5325,0.5105,1001
+21,Windranger,2,75,Wraith Band,1089,3,0.4959,,0
+21,Windranger,2,77,Null Talisman,5483,3,0.5102,0.4963,1471
+21,Windranger,2,116,Black King Bar,7570,26,0.5974,0.5047,4870
+21,Windranger,2,141,Daedalus,1941,34,0.6696,0.6462,1142
+21,Windranger,2,149,Crystalys,3960,37,0.5758,,0
+21,Windranger,2,166,Maelstrom,8733,14,0.5637,0.4561,4736
+21,Windranger,2,236,Dragon Lance,1519,19,0.5717,0.5375,627
+21,Windranger,3,36,Magic Wand,1901,4,0.5145,,0
+21,Windranger,3,73,Bracer,584,3,0.5137,,0
+21,Windranger,3,77,Null Talisman,1531,2,0.5264,0.4808,547
+21,Windranger,3,166,Maelstrom,1354,15,0.5516,0.489,317
+21,Windranger,4,1,Blink Dagger,3426,30,0.5794,,0
+21,Windranger,4,36,Magic Wand,11235,10,0.5052,,0
+21,Windranger,4,73,Bracer,811,5,0.5265,,0
+21,Windranger,4,77,Null Talisman,4117,5,0.5069,0.4706,442
+21,Windranger,4,88,Ring of Basilius,5170,11,0.4944,0.4364,275
+21,Windranger,4,92,Urn of Shadows,4073,13,0.5239,,0
+21,Windranger,4,116,Black King Bar,1597,34,0.6179,0.5465,838
+21,Windranger,4,166,Maelstrom,5115,20,0.5284,0.4673,2403
+21,Windranger,4,1852,Essence Distiller,1317,15,0.5315,,0
+21,Windranger,4,1854,Consecrated Wraps,522,21,0.6157,0.588,267
+21,Windranger,4,1942,Bloodslinger,806,4,0.55,0.4762,546
+21,Windranger,5,36,Magic Wand,3872,3,0.4981,0.4686,1304
+21,Windranger,5,77,Null Talisman,951,2,0.4756,0.4643,644
+21,Windranger,5,88,Ring of Basilius,1480,9,0.4649,,0
+22,Zeus,2,36,Magic Wand,2317,7,0.4886,,0
+22,Zeus,2,41,Bottle,1393,1,0.4551,0.453,479
+22,Zeus,2,77,Null Talisman,4026,4,0.4695,0.4031,382
+22,Zeus,2,88,Ring of Basilius,8057,4,0.4837,0.4524,4565
+22,Zeus,2,108,Aghanim's Scepter,7927,24,0.5448,0.4438,3727
+22,Zeus,2,110,Refresher Orb,2153,37,0.595,,0
+22,Zeus,2,259,Kaya,5817,13,0.5078,0.4258,2398
+22,Zeus,4,36,Magic Wand,3613,6,0.5093,,0
+22,Zeus,4,77,Null Talisman,4200,3,0.5156,0.4954,969
+22,Zeus,4,88,Ring of Basilius,11604,9,0.5139,0.4739,1551
+22,Zeus,4,108,Aghanim's Scepter,9357,28,0.6114,0.5031,4512
+22,Zeus,4,110,Refresher Orb,1412,38,0.715,0.6524,584
+22,Zeus,4,259,Kaya,4023,32,0.5078,,0
+22,Zeus,5,36,Magic Wand,1616,3,0.5038,0.4871,310
+22,Zeus,5,77,Null Talisman,2251,3,0.5093,0.465,643
+22,Zeus,5,88,Ring of Basilius,6854,11,0.5117,,0
+22,Zeus,5,108,Aghanim's Scepter,4842,29,0.5988,0.5141,1704
+22,Zeus,5,259,Kaya,1103,18,0.5423,0.49,251
+23,Kunkka,2,36,Magic Wand,1257,3,0.5582,0.5264,587
+23,Kunkka,2,73,Bracer,4061,3,0.5379,0.5141,391
+23,Kunkka,3,36,Magic Wand,5280,7,0.495,0.4586,266
+23,Kunkka,3,73,Bracer,10989,3,0.501,0.4769,1864
+23,Kunkka,3,108,Aghanim's Scepter,3987,23,0.5674,0.5176,966
+23,Kunkka,3,116,Black King Bar,1609,31,0.5452,0.5224,536
+23,Kunkka,3,127,Blade Mail,1711,14,0.5359,0.4433,582
+23,Kunkka,3,137,Radiance,764,16,0.6231,0.5496,504
+25,Lina,2,36,Magic Wand,7010,5,0.4515,0.4257,1130
+25,Lina,2,41,Bottle,1903,1,0.455,0.4034,1180
+25,Lina,2,77,Null Talisman,9505,5,0.4449,0.3751,909
+25,Lina,2,108,Aghanim's Scepter,3832,23,0.5654,0.4834,2265
+25,Lina,2,116,Black King Bar,5447,33,0.4885,0.4601,1680
+25,Lina,2,152,Shadow Blade,2285,24,0.4524,0.3633,256
+25,Lina,2,166,Maelstrom,3571,19,0.4217,,0
+25,Lina,2,170,Yasha,5407,26,0.5044,0.4676,556
+25,Lina,2,259,Kaya,8054,15,0.4797,0.4231,2503
+25,Lina,2,265,Infused Raindrops,519,5,0.4547,,0
+25,Lina,2,277,Yasha and Kaya,5487,27,0.5047,0.4566,541
+25,Lina,4,36,Magic Wand,853,2,0.4507,0.3962,265
+25,Lina,4,77,Null Talisman,562,3,0.4057,,0
+25,Lina,4,88,Ring of Basilius,1107,7,0.4571,,0
+26,Lion,2,1,Blink Dagger,5086,11,0.5443,0.4808,2446
+26,Lion,2,36,Magic Wand,1295,3,0.5538,0.5128,273
+26,Lion,2,77,Null Talisman,727,1,0.514,0.4649,299
+26,Lion,2,252,Echo Sabre,2191,21,0.5827,0.4711,588
+26,Lion,4,1,Blink Dagger,21665,16,0.5585,0.4733,12398
+26,Lion,4,36,Magic Wand,10704,9,0.5093,0.4824,340
+26,Lion,4,108,Aghanim's Scepter,6936,42,0.6327,0.6007,273
+26,Lion,4,232,Aether Lens,1833,33,0.5794,,0
+26,Lion,4,244,Wind Lace,2790,7,0.49,,0
+26,Lion,4,254,Glimmer Cape,6772,27,0.5457,0.4824,2616
+26,Lion,5,1,Blink Dagger,35195,18,0.5381,0.4503,13968
+26,Lion,5,36,Magic Wand,18551,8,0.5017,0.4905,2112
+26,Lion,5,102,Force Staff,1054,32,0.5408,,0
+26,Lion,5,108,Aghanim's Scepter,11494,40,0.6372,0.5996,2762
+26,Lion,5,232,Aether Lens,7375,39,0.5953,,0
+26,Lion,5,244,Wind Lace,5333,7,0.4817,0.4477,679
+26,Lion,5,254,Glimmer Cape,15338,27,0.5497,0.477,6470
+27,Shadow Shaman,4,1,Blink Dagger,13795,18,0.5968,0.5241,7279
+27,Shadow Shaman,4,36,Magic Wand,7108,7,0.5402,,0
+27,Shadow Shaman,4,88,Ring of Basilius,14017,8,0.5445,0.5188,2741
+27,Shadow Shaman,4,232,Aether Lens,7388,28,0.5973,0.5712,1707
+27,Shadow Shaman,4,254,Glimmer Cape,3566,33,0.5709,,0
+27,Shadow Shaman,5,1,Blink Dagger,32110,20,0.5861,0.4986,12458
+27,Shadow Shaman,5,36,Magic Wand,18973,11,0.5424,0.5027,734
+27,Shadow Shaman,5,88,Ring of Basilius,31682,9,0.5397,0.5093,4200
+27,Shadow Shaman,5,108,Aghanim's Scepter,3804,40,0.6481,0.6205,556
+27,Shadow Shaman,5,110,Refresher Orb,810,42,0.72,0.6808,260
+27,Shadow Shaman,5,232,Aether Lens,17359,32,0.6008,0.5497,2507
+27,Shadow Shaman,5,254,Glimmer Cape,12526,34,0.57,0.5218,2175
+27,Shadow Shaman,5,609,Aghanim's Shard,6341,31,0.6338,0.595,2220
+28,Slardar,3,1,Blink Dagger,15554,14,0.5801,0.4615,8678
+28,Slardar,3,36,Magic Wand,10489,7,0.516,0.4429,289
+28,Slardar,3,73,Bracer,13636,3,0.516,0.4918,2373
+28,Slardar,3,86,Buckler,3004,38,0.729,0.638,569
+28,Slardar,3,112,Assault Cuirass,824,39,0.7649,0.7326,288
+28,Slardar,3,116,Black King Bar,9989,31,0.6355,0.5252,4779
+28,Slardar,3,178,Soul Ring,847,9,0.5545,0.4613,297
+28,Slardar,3,252,Echo Sabre,9692,23,0.5798,0.4977,3102
+29,Tidehunter,3,1,Blink Dagger,17336,22,0.5344,0.4863,3691
+29,Tidehunter,3,36,Magic Wand,13937,4,0.5208,0.4913,2066
+29,Tidehunter,3,69,Perseverance,3398,18,0.5827,0.5417,515
+29,Tidehunter,3,73,Bracer,14575,4,0.5182,0.4692,454
+29,Tidehunter,3,81,Vladmir's Offering,5273,20,0.565,,0
+29,Tidehunter,3,86,Buckler,5232,19,0.5585,,0
+29,Tidehunter,3,88,Ring of Basilius,7118,16,0.5364,,0
+29,Tidehunter,3,108,Aghanim's Scepter,6216,33,0.6015,0.554,1323
+29,Tidehunter,3,119,Shiva's Guard,2015,35,0.6733,0.6502,1155
+29,Tidehunter,3,178,Soul Ring,8484,9,0.5084,0.4634,697
+29,Tidehunter,3,598,Mage Slayer,2749,21,0.5889,,0
+29,Tidehunter,3,1854,Consecrated Wraps,2442,17,0.5304,0.4533,911
+30,Witch Doctor,4,1,Blink Dagger,3961,28,0.587,,0
+30,Witch Doctor,4,36,Magic Wand,7705,10,0.5379,0.5211,261
+30,Witch Doctor,4,88,Ring of Basilius,17219,12,0.5343,0.514,321
+30,Witch Doctor,4,92,Urn of Shadows,2668,13,0.5412,,0
+30,Witch Doctor,4,108,Aghanim's Scepter,8510,35,0.6515,0.5892,3569
+30,Witch Doctor,4,254,Glimmer Cape,10879,32,0.5358,0.5039,254
+30,Witch Doctor,4,609,Aghanim's Shard,2561,22,0.5836,0.5393,534
+30,Witch Doctor,4,1942,Bloodslinger,891,4,0.535,0.5217,276
+30,Witch Doctor,5,1,Blink Dagger,12199,37,0.5674,,0
+30,Witch Doctor,5,36,Magic Wand,17087,13,0.5143,0.4767,279
+30,Witch Doctor,5,88,Ring of Basilius,34115,9,0.5164,0.4975,5769
+30,Witch Doctor,5,92,Urn of Shadows,7897,12,0.5291,0.5078,1219
+30,Witch Doctor,5,108,Aghanim's Scepter,17482,35,0.6441,0.5783,8545
+30,Witch Doctor,5,254,Glimmer Cape,23710,20,0.5471,0.5009,14961
+30,Witch Doctor,5,256,Aeon Disk,1082,41,0.636,0.6245,538
+30,Witch Doctor,5,609,Aghanim's Shard,8917,34,0.537,,0
+30,Witch Doctor,5,1942,Bloodslinger,2912,6,0.5112,0.4985,678
+31,Lich,4,1,Blink Dagger,1232,17,0.5758,0.5382,275
+31,Lich,4,36,Magic Wand,4418,7,0.5251,,0
+31,Lich,4,254,Glimmer Cape,2862,17,0.5624,0.5143,1468
+31,Lich,5,1,Blink Dagger,7358,30,0.575,,0
+31,Lich,5,36,Magic Wand,10388,9,0.5366,0.5251,358
+31,Lich,5,88,Ring of Basilius,1385,8,0.4996,,0
+31,Lich,5,108,Aghanim's Scepter,3320,39,0.6758,0.6037,593
+31,Lich,5,244,Wind Lace,2141,5,0.5335,0.4814,1020
+31,Lich,5,254,Glimmer Cape,9506,31,0.5385,,0
+31,Lich,5,609,Aghanim's Shard,2125,24,0.5558,,0
+32,Riki,1,36,Magic Wand,9967,5,0.5351,0.4986,732
+32,Riki,1,75,Wraith Band,7963,2,0.525,0.497,2481
+32,Riki,1,143,Skull Basher,6436,30,0.6356,0.5654,3242
+32,Riki,1,147,Manta Style,8837,23,0.6765,0.5008,5072
+32,Riki,1,170,Yasha,10230,19,0.6213,0.4613,4613
+32,Riki,1,174,Diffusal Blade,14149,14,0.594,0.459,6823
+32,Riki,1,569,Orb of Corrosion,5965,4,0.572,0.5274,1549
+32,Riki,1,1097,Disperser,3285,32,0.7275,0.6448,1861
+32,Riki,2,36,Magic Wand,4169,5,0.5925,,0
+32,Riki,2,75,Wraith Band,4204,3,0.5788,0.5138,253
+32,Riki,2,143,Skull Basher,1618,30,0.7399,0.6683,826
+32,Riki,2,147,Manta Style,4492,25,0.7167,0.5606,2078
+32,Riki,2,170,Yasha,5540,19,0.6877,0.5614,3183
+32,Riki,2,174,Diffusal Blade,8176,15,0.6408,0.5115,3519
+32,Riki,2,569,Orb of Corrosion,3915,4,0.6077,0.5784,759
+33,Enigma,4,1,Blink Dagger,2290,17,0.5116,0.397,267
+34,Tinker,2,1,Blink Dagger,9640,12,0.5148,0.3795,3694
+34,Tinker,2,41,Bottle,940,1,0.4936,0.4271,391
+34,Tinker,2,100,Eul's Scepter of Divinity,788,32,0.6111,0.5251,518
+34,Tinker,2,108,Aghanim's Scepter,7204,22,0.5807,0.4508,3875
+34,Tinker,2,162,Sange,3176,16,0.5178,0.4048,1465
+34,Tinker,2,232,Aether Lens,4473,24,0.5164,0.4631,596
+34,Tinker,2,259,Kaya,9080,7,0.5238,0.412,4813
+34,Tinker,2,273,Kaya and Sange,3172,16,0.5178,0.4038,1461
+35,Sniper,1,36,Magic Wand,3148,5,0.4877,0.4517,259
+35,Sniper,1,75,Wraith Band,10219,3,0.4941,0.4699,1577
+35,Sniper,1,102,Force Staff,1720,24,0.5622,0.494,836
+35,Sniper,1,158,Mjollnir,1730,22,0.5937,0.5459,839
+35,Sniper,1,166,Maelstrom,5899,14,0.5322,0.454,3139
+35,Sniper,1,172,Mask of Madness,1309,12,0.5143,0.4486,292
+35,Sniper,1,236,Dragon Lance,7597,19,0.5327,0.4491,2316
+35,Sniper,1,263,Hurricane Pike,1767,26,0.5475,0.4571,536
+35,Sniper,2,36,Magic Wand,10662,8,0.5218,0.4728,294
+35,Sniper,2,75,Wraith Band,44191,4,0.5158,0.4923,1097
+35,Sniper,2,102,Force Staff,15744,30,0.5495,0.4952,3772
+35,Sniper,2,108,Aghanim's Scepter,4823,27,0.5566,0.5538,251
+35,Sniper,2,116,Black King Bar,4046,35,0.5849,0.5122,1796
+35,Sniper,2,135,Monkey King Bar,9216,33,0.6049,0.5341,4896
+35,Sniper,2,141,Daedalus,10961,35,0.6707,0.5718,5974
+35,Sniper,2,149,Crystalys,16455,32,0.5922,0.5204,6656
+35,Sniper,2,152,Shadow Blade,13234,38,0.5179,0.4684,506
+35,Sniper,2,158,Mjollnir,14769,31,0.6017,0.5477,4404
+35,Sniper,2,166,Maelstrom,22941,15,0.5545,0.4743,11766
+35,Sniper,2,168,Desolator,4209,25,0.5642,0.5053,285
+35,Sniper,2,172,Mask of Madness,10605,19,0.522,0.4519,582
+35,Sniper,2,236,Dragon Lance,32322,19,0.5509,0.4878,11451
+35,Sniper,2,249,Silver Edge,5211,41,0.6041,,0
+35,Sniper,2,263,Hurricane Pike,14700,25,0.5847,0.5088,8201
+35,Sniper,2,265,Infused Raindrops,2048,7,0.5239,,0
+35,Sniper,2,569,Orb of Corrosion,1605,2,0.5528,0.512,961
+35,Sniper,2,1076,Specialist's Array,11218,35,0.5846,0.5272,1563
+35,Sniper,2,1858,Hydra's Breath,10454,34,0.6032,0.5518,2530
+35,Sniper,3,75,Wraith Band,864,1,0.4581,0.4488,410
+35,Sniper,4,36,Magic Wand,1727,5,0.4806,,0
+35,Sniper,4,75,Wraith Band,4153,5,0.4895,,0
+35,Sniper,4,108,Aghanim's Scepter,2278,26,0.5492,0.5091,552
+35,Sniper,5,75,Wraith Band,933,3,0.4737,,0
+36,Necrophos,2,36,Magic Wand,9102,6,0.4837,,0
+36,Necrophos,2,73,Bracer,2691,4,0.4842,,0
+36,Necrophos,2,77,Null Talisman,9457,4,0.4754,,0
+36,Necrophos,2,114,Heart of Tarrasque,4519,35,0.669,0.5978,1830
+36,Necrophos,2,119,Shiva's Guard,770,33,0.6914,0.6634,514
+36,Necrophos,2,137,Radiance,13536,16,0.5572,0.4059,5689
+36,Necrophos,2,244,Wind Lace,984,4,0.5132,,0
+36,Necrophos,2,609,Aghanim's Shard,1797,19,0.5367,0.476,271
+36,Necrophos,2,1854,Consecrated Wraps,2334,23,0.5615,0.4803,1374
+36,Necrophos,3,36,Magic Wand,6876,4,0.4888,0.4407,835
+36,Necrophos,3,73,Bracer,2808,4,0.4797,,0
+36,Necrophos,3,77,Null Talisman,4876,3,0.4945,0.4704,506
+36,Necrophos,3,137,Radiance,8217,16,0.5709,0.423,3917
+36,Necrophos,3,1854,Consecrated Wraps,528,26,0.5076,,0
+37,Warlock,4,36,Magic Wand,1782,3,0.5056,0.4861,251
+37,Warlock,4,88,Ring of Basilius,5811,9,0.5132,,0
+37,Warlock,4,108,Aghanim's Scepter,1301,33,0.6203,,0
+37,Warlock,4,254,Glimmer Cape,1928,21,0.5301,,0
+37,Warlock,5,36,Magic Wand,4113,5,0.5127,0.4672,259
+37,Warlock,5,88,Ring of Basilius,11202,11,0.5081,,0
+37,Warlock,5,108,Aghanim's Scepter,5547,34,0.6271,0.5036,1795
+37,Warlock,5,254,Glimmer Cape,5860,24,0.515,0.5081,309
+38,Beastmaster,2,108,Aghanim's Scepter,1121,15,0.5712,0.4914,580
+38,Beastmaster,3,1,Blink Dagger,3697,18,0.5859,0.4919,2417
+38,Beastmaster,3,36,Magic Wand,3932,6,0.5086,,0
+38,Beastmaster,3,77,Null Talisman,1165,2,0.5884,0.5354,254
+38,Beastmaster,3,88,Ring of Basilius,4145,3,0.5262,0.4853,2275
+38,Beastmaster,3,108,Aghanim's Scepter,5479,15,0.6235,0.4786,3176
+38,Beastmaster,3,116,Black King Bar,2845,26,0.5872,0.4935,1532
+39,Queen of Pain,2,36,Magic Wand,12257,9,0.4912,,0
+39,Queen of Pain,2,41,Bottle,2351,1,0.4709,0.4161,1370
+39,Queen of Pain,2,67,Oblivion Staff,6367,13,0.5115,0.4275,2903
+39,Queen of Pain,2,77,Null Talisman,10616,4,0.4802,0.461,2924
+39,Queen of Pain,2,98,Orchid Malevolence,3607,17,0.5028,0.431,1443
+39,Queen of Pain,2,100,Eul's Scepter of Divinity,1422,25,0.4739,0.4466,253
+39,Queen of Pain,2,108,Aghanim's Scepter,10733,26,0.5918,0.5132,5427
+39,Queen of Pain,2,116,Black King Bar,6869,34,0.5391,0.4792,2337
+39,Queen of Pain,2,119,Shiva's Guard,2582,37,0.7009,0.5915,1104
+39,Queen of Pain,2,162,Sange,13448,29,0.5188,0.4744,1269
+39,Queen of Pain,2,259,Kaya,15978,13,0.5247,0.4442,7872
+39,Queen of Pain,2,265,Infused Raindrops,1798,7,0.5,,0
+39,Queen of Pain,2,273,Kaya and Sange,13393,29,0.5183,0.4823,1273
+39,Queen of Pain,2,534,Witch Blade,1712,14,0.5628,0.4662,1051
+39,Queen of Pain,2,4205,Great Healing Lotus,513,27,0.4981,0.496,252
+40,Venomancer,4,36,Magic Wand,4210,6,0.4919,0.4448,299
+40,Venomancer,4,88,Ring of Basilius,8300,13,0.4876,,0
+40,Venomancer,4,92,Urn of Shadows,7396,13,0.5098,0.4549,1064
+40,Venomancer,4,267,Spirit Vessel,4783,20,0.5372,0.5028,1613
+40,Venomancer,4,1942,Bloodslinger,2111,7,0.4827,,0
+40,Venomancer,5,36,Magic Wand,3415,3,0.5053,0.4868,1058
+40,Venomancer,5,88,Ring of Basilius,7540,11,0.4984,0.4714,787
+40,Venomancer,5,92,Urn of Shadows,6580,16,0.5078,,0
+40,Venomancer,5,267,Spirit Vessel,3340,20,0.5412,0.4927,753
+40,Venomancer,5,1942,Bloodslinger,1643,5,0.4926,0.4358,358
+41,Faceless Void,1,36,Magic Wand,17022,8,0.5066,,0
+41,Faceless Void,1,69,Perseverance,13766,11,0.5702,0.493,7814
+41,Faceless Void,1,75,Wraith Band,17145,4,0.5052,0.4705,880
+41,Faceless Void,1,108,Aghanim's Scepter,7119,29,0.6988,0.5633,3490
+41,Faceless Void,1,116,Black King Bar,11703,41,0.5614,0.5597,293
+41,Faceless Void,1,135,Monkey King Bar,6488,34,0.6404,0.5952,3276
+41,Faceless Void,1,139,Butterfly,3087,38,0.725,0.6637,556
+41,Faceless Void,1,141,Daedalus,4744,38,0.7145,0.6537,1949
+41,Faceless Void,1,145,Battle Fury,14146,16,0.605,0.4378,6764
+41,Faceless Void,1,147,Manta Style,12797,24,0.6635,0.474,7127
+41,Faceless Void,1,149,Crystalys,7148,41,0.6098,,0
+41,Faceless Void,1,158,Mjollnir,8043,23,0.6037,0.465,3804
+41,Faceless Void,1,160,Eye of Skadi,2416,37,0.795,0.7253,1172
+41,Faceless Void,1,166,Maelstrom,11427,17,0.5514,0.4306,5587
+41,Faceless Void,1,170,Yasha,14458,20,0.6294,0.4584,7871
+41,Faceless Void,1,172,Mask of Madness,11206,18,0.4876,0.4444,1285
+41,Faceless Void,1,4205,Great Healing Lotus,1267,30,0.5438,,0
+42,Wraith King,1,1,Blink Dagger,7193,23,0.6303,0.5099,2122
+42,Wraith King,1,36,Magic Wand,6720,4,0.5668,0.5529,416
+42,Wraith King,1,73,Bracer,3343,2,0.57,0.5309,1264
+42,Wraith King,1,116,Black King Bar,3343,32,0.5986,0.5286,1243
+42,Wraith King,1,137,Radiance,7880,17,0.6582,0.5044,3664
+42,Wraith King,1,151,Armlet of Mordiggian,851,20,0.6766,0.622,582
+42,Wraith King,1,168,Desolator,1057,23,0.6429,0.6199,805
+42,Wraith King,3,1,Blink Dagger,20049,22,0.65,0.5356,8830
+42,Wraith King,3,36,Magic Wand,18799,7,0.5664,0.5357,700
+42,Wraith King,3,73,Bracer,13536,2,0.5672,0.5337,4997
+42,Wraith King,3,86,Buckler,7441,41,0.7156,0.642,257
+42,Wraith King,3,108,Aghanim's Scepter,2208,39,0.6861,,0
+42,Wraith King,3,112,Assault Cuirass,5691,37,0.7748,0.6995,1917
+42,Wraith King,3,116,Black King Bar,10727,32,0.6445,0.5549,5576
+42,Wraith King,3,137,Radiance,19061,18,0.6721,0.4998,8676
+42,Wraith King,3,151,Armlet of Mordiggian,4825,26,0.5585,,0
+42,Wraith King,3,168,Desolator,6230,28,0.6243,0.593,1027
+42,Wraith King,3,178,Soul Ring,1531,4,0.5506,,0
+42,Wraith King,3,236,Dragon Lance,2523,30,0.7005,0.693,837
+42,Wraith King,3,252,Echo Sabre,3625,28,0.6163,,0
+42,Wraith King,3,609,Aghanim's Shard,3064,32,0.6338,,0
+42,Wraith King,3,939,Harpoon,1102,28,0.6883,0.6685,531
+42,Wraith King,3,4205,Great Healing Lotus,934,27,0.5878,,0
+43,Death Prophet,2,36,Magic Wand,1827,4,0.4969,0.4811,370
+43,Death Prophet,2,77,Null Talisman,1250,2,0.4835,0.4675,584
+43,Death Prophet,2,100,Eul's Scepter of Divinity,982,12,0.4841,0.4551,668
+43,Death Prophet,3,36,Magic Wand,1369,4,0.4755,,0
+43,Death Prophet,3,77,Null Talisman,1193,2,0.4892,0.4551,312
+44,Phantom Assassin,1,36,Magic Wand,26526,5,0.5122,0.4855,1899
+44,Phantom Assassin,1,69,Perseverance,39470,11,0.558,0.4673,18450
+44,Phantom Assassin,1,75,Wraith Band,20176,2,0.5139,0.4825,6466
+44,Phantom Assassin,1,116,Black King Bar,35520,28,0.6329,0.4445,14523
+44,Phantom Assassin,1,135,Monkey King Bar,2033,34,0.6534,0.5909,1479
+44,Phantom Assassin,1,143,Skull Basher,27394,32,0.7185,0.538,11663
+44,Phantom Assassin,1,145,Battle Fury,39375,16,0.596,0.4076,17080
+44,Phantom Assassin,1,156,Satanic,15770,38,0.8023,0.6533,7210
+44,Phantom Assassin,1,168,Desolator,34480,22,0.6616,0.4444,17430
+44,Phantom Assassin,1,208,Abyssal Blade,15487,38,0.8018,0.6592,7244
+44,Phantom Assassin,1,236,Dragon Lance,16575,36,0.8048,0.668,8831
+44,Phantom Assassin,1,240,Orb of Blight,4346,17,0.5598,0.4395,1570
+44,Phantom Assassin,1,569,Orb of Corrosion,2216,2,0.5655,0.495,1689
+44,Phantom Assassin,1,609,Aghanim's Shard,2108,42,0.7521,0.6998,523
+44,Phantom Assassin,1,4205,Great Healing Lotus,3328,28,0.5218,0.5014,365
+44,Phantom Assassin,2,36,Magic Wand,511,1,0.5294,0.5234,256
+44,Phantom Assassin,2,75,Wraith Band,640,2,0.5125,,0
+45,Pugna,4,36,Magic Wand,1678,3,0.4809,,0
+45,Pugna,4,88,Ring of Basilius,3971,10,0.4702,,0
+45,Pugna,4,232,Aether Lens,843,17,0.5148,0.4741,270
+45,Pugna,5,36,Magic Wand,1476,3,0.4797,,0
+45,Pugna,5,88,Ring of Basilius,3181,9,0.497,,0
+46,Templar Assassin,1,1,Blink Dagger,6562,19,0.5564,0.4061,2874
+46,Templar Assassin,1,36,Magic Wand,3137,2,0.4627,0.4182,954
+46,Templar Assassin,1,75,Wraith Band,1541,3,0.4555,,0
+46,Templar Assassin,1,102,Force Staff,2647,26,0.5854,0.5104,1728
+46,Templar Assassin,1,116,Black King Bar,2007,32,0.5145,0.4884,561
+46,Templar Assassin,1,141,Daedalus,3270,30,0.6635,0.571,1781
+46,Templar Assassin,1,149,Crystalys,4721,24,0.6068,0.4609,2315
+46,Templar Assassin,1,168,Desolator,6977,14,0.5576,0.4444,4739
+46,Templar Assassin,1,236,Dragon Lance,5534,21,0.5217,0.4039,1332
+46,Templar Assassin,1,263,Hurricane Pike,2667,27,0.5861,0.5038,1447
+46,Templar Assassin,1,596,Falcon Blade,544,4,0.5115,0.4433,282
+46,Templar Assassin,2,1,Blink Dagger,2110,19,0.5299,0.4702,621
+46,Templar Assassin,2,36,Magic Wand,928,2,0.4982,0.4619,643
+46,Templar Assassin,2,75,Wraith Band,1035,1,0.5195,0.4852,573
+46,Templar Assassin,2,168,Desolator,2775,20,0.5012,0.4158,279
+47,Viper,1,75,Wraith Band,998,2,0.4571,0.3878,263
+47,Viper,2,36,Magic Wand,3520,5,0.4886,0.4537,313
+47,Viper,2,75,Wraith Band,7192,4,0.4775,0.453,298
+47,Viper,2,77,Null Talisman,673,3,0.5097,,0
+47,Viper,2,102,Force Staff,1764,18,0.5706,0.4924,851
+47,Viper,2,116,Black King Bar,806,32,0.5407,0.5075,266
+47,Viper,2,236,Dragon Lance,6548,14,0.5071,0.4512,1711
+47,Viper,2,263,Hurricane Pike,1454,18,0.5854,0.5122,863
+47,Viper,3,36,Magic Wand,3141,5,0.4789,0.4746,276
+47,Viper,3,75,Wraith Band,4768,4,0.4711,,0
+47,Viper,3,236,Dragon Lance,3347,12,0.5204,0.4614,1658
+48,Luna,1,1,Blink Dagger,8677,21,0.6259,0.5057,5667
+48,Luna,1,36,Magic Wand,8412,6,0.4675,,0
+48,Luna,1,75,Wraith Band,8418,3,0.481,0.4247,930
+48,Luna,1,116,Black King Bar,12151,27,0.5786,0.4649,7640
+48,Luna,1,139,Butterfly,7544,32,0.6349,0.5542,2499
+48,Luna,1,147,Manta Style,17731,19,0.581,0.4101,9161
+48,Luna,1,149,Crystalys,2683,31,0.6283,0.559,1440
+48,Luna,1,156,Satanic,3748,37,0.7326,0.6137,2428
+48,Luna,1,166,Maelstrom,2247,14,0.5338,0.4299,1005
+48,Luna,1,170,Yasha,18126,14,0.5778,0.4361,11979
+48,Luna,1,172,Mask of Madness,15672,11,0.5225,0.3957,5742
+48,Luna,1,244,Wind Lace,859,11,0.4776,0.3906,256
+48,Luna,2,75,Wraith Band,641,2,0.4774,,0
+49,Dragon Knight,2,1,Blink Dagger,2317,12,0.581,0.5011,1317
+49,Dragon Knight,2,36,Magic Wand,1701,4,0.5173,,0
+49,Dragon Knight,2,73,Bracer,2180,3,0.5092,,0
+49,Dragon Knight,2,178,Soul Ring,1749,7,0.5203,,0
+49,Dragon Knight,3,1,Blink Dagger,11371,22,0.5133,0.491,279
+49,Dragon Knight,3,36,Magic Wand,8134,9,0.509,,0
+49,Dragon Knight,3,73,Bracer,9215,6,0.4953,,0
+49,Dragon Knight,3,108,Aghanim's Scepter,792,32,0.722,0.6041,533
+49,Dragon Knight,3,116,Black King Bar,8310,27,0.5949,0.4822,4531
+49,Dragon Knight,3,178,Soul Ring,8836,7,0.5089,0.473,1463
+50,Dazzle,4,36,Magic Wand,2953,1,0.5358,0.5094,1333
+50,Dazzle,4,88,Ring of Basilius,4313,10,0.5245,,0
+50,Dazzle,5,36,Magic Wand,13908,12,0.5428,0.5106,282
+50,Dazzle,5,79,Mekansm,6096,31,0.6254,0.5904,2014
+50,Dazzle,5,88,Ring of Basilius,17202,6,0.552,0.5238,8822
+50,Dazzle,5,94,Headdress,5225,34,0.6061,,0
+50,Dazzle,5,254,Glimmer Cape,8039,28,0.5612,0.5268,2107
+50,Dazzle,5,269,Holy Locket,6383,20,0.6063,0.5282,2215
+50,Dazzle,5,1942,Bloodslinger,2137,5,0.5508,0.515,1369
+51,Clockwerk,3,73,Bracer,621,2,0.4654,,0
+52,Leshrac,2,88,Ring of Basilius,677,5,0.4957,0.4878,328
+53,Nature's Prophet,1,36,Magic Wand,627,2,0.4101,0.3911,271
+53,Nature's Prophet,1,75,Wraith Band,628,1,0.5257,0.4157,356
+53,Nature's Prophet,1,158,Mjollnir,1356,17,0.4685,0.3732,611
+53,Nature's Prophet,1,166,Maelstrom,2269,12,0.4758,0.368,1258
+53,Nature's Prophet,2,36,Magic Wand,1117,2,0.414,0.3993,303
+53,Nature's Prophet,2,75,Wraith Band,855,1,0.4108,0.4103,390
+53,Nature's Prophet,2,166,Maelstrom,1904,12,0.4624,0.3733,1093
+53,Nature's Prophet,4,36,Magic Wand,2014,3,0.4257,0.3735,332
+53,Nature's Prophet,4,67,Oblivion Staff,3196,18,0.4382,0.4094,916
+53,Nature's Prophet,4,92,Urn of Shadows,989,4,0.4489,0.4286,637
+53,Nature's Prophet,4,98,Orchid Malevolence,3392,22,0.4459,0.4054,851
+53,Nature's Prophet,4,166,Maelstrom,853,18,0.4138,,0
+54,Lifestealer,1,36,Magic Wand,8470,8,0.5301,,0
+54,Lifestealer,1,73,Bracer,6092,3,0.5233,0.497,992
+54,Lifestealer,1,108,Aghanim's Scepter,13238,31,0.667,0.5533,6853
+54,Lifestealer,1,135,Monkey King Bar,516,36,0.6008,0.5375,253
+54,Lifestealer,1,137,Radiance,19523,18,0.6239,0.4172,7886
+54,Lifestealer,1,143,Skull Basher,13500,35,0.6656,0.5697,4269
+54,Lifestealer,1,147,Manta Style,6412,27,0.6347,0.4551,2894
+54,Lifestealer,1,151,Armlet of Mordiggian,9715,22,0.6153,0.4443,3198
+54,Lifestealer,1,154,Sange and Yasha,7260,26,0.6605,0.5153,3169
+54,Lifestealer,1,162,Sange,7550,24,0.6449,0.5319,3745
+54,Lifestealer,1,170,Yasha,15230,23,0.6231,0.4853,8034
+54,Lifestealer,1,208,Abyssal Blade,4755,41,0.7587,0.6796,1701
+54,Lifestealer,1,236,Dragon Lance,5669,42,0.7393,0.646,1178
+54,Lifestealer,1,1953,Sabatons of Mordiggian,3174,39,0.7859,0.6998,1399
+54,Lifestealer,3,36,Magic Wand,597,3,0.4908,,0
+54,Lifestealer,3,73,Bracer,1173,1,0.5013,0.478,774
+54,Lifestealer,3,137,Radiance,1155,19,0.5893,0.491,556
+55,Dark Seer,3,36,Magic Wand,1340,3,0.5161,0.4755,286
+55,Dark Seer,3,77,Null Talisman,1216,1,0.5224,0.5132,456
+55,Dark Seer,3,88,Ring of Basilius,631,5,0.5024,,0
+55,Dark Seer,3,164,Helm of the Dominator,601,9,0.5366,0.5092,273
+56,Clinkz,1,36,Magic Wand,2836,5,0.518,,0
+56,Clinkz,1,67,Oblivion Staff,1792,20,0.5567,0.4631,583
+56,Clinkz,1,75,Wraith Band,1365,3,0.5018,,0
+56,Clinkz,1,98,Orchid Malevolence,1570,21,0.5607,0.5201,969
+56,Clinkz,1,149,Crystalys,2742,25,0.6428,0.563,1499
+56,Clinkz,1,168,Desolator,6012,16,0.5837,0.4606,2536
+56,Clinkz,1,236,Dragon Lance,1891,21,0.6183,0.5666,953
+56,Clinkz,1,596,Falcon Blade,3835,7,0.5296,,0
+56,Clinkz,2,36,Magic Wand,2271,4,0.5354,,0
+56,Clinkz,2,67,Oblivion Staff,5300,25,0.5583,,0
+56,Clinkz,2,75,Wraith Band,1124,1,0.5466,0.5193,491
+56,Clinkz,2,98,Orchid Malevolence,4978,20,0.5685,0.5425,1731
+56,Clinkz,2,149,Crystalys,2620,32,0.6202,,0
+56,Clinkz,2,168,Desolator,6605,23,0.5614,0.5071,282
+56,Clinkz,2,596,Falcon Blade,3950,6,0.5516,,0
+57,Omniknight,3,1,Blink Dagger,5469,23,0.6706,0.5879,2555
+57,Omniknight,3,36,Magic Wand,9845,8,0.5504,,0
+57,Omniknight,3,73,Bracer,3540,1,0.5681,0.5386,2475
+57,Omniknight,3,116,Black King Bar,2192,34,0.6231,0.5329,775
+57,Omniknight,3,137,Radiance,2200,18,0.6731,0.5109,1010
+57,Omniknight,3,154,Sange and Yasha,560,31,0.7071,,0
+57,Omniknight,3,162,Sange,3243,29,0.6943,0.6191,1087
+57,Omniknight,3,170,Yasha,807,30,0.742,0.7283,276
+57,Omniknight,3,178,Soul Ring,9164,8,0.5515,0.5326,798
+57,Omniknight,3,236,Dragon Lance,11022,19,0.6593,0.5505,6752
+57,Omniknight,3,252,Echo Sabre,12680,24,0.5676,0.5332,542
+57,Omniknight,3,939,Harpoon,11024,19,0.661,0.5527,6885
+59,Huskar,2,73,Bracer,1010,1,0.4435,0.4286,399
+59,Huskar,2,151,Armlet of Mordiggian,3826,9,0.5092,0.4077,1550
+59,Huskar,3,73,Bracer,1224,2,0.4184,0.3937,287
+59,Huskar,3,151,Armlet of Mordiggian,1657,10,0.4642,0.4259,972
+60,Night Stalker,3,1,Blink Dagger,12227,18,0.5943,0.4825,5623
+60,Night Stalker,3,36,Magic Wand,11046,7,0.5251,0.498,769
+60,Night Stalker,3,73,Bracer,11861,3,0.5261,0.501,1455
+60,Night Stalker,3,75,Wraith Band,644,1,0.5385,0.5118,254
+60,Night Stalker,3,116,Black King Bar,11436,28,0.6427,0.5044,5964
+60,Night Stalker,3,143,Skull Basher,1112,36,0.6876,0.6345,539
+60,Night Stalker,3,236,Dragon Lance,7993,34,0.6339,0.5935,866
+60,Night Stalker,3,252,Echo Sabre,12878,13,0.6154,0.4959,8099
+60,Night Stalker,3,939,Harpoon,7241,34,0.628,0.5749,534
+61,Broodmother,2,36,Magic Wand,3523,2,0.5403,0.5072,1798
+61,Broodmother,2,67,Oblivion Staff,7238,11,0.5678,0.4586,3670
+61,Broodmother,2,75,Wraith Band,8546,1,0.5078,0.4928,2920
+61,Broodmother,2,98,Orchid Malevolence,7136,13,0.6271,0.4649,4752
+61,Broodmother,2,116,Black King Bar,5257,27,0.6353,0.5106,2959
+61,Broodmother,2,147,Manta Style,7108,22,0.6253,0.4534,2728
+61,Broodmother,2,170,Yasha,7645,18,0.5882,0.4565,2699
+61,Broodmother,2,178,Soul Ring,9223,6,0.5467,0.4641,3450
+61,Broodmother,3,75,Wraith Band,976,1,0.5385,0.5025,404
+62,Bounty Hunter,4,36,Magic Wand,3165,8,0.4916,,0
+62,Bounty Hunter,4,92,Urn of Shadows,2761,13,0.498,,0
+63,Weaver,1,36,Magic Wand,6200,6,0.5063,,0
+63,Weaver,1,75,Wraith Band,4207,2,0.5011,0.4864,1431
+63,Weaver,1,116,Black King Bar,2601,34,0.5106,,0
+63,Weaver,1,123,Linken's Sphere,1091,28,0.5893,0.5149,268
+63,Weaver,1,141,Daedalus,2442,34,0.666,0.603,942
+63,Weaver,1,149,Crystalys,5198,30,0.587,0.5164,1493
+63,Weaver,1,166,Maelstrom,2068,14,0.5188,0.4499,1058
+63,Weaver,1,168,Desolator,7351,16,0.578,0.4711,3991
+63,Weaver,1,236,Dragon Lance,2696,23,0.5526,0.4484,852
+63,Weaver,1,596,Falcon Blade,4891,6,0.5058,0.4496,814
+63,Weaver,2,36,Magic Wand,959,3,0.5255,,0
+63,Weaver,2,75,Wraith Band,1303,2,0.5055,0.4441,304
+63,Weaver,2,168,Desolator,814,18,0.5307,,0
+63,Weaver,2,596,Falcon Blade,557,4,0.5563,0.5055,273
+63,Weaver,4,36,Magic Wand,1793,4,0.5202,0.5097,259
+63,Weaver,4,92,Urn of Shadows,2260,6,0.5447,0.4983,584
+64,Jakiro,4,36,Magic Wand,3041,5,0.5146,,0
+64,Jakiro,4,88,Ring of Basilius,6626,10,0.5117,0.4879,580
+64,Jakiro,5,36,Magic Wand,6360,11,0.4984,0.4933,298
+64,Jakiro,5,88,Ring of Basilius,10273,6,0.5154,0.4903,5052
+64,Jakiro,5,100,Eul's Scepter of Divinity,1699,24,0.538,,0
+64,Jakiro,5,102,Force Staff,2688,21,0.5509,0.5135,1145
+64,Jakiro,5,108,Aghanim's Scepter,2660,35,0.6366,0.6095,1452
+64,Jakiro,5,254,Glimmer Cape,1130,19,0.6038,0.5183,600
+64,Jakiro,5,1942,Bloodslinger,1552,4,0.5215,0.5013,760
+65,Batrider,2,36,Magic Wand,663,3,0.5483,0.492,311
+67,Spectre,1,36,Magic Wand,17068,8,0.5408,,0
+67,Spectre,1,67,Oblivion Staff,6615,38,0.5921,,0
+67,Spectre,1,75,Wraith Band,16370,4,0.5537,0.5216,855
+67,Spectre,1,92,Urn of Shadows,3540,7,0.5589,0.5046,652
+67,Spectre,1,98,Orchid Malevolence,4127,36,0.5825,0.5703,256
+67,Spectre,1,137,Radiance,22027,19,0.6411,0.4476,9174
+67,Spectre,1,143,Skull Basher,8224,37,0.7062,0.6554,3537
+67,Spectre,1,147,Manta Style,22818,27,0.6653,0.4498,8977
+67,Spectre,1,160,Eye of Skadi,12274,34,0.8014,0.6427,7157
+67,Spectre,1,170,Yasha,23631,23,0.6367,0.4399,9031
+67,Spectre,1,208,Abyssal Blade,3761,43,0.7671,0.6743,1262
+67,Spectre,1,236,Dragon Lance,4293,40,0.7794,0.708,2058
+67,Spectre,1,250,Bloodthorn,2233,40,0.6422,,0
+67,Spectre,1,4205,Great Healing Lotus,1602,30,0.6017,,0
+68,Ancient Apparition,4,36,Magic Wand,4374,6,0.5274,,0
+68,Ancient Apparition,4,77,Null Talisman,1148,2,0.5305,0.4855,311
+68,Ancient Apparition,4,88,Ring of Basilius,6990,12,0.5372,0.5225,289
+68,Ancient Apparition,4,1942,Bloodslinger,1148,5,0.5333,0.5151,563
+68,Ancient Apparition,5,36,Magic Wand,7146,7,0.5383,0.5266,564
+68,Ancient Apparition,5,77,Null Talisman,1086,1,0.5435,0.5039,764
+68,Ancient Apparition,5,88,Ring of Basilius,9959,12,0.5333,0.5105,666
+68,Ancient Apparition,5,102,Force Staff,504,31,0.5516,,0
+68,Ancient Apparition,5,254,Glimmer Cape,4239,30,0.5536,0.4892,507
+68,Ancient Apparition,5,609,Aghanim's Shard,660,15,0.5676,0.5621,290
+68,Ancient Apparition,5,1942,Bloodslinger,2992,9,0.5361,0.5137,582
+69,Doom,3,1,Blink Dagger,6334,21,0.4873,0.4504,1725
+69,Doom,3,36,Magic Wand,4629,7,0.4613,0.4388,278
+69,Doom,3,73,Bracer,5329,1,0.4672,0.4477,3411
+69,Doom,3,94,Headdress,1318,9,0.509,0.4317,322
+69,Doom,3,116,Black King Bar,3225,28,0.5693,0.4731,1767
+69,Doom,3,137,Radiance,2569,19,0.5686,0.4361,1009
+69,Doom,3,185,Drum of Endurance,1414,11,0.5409,0.4694,669
+70,Ursa,1,1,Blink Dagger,13167,18,0.6031,0.4073,6664
+70,Ursa,1,36,Magic Wand,9289,7,0.478,,0
+70,Ursa,1,69,Perseverance,12602,10,0.5443,0.4475,6539
+70,Ursa,1,75,Wraith Band,1668,3,0.4892,,0
+70,Ursa,1,116,Black King Bar,8538,28,0.5837,0.4459,4757
+70,Ursa,1,143,Skull Basher,10909,23,0.6216,0.469,5991
+70,Ursa,1,145,Battle Fury,12751,15,0.5733,0.3957,5661
+70,Ursa,1,208,Abyssal Blade,3778,38,0.6991,0.6126,950
+70,Ursa,1,236,Dragon Lance,4134,36,0.7038,0.5994,1605
+71,Spirit Breaker,3,36,Magic Wand,2295,4,0.4763,0.4643,252
+71,Spirit Breaker,3,73,Bracer,2271,2,0.4713,0.4545,616
+71,Spirit Breaker,3,152,Shadow Blade,2376,18,0.4902,0.4299,942
+71,Spirit Breaker,4,36,Magic Wand,9297,11,0.4914,,0
+71,Spirit Breaker,4,73,Bracer,3788,5,0.4877,0.4823,282
+71,Spirit Breaker,4,92,Urn of Shadows,6351,14,0.4943,,0
+71,Spirit Breaker,4,94,Headdress,3400,11,0.5393,0.4926,1620
+71,Spirit Breaker,4,127,Blade Mail,1617,21,0.5009,0.4896,531
+71,Spirit Breaker,4,152,Shadow Blade,13661,28,0.5239,0.4606,2883
+71,Spirit Breaker,4,170,Yasha,5327,37,0.587,,0
+71,Spirit Breaker,4,185,Drum of Endurance,3270,15,0.5544,0.4778,1394
+71,Spirit Breaker,4,244,Wind Lace,624,2,0.4824,,0
+71,Spirit Breaker,4,249,Silver Edge,1032,36,0.6153,0.5678,273
+71,Spirit Breaker,4,259,Kaya,3142,34,0.6459,0.5862,1148
+71,Spirit Breaker,4,267,Spirit Vessel,2034,21,0.556,,0
+71,Spirit Breaker,4,277,Yasha and Kaya,2593,34,0.6442,0.5908,1168
+71,Spirit Breaker,4,4205,Great Healing Lotus,1789,33,0.5389,0.4755,286
+71,Spirit Breaker,5,36,Magic Wand,1376,5,0.4906,,0
+71,Spirit Breaker,5,152,Shadow Blade,1385,25,0.5177,,0
+72,Gyrocopter,1,36,Magic Wand,550,3,0.3655,,0
+72,Gyrocopter,1,75,Wraith Band,1063,2,0.3674,0.3615,260
+72,Gyrocopter,4,36,Magic Wand,635,1,0.5045,0.4967,302
+73,Alchemist,1,1,Blink Dagger,1240,18,0.5828,0.4771,612
+73,Alchemist,1,36,Magic Wand,1318,1,0.5522,0.5198,858
+73,Alchemist,1,137,Radiance,2540,15,0.5777,0.4547,1337
+73,Alchemist,1,178,Soul Ring,1848,6,0.4956,0.4779,272
+73,Alchemist,2,178,Soul Ring,767,1,0.5597,0.4767,365
+73,Alchemist,3,36,Magic Wand,570,1,0.4944,0.4684,301
+73,Alchemist,3,137,Radiance,898,16,0.567,0.4489,577
+73,Alchemist,3,178,Soul Ring,801,3,0.4594,,0
+74,Invoker,2,1,Blink Dagger,7393,33,0.5711,,0
+74,Invoker,2,36,Magic Wand,13910,8,0.5017,,0
+74,Invoker,2,65,Hand of Midas,2316,9,0.536,0.4758,1219
+74,Invoker,2,67,Oblivion Staff,4070,12,0.5455,0.5106,893
+74,Invoker,2,75,Wraith Band,625,2,0.5264,,0
+74,Invoker,2,77,Null Talisman,23604,3,0.5006,0.4803,3608
+74,Invoker,2,92,Urn of Shadows,513,5,0.5478,,0
+74,Invoker,2,108,Aghanim's Scepter,10417,38,0.5767,0.553,1358
+74,Invoker,2,116,Black King Bar,9180,33,0.5632,0.5151,3411
+74,Invoker,2,129,Soul Booster,8443,33,0.6021,0.5756,1918
+74,Invoker,2,206,Rod of Atos,1656,12,0.5229,0.4785,606
+74,Invoker,2,223,Meteor Hammer,16677,13,0.5257,0.4111,5086
+74,Invoker,2,235,Octarine Core,7292,38,0.605,0.551,294
+74,Invoker,2,259,Kaya,17170,10,0.5322,0.4488,8927
+74,Invoker,2,265,Infused Raindrops,1575,6,0.5327,,0
+74,Invoker,2,534,Witch Blade,1997,14,0.5648,,0
+74,Invoker,2,609,Aghanim's Shard,6372,36,0.543,,0
+74,Invoker,2,1942,Bloodslinger,8912,3,0.5009,0.4701,2559
+74,Invoker,2,4205,Great Healing Lotus,529,27,0.5142,,0
+74,Invoker,4,36,Magic Wand,2974,8,0.4825,,0
+74,Invoker,4,77,Null Talisman,2293,2,0.4782,0.4582,825
+74,Invoker,4,92,Urn of Shadows,2602,9,0.5346,0.4615,260
+74,Invoker,4,1942,Bloodslinger,1636,6,0.4841,,0
+74,Invoker,5,36,Magic Wand,843,4,0.5169,0.51,251
+74,Invoker,5,77,Null Talisman,999,2,0.4619,0.4461,343
+74,Invoker,5,1942,Bloodslinger,631,5,0.5024,,0
+75,Silencer,2,36,Magic Wand,2124,5,0.548,,0
+75,Silencer,2,67,Oblivion Staff,3622,13,0.5968,0.5225,1556
+75,Silencer,2,77,Null Talisman,5813,4,0.5417,,0
+75,Silencer,2,102,Force Staff,2853,25,0.5946,0.5531,273
+75,Silencer,2,236,Dragon Lance,3126,25,0.6324,0.5846,1230
+75,Silencer,2,263,Hurricane Pike,2797,27,0.6736,0.5802,1265
+75,Silencer,2,534,Witch Blade,3350,15,0.6479,0.535,1998
+75,Silencer,4,36,Magic Wand,7435,8,0.536,0.5186,538
+75,Silencer,4,67,Oblivion Staff,1843,21,0.5643,,0
+75,Silencer,4,77,Null Talisman,7367,6,0.527,0.4871,310
+75,Silencer,4,88,Ring of Basilius,4358,10,0.5451,0.5199,654
+75,Silencer,4,102,Force Staff,9465,31,0.5454,0.501,525
+75,Silencer,4,236,Dragon Lance,4052,36,0.6014,,0
+75,Silencer,4,263,Hurricane Pike,3493,35,0.6174,0.5935,278
+75,Silencer,4,534,Witch Blade,1324,21,0.6155,0.5403,770
+75,Silencer,4,1942,Bloodslinger,2753,7,0.5556,0.5081,557
+75,Silencer,5,36,Magic Wand,6078,7,0.5423,0.5301,349
+75,Silencer,5,77,Null Talisman,4899,5,0.5149,0.5,356
+75,Silencer,5,88,Ring of Basilius,4207,11,0.5205,0.4908,326
+75,Silencer,5,102,Force Staff,7683,29,0.5393,0.518,527
+75,Silencer,5,236,Dragon Lance,1095,29,0.642,0.5895,838
+75,Silencer,5,263,Hurricane Pike,1032,36,0.6143,,0
+75,Silencer,5,1942,Bloodslinger,2806,9,0.5175,,0
+76,Outworld Devourer,2,1,Blink Dagger,7419,18,0.5821,0.4709,3861
+76,Outworld Devourer,2,36,Magic Wand,3496,5,0.4988,0.4489,274
+76,Outworld Devourer,2,67,Oblivion Staff,8814,11,0.5533,0.461,4957
+76,Outworld Devourer,2,77,Null Talisman,10873,2,0.4981,0.4472,2728
+76,Outworld Devourer,2,102,Force Staff,4572,25,0.5661,0.4768,1359
+76,Outworld Devourer,2,116,Black King Bar,3478,36,0.5373,0.509,277
+76,Outworld Devourer,2,236,Dragon Lance,5882,22,0.586,0.5092,3865
+76,Outworld Devourer,2,263,Hurricane Pike,4535,31,0.5713,0.4816,868
+76,Outworld Devourer,2,534,Witch Blade,8677,14,0.5673,0.4389,4413
+77,Lycan,3,36,Magic Wand,4604,9,0.5237,,0
+77,Lycan,3,73,Bracer,512,2,0.4941,,0
+77,Lycan,3,75,Wraith Band,2503,2,0.5567,0.5271,554
+77,Lycan,3,94,Headdress,779,9,0.5896,0.4905,528
+77,Lycan,3,116,Black King Bar,3427,32,0.5678,0.5144,521
+77,Lycan,3,164,Helm of the Dominator,2958,8,0.5831,0.4679,1605
+77,Lycan,3,185,Drum of Endurance,544,12,0.5895,0.5019,259
+77,Lycan,3,236,Dragon Lance,4258,23,0.6025,0.505,897
+77,Lycan,3,252,Echo Sabre,6541,13,0.6069,0.5096,4203
+77,Lycan,3,939,Harpoon,3995,20,0.6185,0.5416,2210
+78,Brewmaster,3,36,Magic Wand,1122,3,0.5519,0.4719,303
+78,Brewmaster,3,73,Bracer,2049,1,0.5551,0.4926,1559
+78,Brewmaster,3,92,Urn of Shadows,686,4,0.5364,,0
+79,Shadow Demon,4,36,Magic Wand,576,1,0.4943,0.4695,311
+79,Shadow Demon,4,88,Ring of Basilius,1704,6,0.4846,0.4647,538
+79,Shadow Demon,5,36,Magic Wand,1151,2,0.4638,0.4582,323
+79,Shadow Demon,5,88,Ring of Basilius,2814,9,0.4641,,0
+81,Chaos Knight,1,36,Magic Wand,595,2,0.5192,0.5117,256
+81,Chaos Knight,3,36,Magic Wand,4515,5,0.499,,0
+81,Chaos Knight,3,73,Bracer,5036,3,0.5101,0.4749,419
+81,Chaos Knight,3,151,Armlet of Mordiggian,4050,14,0.5699,0.4487,1676
+81,Chaos Knight,3,170,Yasha,1627,27,0.5734,,0
+81,Chaos Knight,3,252,Echo Sabre,4410,19,0.5573,0.5144,1044
+82,Meepo,2,75,Wraith Band,3799,3,0.5667,,0
+82,Meepo,2,154,Sange and Yasha,2114,15,0.6643,0.5042,720
+82,Meepo,2,160,Eye of Skadi,1440,24,0.7414,0.6543,593
+82,Meepo,2,162,Sange,1943,14,0.6581,0.551,735
+82,Meepo,2,170,Yasha,2229,10,0.6585,0.5628,1210
+84,Ogre Magi,2,1,Blink Dagger,2087,17,0.5572,0.4936,314
+84,Ogre Magi,2,36,Magic Wand,659,3,0.569,,0
+84,Ogre Magi,2,65,Hand of Midas,3852,14,0.534,0.4423,260
+84,Ogre Magi,2,73,Bracer,792,2,0.5051,,0
+84,Ogre Magi,2,88,Ring of Basilius,557,3,0.5072,0.4591,281
+84,Ogre Magi,2,108,Aghanim's Scepter,1926,23,0.5676,0.5345,913
+84,Ogre Magi,3,1,Blink Dagger,5561,17,0.5595,0.5033,3316
+84,Ogre Magi,3,36,Magic Wand,4507,4,0.5176,0.4688,608
+84,Ogre Magi,3,65,Hand of Midas,9248,12,0.5406,0.476,4561
+84,Ogre Magi,3,73,Bracer,4739,3,0.5158,0.4881,377
+84,Ogre Magi,3,88,Ring of Basilius,2794,6,0.5078,0.4605,291
+84,Ogre Magi,3,108,Aghanim's Scepter,4662,25,0.5714,0.5003,1855
+84,Ogre Magi,3,114,Heart of Tarrasque,564,32,0.6667,0.6215,288
+84,Ogre Magi,3,178,Soul Ring,2689,5,0.5043,,0
+84,Ogre Magi,4,1,Blink Dagger,9462,23,0.5921,0.5275,4946
+84,Ogre Magi,4,36,Magic Wand,7832,11,0.5262,,0
+84,Ogre Magi,4,65,Hand of Midas,15602,19,0.548,0.4659,5301
+84,Ogre Magi,4,73,Bracer,1904,4,0.5257,,0
+84,Ogre Magi,4,88,Ring of Basilius,15317,14,0.5171,,0
+84,Ogre Magi,4,108,Aghanim's Scepter,8023,31,0.6176,0.5488,3504
+84,Ogre Magi,4,178,Soul Ring,1647,5,0.507,,0
+84,Ogre Magi,4,232,Aether Lens,1720,24,0.5676,0.5589,263
+84,Ogre Magi,5,1,Blink Dagger,7791,24,0.5692,0.533,3989
+84,Ogre Magi,5,36,Magic Wand,7185,9,0.5091,0.4982,546
+84,Ogre Magi,5,65,Hand of Midas,13696,20,0.5332,0.446,4101
+84,Ogre Magi,5,73,Bracer,1389,2,0.4911,0.4628,605
+84,Ogre Magi,5,88,Ring of Basilius,14198,14,0.5046,,0
+84,Ogre Magi,5,108,Aghanim's Scepter,6445,37,0.5898,0.4822,253
+84,Ogre Magi,5,178,Soul Ring,1022,5,0.4687,,0
+84,Ogre Magi,5,232,Aether Lens,1922,25,0.5611,0.5108,507
+85,Undying,3,36,Magic Wand,4194,6,0.4769,,0
+85,Undying,3,73,Bracer,1598,2,0.4921,0.4458,397
+85,Undying,3,88,Ring of Basilius,4148,6,0.4764,0.4566,311
+85,Undying,3,127,Blade Mail,1862,15,0.5106,0.4208,587
+85,Undying,3,178,Soul Ring,3231,3,0.4898,0.4561,1026
+85,Undying,4,36,Magic Wand,5517,9,0.5126,0.5119,295
+85,Undying,4,79,Mekansm,1018,16,0.5699,0.5059,253
+85,Undying,4,88,Ring of Basilius,10276,5,0.5245,0.492,4335
+85,Undying,4,94,Headdress,803,10,0.5519,0.5057,263
+85,Undying,4,127,Blade Mail,1083,17,0.5327,0.5039,518
+85,Undying,5,36,Magic Wand,2979,4,0.5169,0.4521,261
+85,Undying,5,88,Ring of Basilius,7312,9,0.5132,0.4659,352
+86,Rubick,2,1,Blink Dagger,4063,17,0.5184,0.4635,2138
+86,Rubick,2,36,Magic Wand,2813,5,0.4675,,0
+86,Rubick,2,41,Bottle,572,1,0.4786,0.4486,292
+86,Rubick,2,69,Perseverance,1415,11,0.5168,0.4246,252
+86,Rubick,2,77,Null Talisman,2161,3,0.4525,0.4316,468
+86,Rubick,2,88,Ring of Basilius,868,5,0.4498,0.4481,270
+86,Rubick,2,108,Aghanim's Scepter,2830,26,0.5824,0.5056,1889
+86,Rubick,2,259,Kaya,822,12,0.5109,0.4307,548
+86,Rubick,2,1107,Phylactery,1348,12,0.5369,0.4718,657
+86,Rubick,4,1,Blink Dagger,14886,30,0.5211,0.4948,1053
+86,Rubick,4,36,Magic Wand,13313,12,0.491,,0
+86,Rubick,4,77,Null Talisman,1657,4,0.4508,,0
+86,Rubick,4,88,Ring of Basilius,17632,12,0.4889,0.4406,379
+86,Rubick,4,108,Aghanim's Scepter,6819,39,0.6187,0.5736,1325
+86,Rubick,4,232,Aether Lens,5525,26,0.517,0.5018,542
+86,Rubick,4,1942,Bloodslinger,1745,7,0.4762,,0
+86,Rubick,5,1,Blink Dagger,9800,31,0.5147,0.5093,269
+86,Rubick,5,36,Magic Wand,9300,10,0.4771,0.4737,266
+86,Rubick,5,77,Null Talisman,606,2,0.4177,0.4069,290
+86,Rubick,5,88,Ring of Basilius,12970,13,0.4759,,0
+86,Rubick,5,108,Aghanim's Scepter,3147,35,0.6353,0.5943,1543
+86,Rubick,5,232,Aether Lens,3117,23,0.4931,0.4861,288
+86,Rubick,5,1942,Bloodslinger,855,5,0.4983,0.4649,271
+87,Disruptor,4,36,Magic Wand,2637,3,0.5078,0.5074,337
+87,Disruptor,4,88,Ring of Basilius,6481,11,0.5112,,0
+87,Disruptor,5,1,Blink Dagger,3626,26,0.5634,,0
+87,Disruptor,5,36,Magic Wand,7883,12,0.5083,,0
+87,Disruptor,5,88,Ring of Basilius,13819,12,0.5043,0.4635,315
+87,Disruptor,5,108,Aghanim's Scepter,4946,38,0.6624,0.5738,1720
+87,Disruptor,5,254,Glimmer Cape,4455,28,0.5089,,0
+88,Nyx Assassin,4,36,Magic Wand,5130,8,0.542,0.5368,285
+88,Nyx Assassin,4,88,Ring of Basilius,4935,10,0.5391,0.5307,277
+88,Nyx Assassin,4,104,Dagon,4044,19,0.6246,0.5526,2595
+88,Nyx Assassin,4,201,Dagon,2836,25,0.62,0.5699,1202
+88,Nyx Assassin,4,202,Dagon,1749,31,0.6192,,0
+88,Nyx Assassin,4,203,Dagon,1084,29,0.6873,0.6412,825
+88,Nyx Assassin,5,36,Magic Wand,534,1,0.5417,0.5407,270
+89,Naga Siren,1,67,Oblivion Staff,1324,20,0.5337,0.4199,331
+89,Naga Siren,1,75,Wraith Band,2740,1,0.4923,0.4772,1379
+89,Naga Siren,1,98,Orchid Malevolence,1528,22,0.5452,0.4254,543
+89,Naga Siren,1,147,Manta Style,2060,16,0.527,0.4556,1170
+89,Naga Siren,1,170,Yasha,2299,11,0.5179,0.4644,1320
+90,Keeper of the Light,2,92,Urn of Shadows,1621,4,0.5055,0.4789,355
+90,Keeper of the Light,2,104,Dagon,1819,9,0.4977,0.4333,720
+90,Keeper of the Light,2,201,Dagon,1481,11,0.5111,0.4721,718
+90,Keeper of the Light,2,202,Dagon,1572,14,0.5199,0.4602,591
+90,Keeper of the Light,2,203,Dagon,972,15,0.5548,0.4949,689
+90,Keeper of the Light,2,204,Dagon,877,18,0.5425,0.4637,289
+90,Keeper of the Light,2,267,Spirit Vessel,660,8,0.5407,0.4844,353
+91,Io,5,36,Magic Wand,2628,5,0.5008,,0
+91,Io,5,79,Mekansm,1775,15,0.5324,,0
+91,Io,5,94,Headdress,1605,5,0.491,,0
+93,Slark,1,36,Magic Wand,18849,8,0.4825,,0
+93,Slark,1,75,Wraith Band,8305,4,0.4801,0.4483,435
+93,Slark,1,108,Aghanim's Scepter,12137,22,0.6398,0.5055,8520
+93,Slark,1,116,Black King Bar,6932,34,0.5119,0.4671,2841
+93,Slark,1,143,Skull Basher,4615,39,0.6331,0.5672,268
+93,Slark,1,152,Shadow Blade,9384,21,0.5653,0.4392,5089
+93,Slark,1,160,Eye of Skadi,3445,39,0.7014,0.6333,870
+93,Slark,1,174,Diffusal Blade,19673,14,0.5587,0.387,8909
+93,Slark,1,178,Soul Ring,3684,9,0.5188,0.4175,1267
+93,Slark,1,249,Silver Edge,4162,36,0.5812,,0
+93,Slark,1,252,Echo Sabre,5668,18,0.5532,0.4781,2150
+93,Slark,1,265,Infused Raindrops,876,3,0.5372,0.5079,567
+93,Slark,1,569,Orb of Corrosion,3012,4,0.5285,0.4688,1169
+93,Slark,1,609,Aghanim's Shard,804,32,0.6264,0.6165,266
+93,Slark,1,4205,Great Healing Lotus,1606,30,0.4919,,0
+93,Slark,2,36,Magic Wand,1889,1,0.557,0.5126,995
+93,Slark,2,75,Wraith Band,1056,1,0.5413,0.4906,426
+93,Slark,2,174,Diffusal Blade,2566,14,0.6107,0.4706,1071
+94,Medusa,1,36,Magic Wand,1338,3,0.4963,,0
+94,Medusa,1,77,Null Talisman,2109,1,0.5462,0.5261,1589
+94,Medusa,1,139,Butterfly,1432,25,0.6794,0.5761,802
+94,Medusa,1,147,Manta Style,3863,18,0.5864,0.4466,1310
+94,Medusa,1,160,Eye of Skadi,801,34,0.6767,,0
+94,Medusa,1,170,Yasha,4151,13,0.5622,0.4577,1287
+95,Troll Warlord,1,36,Magic Wand,5925,5,0.5585,,0
+95,Troll Warlord,1,69,Perseverance,6740,10,0.6212,0.5245,3781
+95,Troll Warlord,1,75,Wraith Band,5216,2,0.568,0.5424,1626
+95,Troll Warlord,1,116,Black King Bar,6149,27,0.6397,0.5388,3038
+95,Troll Warlord,1,143,Skull Basher,1395,31,0.7178,0.632,587
+95,Troll Warlord,1,145,Battle Fury,6984,15,0.6457,0.4956,3422
+95,Troll Warlord,1,154,Sange and Yasha,3258,22,0.6963,0.5553,1457
+95,Troll Warlord,1,162,Sange,2911,21,0.6789,0.5817,1494
+95,Troll Warlord,1,170,Yasha,4840,19,0.6694,0.519,2293
+96,Centaur Warrunner,3,1,Blink Dagger,6545,23,0.4909,0.4525,263
+96,Centaur Warrunner,3,36,Magic Wand,3374,3,0.4915,0.4655,1319
+96,Centaur Warrunner,3,73,Bracer,8466,4,0.4779,0.4103,507
+96,Centaur Warrunner,3,114,Heart of Tarrasque,1896,29,0.5916,0.5633,1083
+96,Centaur Warrunner,3,125,Vanguard,3491,8,0.5116,0.4408,1595
+96,Centaur Warrunner,3,127,Blade Mail,1040,19,0.4884,0.4618,524
+97,Magnus,2,1,Blink Dagger,5328,13,0.5427,0.4188,1674
+97,Magnus,2,36,Magic Wand,2780,4,0.5025,0.4694,392
+97,Magnus,2,41,Bottle,576,2,0.4861,,0
+97,Magnus,2,73,Bracer,1791,3,0.4948,0.4397,730
+97,Magnus,2,75,Wraith Band,962,1,0.5836,0.5572,621
+97,Magnus,2,116,Black King Bar,788,30,0.5874,0.5556,279
+97,Magnus,2,236,Dragon Lance,1921,22,0.6703,0.5505,1090
+97,Magnus,2,252,Echo Sabre,3078,19,0.5918,0.4802,1412
+97,Magnus,2,939,Harpoon,1691,22,0.6575,0.5568,1110
+97,Magnus,3,1,Blink Dagger,16026,13,0.5204,0.4388,7708
+97,Magnus,3,36,Magic Wand,10514,5,0.4875,0.4378,1446
+97,Magnus,3,73,Bracer,6286,2,0.4756,0.4626,2127
+97,Magnus,3,75,Wraith Band,10746,4,0.4873,0.4538,346
+97,Magnus,3,108,Aghanim's Scepter,1568,24,0.5648,0.5022,920
+97,Magnus,3,116,Black King Bar,7960,32,0.5628,0.4994,3342
+97,Magnus,3,172,Mask of Madness,553,12,0.5009,,0
+97,Magnus,3,236,Dragon Lance,6075,25,0.5971,0.5064,2739
+97,Magnus,3,252,Echo Sabre,8629,21,0.5455,0.4472,2706
+97,Magnus,3,939,Harpoon,6089,25,0.5956,0.5107,2798
+97,Magnus,4,1,Blink Dagger,4514,18,0.5326,0.4659,1189
+97,Magnus,4,36,Magic Wand,1488,4,0.4966,,0
+97,Magnus,4,88,Ring of Basilius,1624,8,0.5154,,0
+97,Magnus,5,1,Blink Dagger,2485,18,0.5162,0.4572,608
+98,Timbersaw,3,1,Blink Dagger,3223,21,0.5009,0.4791,935
+98,Timbersaw,3,36,Magic Wand,5225,6,0.451,0.4483,261
+98,Timbersaw,3,73,Bracer,5195,3,0.443,0.4191,482
+98,Timbersaw,3,88,Ring of Basilius,3246,7,0.4326,0.4246,391
+98,Timbersaw,3,162,Sange,4932,19,0.5448,0.4481,2955
+98,Timbersaw,3,178,Soul Ring,4519,9,0.4663,,0
+98,Timbersaw,3,259,Kaya,6484,13,0.5166,0.4224,3840
+98,Timbersaw,3,273,Kaya and Sange,4959,19,0.5567,0.4455,3019
+99,Bristleback,3,36,Magic Wand,14651,8,0.5237,0.5101,298
+99,Bristleback,3,69,Perseverance,769,22,0.5841,0.5754,252
+99,Bristleback,3,73,Bracer,18513,5,0.5199,0.5154,293
+99,Bristleback,3,77,Null Talisman,698,3,0.5043,,0
+99,Bristleback,3,86,Buckler,1855,38,0.6226,,0
+99,Bristleback,3,108,Aghanim's Scepter,2167,25,0.569,,0
+99,Bristleback,3,114,Heart of Tarrasque,10381,37,0.6791,0.625,2728
+99,Bristleback,3,116,Black King Bar,2119,35,0.5851,0.5459,632
+99,Bristleback,3,125,Vanguard,9508,9,0.5158,0.4715,4948
+99,Bristleback,3,127,Blade Mail,10845,25,0.4968,0.4178,1168
+99,Bristleback,3,154,Sange and Yasha,6866,30,0.5832,0.527,537
+99,Bristleback,3,162,Sange,8174,30,0.561,,0
+99,Bristleback,3,170,Yasha,6232,29,0.5841,0.5498,562
+99,Bristleback,3,178,Soul Ring,6077,10,0.5185,,0
+99,Bristleback,3,226,Lotus Orb,784,26,0.556,0.5525,257
+99,Bristleback,3,1854,Consecrated Wraps,4819,15,0.5615,0.4852,2609
+100,Tusk,4,1,Blink Dagger,2272,17,0.5651,0.5052,1635
+100,Tusk,4,36,Magic Wand,1863,4,0.4893,0.4232,267
+100,Tusk,5,1,Blink Dagger,826,20,0.5266,,0
+100,Tusk,5,36,Magic Wand,1236,3,0.4598,0.4387,253
+101,Skywrath Mage,2,77,Null Talisman,7792,4,0.5019,0.4614,661
+101,Skywrath Mage,2,206,Rod of Atos,3121,13,0.5377,0.4509,1395
+101,Skywrath Mage,4,36,Magic Wand,4068,9,0.4975,,0
+101,Skywrath Mage,4,77,Null Talisman,16047,8,0.5163,0.5106,284
+101,Skywrath Mage,4,88,Ring of Basilius,13187,9,0.5164,0.4978,4401
+101,Skywrath Mage,4,108,Aghanim's Scepter,3255,37,0.6739,0.6198,1507
+101,Skywrath Mage,4,206,Rod of Atos,13196,22,0.5611,0.4473,3691
+101,Skywrath Mage,4,259,Kaya,4135,31,0.5984,0.5501,898
+101,Skywrath Mage,4,1942,Bloodslinger,1794,6,0.5139,,0
+101,Skywrath Mage,5,36,Magic Wand,2805,6,0.4865,0.4739,287
+101,Skywrath Mage,5,77,Null Talisman,12518,6,0.4909,0.4747,950
+101,Skywrath Mage,5,88,Ring of Basilius,10693,11,0.4937,0.4608,1658
+101,Skywrath Mage,5,108,Aghanim's Scepter,1025,39,0.6322,,0
+101,Skywrath Mage,5,206,Rod of Atos,10628,21,0.547,0.4616,4250
+101,Skywrath Mage,5,259,Kaya,2193,31,0.59,0.5714,259
+101,Skywrath Mage,5,1942,Bloodslinger,1008,4,0.53,0.4708,325
+102,Abaddon,1,36,Magic Wand,818,2,0.5773,0.5426,352
+102,Abaddon,1,77,Null Talisman,680,3,0.5882,,0
+102,Abaddon,1,137,Radiance,535,17,0.6511,0.5642,257
+102,Abaddon,3,1,Blink Dagger,8087,27,0.6759,0.609,2949
+102,Abaddon,3,36,Magic Wand,14381,8,0.5812,0.5431,661
+102,Abaddon,3,73,Bracer,2161,2,0.5415,0.5203,813
+102,Abaddon,3,75,Wraith Band,3845,3,0.5972,0.5578,441
+102,Abaddon,3,77,Null Talisman,8891,4,0.5922,0.5692,318
+102,Abaddon,3,81,Vladmir's Offering,7428,24,0.7228,0.6216,4701
+102,Abaddon,3,86,Buckler,8470,29,0.6603,0.6124,1579
+102,Abaddon,3,88,Ring of Basilius,6879,22,0.7128,0.6235,4351
+102,Abaddon,3,108,Aghanim's Scepter,16802,19,0.6707,0.5559,9414
+102,Abaddon,3,137,Radiance,2239,18,0.6537,0.5658,1110
+102,Abaddon,3,236,Dragon Lance,3828,31,0.6558,0.6056,885
+102,Abaddon,3,252,Echo Sabre,5350,24,0.5746,0.5568,273
+102,Abaddon,3,569,Orb of Corrosion,4015,2,0.5855,0.5595,2758
+102,Abaddon,3,939,Harpoon,3733,31,0.6516,0.6062,866
+102,Abaddon,3,1944,Ristul's Devotion,5381,34,0.7096,0.6352,1228
+102,Abaddon,4,36,Magic Wand,965,2,0.5634,0.5166,271
+102,Abaddon,4,88,Ring of Basilius,1444,6,0.5526,,0
+102,Abaddon,5,36,Magic Wand,1056,3,0.554,,0
+102,Abaddon,5,88,Ring of Basilius,1893,5,0.5883,0.5333,540
+103,Elder Titan,3,36,Magic Wand,727,2,0.5339,0.5228,285
+103,Elder Titan,3,73,Bracer,1187,2,0.5137,0.4829,350
+104,Legion Commander,1,73,Bracer,602,2,0.4701,,0
+104,Legion Commander,2,1,Blink Dagger,1092,11,0.6496,0.5525,838
+104,Legion Commander,2,73,Bracer,942,1,0.5409,0.5211,380
+104,Legion Commander,3,1,Blink Dagger,40135,17,0.5682,0.454,11610
+104,Legion Commander,3,36,Magic Wand,25333,7,0.5338,0.4893,748
+104,Legion Commander,3,73,Bracer,30909,3,0.5356,0.492,2858
+104,Legion Commander,3,86,Buckler,11182,37,0.695,0.6294,2806
+104,Legion Commander,3,112,Assault Cuirass,8599,38,0.7569,0.6578,3185
+104,Legion Commander,3,116,Black King Bar,25009,29,0.6508,0.5034,13397
+104,Legion Commander,3,127,Blade Mail,38731,18,0.5649,0.467,12291
+104,Legion Commander,3,141,Daedalus,5816,37,0.7061,0.642,1849
+104,Legion Commander,3,149,Crystalys,11616,32,0.6358,0.6023,3875
+104,Legion Commander,3,168,Desolator,3680,26,0.6305,0.525,1642
+104,Legion Commander,3,178,Soul Ring,1104,4,0.5245,,0
+104,Legion Commander,3,609,Aghanim's Shard,1929,35,0.6442,0.6181,254
+104,Legion Commander,3,4205,Great Healing Lotus,3302,31,0.5875,0.5479,553
+105,Techies,4,36,Magic Wand,3930,6,0.5163,0.469,258
+105,Techies,4,88,Ring of Basilius,5830,10,0.5178,0.4938,320
+105,Techies,4,178,Soul Ring,2217,10,0.5236,0.4731,668
+105,Techies,4,232,Aether Lens,4712,20,0.5357,0.5015,323
+105,Techies,4,259,Kaya,2538,22,0.5434,0.5391,512
+105,Techies,5,36,Magic Wand,3070,5,0.5091,0.5055,271
+105,Techies,5,88,Ring of Basilius,4836,9,0.5139,0.4879,660
+105,Techies,5,178,Soul Ring,1218,11,0.514,,0
+105,Techies,5,232,Aether Lens,3181,17,0.5252,0.471,1433
+106,Ember Spirit,2,36,Magic Wand,5096,5,0.4888,0.4648,284
+106,Ember Spirit,2,41,Bottle,675,2,0.4637,,0
+106,Ember Spirit,2,92,Urn of Shadows,5997,8,0.4983,0.4472,1903
+106,Ember Spirit,2,108,Aghanim's Scepter,3407,34,0.592,0.5333,255
+106,Ember Spirit,2,259,Kaya,1698,20,0.5227,0.4758,330
+106,Ember Spirit,2,267,Spirit Vessel,5055,13,0.5607,0.4425,2922
+108,Underlord,3,36,Magic Wand,4837,7,0.4898,,0
+108,Underlord,3,73,Bracer,3138,2,0.487,0.465,1056
+108,Underlord,3,88,Ring of Basilius,5061,4,0.5252,0.4642,2624
+108,Underlord,3,108,Aghanim's Scepter,4044,28,0.5262,,0
+108,Underlord,3,178,Soul Ring,4992,7,0.4822,,0
+108,Underlord,3,206,Rod of Atos,2373,13,0.5414,0.4828,1104
+109,Terrorblade,1,36,Magic Wand,3884,2,0.4659,0.4413,1124
+109,Terrorblade,1,75,Wraith Band,1498,3,0.488,,0
+109,Terrorblade,1,147,Manta Style,5633,18,0.5497,0.417,2995
+109,Terrorblade,1,160,Eye of Skadi,2801,30,0.6502,0.5136,1363
+109,Terrorblade,1,170,Yasha,5882,12,0.5514,0.4326,3789
+109,Terrorblade,1,236,Dragon Lance,2708,22,0.5896,0.4305,1129
+109,Terrorblade,1,596,Falcon Blade,3940,9,0.4993,0.3839,1008
+110,Phoenix,4,92,Urn of Shadows,1205,11,0.5237,,0
+110,Phoenix,4,267,Spirit Vessel,532,16,0.5586,0.5181,276
+111,Oracle,4,88,Ring of Basilius,508,5,0.498,0.4708,257
+111,Oracle,5,36,Magic Wand,3148,4,0.4979,0.4643,252
+111,Oracle,5,88,Ring of Basilius,5735,7,0.5035,0.4775,1288
+112,Winter Wyvern,4,36,Magic Wand,886,2,0.5245,0.4229,253
+112,Winter Wyvern,4,88,Ring of Basilius,2195,9,0.5112,,0
+112,Winter Wyvern,5,1,Blink Dagger,2594,21,0.5433,0.495,897
+112,Winter Wyvern,5,36,Magic Wand,2472,3,0.4921,0.4803,381
+112,Winter Wyvern,5,88,Ring of Basilius,5232,9,0.4992,0.4825,771
+113,Arc Warden,2,36,Magic Wand,1196,2,0.5511,0.5213,305
+113,Arc Warden,2,65,Hand of Midas,15587,7,0.6077,0.4866,9168
+113,Arc Warden,2,67,Oblivion Staff,17152,34,0.6045,0.5532,1956
+113,Arc Warden,2,75,Wraith Band,639,1,0.5094,0.485,266
+113,Arc Warden,2,98,Orchid Malevolence,9594,26,0.615,0.5146,3457
+113,Arc Warden,2,147,Manta Style,7824,29,0.6641,0.5682,3870
+113,Arc Warden,2,158,Mjollnir,12398,19,0.6384,0.4938,6687
+113,Arc Warden,2,160,Eye of Skadi,1348,39,0.7231,0.6828,268
+113,Arc Warden,2,166,Maelstrom,14800,14,0.6069,0.4553,7188
+113,Arc Warden,2,170,Yasha,8272,27,0.632,0.543,3370
+113,Arc Warden,2,250,Bloodthorn,7024,32,0.7009,0.5948,3677
+114,Monkey King,1,36,Magic Wand,16551,7,0.5289,0.5049,1024
+114,Monkey King,1,67,Oblivion Staff,8781,32,0.7227,0.659,4176
+114,Monkey King,1,75,Wraith Band,18283,3,0.5237,0.4965,1565
+114,Monkey King,1,108,Aghanim's Scepter,18222,25,0.7105,0.4506,8719
+114,Monkey King,1,116,Black King Bar,17047,31,0.6565,0.4935,8075
+114,Monkey King,1,137,Radiance,19596,18,0.658,0.4199,8691
+114,Monkey King,1,160,Eye of Skadi,8612,38,0.8092,0.6978,3838
+114,Monkey King,1,168,Desolator,601,21,0.5369,0.5149,303
+114,Monkey King,1,252,Echo Sabre,3274,15,0.5197,0.4241,1271
+114,Monkey King,1,534,Witch Blade,8568,30,0.7516,0.6759,5875
+114,Monkey King,1,569,Orb of Corrosion,4124,7,0.5584,0.5368,272
+114,Monkey King,1,1806,Parasma,3795,41,0.7942,0.7356,953
+114,Monkey King,1,4205,Great Healing Lotus,1163,24,0.5524,0.4803,533
+114,Monkey King,2,36,Magic Wand,3418,6,0.5348,,0
+114,Monkey King,2,75,Wraith Band,5471,2,0.5324,0.4984,616
+114,Monkey King,2,116,Black King Bar,3458,30,0.6174,0.5505,1375
+114,Monkey King,2,137,Radiance,541,17,0.6902,0.6294,286
+114,Monkey King,2,174,Diffusal Blade,1557,13,0.6417,0.5286,594
+114,Monkey King,2,252,Echo Sabre,2771,14,0.6088,0.4945,1539
+114,Monkey King,2,569,Orb of Corrosion,1603,2,0.6039,0.5708,1088
+114,Monkey King,3,36,Magic Wand,646,3,0.5155,,0
+114,Monkey King,3,75,Wraith Band,1382,3,0.5174,,0
+119,Dark Willow,4,36,Magic Wand,3011,5,0.4952,,0
+119,Dark Willow,4,88,Ring of Basilius,1927,9,0.4857,,0
+119,Dark Willow,5,36,Magic Wand,3185,3,0.4986,0.48,750
+119,Dark Willow,5,88,Ring of Basilius,2714,10,0.4934,,0
+120,Pangolier,2,36,Magic Wand,938,3,0.4916,0.4392,403
+120,Pangolier,2,174,Diffusal Blade,1479,11,0.5674,0.469,1160
+121,Grimstroke,4,1,Blink Dagger,2733,22,0.5941,0.5749,814
+121,Grimstroke,4,36,Magic Wand,4032,5,0.5377,,0
+121,Grimstroke,4,88,Ring of Basilius,7897,11,0.533,,0
+121,Grimstroke,4,254,Glimmer Cape,2266,19,0.6179,0.5049,1329
+121,Grimstroke,5,1,Blink Dagger,4027,28,0.6091,,0
+121,Grimstroke,5,36,Magic Wand,5875,6,0.5412,0.5078,256
+121,Grimstroke,5,88,Ring of Basilius,10616,12,0.5271,,0
+121,Grimstroke,5,254,Glimmer Cape,4337,27,0.5209,,0
+123,Hoodwink,4,36,Magic Wand,6555,6,0.4786,0.4648,256
+123,Hoodwink,4,88,Ring of Basilius,9619,8,0.4872,0.4734,2932
+123,Hoodwink,4,92,Urn of Shadows,783,14,0.5313,,0
+123,Hoodwink,4,206,Rod of Atos,2209,21,0.5376,0.5017,598
+123,Hoodwink,5,36,Magic Wand,5655,6,0.478,,0
+123,Hoodwink,5,88,Ring of Basilius,8975,9,0.4808,0.4593,1966
+123,Hoodwink,5,206,Rod of Atos,1978,22,0.5254,0.4583,539
+126,Void Spirit,1,36,Magic Wand,6721,4,0.5169,0.4949,1087
+126,Void Spirit,1,75,Wraith Band,10496,3,0.5324,0.5101,1925
+126,Void Spirit,1,147,Manta Style,5892,24,0.6707,0.4728,2980
+126,Void Spirit,1,160,Eye of Skadi,3416,32,0.7806,0.6248,2076
+126,Void Spirit,1,168,Desolator,7883,16,0.5971,0.4365,3393
+126,Void Spirit,1,170,Yasha,6215,20,0.626,0.4587,2782
+126,Void Spirit,1,240,Orb of Blight,911,7,0.6074,0.4961,641
+126,Void Spirit,2,36,Magic Wand,10030,6,0.5348,0.5065,774
+126,Void Spirit,2,41,Bottle,1174,1,0.5367,0.4686,574
+126,Void Spirit,2,67,Oblivion Staff,870,12,0.5367,0.4838,339
+126,Void Spirit,2,69,Perseverance,4567,13,0.5363,0.4633,1675
+126,Void Spirit,2,73,Bracer,621,3,0.5226,0.508,311
+126,Void Spirit,2,75,Wraith Band,4394,4,0.5422,0.493,860
+126,Void Spirit,2,77,Null Talisman,2822,2,0.515,0.4873,2290
+126,Void Spirit,2,92,Urn of Shadows,3446,9,0.5465,0.4632,1155
+126,Void Spirit,2,108,Aghanim's Scepter,5469,27,0.6048,0.542,2653
+126,Void Spirit,2,147,Manta Style,7012,27,0.662,0.534,3367
+126,Void Spirit,2,168,Desolator,5318,16,0.6454,0.499,3028
+126,Void Spirit,2,170,Yasha,8503,21,0.6432,0.5191,5246
+126,Void Spirit,2,267,Spirit Vessel,2573,14,0.5966,0.4668,1264
+126,Void Spirit,2,598,Mage Slayer,4485,15,0.5878,0.4617,2753
+126,Void Spirit,3,36,Magic Wand,1084,4,0.5268,,0
+126,Void Spirit,3,75,Wraith Band,1229,2,0.5578,0.5164,304
+128,Snapfire,4,36,Magic Wand,2488,4,0.4514,,0
+128,Snapfire,4,88,Ring of Basilius,4580,11,0.4648,,0
+128,Snapfire,5,36,Magic Wand,1171,3,0.456,,0
+128,Snapfire,5,88,Ring of Basilius,2514,8,0.4676,0.4305,367
+129,Mars,3,1,Blink Dagger,11640,15,0.5298,0.443,5402
+129,Mars,3,36,Magic Wand,7506,7,0.4943,0.4942,342
+129,Mars,3,73,Bracer,9973,5,0.4864,,0
+129,Mars,3,116,Black King Bar,7304,31,0.5597,0.4778,2185
+129,Mars,3,168,Desolator,2218,23,0.5378,0.4975,816
+129,Mars,3,178,Soul Ring,9045,9,0.4904,0.4425,791
+131,Ring Master,4,36,Magic Wand,3526,4,0.4901,,0
+131,Ring Master,4,88,Ring of Basilius,6744,12,0.4895,,0
+131,Ring Master,5,1,Blink Dagger,507,26,0.5562,,0
+131,Ring Master,5,36,Magic Wand,6081,6,0.484,,0
+131,Ring Master,5,88,Ring of Basilius,11066,11,0.4813,0.4617,745
+131,Ring Master,5,206,Rod of Atos,1749,20,0.5481,0.4885,917
+131,Ring Master,5,254,Glimmer Cape,1593,24,0.5094,0.4586,266
+131,Ring Master,5,1942,Bloodslinger,819,6,0.4652,,0
+135,Dawnbreaker,3,36,Magic Wand,9496,3,0.523,0.5064,2966
+135,Dawnbreaker,3,73,Bracer,9008,2,0.5231,0.5078,2956
+135,Dawnbreaker,3,86,Buckler,1927,34,0.7109,0.6571,834
+135,Dawnbreaker,3,116,Black King Bar,6629,33,0.6023,0.502,1962
+135,Dawnbreaker,3,168,Desolator,2671,26,0.6181,0.5639,610
+135,Dawnbreaker,3,178,Soul Ring,10912,8,0.5217,0.4957,349
+135,Dawnbreaker,3,236,Dragon Lance,8337,22,0.6109,0.5383,4107
+135,Dawnbreaker,3,252,Echo Sabre,11864,16,0.5777,0.4469,4639
+135,Dawnbreaker,3,939,Harpoon,8332,22,0.6139,0.5368,4149
+136,Marci,2,36,Magic Wand,3068,2,0.5612,0.5391,2341
+136,Marci,2,73,Bracer,2652,4,0.5563,0.4994,815
+136,Marci,2,116,Black King Bar,2799,25,0.5935,0.5655,1259
+136,Marci,2,149,Crystalys,2510,11,0.6446,0.5183,1725
+136,Marci,3,36,Magic Wand,817,2,0.4938,0.4922,256
+136,Marci,3,73,Bracer,1055,3,0.509,,0
+137,Primal Beast,2,1,Blink Dagger,1339,12,0.6226,0.5292,703
+137,Primal Beast,2,36,Magic Wand,856,3,0.5616,0.5391,345
+137,Primal Beast,3,1,Blink Dagger,3474,14,0.5508,0.4162,1408
+137,Primal Beast,3,36,Magic Wand,4895,8,0.4923,0.4452,310
+137,Primal Beast,3,73,Bracer,1603,1,0.4881,0.4394,1056
+137,Primal Beast,3,108,Aghanim's Scepter,7167,32,0.5751,0.5248,1168
+137,Primal Beast,3,116,Black King Bar,6673,32,0.521,0.4961,637
+137,Primal Beast,3,178,Soul Ring,9019,8,0.5051,0.4413,2060
+137,Primal Beast,3,244,Wind Lace,600,7,0.5241,0.474,289
+138,Muerta,1,36,Magic Wand,1896,2,0.5224,0.4912,399
+138,Muerta,1,77,Null Talisman,750,3,0.524,,0
+138,Muerta,1,158,Mjollnir,1702,20,0.6148,0.5472,848
+138,Muerta,1,166,Maelstrom,3772,15,0.5736,0.4654,1605
+138,Muerta,1,236,Dragon Lance,2190,22,0.5436,0.4438,516
+138,Muerta,1,596,Falcon Blade,2167,5,0.5233,0.4853,340
+145,Kez,1,36,Magic Wand,4818,5,0.4271,,0
+145,Kez,1,69,Perseverance,1618,11,0.4356,0.362,337
+145,Kez,1,75,Wraith Band,4173,2,0.4428,0.4165,1251
+145,Kez,1,108,Aghanim's Scepter,4173,23,0.5863,0.4197,2273
+145,Kez,1,116,Black King Bar,3874,28,0.5259,0.4338,2370
+145,Kez,1,149,Crystalys,523,32,0.5621,,0
+145,Kez,1,168,Desolator,6435,16,0.5368,0.4032,3881
+145,Kez,1,596,Falcon Blade,3563,9,0.4737,0.3973,886
+145,Kez,1,598,Mage Slayer,1564,14,0.4752,0.3843,575
+145,Kez,2,36,Magic Wand,1904,1,0.495,0.4845,1001
+145,Kez,2,75,Wraith Band,2197,1,0.5024,0.4828,957
+145,Kez,2,108,Aghanim's Scepter,2478,22,0.694,0.5241,1782
+145,Kez,2,116,Black King Bar,1352,31,0.6002,0.4981,524
+145,Kez,2,168,Desolator,4004,17,0.5564,0.4424,1718
+145,Kez,2,596,Falcon Blade,2018,7,0.4836,,0
+150,Bex,2,1,Blink Dagger,11051,12,0.5718,0.5034,4682
+150,Bex,2,36,Magic Wand,5862,5,0.5427,0.4886,876
+150,Bex,2,41,Bottle,1190,1,0.5372,0.5206,559
+150,Bex,2,77,Null Talisman,6661,2,0.5419,0.5149,3162
+150,Bex,2,88,Ring of Basilius,3496,4,0.5571,0.5224,2008
+150,Bex,2,108,Aghanim's Scepter,4847,33,0.6181,0.6074,540
+150,Bex,2,116,Black King Bar,1897,35,0.5514,,0
+150,Bex,2,119,Shiva's Guard,3141,34,0.6723,0.6511,1112
+150,Bex,2,259,Kaya,2439,20,0.5648,0.5147,272
+150,Bex,2,609,Aghanim's Shard,614,15,0.5994,0.5058,257
+150,Bex,2,1942,Bloodslinger,923,3,0.5658,0.4737,285
+150,Bex,3,1,Blink Dagger,2828,12,0.5827,0.4675,1510
+150,Bex,3,36,Magic Wand,2413,5,0.5334,,0
+150,Bex,3,77,Null Talisman,1990,2,0.5355,0.5288,399
+150,Bex,3,88,Ring of Basilius,1540,6,0.5266,,0
+150,Bex,4,1,Blink Dagger,25759,16,0.6017,0.5376,18215
+150,Bex,4,36,Magic Wand,18017,11,0.5351,0.4756,614
+150,Bex,4,77,Null Talisman,6164,2,0.5285,0.5031,2232
+150,Bex,4,88,Ring of Basilius,28326,9,0.5361,0.4994,6732
+150,Bex,4,92,Urn of Shadows,6793,12,0.5301,0.4854,721
+150,Bex,4,108,Aghanim's Scepter,12369,35,0.6705,0.601,4642
+150,Bex,4,116,Black King Bar,818,36,0.6125,0.4961,258
+150,Bex,4,119,Shiva's Guard,3276,39,0.6987,0.6805,870
+150,Bex,4,206,Rod of Atos,1929,17,0.5679,0.5141,1237
+150,Bex,4,254,Glimmer Cape,2802,26,0.5093,,0
+150,Bex,4,609,Aghanim's Shard,6846,32,0.5697,,0
+150,Bex,4,1852,Essence Distiller,820,14,0.5488,,0
+150,Bex,4,1942,Bloodslinger,9491,7,0.5229,0.4814,1666
+150,Bex,4,4205,Great Healing Lotus,785,30,0.6229,,0
+150,Bex,5,1,Blink Dagger,23582,18,0.5804,0.5199,13652
+150,Bex,5,36,Magic Wand,16786,9,0.5147,0.4886,1584
+150,Bex,5,77,Null Talisman,5096,5,0.5155,,0
+150,Bex,5,88,Ring of Basilius,27508,10,0.5227,0.4757,5287
+150,Bex,5,92,Urn of Shadows,6661,14,0.5081,0.4886,264
+150,Bex,5,108,Aghanim's Scepter,10241,44,0.644,,0
+150,Bex,5,119,Shiva's Guard,1104,38,0.6863,0.6641,256
+150,Bex,5,206,Rod of Atos,1878,19,0.572,0.4898,537
+150,Bex,5,254,Glimmer Cape,3558,29,0.5098,,0
+150,Bex,5,609,Aghanim's Shard,6692,32,0.5655,0.4907,269
+150,Bex,5,1852,Essence Distiller,818,14,0.5336,0.4841,252
+150,Bex,5,1942,Bloodslinger,9546,10,0.5078,0.4875,279
