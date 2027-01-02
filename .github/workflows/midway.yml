@@ -1,55 +1,20 @@
 name: Update Midway event builds
-
-# Every Monday: reads all runs of the event again, makes docs/midway.json and commits it. Then it starts the publish, with the
-# page check. When one of the two sources is gone or half there, the job stops and the builds on the site stay as they are.
+# Test only, on the branch runs-test. Publishes nothing.
 on:
-  schedule:
-    - cron: "52 4 * * 1"
   workflow_dispatch:
-
 permissions:
-  contents: write
-  actions: write              # start the publish
-
+  contents: read
 jobs:
-  builds:
+  runs:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
-      RUNS: madonchik123/dc-build-brain       # a random sample of runs, new ones every day; we may use them
-      SENT: datasets/CCMiles32/dota2-midway-of-madness     # runs that players sent in, until December 27, 2026 (MIT)
     steps:
       - uses: actions/checkout@v5
-      - id: check
-        run: |
-          now=$(gh release view dc-brain-rows -R "$RUNS" --json assets --jq '[.assets[].updatedAt] | max')
-          old=$(jq -r .version docs/midway.json)
-          echo "newest runs: $now, ours: $old"
-          if [ -n "$now" ] && [ "$now" != "$old" ]; then echo "new=$now" >> "$GITHUB_OUTPUT"; fi
-      - if: steps.check.outputs.new
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - if: steps.check.outputs.new
-        env:
-          NEW: ${{ steps.check.outputs.new }}
-        run: |
-          pip install -q duckdb numpy
-          python -m unittest tests.test_midway
-          # Their files are packed together once a day: if one disappears while we read, try again 10 minutes later
-          get() { gh release download dc-brain-rows -R "$RUNS" -p 'rows-*.jsonl.gz' -D /tmp/runs --clobber; }
-          get || { sleep 600; rm -r /tmp/runs; get; }
-          curl -sf --retry 3 "https://huggingface.co/api/$SENT" \
-            | jq -r '.siblings[].rfilename | select(test("^parquet/batch_[0-9]+/(matches|player_round_states)[.]parquet$"))' > /tmp/files
-          (cd /tmp && xargs -P 6 -I{} curl -sfL --retry 5 --create-dirs -o sent/{} "https://huggingface.co/$SENT/resolve/main/{}" < files)
-          curl -sfL --retry 3 https://raw.githubusercontent.com/CCMiles32/dota2_MOM/main/data/mom_items.json -o /tmp/mom_items.json
-          python tools/midway_builds.py /tmp/runs /tmp/sent /tmp/mom_items.json "$NEW"
-          git add docs/midway.json
-          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Update Midway event builds"
-          git pull -q --rebase origin main
-          git push -q origin HEAD:main
-          gh workflow run pages.yml --ref main     # a push by a workflow starts no other workflow
+      - run: time gh release download dc-brain-rows -R madonchik123/dc-build-brain -p 'rows-*.jsonl.gz' -D rows
+      - run: |
+          pip install -q numpy duckdb
+          curl -sf --retry 3 https://huggingface.co/api/datasets/CCMiles32/dota2-midway-of-madness | jq -r '.siblings[].rfilename | select(test("^parquet/batch_[0-9]+/(matches|player_round_states)[.]parquet$"))' > /tmp/files
+          (cd /tmp && xargs -P 6 -I{} curl -sfL --retry 5 --create-dirs -o hf/{} "https://huggingface.co/datasets/CCMiles32/dota2-midway-of-madness/resolve/main/{}" < files)
+          python3 tools/val9.py
