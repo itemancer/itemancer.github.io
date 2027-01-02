@@ -303,8 +303,11 @@ body{font-variant-numeric:lining-nums}#status:empty{display:none}.loading #statu
 @media (max-width:389px){html:not([lang=en]) .brand{gap:6px}html:not([lang=en]).app .tools{gap:6px;font-size:15px}html:not([lang=en]).app #share{padding:0 5px;font-size:14px}}
 @media (min-width:601px) and (max-width:1439px){html:not([lang=en]) #updated{display:none}html:not([lang=en]) .views{gap:18px}}
 @media (min-width:901px) and (max-width:1320px){#updated{display:none}}@media (min-width:901px) and (max-width:1120px){header .pill{display:none}header .views{gap:18px}}
-@media (min-width:901px) and (max-width:980px){header{gap:10px;flex-wrap:nowrap}header .views{gap:14px}.views .chip{font-size:16px}#rank{max-width:104px}#share{min-width:0}.tools{gap:12px}}
-html.app .tools{order:0;margin-left:auto}@media (max-width:370px){html.app .tools{gap:12px}#share{min-width:0}html.app header .views{gap:10px;flex-wrap:nowrap}html.app .views .chip{font-size:15px;white-space:nowrap}}html.app header .views{flex:1 1 100%}
+@media (min-width:901px) and (max-width:1040px){header{gap:10px;flex-wrap:nowrap}header .views{gap:14px}.views .chip{font-size:16px}#rank{max-width:104px}#share{min-width:0}.tools{gap:12px}}
+/* What's new: next to FAQ on a wide screen, next to "Updated" on a narrow one. The rank list says what it is without its label */
+@media (max-width:389px){html.app .pills{gap:4px 10px}}.news{white-space:nowrap}.pills .news{color:var(--muted);order:1;text-underline-offset:3px}.pills .rank{order:2}@media (min-width:901px),(max-width:359px){.pills .news{display:none}}@media (max-width:949px){.tools .news{display:none}}
+@media (min-width:601px) and (max-width:1599px){.rank span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}@media (min-width:950px) and (max-width:1040px){.tools a{font-size:15px}}
+html.app .tools{order:0;margin-left:auto}@media (max-width:370px){html.app .tools{gap:12px}#share{min-width:0}}@media (max-width:384px){html.app header .views{gap:10px;flex-wrap:nowrap}html.app .views .chip{font-size:15px;white-space:nowrap}}html.app header .views{flex:1 1 100%}
 #feedback{position:fixed;right:18px;bottom:18px;z-index:6;max-width:calc(100vw - 36px);padding:14px 44px 14px 16px;border:1px solid var(--gold);border-radius:3px;background:var(--deep);box-shadow:0 8px 24px #000a;font-size:17px}#feedback p{margin:0}#feedback div{display:flex;gap:8px;margin-top:10px}#feedback .x{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;background:none;color:var(--muted);font:inherit;cursor:pointer}@media (max-width:600px){#feedback{left:12px;right:12px;bottom:12px}}
 /* Midway of Madness tab */
 #midwayView,#midwayBody{display:flex;flex-direction:column;gap:36px}#midwayView[hidden]{display:none}#midwayView>h2{margin:0 0 -18px}
@@ -363,13 +366,14 @@ html:has(.full[open]){overflow:hidden}.full{--u:max(.5px,calc(var(--k,1)*min(100
     <h1>Itemancer</h1>
   </div>
   <nav class="views" aria-label="Sections"><button class="chip" data-view="build" aria-pressed="true">Draft builds</button><button class="chip" data-view="review" aria-pressed="false">Match review</button><button class="chip" data-view="live" aria-pressed="false">Live</button><button class="chip" data-view="midway" aria-pressed="false">Midway event</button><button class="chip" id="lcGame" hidden>Game screen</button></nav>
-  <div class="tools"><a href="faq.html">FAQ</a><button id="share">Share</button><script>LANG.menu()</script></div>
+  <div class="tools"><a href="faq.html#new" class="news">What's new</a><a href="faq.html">FAQ</a><button id="share">Share</button><script>LANG.menu()</script></div>
   <div class="pills">
     <span class="pill">Patch <b id="patch">…</b></span>
     <span class="pill" id="updated">Loading data…</span>
-    <label class="rank">Your rank
+    <label class="rank"><span>Your rank</span>
       <select id="rank"><option value="">Any rank</option><option value="herald_guardian">Herald – Guardian</option><option value="crusader_archon">Crusader – Archon</option><option value="legend_ancient">Legend – Ancient</option><option value="divine_immortal">Divine – Immortal</option></select>
     </label>
+    <a href="faq.html#new" class="news">What's new</a>
   </div>
 </header>
 

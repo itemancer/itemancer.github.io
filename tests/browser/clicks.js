@@ -138,11 +138,13 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
   await open(''); const best = await page.evaluate(() => [$('kEarly').textContent, $('kEarly').closest('p').querySelector('.up,.down')?.textContent || '']);
   check('the best mid-game item never wins less', best[0] === 'None stands out' ? !best[1] : best[1].startsWith('+'), best.join(' '));
   const wide = [];
-  for (const width of [320, 360, 390, 600, 768, 901, 950, 1050, 1120, 1200, 1320, 1400]) for (const hash of ['', '#midway=mars']) {
+  for (const width of [320, 360, 375, 390, 600, 768, 901, 950, 981, 1050, 1120, 1200, 1320, 1400]) for (const hash of ['', '#midway=mars']) {
     await page.setViewportSize({ width, height: 900 }); await open(hash); if (hash) await page.waitForSelector('.mwb');
     if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth || new Set([...document.querySelectorAll('.views [data-view]')].map((b) => Math.round(b.getBoundingClientRect().y))).size > 1)) wide.push(width + hash);
   }
   check('no page is wider than the screen, and the tabs stay in one row', !wide.length, wide.join());
+  const news = []; for (const width of [1920, 1400, 1050, 950, 768, 390, 360]) { await page.setViewportSize({ width, height: 900 }); news.push(await page.evaluate(() => [...document.querySelectorAll('header a[href="faq.html#new"]')].filter((a) => a.offsetWidth).map((a) => a.textContent).join())); }
+  check('the header shows one link to What\'s new, on a computer and on a phone', news.every((x) => x === "What's new"), news.join('|'));
   await page.setViewportSize({ width: 390, height: 844 }); await open(DRAFT);
   const pick = await page.$eval('.slot select', (x) => [x.offsetHeight, parseFloat(getComputedStyle(x).fontSize)]);
   check('position buttons on a phone can be tapped and do not zoom', pick[0] >= 36 && pick[1] >= 16, pick.join());
