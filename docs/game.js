@@ -30,7 +30,8 @@
     shrink('--h', 0.5, () => !h || h.scrollWidth <= h.clientWidth); shrink('--k', 0.7, () => box.scrollHeight <= box.clientHeight);
   };
   const refit = () => document.querySelectorAll('.full[open]').forEach(fitFull);
-  addEventListener('resize', refit); document.fonts?.ready.then(refit);
+  addEventListener('resize', refit);
+  document.fonts?.addEventListener('loadingdone', refit);   // also the letters of a language that were needed only now
   setInterval(() => { const m = Math.floor((Date.now() - gs.heard) / 60000); $('gsOld').hidden = m < 2; $('gsOld').textContent = `No update for ${m} min`; }, 5000);
 
   const pic = (name) => { const i = itemImg(name); return i ? `<img src="${esc(i)}" alt="">` : '<i class="ph"></i>'; };

@@ -1,7 +1,7 @@
 // The event screen (docs/midway.js): it opens on the event tab, says the same as the full page behind it, "Full page"
 // puts it away, and it fits without scrolling for every hero and build on several screens and in all languages.
 //   SITE=https://itemancer.github.io/ node tests/browser/event-screen.js
-const { launch } = require('./open.js');
+const { launch, engine } = require('./open.js');
 const URL = process.env.SITE || 'http://localhost:8765/';
 (async () => {
   const browser = await launch(), errors = []; let bad = 0;
@@ -43,9 +43,10 @@ const URL = process.env.SITE || 'http://localhost:8765/';
   // ---- Every hero and build: nothing to scroll, nothing cut off, every picture is there, no text without a translation
   const cut = [], miss = new Set(), pictures = new Set(); let seen = 0;
   await Promise.all([[1920, 1080, 'es'], [390, 700, 'ru'], [1280, 600, 'ru'], [360, 640, 'es'], [844, 390, 'es'], [820, 1180, 'en'], [320, 568, 'ru'], [360, 560, 'es']].map(async ([w, h, lang]) => {
-    const page = await open(w, h, lang, '#midway=axe'); await page.waitForSelector('#event[open]'); await page.evaluate(() => document.fonts.ready);
+    // Safari and Firefox draw letters a little bigger: what passes in Chrome must have 3% to spare for them
+    const page = await open(w, Math.round(h * (engine === 'chromium' ? .97 : 1)), lang, '#midway=axe'); await page.waitForSelector('#event[open]'); await page.evaluate(() => document.fonts.ready);
     const r = await page.evaluate(async () => {
-      const box = document.getElementById('event'), out = [], src = new Set(), rest = () => new Promise((r) => setTimeout(r, 25)); let seen = 0;
+      const box = document.getElementById('event'), out = [], src = new Set(), rest = async () => { await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); await document.fonts.ready; await new Promise((r) => setTimeout(r, 5)); }; let seen = 0;
       const look = (what) => { seen++; box.querySelectorAll('img').forEach((i) => src.add(i.src));
         // the augment stands out of its picture on purpose
         const wide = [...box.querySelectorAll('.ev *')].filter((e) => e.clientWidth && !e.querySelector('.au') && e.scrollWidth > e.clientWidth + 1 && !/inline/.test(getComputedStyle(e).display)).map((e) => e.id || e.className || e.tagName + ':' + e.textContent);
