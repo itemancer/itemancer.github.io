@@ -180,9 +180,9 @@ const DRAFT = '#h=Juggernaut:1&a=Lina:2,Mars:3,Rubick:4,Lich:5&e=Phantom%20Assas
     const wait = await p.evaluate(() => [document.getElementById('status').textContent, buildView.classList.contains('busy')].join()); go(); await p.waitForTimeout(1500);
     const after = await p.evaluate(() => buildView.classList.contains('busy'));
     check('while a new hero loads, the page says so and dims the old cards', /Loading Pudge…,true/.test(wait) && !after, wait + ' ' + after); await p.context().close(); }
-  // Event data comes from runs that people sent in: the page must say that the win rates look too high
+  // The win rates are those of runs that came far: the page must say so, and where the runs come from
   { const p = await (await browser.newContext({ serviceWorkers: 'block' })).newPage(); await p.goto(URL + '#midway'); await p.waitForSelector('.mwb');
-    check('the event tab says that its win rates look too high', /look too high[\s\S]*random sample/.test(await p.innerText('#midwayView'))); await p.context().close(); }
+    check('the event tab says that its win rates are of runs that reached the final boss', /runs that reached the final boss[\s\S]*random sample/.test(await p.innerText('#midwayView'))); await p.context().close(); }
   await browser.close();
   console.log(bad ? bad + ' failed' : 'all good'); process.exit(bad ? 1 : 0);
 })();

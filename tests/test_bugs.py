@@ -139,7 +139,7 @@ class SettingsTests(unittest.TestCase):
             self.assertNotEqual(subprocess.run([script, "site-2"], cwd=d, env=env, capture_output=True).returncode, 0)
 
     def test_event_builds_need_enough_runs(self):
-        self.assertRegex(read("tools", "midway_builds.py"), r"if good < 28 or total < 20000:\s+sys\.exit\(")
+        self.assertRegex(read("tools", "midway_builds.py"), r"if good < 28 or total < \.9 \* before:\s+sys\.exit\(")
 
     def test_removed_advice_stays_away(self):
         for f in ("index.html", "plan.js", "live-core.js"):

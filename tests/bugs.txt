@@ -85,7 +85,7 @@ IT-082 | The link #midway does not open the event tab | #midway typed while the 
 IT-083 | Event link with a hero's normal name opens another hero | #midway=${link} opens ${name}
 IT-084 | First way to choose event builds was mostly luck | event_builds_need_enough_runs
 IT-085 | 21 of 26 unique event items had no picture | every picture of the event tab loads
-IT-086 | Event win rates look higher than in real games | the event tab says that its win rates look too high
+IT-086 | Event win rates look higher than in real games | the event tab says that its win rates are of runs that reached the final boss
 IT-087 | Header too wide after adding FAQ and Share | no page is wider than the screen, and the tabs stay in one row
 IT-088 | A souvenir was called weak and good at the same time | no souvenir is weak and good at the same time
 IT-089 | Recipes did not show how to build the parts | a part that must be built too shows its own recipe
