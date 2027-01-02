@@ -108,3 +108,4 @@ IT-105 | Spoken tips went silent when Dota covered the page (one screen) | spoke
 IT-106 | The new timer gave an error in Safari when the page closed | the_page_is_checked_in_three_browsers_before_a_publish
 IT-107 | In Firefox the Spanish header of the Game screen was wider than a phone | Game screen: every hero fits without scrolling
 IT-108 | The event screen was a few pixels taller than some screens in Safari, Firefox and on a slow start | Event screen: every hero and build fits without scrolling
+IT-109 | The score of the event builds favored rare item combinations | the_score_is_what_runs_with_the_three_items_really_win
