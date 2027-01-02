@@ -1,0 +1,17 @@
+{
+ "checked_utc": "2027-01-02T08:17:51Z",
+ "site": "https://itemancer.github.io/",
+ "checks": 156,
+ "problems": [],
+ "groups": {
+  "Buttons, tabs and links": "58 of 58",
+  "Every hero": "12 of 12",
+  "Made-up live game": "13 of 13",
+  "Game screen": "15 of 15",
+  "Event screen": "15 of 15",
+  "Spanish and Russian": "23 of 23",
+  "Counter and feedback": "15 of 15",
+  "Fresh data": "2 of 2",
+  "Outside services": "3 of 3"
+ }
+}
