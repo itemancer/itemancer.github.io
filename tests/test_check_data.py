@@ -71,6 +71,19 @@ class CheckDataTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(cd.main(self.old, data(os.path.join(self.d, "patch"), patch="7.43", core_items=other)), 0)
 
+    def test_well_played_builds_that_lose_their_items_stop_it(self):
+        new = data(os.path.join(self.d, "new"))
+        build = cd.rows(new, "build.csv")
+        build[0]["core_items"] = "Not enough item data for this position"
+        table(new, "build.csv", build)
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(cd.main(self.old, new), 1)
+        self.assertIn("1 builds lost their items: Hero 0 1", out.getvalue())
+        build[0]["games"] = 400                                    # hardly played: no items is right
+        table(new, "build.csv", build)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(cd.main(self.old, new), 0)
+
     def test_win_rates_that_jump_are_found(self):
         code, text = self.run_on(win_rate=0.58)
         self.assertEqual(code, 1)

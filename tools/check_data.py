@@ -13,6 +13,7 @@ import sys
 from collections import Counter
 
 MANY = 5000             # games a week: enough for steady numbers
+SOME = 1000             # enough for a build: on the first day of a new STRATZ week a whole hero can come without items
 FEWER_ROWS = 0.6        # a table may not lose more than 40% of its rows from one run to the next
 MOVED = 0.25            # builds whose core items are mostly other ones; 5 days apart it was 0 of 234 (Dec 25 and 30, 2026)
 WIN_MOVED = 0.05        # win rate of a well-played hero and position from one run to the next
@@ -67,6 +68,10 @@ def against(old, new):
     moved = [f"{b['hero']} {b['pos']}" for a, b in pairs if (x := names(a["core_items"])) and len(x & names(b["core_items"])) < len(x) / 2]
     wins = [f"{b['hero']} {b['pos']}" for a, b in pairs if abs(float(a["win_rate"]) - float(b["win_rate"])) > WIN_MOVED]
     print(f"{len(pairs)} well-played builds compared: {len(moved)} have mostly other core items, {len(wins)} moved more than {WIN_MOVED:.0%} in win rate")
+    empty = [f"{r['hero']} {r['pos']}" for r in rows(new, "build.csv") if (r["hero"], r["pos"]) in before and float(r["games"] or 0) >= SOME
+             and len(names(before[r["hero"], r["pos"]]["core_items"])) >= 3 > len(names(r["core_items"]))]
+    if empty:
+        bad.append(f"{len(empty)} builds lost their items: {', '.join(empty[:5])}")
     if len(moved) > MOVED * len(pairs):
         bad.append(f"{len(moved)} of {len(pairs)} builds have mostly other core items, for example {', '.join(moved[:5])}")
     if len(wins) > 0.1 * len(pairs):
